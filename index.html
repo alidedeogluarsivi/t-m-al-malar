@@ -2728,6 +2728,14 @@ async function loadArchiveCore(){
     await new Promise(function(resolve){setTimeout(resolve,0)})
   }
   archive=Array.from(merged.values()).filter(hasOfficialArchiveRecord);
+  // Tekil yerlesim karti sayisi: katalog ozetindeki eski sabit sayi yerine canli arsiv birlesimi.
+  const mappedCounter=document.getElementById('mappedStat');
+  if(mappedCounter){
+    if(!failedArchives.length){
+      mappedCounter.textContent=archive.length.toLocaleString('tr-TR');
+      mappedCounter.title='YUKLENEN NFS/TMT KAYITLARINDAKI TEKIL IL / ILCE / YERLESIM KARTI';
+    }else mappedCounter.title='BAZI KAYNAK DOSYALARI YUKLENEMEDI; SON ONAYLI SAYI KORUNDU';
+  }
   archiveIndex=new Map();
   archiveDistrictIndex=new Map();
   familyIndex=new Map();
@@ -2769,6 +2777,7 @@ async function loadArchiveCore(){
     salesMap=new Map((sales.items||[]).map(function(x){return[x.id,x]}));
   }catch(e){salesMap=new Map()}
   renderPreview();
+  if(level==='turkey' && mapActivation)renderTurkeyOverview();
   // Koy koordinatlari yalniz secilen ilce ve 50km cevre icin yuklenir.
   return archive
 }
