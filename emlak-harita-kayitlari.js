@@ -1,6 +1,12 @@
 (() => {
   'use strict';
   const additions = [
+    './catalog/kayit_taramasi_akdag_guncel.ndjson',
+    './catalog/kayit_taramasi_ayas_guncel.ndjson',
+    './catalog/kayit_taramasi_gediz_guncel.ndjson',
+    './catalog/kayit_taramasi_kesap_guncel.ndjson',
+    './catalog/kayit_taramasi_sincanli_guncel.ndjson',
+    './catalog/kayit_taramasi_surmene_guncel.ndjson',
     './catalog/konya_beysehir_kurucuova_1835_1840_nfs.ndjson?v=20261128-kayitlar',
     './catalog/sivas_emlak_1834_nfs2075_guncel.ndjson?v=20261128-kayitlar',
     './catalog/konya_1831_nfs3463_1_75_guncel.ndjson?v=20261128-kayitlar',
