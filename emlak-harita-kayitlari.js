@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   const additions = [
+    './catalog/konya_beysehir_kurucuova_1835_1840_nfs.ndjson?v=20261128-kayitlar',
+    './catalog/sivas_emlak_1834_nfs2075_guncel.ndjson?v=20261128-kayitlar',
+    './catalog/konya_1831_nfs3463_1_75_guncel.ndjson?v=20261128-kayitlar',
     './catalog/nfs_yeni_belgeler_kart_20261128.ndjson?v=20261128-278-tarama',
     './catalog/cubuk_kirsehir_1774_3537_koy_sulale_20261127.ndjson?v=20261127-cubuk-kirsehir',
     './catalog/excel_arsiv_son_kontrol_20261127.ndjson?v=20261127-arsiv-son-kontrol',

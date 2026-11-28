@@ -451,7 +451,7 @@ byId("print").addEventListener("click",()=>window.print());
 byId("reset").addEventListener("click",()=>{++searchRequest;il.value="";ilce.value="";koy.value="";koyAlti.value="";query.value="";onlyVerified.checked=false;searched=false;byId("results").replaceChildren();byId("summary").textContent="SÜLALE ADINI YAZIP ARA DÜĞMESİNE BASIN.";byId("more").hidden=true;refreshFilters("il")});
 let manifestRequest;
 function familySourceManifest(){
- if(!manifestRequest)manifestRequest=fetch("catalog/sulale_source_manifest.json?v=20261127-envanter",{signal:AbortSignal.timeout(12000)}).then(response=>{
+ if(!manifestRequest)manifestRequest=fetch("catalog/sulale_source_manifest.json?v=20261128-kayitlar",{signal:AbortSignal.timeout(12000)}).then(response=>{
   if(!response.ok)throw Error("HTTP "+response.status);
   return response.json();
  });

@@ -2,6 +2,10 @@
   "version": "2026-11-26-oncelikli-kaynak-kontrolu",
   "kind": "archival-family-source-list",
   "paths": [
+    "catalog/sivas_emlak_1834_nfs2075_guncel.ndjson",
+    "catalog/sivas_emlak_1834_nfs2075_tarihi.ndjson",
+    "catalog/konya_1831_nfs3463_1_75_guncel.ndjson",
+    "catalog/konya_1831_nfs3463_1_75_tarihi.ndjson",
     "catalog/konya_beysehir_kurucuova_1835_1840_nfs.ndjson",
     "catalog/nfs_yeni_belgeler_kart_20261128.ndjson",
     "archive_1.ndjson",
