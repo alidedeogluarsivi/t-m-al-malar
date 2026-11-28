@@ -1,10 +1,10 @@
 {
-  "source_count": 226,
+  "source_count": 237,
   "missing": [],
   "invalid_json": [],
-  "records": 28824,
-  "with_families": 19637,
-  "with_registers": 18281,
+  "records": 29018,
+  "with_families": 19822,
+  "with_registers": 18475,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -90758,6 +90758,42 @@
     }
   ],
   "register_without_family": [
+    {
+      "path": "catalog/kayit_taramasi_akdag_guncel.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/kayit_taramasi_akdag_guncel.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/kayit_taramasi_akdag_tarihi.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/kayit_taramasi_kesap_tarihi.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/kayit_taramasi_sincanli_guncel.ndjson",
+      "line": 25
+    },
     {
       "path": "catalog/konya_1831_nfs3463_1_75_guncel.ndjson",
       "line": 1
