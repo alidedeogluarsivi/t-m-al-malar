@@ -1,12 +1,12 @@
 {
-  "source_count": 226,
+  "source_count": 237,
   "province_count": 53,
   "provinces": {
     "03": {
       "il": "AFYONKARAHİSAR",
       "ilce": 7,
-      "koy": 23,
-      "confirmed_family_places": 708,
+      "koy": 44,
+      "confirmed_family_places": 1151,
       "candidate_family_places": 0
     },
     "68": {
@@ -144,9 +144,9 @@
     },
     "28": {
       "il": "GİRESUN",
-      "ilce": 4,
-      "koy": 25,
-      "confirmed_family_places": 394,
+      "ilce": 5,
+      "koy": 33,
+      "confirmed_family_places": 661,
       "candidate_family_places": 0
     },
     "29": {
@@ -193,9 +193,9 @@
     },
     "38": {
       "il": "KAYSERİ",
-      "ilce": 6,
-      "koy": 9,
-      "confirmed_family_places": 208,
+      "ilce": 7,
+      "koy": 11,
+      "confirmed_family_places": 245,
       "candidate_family_places": 0
     },
     "71": {
@@ -229,8 +229,8 @@
     "43": {
       "il": "KÜTAHYA",
       "ilce": 10,
-      "koy": 25,
-      "confirmed_family_places": 573,
+      "koy": 27,
+      "confirmed_family_places": 704,
       "candidate_family_places": 0
     },
     "44": {
@@ -292,8 +292,8 @@
     "58": {
       "il": "SİVAS",
       "ilce": 15,
-      "koy": 75,
-      "confirmed_family_places": 1579,
+      "koy": 77,
+      "confirmed_family_places": 1611,
       "candidate_family_places": 6
     },
     "60": {
@@ -305,10 +305,10 @@
     },
     "61": {
       "il": "TRABZON",
-      "ilce": 5,
-      "koy": 5,
-      "confirmed_family_places": 59,
-      "candidate_family_places": 46
+      "ilce": 8,
+      "koy": 71,
+      "confirmed_family_places": 1002,
+      "candidate_family_places": 1345
     },
     "64": {
       "il": "UŞAK",
@@ -319,9 +319,9 @@
     },
     "66": {
       "il": "YOZGAT",
-      "ilce": 13,
-      "koy": 251,
-      "confirmed_family_places": 3596,
+      "ilce": 15,
+      "koy": 280,
+      "confirmed_family_places": 4105,
       "candidate_family_places": 1
     },
     "67": {
@@ -374,5 +374,5 @@
       "candidate_family_places": 0
     }
   },
-  "unmapped_province_count": 84
+  "unmapped_province_count": 922
 }
