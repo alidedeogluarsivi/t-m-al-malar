@@ -1,5 +1,5 @@
 {
-  "source_count": 237,
+  "source_count": 241,
   "province_count": 53,
   "provinces": {
     "03": {
@@ -207,9 +207,9 @@
     },
     "40": {
       "il": "KIRŞEHİR",
-      "ilce": 5,
-      "koy": 32,
-      "confirmed_family_places": 1176,
+      "ilce": 6,
+      "koy": 39,
+      "confirmed_family_places": 1214,
       "candidate_family_places": 0
     },
     "41": {
@@ -249,9 +249,9 @@
     },
     "51": {
       "il": "NİĞDE",
-      "ilce": 7,
-      "koy": 9,
-      "confirmed_family_places": 84,
+      "ilce": 8,
+      "koy": 12,
+      "confirmed_family_places": 87,
       "candidate_family_places": 0
     },
     "52": {
@@ -361,9 +361,9 @@
     },
     "35": {
       "il": "İZMİR",
-      "ilce": 6,
-      "koy": 9,
-      "confirmed_family_places": 111,
+      "ilce": 8,
+      "koy": 53,
+      "confirmed_family_places": 1032,
       "candidate_family_places": 0
     },
     "63": {
