@@ -2,9 +2,9 @@
   "source_count": 242,
   "missing": [],
   "invalid_json": [],
-  "records": 29089,
+  "records": 29090,
   "with_families": 19886,
-  "with_registers": 18546,
+  "with_registers": 18547,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -90784,6 +90784,10 @@
     },
     {
       "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/aksaray_gulagac_kizilkaya_nfs3489_3490.ndjson",
       "line": 2
     },
     {
