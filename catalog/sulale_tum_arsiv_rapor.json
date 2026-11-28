@@ -4,6 +4,7 @@
     "catalog/kayit_taramasi_akdag_tarihi.ndjson": 821,
     "catalog/kayit_taramasi_ayas_guncel.ndjson": 0,
     "catalog/kayit_taramasi_balya_tarihi.ndjson": 0,
+    "catalog/aksaray_gulagac_kizilkaya_nfs3489_3490.ndjson": 6,
     "catalog/izmir_odemis_1831_nfs3039_guncel.ndjson": 421,
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 500,
     "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson": 0,
@@ -242,17 +243,17 @@
     "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson": 488,
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 144
   },
-  "source_rows": 29084,
-  "family_mentions": 77721,
-  "export_rows": 63741,
+  "source_rows": 29085,
+  "family_mentions": 77727,
+  "export_rows": 63747,
   "candidate": 16402,
   "source_missing": [],
   "family_stats": {
     "version": 1,
-    "records": 59406,
+    "records": 59412,
     "unique_names": 13900,
-    "source_rows": 63741,
-    "places": 3275,
+    "source_rows": 63747,
+    "places": 3276,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
