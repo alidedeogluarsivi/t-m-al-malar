@@ -118,7 +118,7 @@ button,.searchBtn,.mapSearchBtn,.histTools button,.mapactions button{min-height:
 .archiveRecentRow p{margin:0;overflow-wrap:anywhere}
 @media(max-width:600px){.archiveRecentRow{grid-template-columns:minmax(0,1fr)}}
 
-.archiveStatsTop{margin:0 0 10px;padding:9px;background:#132f43;color:#fff;border-radius:14px;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.archiveStatsTop{margin:0 0 10px;padding:9px;background:#132f43;color:#fff;border-radius:14px;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
 .archiveStatsTop .stat{min-width:0;padding:8px 9px;color:inherit;text-decoration:none}
 .archiveStatsTop .stat b{font-size:clamp(1rem,2vw,1.4rem);line-height:1.2}
 .archiveStatsTop .stat span{display:block;margin-top:3px;font-size:.7rem;line-height:1.25;letter-spacing:0}
@@ -196,6 +196,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 <div class="shell">
 <section class="stats archiveStatsTop" aria-label="Arşiv sayaçları">
   <div class="stat"><b id="mappedStat">—</b><span>ARŞİV YERLEŞİM KARTI</span></div>
+  <a class="stat" href="./envanter-28-pdf-20261128.html"><b id="sourceLineStat">2.103</b><span>AYRI KAYNAK ENVANTER SATIRI</span></a>
   <a class="stat" href="./sulale-sozlugu.html"><b id="familyUniqueStat">—</b><span>TEKİL SÜLALE ADI</span></a>
   <a class="stat" href="./sulale-sozlugu.html"><b id="familyStat">—</b><span>TEKRARSIZ SÜLALE KAYDI</span></a>
   <div class="stat"><b id="pdfStat">—</b><span>ARŞİV PDF / ÇALIŞMA DOSYASI</span></div>
@@ -256,7 +257,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 
 <div class="quickbar" style="margin-top:8px"><button id="qSearch" type="button">🔎 SÜLALE / ARŞİV ARA</button><button id="qMap" type="button">🗺 HARİTAYI AÇ</button><button id="qTop" type="button">↑ BAŞA DÖN</button><span id="qStatus" class="qstatus">HAZIR</span></div><div class="searchbar"><b>Arşivde ara</b><input id="search" autocomplete="off" enterkeyhint="search" aria-label="Arşiv ve sülale araması" placeholder="Sülale, köy, hane veya defter no yazın…"><button id="searchBtn" class="searchBtn" type="button">ARA</button><small>İl · ilçe · köy · hane ve Türkiye dağılımı.</small></div>
 
-<div class="workbench mapClosed" id="workbench">
+<div class="workbench mapOpen" id="workbench">
 <aside class="sidebar">
 <div class="sidehead"><div class="eyebrow">KOLAY BULUCU</div><h2>İl → İlçe → Köy</h2><p>Seçim kutuları harita geometrisinden bağımsız çalışır. Harita sınırı varsa aynı anda görüntülenir.</p></div>
 <div class="sidebody">
@@ -270,7 +271,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 </div>
 </aside>
 
-<section class="mapcard mapDormant" id="mapCard" aria-label="Arşiv çalışma haritası">
+<section class="mapcard" id="mapCard" aria-label="Arşiv çalışma haritası">
 <div class="maptop"><div id="crumb" class="crumb">TÜRKİYE</div><div id="status" class="mapstatus">İLİN ÜZERİNE TIKLAYIN</div></div>
 <div class="histTools"><button id="period1830Btn" data-period="nfs" type="button">1830–1850 · NÜFUS DEFTERLERİ</button><button id="period1890Btn" data-period="1890" type="button">1890 · OSMANLI İDARÎ</button><button id="modernLayerBtn" data-period="modern" class="active" type="button">GÜNÜMÜZ</button></div><div id="histInfo" class="histInfo"></div><div id="histPeriodNote" class="histPeriodNote">GÜNÜMÜZ İL · İLÇE · KÖY SINIRLARI</div>
 <div id="baseMap" class="baseMap" aria-label="Harita altlığı"></div><div id="mapZoomHint" class="mapZoomHint">YAKLAŞTIKÇA YER ADLARI AÇILIR</div><div id="mapInfoCard" class="mapInfoCard"><button id="mapInfoClose" type="button">×</button><div id="mapInfoTitle" class="mapInfoTitle">TÜRKİYE</div><div id="mapInfoBody" class="mapInfoBody">HARİTADA BİR İLE TIKLAYIN.</div></div><svg id="mapSvg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-label="Türkiye arşiv haritası" style="display:none"></svg>
@@ -2376,6 +2377,7 @@ function renderSideVillage(name,r,ilce,il){
 function showProvinceInfo(name){openInfoPanel(name,'İL BİLGİSİ',provinceInfoHtml(name))}
 function showDistrictInfo(il,ilce){openInfoPanel(ilce,il+' / İLÇE BİLGİSİ',districtInfoHtml(il,ilce))}
 function showRecord(name,r,ilce,il){
+  window.__arsivSelectedVillageRecord=r||null;
   if(r&&r.koy&&window.ArchiveStats)window.ArchiveStats.recordVillage(r.koy);
   document.getElementById('vtitle').textContent=name||'YERLEŞİM';
   document.getElementById('vloc').textContent=r?.tarihi_yerlesim_kaydi?[r.tarihi_kaza,r.defterler?.[0]?.sancak].filter(Boolean).join(' / '):[ilce||(r&&r.ilce),il||(r&&r.il)].filter(Boolean).join(' / ');
@@ -3419,6 +3421,25 @@ bindHistoricalControls();
       return showRecordOnMap(record)
     }).catch(function(e){console.warn('Sülale harita bağlantısı açılamadı',e);statusEl.textContent='KÖY HARİTA BAĞLANTISI YÜKLENEMEDİ'});
   }
+  // Harita gizli kalmasin: ekranda gorunmeye basladiginda kur ve boyutunu yenile.
+  const visibleMapCard=document.getElementById('mapCard');
+  if(visibleMapCard){
+    const startVisibleMap=function(){
+      activateMapUI({scroll:false}).catch(function(e){
+        console.warn('Harita otomatik açılış:',e);
+        statusEl.textContent='HARİTA YÜKLENEMEDİ · HARİTA DÜĞMESİYLE TEKRAR DENEYİN';
+        mapActivation=null;
+      })
+    };
+    if('IntersectionObserver' in window){
+      const mapVisibleObserver=new IntersectionObserver(function(entries){
+        if(!entries.some(function(e){return e.isIntersecting}))return;
+        mapVisibleObserver.disconnect();
+        startVisibleMap();
+      },{rootMargin:'250px 0px 250px 0px'});
+      mapVisibleObserver.observe(visibleMapCard);
+    }else startVisibleMap();
+  }
   const preview=document.getElementById('previewTitle');
   const observer=new IntersectionObserver(function(entries){
     if(!entries.some(function(entry){return entry.isIntersecting}))return;
@@ -3436,6 +3457,7 @@ bindHistoricalControls();
 
 <script src="./historical-1890.js?v=20261127"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
+<script defer src="./catalog-overlay-20261129.js?v=20261129-source2"></script>
 <script>
 /* Önceki sürümlerden kalabilecek özel üst şeritleri de gizle */
 (function(){
