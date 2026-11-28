@@ -1,6 +1,10 @@
 (() => {
   'use strict';
   const additions = [
+    './catalog/izmir_odemis_1831_nfs3039_guncel.ndjson?v=20261128-nfs-ekleri',
+    './catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson?v=20261128-nfs-ekleri',
+    './catalog/nigde_ulukisla_1838_1839_nfs3626_21_yerlesim_20261125.ndjson?v=20261128-nfs-ekleri',
+    './catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson?v=20261128-nfs-ekleri',
     './catalog/kayit_taramasi_akdag_guncel.ndjson',
     './catalog/kayit_taramasi_ayas_guncel.ndjson',
     './catalog/kayit_taramasi_gediz_guncel.ndjson',
