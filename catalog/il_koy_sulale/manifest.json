@@ -1,5 +1,5 @@
 {
-  "source_count": 221,
+  "source_count": 222,
   "province_count": 53,
   "provinces": {
     "03": {
@@ -221,9 +221,9 @@
     },
     "42": {
       "il": "KONYA",
-      "ilce": 8,
-      "koy": 16,
-      "confirmed_family_places": 228,
+      "ilce": 9,
+      "koy": 17,
+      "confirmed_family_places": 321,
       "candidate_family_places": 0
     },
     "43": {
