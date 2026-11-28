@@ -1,10 +1,10 @@
 {
-  "source_count": 237,
+  "source_count": 241,
   "missing": [],
   "invalid_json": [],
-  "records": 29018,
-  "with_families": 19822,
-  "with_registers": 18475,
+  "records": 29088,
+  "with_families": 19885,
+  "with_registers": 18545,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -90787,6 +90787,146 @@
       "line": 2
     },
     {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/eskisehir_1841_1842_nfs1533_tarihi.ndjson",
+      "line": 17
+    },
+    {
       "path": "catalog/kayit_taramasi_kesap_tarihi.ndjson",
       "line": 5
     },
@@ -118287,42 +118427,6 @@
       "line": 26
     },
     {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 27
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 28
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 29
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 30
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 31
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 32
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 33
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 34
-    },
-    {
-      "path": "catalog/tercume_ayrintilari_20261112.ndjson",
-      "line": 35
-    },
-    {
       "path": "catalog/toplu_tez_kaza_kaynaklari_20261112.ndjson",
       "line": 1
     },
@@ -119148,43 +119252,7 @@
     },
     {
       "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 1
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 2
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 3
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 4
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 5
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 6
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 7
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 8
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
       "line": 9
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 10
     },
     {
       "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
@@ -119208,15 +119276,7 @@
     },
     {
       "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 16
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
       "line": 17
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 18
     },
     {
       "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
@@ -119240,31 +119300,11 @@
     },
     {
       "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 24
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
       "line": 25
     },
     {
       "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 26
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 27
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
       "line": 28
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 29
-    },
-    {
-      "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
-      "line": 30
     },
     {
       "path": "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson",
@@ -120416,19 +120456,7 @@
     },
     {
       "path": "catalog/nigde_ulukisla_1838_1839_nfs3626_21_yerlesim_20261125.ndjson",
-      "line": 12
-    },
-    {
-      "path": "catalog/nigde_ulukisla_1838_1839_nfs3626_21_yerlesim_20261125.ndjson",
       "line": 13
-    },
-    {
-      "path": "catalog/nigde_ulukisla_1838_1839_nfs3626_21_yerlesim_20261125.ndjson",
-      "line": 14
-    },
-    {
-      "path": "catalog/nigde_ulukisla_1838_1839_nfs3626_21_yerlesim_20261125.ndjson",
-      "line": 15
     },
     {
       "path": "catalog/nigde_ulukisla_1838_1839_nfs3626_21_yerlesim_20261125.ndjson",
