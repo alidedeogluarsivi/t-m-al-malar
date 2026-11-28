@@ -1,10 +1,10 @@
 {
-  "source_count": 242,
+  "source_count": 243,
   "missing": [],
   "invalid_json": [],
-  "records": 29090,
+  "records": 29128,
   "with_families": 19886,
-  "with_registers": 18547,
+  "with_registers": 18585,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -90779,12 +90779,164 @@
       "line": 2
     },
     {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_guncel.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_tarihi.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_tarihi.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_tarihi.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_tarihi.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_tarihi.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_tarihi.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/kayit_taramasi_ayas_tarihi.ndjson",
+      "line": 7
+    },
+    {
       "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
       "line": 1
     },
     {
       "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
       "line": 2
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/kayit_taramasi_balya_tarihi.ndjson",
+      "line": 11
     },
     {
       "path": "catalog/aksaray_gulagac_kizilkaya_nfs3489_3490.ndjson",
