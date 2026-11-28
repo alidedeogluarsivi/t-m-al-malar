@@ -526,6 +526,37 @@ async function loadNationalArchive(){
  }else{
    archivePoints.set(tepeKey,{name:'Tepeköy Köyü',il:'NEVŞEHİR',ilce:'Acıgöl',lat:38.5835,lng:34.56871,refs:tepeRefs,families:tepeFamilies,family:1,kazas:['NEVŞEHİR']});
  }
+ // Yeni NFS kaynaklarinin dogrulanmis modern yerlerini harita kartlarina bagla.
+ const nfsCardFiles=[
+  './catalog/20261129_ana_site_ek_kesin_nfs_20261129.ndjson',
+  './catalog/inegol_nfs1444_36_eslesmis_ana_site_20261129.ndjson',
+  './catalog/inegol_nfs1444_3_eslesmis_ana_site_20261129.ndjson',
+  './catalog/sogut_1831_1839_3_dogrulanmis_ana_site_20261129.ndjson'
+ ];
+ await Promise.all(nfsCardFiles.map(async function(path){
+  try{
+   const response=await fetch(path,{cache:'force-cache',signal:AbortSignal.timeout(15000)});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const text=await response.text();
+   for(const line of text.split(/\r?\n/)){
+    if(!line.trim())continue;
+    const row=JSON.parse(line);
+    if(!row.eslesme_kesin||!row.il||!row.ilce||!row.koy)continue;
+    insertArchive(row);
+    // Sadece resmi harita dizininde koordinati mevcut yerlerin NFS referansini artir.
+    const place=archivePoints.get(pointKey(row.il,row.ilce,row.koy));
+    if(!place)continue;
+    const known=new Set((place.refs||[]).map(x=>String(x[0])+'|'+norm(x[1])));
+    for(const defter of row.defterler||[]){
+     const match=String(defter.defter||'').match(/NFS\.d\.(\d+)/i);
+     if(!match)continue;
+     const n=Number(match[1]),kaza=defter.tarihi_kaza||row.tarihi_kaza||'';
+     const k=String(n)+'|'+norm(kaza);
+     if(!known.has(k)){(place.refs||(place.refs=[])).push([n,kaza]);known.add(k)}
+    }
+   }
+  }catch(error){console.warn('Yeni NFS harita karti yuklenemedi',path,error)}
+ }));
  archivePointList=[...archivePoints.values()];
  $('nfsCount').textContent=archivePointList.filter(place=>archiveKind(place)==='nfs').length.toLocaleString('tr-TR');
  $('familyCount').textContent=archivePointList.filter(place=>archiveKind(place)==='family').length.toLocaleString('tr-TR');
