@@ -3,6 +3,7 @@
     "catalog/kayit_taramasi_akdag_guncel.ndjson": 578,
     "catalog/kayit_taramasi_akdag_tarihi.ndjson": 821,
     "catalog/kayit_taramasi_ayas_guncel.ndjson": 0,
+    "catalog/kayit_taramasi_ayas_tarihi.ndjson": 0,
     "catalog/kayit_taramasi_balya_tarihi.ndjson": 0,
     "catalog/aksaray_gulagac_kizilkaya_nfs3489_3490.ndjson": 6,
     "catalog/izmir_odemis_1831_nfs3039_guncel.ndjson": 421,
@@ -243,7 +244,7 @@
     "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson": 488,
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 144
   },
-  "source_rows": 29086,
+  "source_rows": 29124,
   "family_mentions": 77727,
   "export_rows": 63747,
   "candidate": 16402,
