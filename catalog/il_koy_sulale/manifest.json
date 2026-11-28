@@ -1,5 +1,5 @@
 {
-  "source_count": 222,
+  "source_count": 226,
   "province_count": 53,
   "provinces": {
     "03": {
@@ -194,8 +194,8 @@
     "38": {
       "il": "KAYSERİ",
       "ilce": 6,
-      "koy": 8,
-      "confirmed_family_places": 174,
+      "koy": 9,
+      "confirmed_family_places": 208,
       "candidate_family_places": 0
     },
     "71": {
@@ -221,10 +221,10 @@
     },
     "42": {
       "il": "KONYA",
-      "ilce": 9,
-      "koy": 17,
-      "confirmed_family_places": 321,
-      "candidate_family_places": 0
+      "ilce": 12,
+      "koy": 47,
+      "confirmed_family_places": 353,
+      "candidate_family_places": 35
     },
     "43": {
       "il": "KÜTAHYA",
@@ -292,8 +292,8 @@
     "58": {
       "il": "SİVAS",
       "ilce": 15,
-      "koy": 41,
-      "confirmed_family_places": 958,
+      "koy": 75,
+      "confirmed_family_places": 1579,
       "candidate_family_places": 6
     },
     "60": {
@@ -374,5 +374,5 @@
       "candidate_family_places": 0
     }
   },
-  "unmapped_province_count": 22
+  "unmapped_province_count": 84
 }
