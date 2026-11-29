@@ -461,7 +461,7 @@ function familySourceManifest(){
  return manifestRequest;
 }
 async function readFamilyFile(path){
- const response=await fetch(path+(path.includes("?")?"&":"?")+"v=20261118-complete101",{signal:AbortSignal.timeout(35000)});
+ const response=await fetch(path+(path.includes("?")?"&":"?")+"v=20261129-rize-karakulak-senkron",{signal:AbortSignal.timeout(35000)});
  if(!response.ok)throw Error(path+" HTTP "+response.status);
  return response.text();
 }
