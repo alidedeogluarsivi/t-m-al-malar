@@ -420,7 +420,7 @@ function archiveKind(p){
  // Source index flags without a named family do not establish a confirmed family.
  if(item?.refs?.length)return 'nfs';
  const cards=records.get(pointKey(p.il,p.ilce,p.name))||[];
- if(cards.some(r=>r.eslesme_kesin!==false&&(r.defterler||[]).some(d=>/NFS\\.d\\./i.test(String(d.defter||'')))))return 'nfs';
+ if(cards.some(r=>r.eslesme_kesin!==false&&(r.defterler||[]).some(d=>/NFS\.d\./i.test(String(d.defter||'')))))return 'nfs';
  return cards.length?'card':'';
 }
 function dotStyle(p,overview=false){
