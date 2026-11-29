@@ -761,6 +761,13 @@ function showDetails(p){
   }
   const gorevliler=[...new Set(list.flatMap(r=>r.gorevli_notlari||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)))];
   if(gorevliler.length)html+='<div class="source"><b>İMAM / MUHTAR / HATİP / GÖREVLİ</b>'+gorevliler.map(g=>'<div style="margin-top:7px">'+esc(g)+'</div>').join('')+'</div>';
+  const landEntries=list.flatMap(r=>(r.tasarruf_sahibi_liste_gruplari||[]).flatMap(g=>(g.kayitlar||[]).map(k=>({grup:g.grup,sira:k.sira,ifade:k.ifade}))));
+  if(landEntries.length){
+    const unique=[...new Map(landEntries.map(x=>[String(x.grup)+'|'+String(x.sira)+'|'+String(x.ifade),x])).values()];
+    html+='<div class="source"><b>TAPU / ARAZİ YOKLAMA — TASARRUF SAHİPLERİ ('+unique.length+' KAYIT İFADESİ)</b>';
+    html+='<p>ŞAHIS LİSTESİ KAYNAKTAN AKTARILMIŞTIR; PARSEL/VARAK BAĞLANTISI AYRICA KONTROL EDİLECEKTİR.</p>';
+    html+=unique.map(x=>'<div style="margin-top:6px">'+esc(x.grup+' / '+x.sira+' — '+x.ifade)+'</div>').join('')+'</div>';
+  }
   const haneler=list.flatMap(r=>r.haneler||[]);
   if(haneler.length){
     const groups=new Map();
@@ -1030,7 +1037,9 @@ function renderFinder(){
   }
  }
  for(const p of familyOnly?[]:[...archivePointList,...publishedPlaces.values()]){
-  const label=norm([p.name,p.il,p.ilce].join(' '));
+  const matchingRecords=records.get(pointKey(p.il,p.ilce,p.name))||[];
+  const oldNames=matchingRecords.map(r=>[r.tarihi_karye,r.tarihi_kaza,(r.defterler||[]).map(d=>d.tarihi_ad||'').join(' ')]).flat().filter(Boolean);
+  const label=norm([p.name,p.il,p.ilce,...oldNames].join(' '));
   if(register?!p.refs.some(([code])=>String(code)===register):!(label.includes(query)||(placeQuery&&placeNameKey(p.name).includes(placeQuery))))continue;
   choices.push({name:p.name,info:p.il+' / '+p.ilce+(register?' · NFS.d.'+register:''),open:()=>selectPlace(p)});
  }
