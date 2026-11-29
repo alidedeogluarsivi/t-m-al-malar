@@ -1964,7 +1964,7 @@ function selectDistrictFeature(f){
 function districtRecord(name){const plate=Number(String(selectedProvince.id||'').replace('TR-P-',''));const bucket=(settlements&&((settlements[String(plate)])||settlements[plate]))||{};let rec=bucket[name];if(!rec){const k=Object.keys(bucket).find(function(x){return norm(x)===norm(name)});if(k)rec=bucket[k]}if(!rec&&norm(name)===norm(selectedProvince.name))rec=bucket.Merkez||bucket.MERKEZ||null;return rec||null}
 function archiveMarkerStatus(r){
  if(!r)return 'none';
- const names=[...(r.sulaleler||[]),...(r.sulale_kayitlari||[]).map(function(x){return x&&typeof x==='object'?x.ad:x})];
+ const names=[...(r.sulaleler||[]),...(r.sulale_kayitlari||[]).filter(function(x){return x&&typeof x==='object'&&x.aday!==true}).map(function(x){return x.ad})];
  if(names.some(function(x){return typeof x==='string'&&x.trim()&&!/^(SÜLALE ADI BELİRTİLMEMİŞ|BİLİNMİYOR|YOK|BELİRTİLMEMİŞ)$/i.test(x.trim())}))return 'family';
  if((r.defterler||[]).some(function(d){return /NFS/i.test(String([d&&d.defter,d&&d.tur].join(' ')))}))return 'nfs';
  return 'none';
@@ -3118,7 +3118,7 @@ function initFinder(){
 const finderTextCache=new WeakMap();
 function finderBlob(r){
   if(finderTextCache.has(r))return finderTextCache.get(r);
-  const historicalNames=new Set((r.sulale_kayitlari||[]).map(f=>f.karye).filter(Boolean));
+  const historicalNames=new Set((r.sulale_kayitlari||[]).flatMap(function(f){return [f.karye,f.ad]}).filter(Boolean));
   const value=searchNorm([r.il,r.ilce,r.koy,...historicalNames,JSON.stringify(r.sulaleler||[]),JSON.stringify(r.defterler||[]),JSON.stringify(r.haneler||[]),JSON.stringify(r.gorevli_notlari||[]),JSON.stringify(r.taramalar||[])].join(' '));
   finderTextCache.set(r,value);
   return value
