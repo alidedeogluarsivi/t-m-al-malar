@@ -557,6 +557,8 @@ async function loadNationalArchive(){
    }
   }catch(error){console.warn('Yeni NFS harita karti yuklenemedi',path,error)}
  }));
+ // National archive and individual district geometry can finish in either order.
+ for(const geometryPoints of loadedPoints.values())reconcileOfficialNfsPoints(geometryPoints);
  archivePointList=[...archivePoints.values()];
  $('nfsCount').textContent=archivePointList.filter(place=>archiveKind(place)==='nfs').length.toLocaleString('tr-TR');
  $('familyCount').textContent=archivePointList.filter(place=>archiveKind(place)==='family').length.toLocaleString('tr-TR');
@@ -566,6 +568,38 @@ async function loadNationalArchive(){
  if(chosenDistrict){populateVillageSelectors();if(!nearbyCenter)renderDistrictItems()}
  if(nearbyCenter)void showRadius(nearbyCenter,nearbyFocus);
  if(selectedPlace)showDetails(selectedPlace);
+}
+// Modern yerlesimin resmî geometri noktasi varsa yeni NFS kaydini ayni noktaya bagla.
+// Koordinat hesaplama veya tahmini nokta ekleme yapilmaz.
+function reconcileOfficialNfsPoints(points){
+ let changed=0;
+ for(const point of points||[]){
+  if(!Number.isFinite(point.lat)||!Number.isFinite(point.lng)||!point.il||!point.ilce||!point.name)continue;
+  const key=pointKey(point.il,point.ilce,point.name),rows=records.get(key)||[];
+  const defs=rows.flatMap(r=>r.eslesme_kesin===false?[]:(r.defterler||[]));
+  const nfs=defs.map(d=>({d,m:String(d.defter||'').match(/NFS\.d\.(\d+)/i)})).filter(x=>x.m);
+  if(!nfs.length)continue;
+  const old=archivePoints.get(key);
+  const next=old||{name:point.name,il:point.il,ilce:point.ilce,refs:[],families:[],family:0,kazas:[]};
+  if(!Number.isFinite(next.lat)||!Number.isFinite(next.lng)){next.lat=point.lat;next.lng=point.lng}
+  const known=new Set((next.refs||[]).map(x=>String(x[0])+'|'+norm(x[1]||'')));
+  let added=!old;
+  for(const {d,m} of nfs){
+   const num=Number(m[1]),kaza=String(d.tarihi_kaza||'');
+   const signature=String(num)+'|'+norm(kaza);
+   if(!known.has(signature)){(next.refs||(next.refs=[])).push([num,kaza]);known.add(signature);added=true}
+  }
+  if(added){archivePoints.set(key,next);changed++}
+ }
+ if(changed){
+  archivePointList=[...archivePoints.values()].filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));
+  ++archiveVersion;
+  renderOverview();
+  renderPlaces(true);
+  $('nfsCount').textContent=archivePointList.filter(p=>archiveKind(p)==='nfs').length.toLocaleString('tr-TR');
+  $('familyCount').textContent=archivePointList.filter(p=>archiveKind(p)==='family').length.toLocaleString('tr-TR');
+ }
+ return changed;
 }
 function loadDistrictPoints(d){
  if(loadedPoints.has(d.id))return Promise.resolve(loadedPoints.get(d.id));
@@ -577,6 +611,8 @@ function loadDistrictPoints(d){
    name:f.properties.name,il:province,ilce:d.name,lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],
    kind:f.properties.kind||'',parentVillage:f.properties.parent_village||f.properties.village||f.properties.koy_adi||f.properties.parent_name||'',feature:f
   }));
+  // Official geometry is the only coordinate authority for newly linked NFS dots.
+  reconcileOfficialNfsPoints(points);
   const complete=loadedArchive?appendKnownArchivePoints(points,d,province):points;
   loadedPoints.set(d.id,complete);
   return complete;
