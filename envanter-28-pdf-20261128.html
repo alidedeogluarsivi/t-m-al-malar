@@ -1,13 +1,46 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>28 PDF Son Toplu Envanter | Alidedeoğlu Arşivi</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:16px Arial,Helvetica,sans-serif}header{padding:24px;max-width:1500px;margin:auto;border-bottom:2px solid #111}h1{font-size:26px;margin:8px 0}p{line-height:1.5}main{max-width:1500px;padding:18px 24px;margin:auto}a{color:#111}input{width:100%;font:inherit;border:1px solid #666;border-radius:6px;padding:13px;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#111;color:#fff;position:sticky;top:0}td,th{padding:9px;border-bottom:1px solid #ddd;vertical-align:top}tr:nth-child(2n){background:#f7f7f7}.wrap{overflow-x:auto}small{color:#555}#status{font-weight:bold}@media(max-width:700px){header,main{padding:14px}table{min-width:1100px}}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:16px Arial,Helvetica,sans-serif}header{padding:24px;max-width:1500px;margin:auto;border-bottom:2px solid #111}h1{font-size:26px;margin:8px 0}p{line-height:1.5}main{max-width:1500px;padding:18px 24px;margin:auto}a{color:#111}input{width:100%;font:inherit;border:1px solid #666;border-radius:6px;padding:13px;margin:12px 0}.envControls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}select{border:1px solid #666;border-radius:6px;background:#fff;color:#111;font:bold 14px Arial;padding:11px;max-width:100%}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#111;color:#fff;position:sticky;top:0}td,th{padding:9px;border-bottom:1px solid #ddd;vertical-align:top}tr:nth-child(2n){background:#f7f7f7}.wrap{overflow-x:auto}small{color:#555}#status{font-weight:bold}@media(max-width:700px){header,main{padding:14px}table{min-width:1100px}}</style></head>
 <body><header><a href="./index.html">ANA SAYFA</a><h1>28 PDF — SON TOPLU NFS / TMT ENVANTERİ</h1><p>Kaynağındaki tarihî kaza, karye, fon/defter, hane ve erkek nüfus bilgileri korunmuştur. Bu tablodaki kayıtlar <b>kontrol bekleyen araştırma verileridir</b>; doğrulanmış yerleşim ve sülale sayaçlarına dahil edilmez. Boş bilgiler tahmin edilmemiştir.</p></header>
-<main><label for="q"><b>İl, ilçe, köy, kaza veya defter numarasıyla ara</b></label><input id="q" placeholder="Örn. FATSA, POSOF, NFS.d.1003, KARYE..."><p id="status">Kayıtlar yükleniyor...</p><div class="wrap"><table><thead><tr><th>İL</th><th>İLÇE</th><th>GÜNCEL YER</th><th>KAYIT TÜRÜ</th><th>TARİHÎ KAZA / KARYE</th><th>NFS / TMT FON</th><th>YIL</th><th>VARAK</th><th>HANE</th><th>ERKEK</th><th>KAYNAK / PDF SAYFA</th><th>SÜLALE / LAKAP</th><th>DURUM</th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<main><label for="q"><b>İl, ilçe, köy, kaza veya defter numarasıyla ara</b></label><input id="q" placeholder="Örn. FATSA, POSOF, NFS.d.1003, KARYE..."><div class="envControls"><label for="qualityFilter"><b>DENETİM DURUMU</b></label><select id="qualityFilter">
+<option value="all">TÜM KAYITLAR</option>
+<option value="exact">GÜNCEL YER EŞLEŞMESİ KESİN</option>
+<option value="complete">İL / İLÇE / GÜNCEL YER DOLU</option>
+<option value="missing">GÜNCEL YERLEŞİM BİLGİSİ EKSİK</option>
+<option value="hane">HANE SAYISI BULUNAN</option>
+<option value="erkek">ERKEK SAYISI BULUNAN</option>
+<option value="varak">VARAK ALANI DOLU</option>
+<option value="sulale">SÜLALE / LAKAP ALANI DOLU (ADAYLAR DAHİL)</option>
+</select></div>
+<p id="auditSummary" style="font-weight:bold;border:1px solid #ddd;padding:12px;border-radius:8px">DENETİM ÖZETİ HAZIRLANIYOR...</p>
+<p id="status">Kayıtlar yükleniyor...</p><div class="wrap"><table><thead><tr><th>İL</th><th>İLÇE</th><th>GÜNCEL YER</th><th>KAYIT TÜRÜ</th><th>TARİHÎ KAZA / KARYE</th><th>NFS / TMT FON</th><th>YIL</th><th>VARAK</th><th>HANE</th><th>ERKEK</th><th>KAYNAK / PDF SAYFA</th><th>SÜLALE / LAKAP</th><th>DURUM</th></tr></thead><tbody id="rows"></tbody></table></div></main>
 <script>
 'use strict';
-const q=document.getElementById('q'),body=document.getElementById('rows'),status=document.getElementById('status');let all=[];const initialQuery=new URLSearchParams(window.location.search).get('q');if(initialQuery)q.value=initialQuery;
+const q=document.getElementById('q'),body=document.getElementById('rows'),status=document.getElementById('status');let all=[];const filter=document.getElementById('qualityFilter'),audit=document.getElementById('auditSummary');const initialQuery=new URLSearchParams(window.location.search).get('q');if(initialQuery)q.value=initialQuery;
 function td(tr,value){let el=document.createElement('td');el.textContent=(value===null||value===undefined||value==='')?'—':String(value);tr.appendChild(el)}
-function render(){const needle=q.value.trim().toLocaleUpperCase('tr-TR');const found=needle?all.filter(r=>[r.il,r.ilce,r.koy,r.tarihi_kaza,r.tarihi_karye,r.fon_defter,r.defter,r.kaynak_pdf,r.source,r.tur,r.sulale,r.orijinal_lakap].join(' ').toLocaleUpperCase('tr-TR').includes(needle)):all;body.replaceChildren();let fragment=document.createDocumentFragment();for(const r of found.slice(0,500)){let tr=document.createElement('tr');for(const v of [r.il,r.ilce,r.koy,(r.tur||"YERLEŞİM"),[r.tarihi_kaza,r.tarihi_karye].filter(Boolean).join(' / '),(r.fon_defter||r.defter),r.yil,r.varak,r.hane,r.erkek,[r.kaynak_pdf,(r.pdf_sayfa||r.page)?'PDF s. '+(r.pdf_sayfa||r.page):''].filter(Boolean).join(' / '),[r.sulale,r.orijinal_lakap].filter(Boolean).join(' / '),(r.dogrulama||r.note||r.durum||'KONTROL BEKLİYOR')])td(tr,v);fragment.appendChild(tr)}body.appendChild(fragment);status.textContent=found.length+' kayıt gösteriliyor'+(found.length>500?' (ilk 500)':'')+' — toplam '+all.length+' satır'}
+function complete(r){return Boolean(r.il&&r.ilce&&r.koy)}
+function passes(r){
+ switch(filter.value){
+  case 'exact':return complete(r)&&r.eslesme_kesin===true;
+  case 'complete':return complete(r);
+  case 'missing':return !complete(r);
+  case 'hane':return r.hane!==null&&r.hane!==undefined&&r.hane!=='';
+  case 'erkek':return r.erkek!==null&&r.erkek!==undefined&&r.erkek!=='';
+  case 'varak':return r.varak!==null&&r.varak!==undefined&&r.varak!=='';
+  case 'sulale':return Boolean(r.sulale||r.orijinal_lakap);
+  default:return true
+ }
+}
+function render(){const needle=q.value.trim().toLocaleUpperCase('tr-TR');const subset=all.filter(passes);const found=needle?subset.filter(r=>[r.il,r.ilce,r.koy,r.tarihi_kaza,r.tarihi_karye,r.fon_defter,r.defter,r.kaynak_pdf,r.source,r.tur,r.sulale,r.orijinal_lakap].join(' ').toLocaleUpperCase('tr-TR').includes(needle)):subset;body.replaceChildren();let fragment=document.createDocumentFragment();for(const r of found.slice(0,500)){let tr=document.createElement('tr');for(const v of [r.il,r.ilce,r.koy,(r.tur||"YERLEŞİM"),[r.tarihi_kaza,r.tarihi_karye].filter(Boolean).join(' / '),(r.fon_defter||r.defter),r.yil,r.varak,r.hane,r.erkek,[r.kaynak_pdf,(r.pdf_sayfa||r.page)?'PDF s. '+(r.pdf_sayfa||r.page):''].filter(Boolean).join(' / '),[r.sulale,r.orijinal_lakap].filter(Boolean).join(' / '),(r.dogrulama||r.note||r.durum||'KONTROL BEKLİYOR')])td(tr,v);fragment.appendChild(tr)}body.appendChild(fragment);status.textContent=found.length+' kayıt gösteriliyor'+(found.length>500?' (ilk 500)':'')+' — toplam '+all.length+' satır'}
 q.addEventListener('input',render);
-Promise.all(['./catalog/20261129_ana_kart_ek_enventer_1.ndjson','./catalog/20261129_ana_kart_ek_enventer_2.ndjson','./catalog/20261129_ana_kart_ek_enventer_3.ndjson','./catalog/20261129_ana_kart_ek_enventer_4.ndjson','./catalog/20261129_ana_kart_ek_enventer_5.ndjson'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' '+url);return r.text()}))).then(texts=>{all=texts.flatMap(t=>t.trim().split(/\r?\n/).filter(Boolean).map(s=>JSON.parse(s)));render()}).catch(e=>status.textContent='Envanter okunamadı: '+e.message);
+filter.addEventListener('change',render);
+Promise.all(['./catalog/20261129_ana_kart_ek_enventer_1.ndjson','./catalog/20261129_ana_kart_ek_enventer_2.ndjson','./catalog/20261129_ana_kart_ek_enventer_3.ndjson','./catalog/20261129_ana_kart_ek_enventer_4.ndjson','./catalog/20261129_ana_kart_ek_enventer_5.ndjson'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' '+url);return r.text()}))).then(texts=>{all=texts.flatMap(t=>t.trim().split(/\r?\n/).filter(Boolean).map(s=>JSON.parse(s)));
+audit.textContent=[
+ 'TOPLAM '+all.length.toLocaleString('tr-TR')+' KAYNAK SATIRI',
+ 'GÜNCEL YERİ KESİN '+all.filter(r=>complete(r)&&r.eslesme_kesin===true).length.toLocaleString('tr-TR'),
+ 'GÜNCEL YERİ EKSİK '+all.filter(r=>!complete(r)).length.toLocaleString('tr-TR'),
+ 'HANE '+all.filter(r=>r.hane!=null).length.toLocaleString('tr-TR'),
+ 'ERKEK '+all.filter(r=>r.erkek!=null).length.toLocaleString('tr-TR'),
+ 'VARAK ALANI DOLU '+all.filter(r=>r.varak!=null&&r.varak!=='').length.toLocaleString('tr-TR')
+].join('  ·  ');render()}).catch(e=>status.textContent='Envanter okunamadı: '+e.message);
 </script></body></html>
