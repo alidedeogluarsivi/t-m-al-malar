@@ -419,7 +419,9 @@ function archiveKind(p){
  if(confirmedFamilyNames(p).length)return 'family';
  // Source index flags without a named family do not establish a confirmed family.
  if(item?.refs?.length)return 'nfs';
- return records.has(pointKey(p.il,p.ilce,p.name))?'card':'';
+ const cards=records.get(pointKey(p.il,p.ilce,p.name))||[];
+ if(cards.some(r=>r.eslesme_kesin!==false&&(r.defterler||[]).some(d=>/NFS\\.d\\./i.test(String(d.defter||'')))))return 'nfs';
+ return cards.length?'card':'';
 }
 function dotStyle(p,overview=false){
  const kind=archiveKind(p);
@@ -532,7 +534,10 @@ async function loadNationalArchive(){
   './catalog/inegol_nfs1444_36_eslesmis_ana_site_20261129.ndjson',
   './catalog/inegol_nfs1444_3_eslesmis_ana_site_20261129.ndjson',
   './catalog/sogut_1831_1839_3_dogrulanmis_ana_site_20261129.ndjson',
-  './catalog/20261129_derinkuyu_melekobi_13_nfs_ana_site.ndjson'
+  './catalog/20261129_derinkuyu_melekobi_13_nfs_ana_site.ndjson',
+  './catalog/rize_1835_nfs1143_108_tarihi_yerlesim_20261129.ndjson',
+  './catalog/rize_merkez_1835_nfs1143_20_mahalle_nufus_gorevli_20261129.ndjson',
+  './catalog/erzincan_otlukbeli_karakulak_1853_1854_tapu_arazi_yoklama_isimler_20261129.ndjson'
  ];
  await Promise.all(nfsCardFiles.map(async function(path){
   try{
@@ -542,11 +547,12 @@ async function loadNationalArchive(){
    for(const line of text.split(/\r?\n/)){
     if(!line.trim())continue;
     const row=JSON.parse(line);
-    if(!row.eslesme_kesin||!row.il||!row.ilce||!row.koy)continue;
+    if(!row.il||!row.ilce||!row.koy)continue;
+    // Aday kayitlar kartta gorunur, ama kesinlestirilmis NFS noktasi sayilmaz.
     insertArchive(row);
     // Sadece resmi harita dizininde koordinati mevcut yerlerin NFS referansini artir.
     const place=archivePoints.get(pointKey(row.il,row.ilce,row.koy));
-    if(!place)continue;
+    if(!place||row.eslesme_kesin===false)continue;
     const known=new Set((place.refs||[]).map(x=>String(x[0])+'|'+norm(x[1])));
     for(const defter of row.defterler||[]){
      const match=String(defter.defter||'').match(/NFS\.d\.(\d+)/i);
