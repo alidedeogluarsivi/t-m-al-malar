@@ -197,13 +197,9 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 <section class="stats archiveStatsTop" aria-label="Arşiv sayaçları">
   <div class="stat"><b id="mappedStat">—</b><span>ARŞİV YERLEŞİM KARTI</span></div>
   <a class="stat" href="./envanter-28-pdf-20261128.html"><b id="sourceLineStat">2.103</b><span>28 PDF GRUBU KAYNAK ENVANTER SATIRI</span></a>
-  <a class="stat" href="./sulale-sozlugu.html"><b id="familyUniqueStat">—</b><span>DERLENMİŞ SÜLALE ADI (ÖNCEKİ RAPOR)</span></a>
-  <a class="stat" href="./sulale-sozlugu.html"><b id="familyStat">—</b><span>DERLENMİŞ SÜLALE KAYDI (ÖNCEKİ RAPOR)</span></a>
+  <a class="stat" href="./sulale-sozlugu.html"><b id="familyUniqueStat">—</b><span>TEKİL SÜLALE ADI</span></a>
+  <a class="stat" href="./sulale-sozlugu.html"><b id="familyStat">—</b><span>TEKRARSIZ SÜLALE KAYDI</span></a>
   <div class="stat"><b id="pdfStat">—</b><span>ARŞİV PDF / ÇALIŞMA DOSYASI</span></div>
-  <a class="stat" href="./rize-1835-nfs1143-envanter.html"><b id="rizeHistoricalStat">—</b><span>RİZE 1835 TARİHÎ NÜFUS KAYDI</span></a>
-  <a class="stat" href="./rize-1835-nfs1143-envanter.html"><b id="rizeMappedStat">—</b><span>RİZE GÜNCEL YERLEŞİM BAĞLANTISI</span></a>
-  <a class="stat" href="./rize-1835-nfs1143-envanter.html"><b id="rizeFamilyStat">—</b><span>RİZE 1835 LAKAP ADAY KAYDI</span></a>
-  <a class="stat" href="./karakulak-otlukbeli-1853-tapu-envanter.html"><b id="karakulakRegisterStat">—</b><span>KARAKULAK 1854 TAPU İSİM İFADESİ</span></a>
   <a class="stat" href="./satis.html"><b id="pageStat">—</b><span>E-SATIŞ PDF</span></a>
   <div class="stat"><b id="entryStat">—</b><span>TOPLAM ZİYARET</span></div>
   <div class="stat"><b id="dailyVisitStat">—</b><span>BUGÜNKÜ ZİYARET</span></div>
@@ -214,8 +210,6 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 </section>
 <nav class="sectionNav" aria-label="Arşiv bölümleri">
 <a href="./sulale-sozlugu.html">İL / İLÇE / KÖY SÜLALE SÖZLÜĞÜ</a>
-<a href="./rize-1835-nfs1143-envanter.html">RİZE 1835 · NFS.d.1143 · KÖYLER VE SÜLALELER</a>
-<a href="./karakulak-otlukbeli-1853-tapu-envanter.html">KARAKULAK / OTLUKBELİ · 1853–54 TAPU ARAZİ VE İSİM LİSTESİ</a>
 <a href="https://headless-xwztcsnrvic-ahmetsel1198-140c.wix-site-host.com/SULALE_SOZLUGU_EKITAP_ILK_KAPAK_SITE.pdf" target="_blank" rel="noopener noreferrer">SÜLALE SÖZLÜĞÜ — ÜCRETSİZ İNDİR</a>
 <a href="./satis.html">E-SATIŞ PDF</a>
 <a href="./map.html">YERADLARI HARİTASI</a>
@@ -3487,37 +3481,7 @@ bindHistoricalControls();
  else removeLegacyHeader();
 })();
 </script>
-<script>
-/* YENİ ENVANTER SAYACLARI — sadece gerçek dosyalar başarıyla okunduğunda gösterilir. */
-(async function(){
- const sources=[
-  ["catalog/rize_1835_nfs1143_108_tarihi_yerlesim_20261129.ndjson","rize"],
-  ["catalog/rize_1835_nfs1143_sulale_sozlugu_adaylari_20261129.ndjson","family"],
-  ["catalog/erzincan_otlukbeli_karakulak_1853_1854_tapu_arazi_yoklama_isimler_20261129.ndjson","tapu"]
- ];
- const fmt=n=>Number(n).toLocaleString("tr-TR");
- async function read(path){
-  const r=await fetch("./"+path+"?v=20261129-kart-sayac-2",{cache:"no-cache",signal:AbortSignal.timeout(18000)});
-  if(!r.ok)throw new Error(path+" HTTP "+r.status);
-  return (await r.text()).split(/\r?\n/).filter(Boolean).map(s=>JSON.parse(s))
- }
- const set=(id,n,note)=>{const el=document.getElementById(id);if(el){el.textContent=fmt(n);el.title=note}};
- await Promise.all(sources.map(async ([path,type])=>{
-  try{
-   const data=await read(path);
-   if(type==="rize"){
-    set("rizeHistoricalStat",new Set(data.map(x=>x.nfs_yerlesim_kaynak_id).filter(Boolean)).size,"BOA NFS.d.1143 tarihî nüfus satırları. 20 merkez mahallesi ayrı dosyadadır.");
-    set("rizeMappedStat",data.filter(x=>x.il&&x.ilce&&x.koy).length,"Güncel ilçe/yere bağlanan satır. Aynı tarihî nüfus farklı modern yerleşimlerde tekrarlanabilir, nüfus toplamı değildir.");
-   }else if(type==="family"){
-    set("rizeFamilyStat",data.length,"Rize NFS.d.1143 kaynaklı sülale/lakap aday bağlantıları; doğrulanmış soy sayısı değildir.");
-   }else if(type==="tapu"){
-    const obj=data[0]||{};
-    set("karakulakRegisterStat",(obj.tasarruf_sahibi_liste_gruplari||[]).reduce((n,g)=>n+(g.kayitlar||[]).length,0),"TK.GM.d.2391 Karakulak tasarruf sahipleri ifadeleri, tekil kişi sayısı değildir.");
-   }
-  }catch(e){console.warn("Yeni envanter sayacı:",e)}
- }));
-})();
-</script>
+
 </body></html>
 
 
