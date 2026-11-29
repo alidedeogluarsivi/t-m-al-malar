@@ -2562,6 +2562,10 @@ function originalRegisterRefs(value){
 function cleanOfficialDefter(d){
   if(!d||typeof d!=='object')return [];
   const refs=originalRegisterRefs(d.defter||d.defter_no||d['DEFTER NO']);
+  const tk=String(d.defter||d.defter_no||'').match(/(?:TK\s*\.\s*GM\s*\.\s*d\s*\.?\s*)(\d+)/i);
+  if(tk&&!refs.length){
+    return [Object.assign({},d,{defter:'TK.GM.d.'+tk[1],tur:d.tur||'TAPU / ARAZİ YOKLAMA'})];
+  }
   return refs.map(function(ref){
     const clean={defter:ref,tur:ref.includes('NFS.d.')?'NFS':'TMT'};
     for(const key of ['defter_adi','yil','hicri','varak','varak_turu','sayfa','hane','erkek','erkek_kayit_sira_sayisi','tarihi_kaza','tarihi_nahiye','koy_alti','eyalet','vilayet','tarihi_ad','sancak','divan','asiret','kayit_adi','eslesme_durumu','aciklama']){
@@ -2751,7 +2755,7 @@ async function loadArchiveCore(){
     const dk=norm(canonicalProvince(r.il||''))+'|'+norm(r.ilce||'');
     if(!archiveDistrictIndex.has(dk))archiveDistrictIndex.set(dk,[]);
     archiveDistrictIndex.get(dk).push(r);
-    (r.sulaleler||[]).forEach(function(fam){
+    ([...(r.sulaleler||[]),...(r.sulale_kayitlari||[]).filter(function(x){return x&&x.ad}).map(function(x){return x.ad})]).forEach(function(fam){
       const raw=typeof fam==='object'?JSON.stringify(fam):String(fam||'');
       const fk=searchNorm(raw);
       if(!fk)return;
