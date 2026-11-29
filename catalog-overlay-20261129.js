@@ -8,7 +8,7 @@ function norm(v){return String(v==null?"":v).trim().toLocaleLowerCase("tr-TR").n
 function locationMatch(a,b){const x=norm(a),y=norm(b);return x===y || (x.startsWith("merkez")&&y==="merkez") || (y.startsWith("merkez")&&x==="merkez");}
 function loadAll(){
  if(!promise)promise=Promise.all(files.map(async function(url){
-   const response=await fetch(url,{cache:"force-cache"});
+   const response=await fetch(url,{cache:"no-cache"});
    if(!response.ok)throw Error("KAYNAK DOSYASI "+response.status);
    const txt=await response.text();
    return txt.split(/\r?\n/).filter(Boolean).map(JSON.parse);
