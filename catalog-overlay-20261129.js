@@ -25,7 +25,8 @@ function matching(rows,il,ilce,name,record){
  return rows.map(function(r){
   if(!r.il||!locationMatch(r.il,il) || !r.ilce || !locationMatch(r.ilce,ilce))return null;
   const modern=norm(r.koy);
-  const direct=modern && (modern===n || (modern.startsWith(n+"(")&&n.length>3));
+  const sourceModern=norm(String(r.koy||"").replace(/\s*\([^)]*\)\s*$/,""));
+  const direct=modern && (modern===n || (sourceModern===n&&n.length>3));
   if(direct)return {r,method:"modern"};
   // Modern koye kasten farkli bir ad verilmisse tarihî ada dayanarak otomatik aktarma yapma.
   if(modern)return null;
