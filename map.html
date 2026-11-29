@@ -550,6 +550,11 @@ async function loadNationalArchive(){
     if(!row.il||!row.ilce||!row.koy)continue;
     // Aday kayitlar kartta gorunur, ama kesinlestirilmis NFS noktasi sayilmaz.
     insertArchive(row);
+    // Kaynakta acikca konum tanimliysa, tarihî parsel yerine güncel yerleşim merkezi noktasi ekle.
+    if(Array.isArray(row.konum)&&row.konum.length===2&&row.konum.every(Number.isFinite)){
+      const ky=pointKey(row.il,row.ilce,row.koy);
+      if(!archivePoints.has(ky))archivePoints.set(ky,{name:row.koy,il:row.il,ilce:row.ilce,lng:row.konum[0],lat:row.konum[1],refs:[],families:[],family:0,kazas:[row.tarihi_kaza||''],coordinateNote:row.konum_turu||''});
+    }
     // Sadece resmi harita dizininde koordinati mevcut yerlerin NFS referansini artir.
     const place=archivePoints.get(pointKey(row.il,row.ilce,row.koy));
     if(!place||row.eslesme_kesin===false)continue;
