@@ -8,11 +8,13 @@
   const format = n => n.toLocaleString('tr-TR');
   let pending;
   function load() {
-    if (!pending) pending = fetch('./catalog/sulale_tum_arsiv_rapor.json?v=family-totals-1', {cache: 'no-cache'})
-      .then(r => {if (!r.ok) throw Error('Family totals HTTP ' + r.status); return r.json();})
-      .then(report => {
-        const s = report.family_stats;
-        if (!s || s.version !== 1 || !Number.isSafeInteger(s.records) || !Number.isSafeInteger(s.unique_names) || s.records < s.unique_names || s.unique_names < 0) throw Error('Invalid family totals');
+    if (!pending) pending = (g.ArchiveMetrics
+      ? g.ArchiveMetrics.load().then(metrics => metrics.family)
+      : fetch('./catalog/sulale_tum_arsiv_rapor.json?v=20261130-unified-01', {cache: 'no-cache'})
+        .then(r => {if (!r.ok) throw Error('Family totals HTTP ' + r.status); return r.json();})
+        .then(report => report.family_stats))
+      .then(s => {
+        if (!s || !Number.isSafeInteger(s.records) || !Number.isSafeInteger(s.unique_names) || s.records < s.unique_names || s.unique_names < 0) throw Error('Invalid family totals');
         return s;
       });
     return pending;
@@ -21,8 +23,8 @@
     try {
       const s = await load(), count = document.getElementById('familyStat'), names = document.getElementById('familyNameStat'), totals = document.getElementById('familyTotals');
       const unique = document.getElementById('familyUniqueStat');
-      if (unique) {unique.textContent = format(s.unique_names); unique.title = s.name_definition;}
-      if (count) {count.textContent = format(s.records); count.title = s.record_definition;}
+      if (unique) {unique.textContent = format(s.unique_names); unique.title = 'SON DERLENEN KATALOG; yeni lakap adayları ayrı denetlenir. '+s.name_definition;}
+      if (count) {count.textContent = format(s.records); count.title = 'SON DERLENEN KATALOG; yeni kayıtlar yeniden derlenene kadar bu sayıya eklenmez. '+s.record_definition;}
       if (names) {names.textContent = format(s.unique_names) + ' FARKLI SÜLALE ADI'; names.title = s.name_definition;}
       if (totals) {totals.textContent = format(s.records) + ' SÜLALE KAYDI · ' + format(s.unique_names) + ' FARKLI SÜLALE ADI'; totals.title = s.record_definition + ' ' + s.name_definition;}
       return s;
