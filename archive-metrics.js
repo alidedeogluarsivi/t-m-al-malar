@@ -33,7 +33,9 @@ async function home(){
   // This static PDF count is a snapshot; never conflate PDFs with NFS sources.
   set("pdfStat",settlement.archive_pdfs,"ARŞİV / ÇALIŞMA DOSYALARI RAPORU; yeni eklenen dosyaların birleşik sayımı ayrı güncellenmelidir.");
   const src=id("sourceLineStat");
-  if(src)src.title="YALNIZ 28 PDF GRUBUNUN 2.103 KAYNAK SATIRI. BÜTÜN ARŞİVİN VEYA HARİTADAKİ YERLERİN TOPLAMI DEĞİLDİR.";
+  if(src&&ok(Number((await load()).report.source_rows))) {
+   set("sourceLineStat",Number((await load()).report.source_rows),"TOPLU SÜLALE DERLEMESİNDE TARANAN KAYNAK SATIRLARI; DEFTER, HARİTA NOKTASI VEYA TEKİL KÖY SAYISI DEĞİLDİR.");
+  }
  }catch(error){console.warn("Ortak arşiv sayaçları",error)}
 }
 async function dictionary(){
