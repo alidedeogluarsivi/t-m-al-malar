@@ -80,4 +80,7 @@ function mapPins(points,kindOf){
  return {nfs,family,other,unpositioned,total:nfs+family+other};
 }
 g.ArchiveMetrics={load,home,dictionary,homePlaces,mapPins,uniquePlaces,format:fmt,version:VERSION};
+function start(){if(id("sourceLineStat"))void home();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
+else start();
 })(globalThis);
