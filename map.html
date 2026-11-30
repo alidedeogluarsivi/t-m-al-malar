@@ -128,12 +128,14 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
  <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>Sülale yüklü <b id="familyCount"></b></span>
  <span><i class="history-boundary sancak"></i>Sancak sınırı</span>
  <span id="periodCoverage" title="Konumu eşleştirilen karyelerden türetilmiştir.">1831–1850 · Yaklaşık sınırlar</span>
+ <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
  <span id="familyLegend" style="display:none"><i class="legend-match"></i>Sülale araması</span>
 </div>
 <div id="status" role="status">Harita hazırlanıyor…</div></div>
 <section id="detail" aria-labelledby="detailTitle"><div class="dhead"><div><small>YERLEŞİM ARŞİVİ</small><strong id="detailTitle">KÖY</strong></div><button id="close" type="button" class="close" aria-label="Kapat">×</button></div><div id="detailBody"></div></section>
 </div></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="./archive-metrics.js?v=20261130-unified-01"></script>
 <script src="./archive-family-audit.js?v=1"></script>
 <script src="./archive-family-search.js?v=20261127-son-excel"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
@@ -414,6 +416,14 @@ function confirmedFamilyNames(p){
     &&!seen.has(norm(ArchiveFamilyAudit.name)))result.push(ArchiveFamilyAudit.name);
  return result;
 }
+// Harita sayıları ana sayfa kayıtları değildir: koordinatlı tekil noktaları sayar.
+function updateMapCounters(){
+ if(window.ArchiveMetrics)return window.ArchiveMetrics.mapPins(archivePointList,archiveKind);
+ const n=archivePointList.filter(p=>archiveKind(p)==='nfs').length;
+ const f=archivePointList.filter(p=>archiveKind(p)==='family').length;
+ $('nfsCount').textContent=n.toLocaleString('tr-TR');
+ $('familyCount').textContent=f.toLocaleString('tr-TR');
+}
 function archiveKind(p){
  const item=metadata(p);
  if(confirmedFamilyNames(p).length)return 'family';
@@ -572,8 +582,7 @@ async function loadNationalArchive(){
  // National archive and individual district geometry can finish in either order.
  for(const geometryPoints of loadedPoints.values())reconcileOfficialNfsPoints(geometryPoints);
  archivePointList=[...archivePoints.values()];
- $('nfsCount').textContent=archivePointList.filter(place=>archiveKind(place)==='nfs').length.toLocaleString('tr-TR');
- $('familyCount').textContent=archivePointList.filter(place=>archiveKind(place)==='family').length.toLocaleString('tr-TR');
+ updateMapCounters();
  renderOverview();++archiveVersion;
  if(finderOpen)renderFinder();
  renderPlaces(true);
@@ -608,8 +617,7 @@ function reconcileOfficialNfsPoints(points){
   ++archiveVersion;
   renderOverview();
   renderPlaces(true);
-  $('nfsCount').textContent=archivePointList.filter(p=>archiveKind(p)==='nfs').length.toLocaleString('tr-TR');
-  $('familyCount').textContent=archivePointList.filter(p=>archiveKind(p)==='family').length.toLocaleString('tr-TR');
+  updateMapCounters();
  }
  return changed;
 }
