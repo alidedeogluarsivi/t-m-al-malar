@@ -2419,6 +2419,12 @@ function showRecord(name,r,ilce,il){
       });
       h+='</div>'
     }
+    if((r.tasarruf_sahibi_liste_gruplari||[]).length){
+      const items=r.tasarruf_sahibi_liste_gruplari.flatMap(function(g){return (g.kayitlar||[]).map(function(k){return {grup:g.grup,sira:k.sira,ifade:k.ifade}})});
+      h+='<div class="section"><h3>TAPU / ARAZİ YOKLAMA — TASARRUF SAHİPLERİ ('+items.length+')</h3>'
+        +'<div class="notice">TK.GM.d.2391 · TERCAN / KARAKULAK · 1853–1854. BU İFADELER AYRI AYRI HANE VEYA KESİNLEŞMİŞ ŞAHIS SAYISI DEĞİLDİR. ÖZGÜN VARAK VE OKUNUŞ DENETİMİ BEKLER.</div>'
+        +items.map(function(k){return '<div class="record"><b>GRUP '+esc(k.grup)+' / SIRA '+esc(k.sira)+'</b><div>'+esc(k.ifade)+'</div></div>'}).join('')+'</div>';
+    }
     if(archiveLayerPrefs.families&&houses.length){
       h+='<div class="section"><h3>HANE / KİŞİ BİLGİLERİ</h3>'+houses.slice(0,200).map(function(x){const body=genericObject(x);return body?'<div class="record"><div class="kv">'+body+'</div></div>':''}).join('')+'</div>'
     }
@@ -2713,7 +2719,7 @@ async function loadArchiveCore(){
     if(!k||k==='||')return;
     let t=merged.get(k);
     if(!t){
-      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],arsiv_karti:true};
+      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],tasarruf_sahibi_liste_gruplari:[],arsiv_karti:true};
       merged.set(k,t)
     }
     if(!t.bagli_oldugu_koy&&r.bagli_oldugu_koy)t.bagli_oldugu_koy=r.bagli_oldugu_koy;
@@ -2727,6 +2733,7 @@ async function loadArchiveCore(){
     pushUnique(t.kaynak_pdf,r.kaynak_pdf,function(x){return norm(x)});
     pushUnique(t.yerel_kaynaklar,r.yerel_kaynaklar,JSON.stringify);
     pushUnique(t.durumlar,r.durumlar,function(x){return norm(x)});
+    pushUnique(t.tasarruf_sahibi_liste_gruplari,r.tasarruf_sahibi_liste_gruplari,function(x){return JSON.stringify(x)});
     });
     await new Promise(function(resolve){setTimeout(resolve,0)})
   }
