@@ -2429,8 +2429,8 @@ function showRecord(name,r,ilce,il){
       h+='<div class="section"><h3>HANE / KİŞİ BİLGİLERİ</h3>'+houses.slice(0,200).map(function(x){const body=genericObject(x);return body?'<div class="record"><div class="kv">'+body+'</div></div>':''}).join('')+'</div>'
     }
     if(archiveLayerPrefs.families&&(r.sulale_kayitlari||[]).length){
-      h+='<div class="section"><h3>TERCÜME EDİLMİŞ DEFTERLERDEKİ SÜLALELER</h3>'+r.sulale_kayitlari.map(function(f){
-        return '<div class="record"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',f.defter,f.defter_adi,f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.hane&&'HANE '+f.hane,f.kaynak,f.aday&&'YER EŞLEŞMESİ ADAY'].filter(Boolean).join(' · '))+'</div></div>'
+      h+='<div class="section"><h3>KAYNAKTA GEÇEN SÜLALE / LAKAP KAYITLARI</h3>'+r.sulale_kayitlari.map(function(f){
+        return '<div class="record"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',f.defter,f.defter_adi,f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.hane&&'HANE '+f.hane,f.kaynak,f.aday&&'SOY BAĞI / KAYIT TEYİDİ BEKLİYOR'].filter(Boolean).join(' · '))+'</div></div>'
       }).join('')+'</div>'
     }
     if(archiveLayerPrefs.families&&fams.length){
