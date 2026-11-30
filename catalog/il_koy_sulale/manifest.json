@@ -1,5 +1,5 @@
 {
-  "source_count": 243,
+  "source_count": 244,
   "province_count": 53,
   "provinces": {
     "03": {
@@ -130,10 +130,10 @@
     },
     "24": {
       "il": "ERZİNCAN",
-      "ilce": 1,
-      "koy": 1,
+      "ilce": 2,
+      "koy": 2,
       "confirmed_family_places": 10,
-      "candidate_family_places": 0
+      "candidate_family_places": 1
     },
     "26": {
       "il": "ESKİŞEHİR",
@@ -263,10 +263,10 @@
     },
     "53": {
       "il": "RİZE",
-      "ilce": 2,
-      "koy": 5,
+      "ilce": 8,
+      "koy": 49,
       "confirmed_family_places": 71,
-      "candidate_family_places": 0
+      "candidate_family_places": 61
     },
     "55": {
       "il": "SAMSUN",
