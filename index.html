@@ -289,6 +289,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261128-kayitlar"></script>
+<script src="./archive-metrics.js?v=20261130-unified-01"></script>
 <script src="./family-totals.js?v=20261125-single-source"></script>
 <script defer src="./catalog-totals.js?v=1"></script>
 <script>
@@ -2739,13 +2740,10 @@ async function loadArchiveCore(){
   }
   archive=Array.from(merged.values()).filter(hasOfficialArchiveRecord);
   // Tekil yerlesim karti sayisi: katalog ozetindeki eski sabit sayi yerine canli arsiv birlesimi.
+  // Her yüklemenin ardından yerleşim sayısı tekil il/ilçe/köy anahtarından hesaplanır.
+  // Kaynak satırı veya harita noktası bu sayaç yerine kullanılmaz.
   const mappedCounter=document.getElementById('mappedStat');
-  if(mappedCounter){
-    if(!failedArchives.length){
-      mappedCounter.textContent=archive.length.toLocaleString('tr-TR');
-      mappedCounter.title='YUKLENEN NFS/TMT KAYITLARINDAKI TEKIL IL / ILCE / YERLESIM KARTI';
-    }else mappedCounter.title='BAZI KAYNAK DOSYALARI YUKLENEMEDI; SON ONAYLI SAYI KORUNDU';
-  }
+  if(mappedCounter&&!failedArchives.length) mappedCounter.textContent='—';
   archiveIndex=new Map();
   archiveDistrictIndex=new Map();
   familyIndex=new Map();
@@ -2782,6 +2780,8 @@ async function loadArchiveCore(){
   await new Promise(function(resolve){setTimeout(resolve,0)});
   }
   provinceSeen.forEach(function(set,pk){provinceArchiveCounts.set(pk,set.size)});
+  if(window.ArchiveMetrics)window.ArchiveMetrics.homePlaces(archive,!failedArchives.length);
+  else if(mappedCounter&&!failedArchives.length)mappedCounter.textContent=archiveIndex.size.toLocaleString('tr-TR');
   try{
     const sales=await withTimeout(getJSON(SALES),3500,{items:[],count:0});
     salesMap=new Map((sales.items||[]).map(function(x){return[x.id,x]}));
