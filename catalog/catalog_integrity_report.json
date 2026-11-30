@@ -1,10 +1,10 @@
 {
-  "source_count": 243,
+  "source_count": 244,
   "missing": [],
   "invalid_json": [],
-  "records": 29128,
-  "with_families": 19886,
-  "with_registers": 18585,
+  "records": 29205,
+  "with_families": 19963,
+  "with_registers": 18662,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -52965,6 +52965,66 @@
     {
       "path": "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson",
       "line": 6
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 35
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 36
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 43
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 58
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 59
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 68
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 73
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 74
+    },
+    {
+      "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+      "line": 75
     }
   ],
   "family_without_register": [
