@@ -759,6 +759,13 @@ function showDetails(p){
    const citation=source.kaynak?'<div>'+(/^https:\/\//i.test(source.url||'')?'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.kaynak)+'</a>':esc(source.kaynak))+'</div>':'';
    html+='<div class="source"><b>'+esc([source.tarih,source.tur].filter(Boolean).join(' · '))+'</b><div>'+esc(source.ozet)+'</div>'+citation+'</div>';
   }
+  const tapuGroups=list.flatMap(r=>r.tasarruf_sahibi_liste_gruplari||[]);
+  if(tapuGroups.length){
+    const rows=tapuGroups.flatMap(g=>(g.kayitlar||[]).map(k=>({group:g.grup,sira:k.sira,ifade:k.ifade})));
+    html+='<div class="source"><b>TAPU ARAZİ YOKLAMA / TASARRUF SAHİPLERİ — '+rows.length+' KAYIT İFADESİ</b>'
+      +'<p>TK.GM.d.2391 · 1853–1854 · TERCAN / KARAKULAK. BU LİSTE HANE VEYA KESİN KİŞİ SAYISI DEĞİLDİR; ÖZGÜN VARAK TEYİDİ BEKLENİYOR.</p>'
+      +rows.map(k=>'<div style="margin-top:7px"><b>GRUP '+esc(k.group)+' / SIRA '+esc(k.sira)+'</b> · '+esc(k.ifade)+'</div>').join('')+'</div>';
+  }
   const gorevliler=[...new Set(list.flatMap(r=>r.gorevli_notlari||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)))];
   if(gorevliler.length)html+='<div class="source"><b>İMAM / MUHTAR / HATİP / GÖREVLİ</b>'+gorevliler.map(g=>'<div style="margin-top:7px">'+esc(g)+'</div>').join('')+'</div>';
   const landEntries=list.flatMap(r=>(r.tasarruf_sahibi_liste_gruplari||[]).flatMap(g=>(g.kayitlar||[]).map(k=>({grup:g.grup,sira:k.sira,ifade:k.ifade}))));
