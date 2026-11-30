@@ -33,8 +33,8 @@ async function home(){
   // This static PDF count is a snapshot; never conflate PDFs with NFS sources.
   set("pdfStat",settlement.archive_pdfs,"ARŞİV / ÇALIŞMA DOSYALARI RAPORU; yeni eklenen dosyaların birleşik sayımı ayrı güncellenmelidir.");
   const src=id("sourceLineStat");
-  if(src&&ok(report.source_rows)) {
-   set("sourceLineStat",report.source_rows,"TOPLU SÜLALE DERLEMESİNDE TARANAN KAYNAK SATIRLARI; DEFTER, HARİTA NOKTASI VEYA TEKİL KÖY SAYISI DEĞİLDİR.");
+  if(src&&ok(report.export_rows)&&ok(report.source_rows)) {
+   set("sourceLineStat",report.export_rows,"SÜLALE SÖZLÜĞÜNÜN TEKRAR AYIKLAMA ÖNCESİ SATIRLARI: "+fmt(report.source_rows)+" HAM KAYNAK GİRİŞİNDEN "+fmt(report.export_rows)+" SÖZLÜK SATIRI. TEKİL HANE VEYA HARİTA NOKTASI SAYISI DEĞİLDİR.");
   }
  }catch(error){console.warn("Ortak arşiv sayaçları",error)}
 }
