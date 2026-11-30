@@ -16,11 +16,18 @@
     return response.json();
   }
 
-  read('./catalog/settlement-totals.json').then(totals => {
-    show(settlementCount, totals.settlement_cards);
-    show(pdfCount, totals.archive_pdfs);
-    if (settlementCount) settlementCount.title = 'NFS, TMT veya sülale kaydı bulunan tekil il, ilçe ve yerleşim kartları';
-  }).catch(error => console.warn('Arşiv sayaçları yüklenemedi:', error));
+  // Tek sayaç kaynağı: arşiv metrikleri. Yüklü canlı yerleşim sayısını
+  // eski snapshot ile sonradan ezme; yalnız boş bırakılan alana yedek sayı yaz.
+  const metrics = window.ArchiveMetrics?.load();
+  (metrics || read('./catalog/settlement-totals.json').then(settlement => ({settlement})))
+    .then(({settlement}) => {
+      if (settlementCount && (!settlementCount.textContent.trim() || settlementCount.textContent.trim() === '—')) {
+        show(settlementCount, settlement.settlement_cards);
+        settlementCount.title='SON DERLENEN YERLEŞİM KARTI RAPORU; canlı tekil kart sayısı yüklenince yenilenir.';
+      }
+      show(pdfCount, settlement.archive_pdfs);
+      if (pdfCount) pdfCount.title='SON DERLENEN ARŞİV / ÇALIŞMA DOSYASI RAPORU';
+    }).catch(error => console.warn('Arşiv sayaçları yüklenemedi:', error));
 
   read('./sales_catalog.json').then(catalog => {
     if (Array.isArray(catalog.items)) show(salesCount, catalog.items.length);
