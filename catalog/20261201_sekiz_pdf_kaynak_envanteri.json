@@ -1,0 +1,99 @@
+{
+  "tarih": "2026-12-01",
+  "kaynak_sayisi": 8,
+  "ayni_amasra_pdf_iki_kopya_tek_kaynak": true,
+  "not": "Yüklenmiş 8 PDF dosyasından biri Amasra'nın aynı içeriğinin tekrarıdır; bu katalog 8 ayrı eser/defter grubunu içerir. Kaynaklarda bulunmayan hane, sülale ve güncel köy atanmamıştır.",
+  "kaynaklar": [
+    {
+      "id": "nfs3306",
+      "fon": "BOA NFS.d.",
+      "defter_no": "3306",
+      "tarih_miladi": "1845-1846",
+      "bolge": "KONYA VE ÇEVRESİ / AŞİRET İSKÂNI",
+      "tur": "AŞİRET İSKÂNI",
+      "belge": "82149ccf-ddeb-474a-afb0-f10516431427.pdf",
+      "sayfa": 138,
+      "durum": "KAYNAK KÜNYESİ DOĞRULANDI; AŞİRET/HANE KİŞİ DÖKÜMÜ HENÜZ AYRIŞTIRILMADI"
+    },
+    {
+      "id": "nfs1833",
+      "fon": "BOA NFS.d.",
+      "defter_no": "1833",
+      "tarih_miladi": "1836-1837",
+      "bolge": "ÇANKIRI / MERKEZ",
+      "tur": "MAHALLE NÜFUSU",
+      "belge": "38fc288c-0fd5-48e8-8503-ccd5441167ec.pdf",
+      "sayfa": 430,
+      "durum": "11 MAHALLE BAŞLIĞI ENVANTERE İŞLENDİ; TAM HANE-SÜLALE AYRIŞTIRMASI AÇIK"
+    },
+    {
+      "id": "nfs734",
+      "fon": "BOA NFS.d.",
+      "defter_no": "734",
+      "tarih_miladi": "1840-1841",
+      "bolge": "BOLU EYALETİ / SAFRANBOLU SANCAĞI / AMASRA KAZASI (BUGÜN BARTIN)",
+      "tur": "3 MAHALLE + 73 DİVAN/KÖY",
+      "belge": "a5627e15-2af6-4b9f-bd0f-d9ddafaa2d03(1).pdf",
+      "ayni_icerik_ikinci_yukleme": "a5627e15-2af6-4b9f-bd0f-d9ddafaa2d03.pdf",
+      "sayfa": 200,
+      "erkek": 3286,
+      "hane": 1217,
+      "durum": "76 YERLEŞİM KAYDI, 3 MAHALLE 73 DİVAN/KÖY, ERKEK SAYILARI ÇIKARILDI; HANE İÇERİĞİ KISMEN"
+    },
+    {
+      "id": "nfs2619",
+      "fon": "BOA NFS.d.",
+      "defter_no": "2619",
+      "tarih_miladi": "1835",
+      "bolge": "ERZİNCAN / KEMAH",
+      "tur": "1835 NÜFUS / DEMOGRAFİK DEĞERLENDİRME",
+      "belge": "657773e8-a06c-46ef-aecc-63334945724a(1).pdf",
+      "sayfa": 12,
+      "durum": "KAYNAK 27 VARAK VE NFS.d.2619 KÜNYESİNİ VERİYOR; TAM HANE LİSTESİ BU MAKALEDE YOK"
+    },
+    {
+      "id": "nfs3059",
+      "fon": "BOA NFS.d.",
+      "defter_no": "3059",
+      "tarih_miladi": "1840-1841",
+      "bolge": "AYDIN / TİRE (BUGÜN İZMİR)",
+      "tur": "71 KÖY 3 ÇİFTLİK 2 AŞİRET (FİHRİSTTE MÜKERRER ÇİFTLİK BAŞLIKLARI)",
+      "belge": "03059_Numarali_Tire_Nufus_Defteri(1).pdf",
+      "sayfa": 10,
+      "durum": "78 FİHRİST BAŞLIĞI ÇIKARILDI; KİTABIN ASIL TRANSKRİPSİYON SAYFALARI YÜKLENMEDİ"
+    },
+    {
+      "id": "nfs3802",
+      "fon": "BOA NFS.d.",
+      "defter_no": "3802",
+      "tarih_miladi": "1840-1841",
+      "bolge": "RODOS ADASI (GÜNÜMÜZ YUNANİSTAN)",
+      "tur": "41 TARİHÎ MÜSLÜMAN YERLEŞİMİ",
+      "belge": "737266(1).pdf",
+      "sayfa": 183,
+      "durum": "41 YERLEŞİM OLDUĞU KAYNAK ÖZETİNDE TEYİT; İSİM/BİREY AYRIŞTIRMASI AÇIK. TÜRKİYE HARİTASINA YANLIŞ NOKTA KOYULMAYACAK"
+    },
+    {
+      "id": "kaytam3432_3433",
+      "fon": "KAYTAM",
+      "defter_no": "3432, 3433",
+      "tarih_miladi": null,
+      "bolge": "KAYSERİ / TOMARZA",
+      "tur": "MAHALLE / MÜSLİM VE GAYRİMÜSLİM KAYITLAR",
+      "belge": "639380(1).pdf",
+      "sayfa": 182,
+      "durum": "5 TARİHÎ MAHALLE BAŞLIĞI İŞLENDİ; HANE KİŞİLERİ HENÜZ AYRIŞTIRILMADI; KAYTAM DEFTERLERİ BOA KATALOĞUYLA KARIŞTIRILMAZ"
+    },
+    {
+      "id": "nfs2699",
+      "fon": "BOA NFS.d.",
+      "defter_no": "2699",
+      "tarih_miladi": "1835-1836",
+      "bolge": "HISNIMANSUR (BUGÜN ADIYAMAN)",
+      "tur": "KAZA NAHİYE KÖY AŞİRET İSTATİSTİKLERİ",
+      "belge": "H_1251_TARIHLI_HISNIMANSUR_KAZASI_NUFUS.pdf",
+      "sayfa": 35,
+      "durum": "MAKALE KAYNAĞINDA BOA NFS.d.2699 TEYİT; TÜM HANE/SÜLALE TRANSKRİPSİYONU VERİLMİYOR"
+    }
+  ]
+}
