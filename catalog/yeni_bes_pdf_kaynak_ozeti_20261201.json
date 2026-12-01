@@ -1,0 +1,70 @@
+{
+  "tarih": "2026-12-01",
+  "tur": "ARŞİV KAYNAK İNDEKSİ — BİRLEŞİK HARİTA/SÜLALE SÖZLÜĞÜ",
+  "asil_yerlesim_dosyasi": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+  "toplam_karye_ve_mahalle_satiri": 184,
+  "kaynaklar": [
+    {
+      "dosya": "BERGAMA1838(1).pdf",
+      "bolge": "İZMİR / BERGAMA - ILICA-İ BERGAMA - NEVAHİ-İ BERGAMA",
+      "yil": 1838,
+      "fon": [
+        "BOA NFS.d.1278",
+        "BOA NFS.d.1285",
+        "BOA NFS.d.1289"
+      ],
+      "kaynakta_transkripsiyon": true,
+      "yerlesim_ayrintisi": "Bergama merkezi mahalle ve bağlı köyleri ile Ilıca ve Nevahi defterlerinin başlıkları kaynak sayfalarından çıkarıldı. Sülale-lakapların köy bazında tamamı henüz ayrılmadı."
+    },
+    {
+      "dosya": "incesu.pdf",
+      "bolge": "KAYSERİ SANCAĞI / İNCESU",
+      "yil": 1844,
+      "fon": [
+        "BOA NFS.d.1978",
+        "BOA NFS.d.1979"
+      ],
+      "kaynakta_transkripsiyon": true,
+      "yerlesim_ayrintisi": "Müslim: 5 mahalle, 5 karye. Gayrimüslim: 6 mahalle ve Anehil karyesi. Hane/lakap transkripsiyonu ayrıntısı ek çalışma."
+    },
+    {
+      "dosya": "Ilk_Nufus_Sayiminda_Dagardi_Kazasi(1).pdf",
+      "bolge": "KÜTAHYA SANCAĞI / DAĞARDI (GÜNÜMÜZ SİMAV-TAVŞANLI-HARMANCIK)",
+      "yil": 1831,
+      "fon": [
+        "BOA NFS.d.1580, varak/sayfa 109-139",
+        "BOA NFS.d.1570",
+        "BOA NFS.d.1571"
+      ],
+      "asıl_calismada_kullanilan": "BOA NFS.d.1580",
+      "kaynakta_transkripsiyon": true,
+      "tarihi_karye": 45,
+      "koy_bazinda_ogullari_sulale_yer_kayitlari": 444,
+      "not": "Köy başına aile adları transkripsiyonun Aile Adı sütunundan çıkarıldı. Kaynaktaki kazanın genel alfabetik dizini 270 farklı aile adı verdiği halde o dizin köylere dağıtılmadı. Aynı isim farklı köylerde sayılabilir. Kargılı'daki Hatipzâde, OĞULLARI soy kalıbına çevrilmedi. İki Çıvgalar kaydı ve metruk Irgatlar ayrı korundu."
+    },
+    {
+      "dosya": "Supervised_Master_Theses_007(1).pdf",
+      "bolge": "MERSİN / ANAMUR",
+      "yil": 1839,
+      "fon": [
+        "BOA NFS.d.3652"
+      ],
+      "kaynakta_transkripsiyon": true,
+      "tarihi_karye": 32,
+      "not": "Köy başlıkları kaynak transkripsiyondan. Bu aşamada köy başına hane lakabı ayrımı tamamlanmadı."
+    },
+    {
+      "dosya": "062123(1).pdf",
+      "bolge": "16. YÜZYIL KIRIKKALE İL BÖLGESİ / KESKİN, KONUR, DİNEK",
+      "yil": "XVI. YÜZYIL",
+      "kaynak_turu": "TAHRİR - NFS DEĞİL",
+      "arsiv_kunyeleri": [
+        "BOA TMD-19",
+        "KMD-139",
+        "KİD-305"
+      ],
+      "durum": "Taranmış 107 sayfalık çalışma. Karye/mezraa bazında XVI. yüzyıl verileri tam okunmadan NFS haritasına ve OĞULLARI soy dizinine aktarılmayacak.",
+      "kaynakta_transkripsiyon": false
+    }
+  ]
+}
