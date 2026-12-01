@@ -849,7 +849,7 @@ function initBaseMap(){
     void showVillageRadius50('SEÇİLEN BÖLGE',[e.latlng.lat,e.latlng.lng])
   });
 }
-function clearBaseLayer(){if(adminLayer&&baseMap){baseMap.removeLayer(adminLayer);adminLayer=null}if(nationwideLabelLayer&&baseMap){baseMap.removeLayer(nationwideLabelLayer);nationwideLabelLayer=null}if(adaptiveLabelLayer&&baseMap){baseMap.removeLayer(adaptiveLabelLayer);adaptiveLabelLayer=null}adaptiveLabelSpecs=[];adaptiveLabelMode='';clearNearbyLayer()}
+function clearBaseLayer(){if(adminLayer&&baseMap){baseMap.removeLayer(adminLayer);adminLayer=null}if(nationwideVillageLayer&&baseMap){baseMap.removeLayer(nationwideVillageLayer);nationwideVillageLayer=null;nationwideRenderedLayer=null;nationwideRenderedIds.clear();nationwidePointRenderer=null}if(nationwideLabelLayer&&baseMap){baseMap.removeLayer(nationwideLabelLayer);nationwideLabelLayer=null}if(adaptiveLabelLayer&&baseMap){baseMap.removeLayer(adaptiveLabelLayer);adaptiveLabelLayer=null}adaptiveLabelSpecs=[];adaptiveLabelMode='';clearNearbyLayer()}
 function useLeafletMap(){
   const bm=document.getElementById('baseMap');
   const sv=document.getElementById('mapSvg');
@@ -1294,9 +1294,12 @@ function renderBaseTurkey(){
     style:function(f){const n=canonicalProvince((f.properties&&f.properties.name)||'');const c=provinceArchiveCounts.get(norm(n))||0;return{color:c?'#a84040':'#9a6b4f',weight:c?1.6:1,fillColor:c?'#e4b0a8':'#f6ead8',fillOpacity:c ? .06 : .025,bubblingMouseEvents:false}},
     onEachFeature:function(f,l){const n=canonicalProvince((f.properties&&f.properties.name)||'');l.bindTooltip(n,{sticky:true,direction:'top',className:'mapHoverLabel'});l.on('click',function(){selectProvinceFeature(f)})}
   });
-  // Hiyerarsi: ulke seviyesinde YALNIZ ILLER; koy noktalari bu seviyede cizilmez.
-  nationwideVillageLayer=null;
+  // Tek ana haritada NFS ve sülale köy noktaları görünür.
+  // Noktalar yalnız mevcut doğrulanmış güncel köy koordinatları üzerinden çizilir.
   adminLayer=L.layerGroup([outlines]).addTo(baseMap);
+  nationwideVillageLayer=L.layerGroup().addTo(baseMap);
+  if(nationwideVillagePointCache.size)addNationwideVillageDots();
+  if(!nationwideDotsLoaded)void startNationwideVillageDots();
   addRumeliArchiveLayer(adminLayer);
   setAdaptiveLabels(feats.map(function(f){
     const n=canonicalProvince((f.properties||{}).name||''),ll=featureLabelLatLng(f);
