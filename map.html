@@ -108,7 +108,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <body>
 <header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
  <input id="archiveQuery" type="search" autocomplete="off" aria-label="Arşiv haritasında ara" aria-controls="archiveResults" placeholder="Köy, ilçe, NFS kodu veya sülale">
- <button type="submit" aria-label="Haritada ara">Ara</button>
+ <button type="submit" aria-label="Haritada ara">Ara</button><button id="unye1834Map" type="button" style="min-height:30px;padding:5px 9px;background:#167a48;color:#fff;border:1px solid #0d5e36;border-radius:6px;font-weight:850;cursor:pointer;white-space:nowrap">ÜNYE 1834 · SÜLALE NOKTALARI</button>
  <div id="archiveResults" hidden aria-label="Arşiv arama sonuçları"></div>
 </form></header>
 <main><aside id="side">
@@ -490,7 +490,7 @@ function renderOverview(){
  largeArchiveDots=large;renderedOverviewVersion=archiveVersion;
 }
 async function loadNationalArchive(){
- const [data,published,additions,geocodedFamilies]=await Promise.all([json('./geo/archive-points.json?v=20261201-unye1834'),EmlakCensus.load(),EmlakCensus.loadAdditions(),json('./geo/archive-family-points.json?v=20261201-unye1834').catch(error=>{console.warn('Sülale nokta dizini yüklenemedi:',error);return []})]);
+ const [data,published,additions,geocodedFamilies]=await Promise.all([json('./geo/archive-points.json?v=20261201-unye1834-visible3'),EmlakCensus.load().catch(error=>{console.warn('Ek NFS katalogları yüklenemedi:',error);return []}),EmlakCensus.loadAdditions().catch(error=>{console.warn('Ek katalog listesi yüklenemedi:',error);return []}),json('./geo/archive-family-points.json?v=20261201-unye1834-visible3').catch(error=>{console.warn('Sülale nokta dizini yüklenemedi:',error);return []})]);
  const districtById=new Map(districts.map(d=>[d.id,d]));
  const provinceById=new Map(provinces.map(p=>[provinceID(p),p.properties.name]));
  for(const [id,rows] of Object.entries(data.districts||{})){
@@ -640,9 +640,10 @@ async function loadNationalArchive(){
  }catch(error){console.warn('Terme 1834 sülale haritası:',error)}
  // National archive and individual district geometry can finish in either order.
  for(const geometryPoints of loadedPoints.values())reconcileOfficialNfsPoints(geometryPoints);
- archivePointList=[...archivePoints.values()];
+ archivePointList=[...archivePoints.values()].filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));
+ ++archiveVersion;
  updateMapCounters();
- renderOverview();++archiveVersion;
+ renderOverview();
  if(finderOpen)renderFinder();
  renderPlaces(true);
  if(chosenDistrict){populateVillageSelectors();if(!nearbyCenter)renderDistrictItems()}
@@ -1170,6 +1171,22 @@ async function updateFamilySearch(fit){
   return false;
  }
 }
+const openUnye1834=async()=>{
+ try{
+  if(!archivePointList.length)await loadNationalArchive();
+  const pts=archivePointList.filter(p=>norm(p.il)==='ordu'&&
+    ['unye','fatsa','caybasi','ikizce'].includes(norm(p.ilce))&&
+    confirmedFamilyNames(p).length&&
+    (p.refs||[]).some(([n])=>[976,977,1029].includes(Number(n))));
+  const target=pts.length?pts:archivePointList.filter(p=>norm(p.il)==='ordu'&&norm(p.ilce)==='unye'&&confirmedFamilyNames(p).length);
+  if(!target.length){status('ÜNYE 1834 SÜLALE NOKTALARI YÜKLENEMEDİ');return}
+  clearNearby();setDetailOpen(false);selectedPlace=null;
+  map.fitBounds(L.latLngBounds(target.map(p=>[p.lat,p.lng])),{padding:[35,35],maxZoom:11,animate:false});
+  renderOverview();renderPlaces(true);
+  status('ÜNYE 1834 · '+target.length+' KONUMU BULUNAN SÜLALE YERLEŞİMİ · YEŞİL NOKTALAR');
+ }catch(error){console.warn('Ünye 1834 harita görünümü',error);status('ÜNYE 1834 HARİTA VERİLERİ AÇILAMADI')}
+};
+$('unye1834Map').onclick=event=>{event.preventDefault();void openUnye1834()};
 $('archiveQuery').onfocus=()=>{finderOpen=true;renderFinder()};
 $('archiveQuery').oninput=()=>{
  finderOpen=true;familyResults=[];familySearchLayer.clearLayers();
