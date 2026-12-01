@@ -130,5 +130,69 @@
     ],
     "denetim_dosyasi": "catalog/20261201_737_eksik_yerlesim_kayit_bazli_denetim.ndjson",
     "not": "737 başlangıç eksik satır = 178 eşleştirilen + 112 sülale etiketi + 39 çiftlik işletmesi + 408 açık. Kesin eşleşmeyen satırlar güvenli biçimde korunur; bir eski köyün bugünkü mahalleyle aynı adını taşıması tek başına kesin konum kanıtı değildir. GitHub Pages canlı harita tarayıcı görünümü burada ayrıca doğrulanmadı."
+  },
+  "sekiz_pdf_20261201": {
+    "tarih": "2026-12-01",
+    "eser_kaynagi": 8,
+    "fiziki_pdf_yuklemesi": 8,
+    "tekrar_yuklenen_amasra_eseri": "Kaynak kimliği bakımından mükerrer sayılmadı",
+    "standart_enventer_satiri": 300,
+    "site_yukleyicisinde_il_ilce_yer_alan": 289,
+    "guncel_idari_yeri_belirsiz_asiret_iskan_satiri": 11,
+    "kaynak_enanter_dosyasi": "catalog/20261201_sekiz_pdf_kaynak_envanteri.json",
+    "yuklenen_fihristler": [
+      {
+        "bölge": "BARTIN/AMASRA",
+        "defter": "BOA NFS.d.734",
+        "satir": 76,
+        "ayrinti": "3 mahalle + 73 divan/köy; erkek nüfus toplamı 3286"
+      },
+      {
+        "bölge": "İZMİR/TİRE",
+        "defter": "BOA NFS.d.3059",
+        "satir": 78,
+        "ayrinti": "71 karye, 5 mükerrer/ayrı çiftlik başlığı, 2 aşiret; yalnız 10 sayfalık önizleme"
+      },
+      {
+        "bölge": "ÇANKIRI/MERKEZ",
+        "defter": "BOA NFS.d.1833",
+        "satir": 11
+      },
+      {
+        "bölge": "KAYSERİ/TOMARZA",
+        "defter": "KAYTAM NFS.d.3432/3433",
+        "satir": 5
+      },
+      {
+        "bölge": "ERZİNCAN/KEMAH",
+        "defter": "BOA NFS.d.2619",
+        "satir": 45,
+        "ayrinti": "45 Müslim köy satırı, 825 hane"
+      },
+      {
+        "bölge": "RUMELİ/RODOS",
+        "defter": "BOA NFS.d.3802",
+        "satir": 42,
+        "ayrinti": "23 mahalle + 19 köy/alt grup satırı, 1142 hane, 2269 kişi (tevellüd hariç)"
+      },
+      {
+        "bölge": "ADIYAMAN/HISNIMANSUR",
+        "defter": "BOA NFS.d.2699",
+        "satir": 5,
+        "ayrinti": "5 merkez mahallesi, 772 hane 1731 erkek"
+      },
+      {
+        "bölge": "KONYA VE ÇEVRESİ/AŞİRETLER",
+        "defter": "BOA NFS.d.3306",
+        "satir": 38,
+        "ayrinti": "38 aşiret iskân hane/yer satırı; güncel ilçesi belirsiz 11 kayıt"
+      }
+    ],
+    "notlar": [
+      "Bunlar defterlerin tüm şahıs, baba adı ve sülale transkripsiyonları değildir.",
+      "Şüpheli güncel eşleştirmeler kesin olarak yayınlanmadı; ayrı durumlarla gösterildi.",
+      "Sülale adları kanıtsız OĞULLARI biçimine çevrilmedi.",
+      "Site index.html ortak yükleyiciye 7 standart katalog dosyası birer kez kaydedildi; canlı sitenin tarayıcıyla test edildiği iddia edilmez."
+    ]
   }
 }
