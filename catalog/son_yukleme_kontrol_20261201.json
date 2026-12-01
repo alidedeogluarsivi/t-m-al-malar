@@ -394,19 +394,17 @@
   "rodos_harita_guncel_konum_20261201": {
     "tarih": "2026-12-01",
     "kaynak": "BOA NFS.d.3802",
-    "tarihi_kayit": 42,
+    "tarihi_kayit_basligi": 42,
     "koordinat_baglanan_kayit": 40,
-    "tekil_nokta": 38,
-    "koordinati_belirlenmeyen": [
+    "haritada_tekil_konum": 38,
+    "koordinati_henuz_belirlenmeyen": [
       "Memi Şeyh",
       "Yeniceli"
     ],
-    "son_yeni_eslesme": "Varoş-u Cedîd -> Neochori/Niochori (güncel mahalle merkezi 36.44996,28.22153; aday: 1841'deki Yeni Varoş ile kimlik özdeşliği henüz kesinleşmedi)",
-    "bu_tur_ikincil_bolge_belirleme": [
-      "Memi Şeyh: Eski Kent doğusunda İlk Mihrab çevresi, tekil nokta teyitsiz",
-      "Yeniceli: Eski Kent doğusunda, kuzeyde deniz surları/güneyde Dolablı, alternatif okunuş Yeniçeri kontrol edilmeli"
-    ],
-    "belirsizlik": "40 koordinat bağlantısı kesin yerleşim özdeşliği demek değildir; adaylar ve cami referansları ayırt edilir. Memi Şeyh ve Yeniceli için nokta uydurulmamıştır.",
-    "live_site": "GitHub kataloğu güncellendi; Pages canlı tarayıcı testi yapılmadı."
+    "kaynak_kontrolu": "NFS.d.3802 transkripsiyon fihristi: Memi Şeyh VARAK 86; Yenecili VARAK 90; Varoş-u Cedîd VARAK 166 KARYE. 737266.pdf Tablo 1 (PDF s.34): Karye-i Varoş-u Cedîd.",
+    "tur_duzeltmesi": "Varoş-u Cedîd kaydı 3802 kaynağına bağlı katalogda KARYE olarak gösterildi; alternatif 2022 fihristinde MAHALLE adı da kaynak notunda korundu.",
+    "tarihi_harita": "Furkan Evliyaoğlu 2022 tarihî mahalle haritası G.20: Memi Şeyh XX; Yeniçeri XVIII. Yeniceli/Yenecili ve Yeniçeri eşitliği orijinal defter görüntüsü olmadan kesin sayılmadı.",
+    "kontrol_turleri": "Katalog GPS adayı bulunan 40 kaydın bir kısmı mahallenin değil adlandırıcı mescidin konumudur, bazıları sadece tarihî fonetik adaydır. İki mahalle için bölge kanıtı olup kesin GPS yok.",
+    "site": "GitHub dosyaları değişti; canlı GitHub Pages gösterimi tarayıcıdan doğrulanmadı."
   }
 }
