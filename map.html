@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yeradları Haritası | Alidedeoğlu Arşivi</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="./archive-period-map.css?v=1">
+<link rel="stylesheet" href="./archive-period-map.css?v=20261201-kaza1">
 <style>
 :root{--ink:#1c2b27;--mut:#687871;--line:#e1e7df;--green:#174e3f;--red:#cf2028}
 *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f7f8f4}
@@ -126,8 +126,9 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <div class="map-legend" aria-label="Harita işaretleri">
  <span title="Sülale adı henüz kayıtlı olmayan NFS fihrist yerleşimleri"><i class="legend-nfs"></i>NFS / KIRMIZI <b id="nfsCount"></b></span>
  <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>SÜLALE / YEŞİL <b id="familyCount"></b></span>
+ <span><i class="history-boundary kaza"></i>Yaklaşık kaza sınırı</span>
  <span><i class="history-boundary sancak"></i>Sancak sınırı</span>
- <span id="periodCoverage" title="Konumu eşleştirilen karyelerden türetilmiştir.">1831–1850 · Yaklaşık sınırlar</span>
+ <span id="periodCoverage" title="Konumu eşleştirilen karyelerden türetilmiştir.">1831–1850 · NFS köylerinden yaklaşık kaza/sancak sınırları</span>
  <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
  <span id="familyLegend" style="display:none"><i class="legend-match"></i>Sülale araması</span>
 </div>
@@ -139,7 +140,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script src="./archive-family-audit.js?v=1"></script>
 <script src="./archive-family-search.js?v=20261127-son-excel"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
-<script src="./archive-period-map.js?v=sancak"></script>
+<script src="./archive-period-map.js?v=20261201-kaza1"></script>
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261128-kayitlar"></script>
 <script>
