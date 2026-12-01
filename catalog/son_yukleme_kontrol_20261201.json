@@ -395,25 +395,30 @@
     "tarih": "2026-12-01",
     "kaynak": "BOA NFS.d.3802",
     "tarihi_kayit": 42,
-    "koordinatli_kayit": 36,
-    "haritada_ayri_konum_sayisi": 34,
-    "belirlenmemis_kayit": 6,
+    "koordinatli_kayit": 37,
+    "haritada_ayri_konum_sayisi": 35,
+    "konumu_dogrulanmamis_kayit": 5,
     "kalan_kayitlar": [
-      "Abdulcelil Bey",
       "Alemnâk",
       "Memi Şeyh",
       "Yeniceli",
       "Fındıklı",
       "Varoş-u Cedîd"
     ],
-    "son_eslesmeler": [
-      "Çizmeci Ali Ağa -> Agios Ioannis Prodromos (Rodos Eski Kent içi, Wikimedia koordinatı)",
-      "Demirli -> Athinas Square (Demirli Camii yıkılmış yapı alanı çevresi, kesin yapı merkezi değil)"
+    "son_eklenen_konum": {
+      "mahalle": "Abdulcelil Bey",
+      "guncel_ad": "Agios Nikolaos ve Agios Vernardos",
+      "koordinat": [
+        36.44161,
+        28.22467
+      ],
+      "guven": "TARİHÎ YAPI REFERANSI ADAY",
+      "aciklama": "Agios Vernardos adı ve güncel karma adlandırmalı yapı konumu eşleştirme adaydır; aynı yapının tarihî Abdülcelil mescidi olduğu kesin teyitli değildir."
+    },
+    "diger_duzeltmeler": [
+      "Varoş-u Cedîd kaydı KARYE değil MAHALLE olarak düzeltildi.",
+      "Fındıklı/Kandilli kaynak ad varyantı kesin eşleştirme kanıtı olmadan birleştirilmedi."
     ],
-    "araştırma_ile_tespit_edilen_ancak_konumu_kesinlestirilemeyen": [
-      "Abdülcelil Bey -> Agios Vernardos (konum tekrardan kontrol edilecek)",
-      "Alemnâk -> Archangel Michael (eski kentte benzer ad taşıyan birden fazla yapı mevcut)"
-    ],
-    "not": "SÜLALE/ARŞİV kayıtları önceki haliyle korunur. Koordinatı kesin olmayan tarihî mahalleler Rodos merkez arşiv dizininde kalır. Canlı sayfa tarayıcıdan doğrulanmadı."
+    "site_durumu": "GitHub katalog güncellendi; canlı GitHub Pages üzerinde tarayıcı testi yapılmadı."
   }
 }
