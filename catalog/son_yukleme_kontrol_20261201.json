@@ -395,30 +395,17 @@
     "tarih": "2026-12-01",
     "kaynak": "BOA NFS.d.3802",
     "tarihi_kayit": 42,
-    "koordinatli_kayit": 37,
-    "haritada_ayri_konum_sayisi": 35,
-    "konumu_dogrulanmamis_kayit": 5,
-    "kalan_kayitlar": [
-      "Alemnâk",
+    "koordinat_baglanan_kayit": 39,
+    "tekil_nokta": 37,
+    "konumu_bekleyen": [
       "Memi Şeyh",
       "Yeniceli",
-      "Fındıklı",
       "Varoş-u Cedîd"
     ],
-    "son_eklenen_konum": {
-      "mahalle": "Abdulcelil Bey",
-      "guncel_ad": "Agios Nikolaos ve Agios Vernardos",
-      "koordinat": [
-        36.44161,
-        28.22467
-      ],
-      "guven": "TARİHÎ YAPI REFERANSI ADAY",
-      "aciklama": "Agios Vernardos adı ve güncel karma adlandırmalı yapı konumu eşleştirme adaydır; aynı yapının tarihî Abdülcelil mescidi olduğu kesin teyitli değildir."
-    },
-    "diger_duzeltmeler": [
-      "Varoş-u Cedîd kaydı KARYE değil MAHALLE olarak düzeltildi.",
-      "Fındıklı/Kandilli kaynak ad varyantı kesin eşleştirme kanıtı olmadan birleştirilmedi."
+    "son_eklenen_adaylar": [
+      "Alemnâk Mescidi -> Arhengelos Mihail (yapı kimliği/konumu aday)",
+      "Fındıklı -> Kandilli -> Trianda/İalysos (1841 nüfus okuması farklı; orijinal defterden kesinleştirilmeli)"
     ],
-    "site_durumu": "GitHub katalog güncellendi; canlı GitHub Pages üzerinde tarayıcı testi yapılmadı."
+    "uyari": "39 rakamı harita noktasına bağlanan katalog kayıtlarının toplamıdır, kesin kimlik/koordinat doğrulaması anlamına gelmez. Aday harita simgeleri kesin konum değildir. Canlı site görsel doğrulaması yapılmadı."
   }
 }
