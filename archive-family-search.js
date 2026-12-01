@@ -8,7 +8,7 @@
     const needle=normalize(query);
     if(needle.length<3)return [];
     if(!index) {
-      const base=fetch('./geo/archive-family-points.json?v=kaza-20261126').then(response=>{
+      const base=fetch('./geo/archive-family-points.json?v=20261201-unye1834').then(response=>{
         if(!response.ok)throw Error('Sülale dizini açılamadı');
         return response.json();
       });
