@@ -124,8 +124,8 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 </div><div class="listtop"><span id="listTitle">İLLER</span><span class="tiny" id="listCount"></span></div><div id="items"></div>
 </aside><div class="mapwrap"><div class="mapPane"><div id="map" aria-label="Yerleşim haritası"></div>
 <div class="map-legend" aria-label="Harita işaretleri">
- <span title="Sülale adı henüz kayıtlı olmayan NFS fihrist yerleşimleri"><i class="legend-nfs"></i>Yalnız NFS <b id="nfsCount"></b></span>
- <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>Sülale yüklü <b id="familyCount"></b></span>
+ <span title="Sülale adı henüz kayıtlı olmayan NFS fihrist yerleşimleri"><i class="legend-nfs"></i>NFS / KIRMIZI <b id="nfsCount"></b></span>
+ <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>SÜLALE / YEŞİL <b id="familyCount"></b></span>
  <span><i class="history-boundary sancak"></i>Sancak sınırı</span>
  <span id="periodCoverage" title="Konumu eşleştirilen karyelerden türetilmiştir.">1831–1850 · Yaklaşık sınırlar</span>
  <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
@@ -489,7 +489,7 @@ function renderOverview(){
  largeArchiveDots=large;renderedOverviewVersion=archiveVersion;
 }
 async function loadNationalArchive(){
- const [data,published,additions]=await Promise.all([json('./geo/archive-points.json?v=kaza-20261126'),EmlakCensus.load(),EmlakCensus.loadAdditions()]);
+ const [data,published,additions,geocodedFamilies]=await Promise.all([json('./geo/archive-points.json?v=kaza-20261126'),EmlakCensus.load(),EmlakCensus.loadAdditions(),json('./geo/archive-family-points.json?v=20261201-sozluk-harita')]);
  const districtById=new Map(districts.map(d=>[d.id,d]));
  const provinceById=new Map(provinces.map(p=>[provinceID(p),p.properties.name]));
  for(const [id,rows] of Object.entries(data.districts||{})){
@@ -579,6 +579,25 @@ async function loadNationalArchive(){
    }
   }catch(error){console.warn('Yeni NFS harita karti yuklenemedi',path,error)}
  }));
+ // Sözlükteki koordinatı bulunan sülaleleri yerleşim noktalarına birleştir; adaylara tahminî koordinat verme.
+ let familyGeoPlaces=0;
+ for(const group of geocodedFamilies||[]){
+  const [il,ilce,villages]=group;
+  if(!il||!ilce||!Array.isArray(villages))continue;
+  for(const entry of villages){
+   const [name,lat,lng,names]=entry;
+   if(!name||!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)continue;
+   const accepted=ArchiveFamilyAudit.filterNames(names||[]).filter(x=>typeof x==='string'&&x.trim());
+   if(!accepted.length)continue;
+   const key=pointKey(il,ilce,name),old=archivePoints.get(key);
+   const place=old||{name,il,ilce,lat,lng,refs:[],families:[],family:0,kazas:[]};
+   if(!Number.isFinite(place.lat)||!Number.isFinite(place.lng)){place.lat=lat;place.lng=lng}
+   const known=new Set((place.families||[]).map(x=>norm(x)));
+   for(const family of accepted)if(!known.has(norm(family))){(place.families||(place.families=[])).push(family);known.add(norm(family))}
+   place.family=1;archivePoints.set(key,place);familyGeoPlaces++;
+  }
+ }
+ console.info('Koordinatlı sülale sözlüğü yerleşimleri:',familyGeoPlaces);
  // National archive and individual district geometry can finish in either order.
  for(const geometryPoints of loadedPoints.values())reconcileOfficialNfsPoints(geometryPoints);
  archivePointList=[...archivePoints.values()];
