@@ -477,7 +477,27 @@ async function addRumeliArchiveLayer(layerGroup){
       g.addLayer(marker)
     }
     grouped.forEach(function(item){addRodosMarker(item.ll,item.rows,item.name.toLocaleUpperCase('tr-TR'),false)});
-    if(unmapped.length)addRodosMarker([36.4432,28.2272],unmapped,'RODOS TARİHÎ MAHALLE / EŞLEŞME BEKLEYENLER',true)
+    if(unmapped.length)addRodosMarker([36.4432,28.2272],unmapped,'RODOS TARİHÎ MAHALLE / EŞLEŞME BEKLEYENLER',true);
+    // National view shows one large, legible Rodos index point. On click,
+    // zoom into Rhodes and expose all individual NFS-village/landmark markers.
+    const overviewPin=L.circleMarker([36.4432,28.2272],{
+      radius:14,pane:'rumeliArchive',color:'#166b3b',weight:3,fillColor:'#d7191c',
+      fillOpacity:1,bubblingMouseEvents:false
+    });
+    overviewPin.bindTooltip('RODOS · '+rodosRows.length+' NFS KAYDI · YAKINLAŞ',{permanent:true,direction:'right',offset:[16,0],className:'mapHoverLabel'});
+    overviewPin.on('click',function(e){
+      if(e&&e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);
+      if(baseMap)baseMap.fitBounds([[35.94,27.72],[36.48,28.3]],{padding:[18,18],maxZoom:11})
+    });
+    function syncRodosOverviewPin(){
+      if(!baseMap||!baseMap.hasLayer(layerGroup))return;
+      const visible=baseMap.getZoom()<9;
+      if(visible&&!g.hasLayer(overviewPin))g.addLayer(overviewPin);
+      if(!visible&&g.hasLayer(overviewPin))g.removeLayer(overviewPin)
+    }
+    baseMap.on('zoomend',syncRodosOverviewPin);
+    layerGroup.on('remove',function(){baseMap.off('zoomend',syncRodosOverviewPin)});
+    syncRodosOverviewPin()
   }
   // Rumeli noktalari arka planda eklenir; ana harita gorunumu degistirilmez.
   // Kullanici Rumeli'yi secerse o bolgenin haritasi ayrica odaklanir.
