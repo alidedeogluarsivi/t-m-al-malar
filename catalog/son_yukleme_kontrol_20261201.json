@@ -419,5 +419,21 @@
     "site_islevi": "index.html merge sırasında Rodos kaydının varak, tarihî mahalle bölgesi, harita no, okuma varyantı, konum adayı ve kaynak notları korunur. Ana harita dizin popup'ı ve yerleşim kartı bu verileri gösterir.",
     "konum_uyarisi": "40 sayısı kesin nokta değil; güçlü, aday ve tarihî yapı referansı bir aradadır. Memi Şeyh ve Yeniceli'ye temelsiz GPS girilmedi.",
     "canli_gorunum": "GitHub commit başarılı; canlı GitHub Pages tarayıcı testi yapılmadı."
+  },
+  "ana_harita_nokta_gorunurlugu_20261201": {
+    "durum": "GitHub ana harita kodu onarıldı; tarayıcı/Pages görsel testi henüz yapılamadı.",
+    "tespit": "renderBaseTurkey() içinde nationwideVillageLayer=null atanması Türkiye köy NFS/sülale noktalarını kapatıyordu.",
+    "yapilanlar": [
+      "Türkiye genelinde mevcut kayıtlı köylerin kırmızı NFS ve yeşil sülale noktaları ana Leaflet haritasına tekrar bağlandı.",
+      "Harita katmanı değiştiğinde eski nationwide overlay ve renderer temizleniyor; yeni katman güvenle kuruluyor.",
+      "İlk harita açılışında Leaflet kullanılıyor.",
+      "Rodos için geo/rodos_nfs3802_harita.json ayrı hafif veri kaynağıdır; toplam 42 kayıt, 40 koordinat bağlantısı, 2 konumu teyitsiz arşiv kaydı.",
+      "Rodos harita dosyasındaki 40 koordinatın bir kısmı aday/yapı referansı niteliğindedir."
+    ],
+    "sorumlu_kodlar": [
+      "index.html",
+      "geo/rodos_nfs3802_harita.json"
+    ],
+    "kontrol": "GitHub içerik ve commit doğrulandı; canlı GitHub Pages haritasında noktaların görüntüsü bağımsız tarayıcıyla doğrulanmadı."
   }
 }
