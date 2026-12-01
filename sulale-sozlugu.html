@@ -72,7 +72,7 @@ const paths=[root+"bafra_komsupinar_kole_koyu_eslesmesi_20261122.ndjson",root+"a
  root+"carsamba_1834_tercume_122_karye_sulale_parca_1_20261119.ndjson",
  root+"carsamba_1834_tercume_122_karye_sulale_parca_2_20261119.ndjson",
  root+"carsamba_1834_tercume_122_karye_sulale_parca_3_20261119.ndjson",
- root+"bes_pdf_karye_fihristi_20261201.ndjson?v=20261201-bespdf-1",root+"ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",root+"samsun_1834_excel_toplu_01_20261119.ndjson",
+ root+"bes_pdf_karye_fihristi_20261201.ndjson?v=20261201-bespdf-full-v8",root+"ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",root+"samsun_1834_excel_toplu_01_20261119.ndjson",
  root+"samsun_1834_excel_toplu_02_20261119.ndjson",
  root+"samsun_1834_excel_toplu_03_20261119.ndjson",
  root+"samsun_1834_excel_toplu_04_20261119.ndjson",
@@ -391,7 +391,7 @@ function render(reset){
   group.rows.forEach(x=>{const k=norm(x.name);if(!unique.has(k))unique.set(k,{name:x.name,candidate:x.candidate,defter:new Set,sources:new Set,years:new Set,hane:new Set});let p=unique.get(k);if(!x.candidate)p.candidate=false;if(x.defter)p.defter.add(x.defter);if(x.year)p.years.add(x.year);if(x.hane)p.hane.add(x.hane);x.sources.forEach(y=>p.sources.add(y))});
   for(const v of [...unique.values()].sort((a,b)=>sortTR(a.name,b.name))){
    const span=document.createElement("span");span.className="pill";span.tabIndex=0;span.setAttribute("role","button");span.title="SÜLALEYİ SON ARAMALARA KAYDET";span.addEventListener("click",()=>window.ArchiveStats?.recordFamily(v.name));span.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();window.ArchiveStats?.recordFamily(v.name)}});
-   span.innerHTML=esc(v.name)+(v.candidate?(/^TARİHÎ /u.test(district)?" <small>1834 TARİHÎ KARYESİ</small>":" <small>YER EŞLEŞMESİ ADAY</small>"):"")+
+   span.innerHTML=esc(v.name)+(v.candidate?(/^TARİHÎ /u.test(district)?" <small>TARİHÎ DEFTER YERLEŞİMİ</small>":" <small>YER EŞLEŞMESİ ADAY</small>"):"")+
    (v.defter.size?'<small>DEFTER: '+esc([...v.defter].join(" · "))+'</small>':"")+
    (v.years.size?'<small>YIL: '+esc([...v.years].join(" · "))+'</small>':"")+
    (v.hane.size?'<small>HANE: '+esc([...v.hane].join(" · "))+'</small>':"")+
