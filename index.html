@@ -930,7 +930,18 @@ function updateAdaptiveLabels(){
   }
   visible.sort(function(a,b){return Number(!!b.hasArchive)-Number(!!a.hasArchive)});
   const limit=adaptiveLabelMode==='district'?(z>=13?85:55):adaptiveLabelMode==='country'?100:110;
-  const chosen=visible.slice(0,limit);
+  // Respect a minimum screen separation so sancak/kaza/il labels do not
+  // overlap at low zoom. Label visibility changes, never underlying points.
+  const chosen=[],labelBoxes=[];
+  for(const spec of visible){
+    if(chosen.length>=limit)break;
+    const pt=baseMap.latLngToContainerPoint(spec.ll);
+    const labelWidth=Math.min(190,Math.max(54,String(spec.name||'').length*7+12));
+    const clearance=adaptiveLabelMode==='country'?15:8;
+    const box={left:pt.x-labelWidth/2-clearance,right:pt.x+labelWidth/2+clearance,top:pt.y-13-clearance,bottom:pt.y+13+clearance};
+    if(labelBoxes.some(function(b){return box.left<b.right&&box.right>b.left&&box.top<b.bottom&&box.bottom>b.top}))continue;
+    chosen.push(spec);labelBoxes.push(box)
+  }
   if(adaptiveLabelLayer&&adaptiveLabelLayer._archiveSpecs&&chosen.length===adaptiveLabelLayer._archiveSpecs.length&&chosen.every((spec,i)=>spec===adaptiveLabelLayer._archiveSpecs[i]))return;
   if(adaptiveLabelLayer)baseMap.removeLayer(adaptiveLabelLayer);
   adaptiveLabelLayer=L.layerGroup().addTo(baseMap);
@@ -1241,12 +1252,20 @@ function addNationwideVillageDots(){
     }
   });
   if(!nationwideVillageLayer._archiveDots)nationwideVillageLayer._archiveDots=new Map();
+  // Keep every source point. Reduce marker footprint at country zoom rather
+  // than hiding villages, and restyle already-created points on zoom changes.
+  const dotRadius=zoom<=5?2.4:zoom===6?3.2:zoom===7?4.1:zoom===8?5.2:zoom===9?6:7;
+  const dotWeight=zoom<=6?0.7:zoom<=8?1:1.5;
   desired.forEach(function(id){
-    if(nationwideRenderedIds.has(id))return;
+    const existing=nationwideVillageLayer._archiveDots.get(id);
+    if(nationwideRenderedIds.has(id)&&existing){
+      existing.setRadius(dotRadius);
+      existing.setStyle({weight:dotWeight,fillOpacity:zoom<=6?.85:1});
+      return
+    }
     const item=nationwideVillagePointCache.get(id);
-    const small=baseMap.getZoom()<7;
     const status=archiveMarkerFor(item.il,item.ilce,item.koy),color=markerColor(status);
-    const dot=L.circleMarker(item.ll,{renderer:nationwidePointRenderer,pane:'archiveVillageDots',radius:small?4:7,color:color,weight:small?1:1.8,fillColor:color,fillOpacity:1,bubblingMouseEvents:false});
+    const dot=L.circleMarker(item.ll,{renderer:nationwidePointRenderer,pane:'archiveVillageDots',radius:dotRadius,color:color,weight:dotWeight,fillColor:color,fillOpacity:zoom<=6?.85:1,bubblingMouseEvents:false});
     dot.bindTooltip(item.il+' / '+item.ilce+' / '+item.koy,{direction:'top'});
     dot.bindPopup(function(){return archivePinDetails(item.il,item.ilce,item.koy)},{maxWidth:360});
     dot.on('click',function(e){
