@@ -439,7 +439,7 @@ function dotStyle(p,overview=false){
  const color=kind==='nfs'?'#c91d35':kind==='family'?'#188357':'#8b98a3';
  const small=overview&&map.getZoom()<8;
  const active=p===nearbyFocus;
- return {renderer:pointCanvas,interactive:true,bubblingMouseEvents:false,radius:active?7:small?2.5:kind?5:3.5,
+ return {renderer:pointCanvas,interactive:true,bubblingMouseEvents:false,radius:active?7:small?(kind==='family'?3.7:2.5):kind?5:3.5,
   color:active?'#142d3f':small?color:'#fff',weight:active?2:small?.35:1.2,fillColor:color,fillOpacity:small?.76:1};
 }
 function addDot(p,layer,overview){
@@ -1257,6 +1257,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   resetCountry();
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
+   if(params.get('unye1834')==='1'){await openUnye1834();return}
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
    if(!il||!ilce||!koy)return;
    const p=archivePoints.get(pointKey(il,ilce,koy));
