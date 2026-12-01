@@ -2448,6 +2448,21 @@ function showRecord(name,r,ilce,il){
   }else{
     if(r.eslesme_kesin===false)h+='<div class="notice"><b>YERLEŞİM EŞLEŞMESİ ADAYI</b><p>GÜNCEL KÖY ADI İLE TARİHÎ AD EŞLEŞİYOR; TARİHÎ YER KİMLİĞİ İÇİN EK ARŞİV TEYİDİ GEREKİR.</p></div>';
     if((r.durumlar||[]).includes('GÜNCEL YERLEŞİM EŞLEŞMESİ KONTROL EDİLECEK'))h+='<div class="notice"><b>TARİHÎ YERLEŞİM KAYDI</b><br>Kaynakta belirtilen köy veya divan adıyla gösterilir. Güncel köy/mahalle eşleştirmesi kesinleştirilmemiştir.</div>';
+    if(norm(r.ilce||'')===norm('RODOS')&&norm(r.guncel_ulke||'')===norm('YUNANİSTAN')){
+      h+='<div class="section"><h3>RODOS · TARİHÎ KONUM VE KAYNAK</h3><div class="record"><div class="kv">'
+        +valueLine('ARŞİV','BOA NFS.d.3802')
+        +valueLine('DÖNEM','1840–1841')
+        +valueLine('VARAK',r.tarihi_varak)
+        +valueLine('TARİHÎ AD',r.koy)
+        +valueLine('KONUM DURUMU',r.guncel_koordinat?(r.koordinat_durumu||'YERLEŞİM / YAPI REFERANSI'):'KESİN GPS BELİRLENMEDİ')
+        +valueLine('GÜNCEL KONUM / YAPI',r.guncel_yer_adi)
+        +valueLine('TARİHÎ BÖLGE',r.tarihi_konum_bolgesi)
+        +valueLine('1831 MAHALLE HARİTASI NO',r.tarihi_harita_no)
+        +valueLine('OKUMA VARYANTLARI',Array.isArray(r.tarihi_ad_okuma_varyantlari)?r.tarihi_ad_okuma_varyantlari.join(' / '):'')
+        +valueLine('KONUM AÇIKLAMASI',r.koordinat_eslesme_notu)
+        +'</div></div></div>'
+    }
+
     const defs=(r.defterler||[]).filter(function(d){return d&&Object.keys(d).some(function(k){return d[k]!=null&&d[k]!==''})});
     const fams=(r.sulaleler||[]).filter(function(x){return x!=null&&String(typeof x==='object'?JSON.stringify(x):x).trim()!==''});
     const houses=(r.haneler||[]).filter(function(x){return x&&genericObject(x)});
@@ -2796,7 +2811,17 @@ async function loadArchiveCore(){
     }
     if(!t.guncel_ulke&&r.guncel_ulke)t.guncel_ulke=r.guncel_ulke;
      if(!t.guncel_koordinat&&r.guncel_koordinat){t.guncel_koordinat=r.guncel_koordinat;t.guncel_yer_adi=r.guncel_yer_adi||'';t.koordinat_durumu=r.koordinat_durumu||''}
-     if(!t.bagli_oldugu_koy&&r.bagli_oldugu_koy)t.bagli_oldugu_koy=r.bagli_oldugu_koy;
+     // Preserve provenance and folio metadata when an NDJSON source row is merged.
+    // Without this, Rhodes historical quarter records lose their actual source map
+    // region and the main map popup wrongly presents them as unlocated with no folio.
+    if(norm(r.ilce||'')===norm('RODOS')&&norm(r.guncel_ulke||'')===norm('YUNANİSTAN')){
+      ['tarihi_varak','tarihi_konum_bolgesi','tarihi_harita_no','tarihi_harita_kaynagi','tarihi_harita_guven','tarihi_ad_okuma_varyantlari','koordinat_eslesme_notu','koordinat_turu','koordinat_kaynagi','fon_defter','tarihi_kaza','tur'].forEach(function(field){
+        if((t[field]==null||t[field]==='')&&r[field]!=null)t[field]=r[field]
+      })
+      if(!t.guncel_yer_adi&&r.guncel_yer_adi)t.guncel_yer_adi=r.guncel_yer_adi
+      if(!t.koordinat_durumu&&r.koordinat_durumu)t.koordinat_durumu=r.koordinat_durumu
+    }
+    if(!t.bagli_oldugu_koy&&r.bagli_oldugu_koy)t.bagli_oldugu_koy=r.bagli_oldugu_koy;
     if(!t.yerlesim_turu&&r.yerlesim_turu)t.yerlesim_turu=r.yerlesim_turu;
     pushUnique(t.defterler,r.defterler,function(d){return norm(JSON.stringify([d&&d.defter,d&&d.yil,d&&d.tur,d&&d.varak,d&&d.sayfa,d&&d.tarihi_kaza,d&&d.sancak,d&&d.divan,d&&d.dosya,d&&d.asiret,d&&d.kayit_adi,d&&d.hane,d&&d.erkek]))});
     pushUnique(t.sulaleler,(r.sulaleler||[]).map(standardFamilyName).filter(Boolean),function(x){return searchNorm(typeof x==='object'?JSON.stringify(x):x)});
