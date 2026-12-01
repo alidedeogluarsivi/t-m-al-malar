@@ -254,32 +254,52 @@
       "kaynak": "KAYTAM Tomarza I-3432",
       "katalog": "catalog/20261201_cankiri1833_tomarza3432_3433_16_baslik.ndjson",
       "mahalle": "YUKARI MAHALLE",
+      "islenen_haneler": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "kisi_satiri_baba_adli": 13,
+      "kaynak_mahalle_toplam_hane": 35,
+      "kaynak_mahalle_toplam_erkek": 110,
+      "tespit_sulale": [
+        "DEDEOĞULLARI",
+        "YALINKILINÇOĞULLARI",
+        "KEREMOĞULLARI"
+      ],
       "kaynak_pdf_sayfa": [
         25,
+        26,
         40
       ],
-      "kaynak_toplam_hane": 35,
-      "kaynak_toplam_erkek": 110,
-      "ilk_hane_islenen": 2,
-      "ilk_hanelerde_baba_adi_acik_kisi": 5,
-      "sulaleler": [
-        "DEDEOĞULLARI",
-        "YALINKILINÇOĞULLARI"
-      ],
-      "not": "İlk 2 hanede tüm şahıslar henüz ayrıştırılmadı. Kaynak nüfus toplamları tam mahalle içindir."
+      "not": "Hane 1-2 kişi dökümleri hâlâ kısmi; hane 4 okunamayan Kavas...oğlu sülalesi uydurulmadı; kardeş baba adları ilişki çıkarımı diye işaretlendi."
     },
     "rodos": {
       "kaynak": "BOA NFS.d.3802",
       "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
       "mahalle": "SADRİ ÇELEBİ",
-      "kaynak_pdf_sayfa": 59,
-      "ilk_hane_islenen": 3,
-      "ilk_hanelerde_kisi": 6,
-      "sulaleler": [
-        "GEDİKOĞULLARI"
+      "islenen_haneler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
       ],
-      "not": "ZEYBEK aile lakabı kanıtsız OĞULLARI sülalesine dönüştürülmedi; Rodos Yunanistan'da olduğundan Türkiye haritasına yanlış nokta atanmaz."
+      "kisi_satiri": 15,
+      "kaynak_pdf_sayfa": 59,
+      "tespit_sulale": [
+        "GEDİKOĞULLARI",
+        "YUMAKOĞULLARI",
+        "İBİŞOĞULLARI"
+      ],
+      "not": "Dalamanlı, Çakır, Fulad, Zeybek OĞULLARI biçiminde uydurulmadı. Hane 4 Mustafa bin Ömer aynı hanede Osman bin Mustafa ile kayıtlı olsa da oğlu sayılmadı. Tevellüd notları ek kişi sayısına dahil edilmedi."
     },
-    "site_durumu": "Katalog GitHub'a yazıldı; canlı harita, arama ve sayaçlar tarayıcıdan bağımsız doğrulanmadı."
+    "canli_site": "Katalog kayıtları GitHub'da güncellendi; canlı site harita/sayaç tarayıcı doğrulaması yapılmadı."
   }
 }
