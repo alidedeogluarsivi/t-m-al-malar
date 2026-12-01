@@ -214,5 +214,38 @@
     ],
     "kaynak": "BOA NFS.d.734 Tablo 8-9; BOA NFS.d.1833 Çetince Mahallesi transkripsiyon PDF s.63-65",
     "not": "Hane numarası bulunmayan Amasra özet aile adları yalnız mahalle/divan ilişkisinde saklanmıştır. Aynı adın farklı köylerde tekrar geçmesi ayrı bağlantıdır. Bir Hayalli kaydı tabloda okunamayan adlardan oluşuyor. Güncel köy eşleşmesi kesinleşmeyen kayıtlar arşiv aramasında görünür, harita koordinatına zorla bağlanmaz."
+  },
+  "sekiz_pdf_20261201_tire_fihrist_denetimi": {
+    "tarih": "2026-12-01",
+    "kaynak": "BOA NFS.d.3059",
+    "kaynak_dosyasi": "catalog/20261201_tire_nfs3059_onizleme_78_fihrist.ndjson",
+    "fihrist_satiri": 78,
+    "karye_satiri": 71,
+    "ciftlik_satiri": 5,
+    "asiret_satiri": 2,
+    "ciftlik_farkli_baslik": 3,
+    "ciftlik_tekrar_gruplari": [
+      {
+        "tarihi_baslik": "Çiftlik-i Urfalıoğlu",
+        "satirlar": [
+          40,
+          74
+        ]
+      },
+      {
+        "tarihi_baslik": "Çiftlik-i Cedid",
+        "satirlar": [
+          57,
+          76
+        ]
+      }
+    ],
+    "diger_ciftlik": "Çiftlik-i Karayunuslu",
+    "karye_ile_ciftlik_ayri_tutulacak_baslik": "Cedid: Karye-i Cedid (48), Çiftlik-i Cedid (57,76)",
+    "tam_transkripsiyon_yok": true,
+    "hane_erkek_sulale": "Kaynak önizlemesi kişi ve hane dökümünü içermediğinden eklenmedi.",
+    "gunumuz_eslesme": "Fihristte bütün kayıtların tarihi kazası Tire; güncel ilçe/köy kesinliği ayrıca teyit edilmeden harita koordinatı atanmamalı.",
+    "sayac_kurali": "78 kaynak satırı, 78 ayrı güncel köy veya 78 harita noktası değildir. Çiftlik tekrarları ve aşiret adları köy sayacına müstakil köy olarak girmez.",
+    "kayit_degisim_durumu": "Kaynak fihristinin 78 özgün satırı korunmuştur; bu denetim sayaç ve harita için sınıflandırmadır."
   }
 }
