@@ -252,54 +252,33 @@
     "tarih": "2026-12-01",
     "tomarza": {
       "kaynak": "KAYTAM Tomarza I-3432",
-      "katalog": "catalog/20261201_cankiri1833_tomarza3432_3433_16_baslik.ndjson",
       "mahalle": "YUKARI MAHALLE",
-      "islenen_haneler": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "kisi_satiri_baba_adli": 13,
-      "kaynak_mahalle_toplam_hane": 35,
-      "kaynak_mahalle_toplam_erkek": 110,
-      "tespit_sulale": [
-        "DEDEOĞULLARI",
-        "YALINKILINÇOĞULLARI",
-        "KEREMOĞULLARI"
-      ],
-      "kaynak_pdf_sayfa": [
+      "katalog": "catalog/20261201_cankiri1833_tomarza3432_3433_16_baslik.ndjson",
+      "kaynak_pdf_sayfalari": [
         25,
         26,
         40
       ],
-      "not": "Hane 1-2 kişi dökümleri hâlâ kısmi; hane 4 okunamayan Kavas...oğlu sülalesi uydurulmadı; kardeş baba adları ilişki çıkarımı diye işaretlendi."
+      "islenen_hane_sayisi": 9,
+      "islenen_kisi_satiri": 24,
+      "mahalle_kaynak_toplam_hane": 35,
+      "mahalle_kaynak_toplam_erkek": 110,
+      "sulale_etiket_sayisi": 8,
+      "not": "Kişi dökümü bazı ilk hanelerde kısmi. Hane 5 reis adının başı okunamadı, hane 9 reis baba adı ve yaşı okunamadı; bu alanlara uydurma bilgi yazılmadı."
     },
     "rodos": {
       "kaynak": "BOA NFS.d.3802",
-      "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
       "mahalle": "SADRİ ÇELEBİ",
-      "islenen_haneler": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
+      "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
+      "kaynak_pdf_sayfalari": [
+        59,
+        60
       ],
-      "kisi_satiri": 15,
-      "kaynak_pdf_sayfa": 59,
-      "tespit_sulale": [
-        "GEDİKOĞULLARI",
-        "YUMAKOĞULLARI",
-        "İBİŞOĞULLARI"
-      ],
-      "not": "Dalamanlı, Çakır, Fulad, Zeybek OĞULLARI biçiminde uydurulmadı. Hane 4 Mustafa bin Ömer aynı hanede Osman bin Mustafa ile kayıtlı olsa da oğlu sayılmadı. Tevellüd notları ek kişi sayısına dahil edilmedi."
+      "islenen_hane_sayisi": 20,
+      "islenen_kisi_satiri": 28,
+      "sulale_etiket_sayisi": 5,
+      "not": "Sülale olarak açık biçimde geçmeyen lakaplar ayrı korundu. Hane 19'da numro 28 kaynakta numro 27'den sonra gelmesine rağmen hane 19'a aittir. Ek tevellüd notları mevcut kişi sayısını artırmaz."
     },
-    "canli_site": "Katalog kayıtları GitHub'da güncellendi; canlı site harita/sayaç tarayıcı doğrulaması yapılmadı."
+    "dogrulama": "Kaynak arşiv kayıtlarında hane numarası tekrar etmedi; GitHub'a yazılan kayıtlar okundu. Canlı site harita ve sayaçları ayrı doğrulanmadı."
   }
 }
