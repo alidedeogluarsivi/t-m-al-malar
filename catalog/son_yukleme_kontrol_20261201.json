@@ -294,5 +294,51 @@
       "not": "1-43 numaralı hane, 1-82 numrolu kişi işlendi. Numro 82 Abdülkerim'in hane ilişkisi kesinleşmedi; 43. hane sonunda ayrı şerhle tutulmuştur. Baba adları unvandan ayrıdır."
     },
     "kontrol": "Katalog kayıtları GitHub'a yazıldı. Canlı site harita ve sayaç görünümü bu turda doğrulanmadı."
+  },
+  "sekiz_pdf_20261201_yeni_mahalle_aktarimi": {
+    "tarih": "2026-12-01",
+    "tomarza_cami": {
+      "kaynak": "KAYTAM Tomarza I-3432",
+      "katalog": "catalog/20261201_cankiri1833_tomarza3432_3433_16_baslik.ndjson",
+      "kaynak_pdf_sayfalari": [
+        30,
+        31,
+        32,
+        43
+      ],
+      "kaynak_toplam_hane": 87,
+      "kaynak_toplam_erkek": 260,
+      "katalog_hane_basligi": 10,
+      "katalog_kisi_satiri": 26,
+      "katalog_sulale_etiketi": 5,
+      "not": "Hane 9 isimsiz sıbyan, hane 8 reis adı okunamıyor, hane 1 akrabalık ilişkileri kısmen belirsiz. Tam tercüme değildir."
+    },
+    "rodos_tireli_hamza_bey": {
+      "kaynak": "BOA NFS.d.3802",
+      "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
+      "kaynak_pdf_sayfalari": [
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "kaynak_toplam_hane": 45,
+      "kaynak_toplam_erkek": 78,
+      "katalog_hane_basligi": 45,
+      "katalog_numrolu_kisi_satiri": 78,
+      "katalog_sulale_etiketi": 7,
+      "not": "Son üç numronun 45. hane ile akrabalık bağı kaynakta kesin değil; coğrafi hareketlilik notları korundu, tevellüdler numro sayısına eklenmedi."
+    },
+    "rodos_ilk_uc_mahalle_katalog_toplami": {
+      "hane": 121,
+      "numrolu_kisi": 215,
+      "mahalleler": [
+        "SADRİ ÇELEBİ",
+        "SÜLEYMANİYE",
+        "TİRELİ HAMZA BEY"
+      ]
+    },
+    "dogrulama": "GitHub kataloğu güncellendi. GitHub Pages canlı harita/sayaç görünümü bağımsız tarayıcıyla henüz doğrulanmadı."
   }
 }
