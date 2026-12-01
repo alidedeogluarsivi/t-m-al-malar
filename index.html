@@ -1916,7 +1916,7 @@ async function selectRumeliProvince(){
   statusEl.textContent='RUMELİ · '+list.length+' KAZA · KAZAYA TIKLAYIN';
   const si=document.getElementById('sideInfo');if(si)si.innerHTML='<div class="sideInfoEmpty"><b>RUMELİ ARŞİV İLİ</b><br>Tarihî kazalar → köy/karyeler → NFS kayıtları.</div>';
   vList.querySelectorAll('[data-rumeli-district]').forEach(function(el){el.onclick=function(){const x=list.find(function(d){return d.id===el.getAttribute('data-rumeli-district')});if(x)selectRumeliDistrict(x.name)}});
-  clearMap();useLeafletMap();initBaseMap();adminLayer=L.layerGroup().addTo(baseMap);await addRumeliArchiveLayer(adminLayer);
+  clearMap();useLeafletMap();initBaseMap();clearBaseLayer();adminLayer=L.layerGroup().addTo(baseMap);await addRumeliArchiveLayer(adminLayer);
 }
 async function selectRumeliDistrict(name){
   await loadArchive();await loadRumeliMap();
@@ -1931,7 +1931,7 @@ async function selectRumeliDistrict(name){
   vCount.textContent=currentVillages.length+' KÖY / KARYE';
   statusEl.textContent='RUMELİ · '+name.toLocaleUpperCase('tr-TR')+' · '+currentVillages.length+' KÖY / KARYE';
   vList.querySelectorAll('[data-rumeli-village]').forEach(function(el){el.onclick=function(){const x=currentVillages[Number(el.getAttribute('data-rumeli-village'))];if(x)showRecord(x.name,x.record,name,'RUMELİ')}});
-  clearMap();useLeafletMap();initBaseMap();adminLayer=L.layerGroup().addTo(baseMap);
+  clearMap();useLeafletMap();initBaseMap();clearBaseLayer();adminLayer=L.layerGroup().addTo(baseMap);
   const data=await loadRumeliMap(),pts=((data&&data.records)||[]).filter(function(r){const k=(r.historical&&((r.historical.kaza_corrected||r.historical.kaza||r.historical.kaza_raw)))||'';return norm(k)===norm(name)&&r.current&&Array.isArray(r.current.coordinates)});
   const g=L.layerGroup(),bounds=[];
   pts.forEach(function(r){const ll=r.current.coordinates,yer=(r.historical&&r.historical.yer&&r.historical.yer[0])||r.current.settlement||'';const m=L.circleMarker(ll,{radius:8,color:'#6f0000',weight:2,fillColor:'#d7191c',fillOpacity:1});m.bindTooltip(yer+' → '+(r.current.settlement||''),{permanent:true,direction:'right',offset:[8,0],className:'mapHoverLabel'});g.addLayer(m);bounds.push(ll)});
