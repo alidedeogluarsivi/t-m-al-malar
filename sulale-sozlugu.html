@@ -398,7 +398,16 @@ function render(reset){
    (v.sources.size?'<small>KAYNAK: '+esc([...v.sources].sort((a,b)=>Number(b.includes(" KAZASI · BOA"))-Number(a.includes(" KAZASI · BOA"))).slice(0,3).join(" · "))+'</small>':"");
    names.append(span);
   }
-  article.append(names);frag.append(article);
+  article.append(names);
+  if(city&&district&&place&&group.rows.some(x=>!x.candidate)){
+   const mapLink=document.createElement("a");
+   mapLink.href="./map.html?"+new URLSearchParams({il:city,ilce:district,koy:place}).toString();
+   mapLink.textContent="● HARİTADA YERLEŞİMİ GÖR";
+   mapLink.title="Koordinatı bulunan sülale yerleşimleri yeşil noktayla işaretlenir.";
+   mapLink.style.cssText="display:inline-block;margin-top:12px;padding:9px 12px;border:2px solid #188357;border-radius:6px;color:#145f38;font-weight:900;text-decoration:none";
+   article.append(mapLink);
+  }
+  frag.append(article);
  }
  byId("results").append(frag);visible+=batch.length;byId("more").hidden=visible>=grouped.length;
  const uniqueFamilies=new Set(current.map(x=>ArchiveFamilyTotals.key(x.name)).filter(Boolean));
