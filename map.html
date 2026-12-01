@@ -489,7 +489,7 @@ function renderOverview(){
  largeArchiveDots=large;renderedOverviewVersion=archiveVersion;
 }
 async function loadNationalArchive(){
- const [data,published,additions,geocodedFamilies]=await Promise.all([json('./geo/archive-points.json?v=kaza-20261126'),EmlakCensus.load(),EmlakCensus.loadAdditions(),json('./geo/archive-family-points.json?v=20261201-sozluk-harita')]);
+ const [data,published,additions,geocodedFamilies]=await Promise.all([json('./geo/archive-points.json?v=kaza-20261126'),EmlakCensus.load(),EmlakCensus.loadAdditions(),json('./geo/archive-family-points.json?v=20261201-sozluk-harita').catch(error=>{console.warn('Sülale nokta dizini yüklenemedi:',error);return []})]);
  const districtById=new Map(districts.map(d=>[d.id,d]));
  const provinceById=new Map(provinces.map(p=>[provinceID(p),p.properties.name]));
  for(const [id,rows] of Object.entries(data.districts||{})){
