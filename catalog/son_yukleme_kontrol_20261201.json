@@ -395,34 +395,25 @@
     "tarih": "2026-12-01",
     "kaynak": "BOA NFS.d.3802",
     "tarihi_kayit": 42,
-    "koordinatli_kayit": 34,
-    "tekil_konum_sayisi": 32,
-    "konumu_bulunmayan": 8,
-    "tarihi_yapi_referansi": 17,
-    "aday_konum": 5,
-    "son_eklenenler": [
-      "Sadri Çelebi -> Agios Markos",
-      "Takyeci -> Agia Paraskevi",
-      "Bab-ı Mesdud -> Agios Athanasios",
-      "Piyâleddin -> Agios Fanourios",
-      "Hüdayi -> Agios Theodoros",
-      "Dolablı -> Agia Triada (Yahudi mahallesi)",
-      "İlk Mihrab -> Agia Ekaterini",
-      "Kavaklı -> Agios Spyridon",
-      "Kadı Mescidi -> Agios Konstantinos-Eleni",
-      "Sığındı -> Agios Artemios (ADAY)"
-    ],
+    "koordinatli_kayit": 36,
+    "haritada_ayri_konum_sayisi": 34,
+    "belirlenmemis_kayit": 6,
     "kalan_kayitlar": [
       "Abdulcelil Bey",
       "Alemnâk",
-      "Çizmeci Ali Ağa",
       "Memi Şeyh",
       "Yeniceli",
-      "Demirli",
       "Fındıklı",
       "Varoş-u Cedîd"
     ],
-    "referans_kural": "Koordinatlar tarihî mahalle sınırları değil, adları kaynaklarda eşleşen cami/mescit/kilise yapı konumlarıdır. Mahalle adı benzer ancak kesinleşmeyen Sığındı eşleşmesi adaydır.",
-    "harita_davranisi": "Tek ana haritada işaretler, sur içi yapı etiketleri üzerine gelindiğinde açılır; eski koddan 42 kayıt yerine 34 koordinatlı, 8 merkez dizininde kayıtsız koordinat. Aynı modern köydeki tarihî kayıtlar tek nokta."
+    "son_eslesmeler": [
+      "Çizmeci Ali Ağa -> Agios Ioannis Prodromos (Rodos Eski Kent içi, Wikimedia koordinatı)",
+      "Demirli -> Athinas Square (Demirli Camii yıkılmış yapı alanı çevresi, kesin yapı merkezi değil)"
+    ],
+    "araştırma_ile_tespit_edilen_ancak_konumu_kesinlestirilemeyen": [
+      "Abdülcelil Bey -> Agios Vernardos (konum tekrardan kontrol edilecek)",
+      "Alemnâk -> Archangel Michael (eski kentte benzer ad taşıyan birden fazla yapı mevcut)"
+    ],
+    "not": "SÜLALE/ARŞİV kayıtları önceki haliyle korunur. Koordinatı kesin olmayan tarihî mahalleler Rodos merkez arşiv dizininde kalır. Canlı sayfa tarayıcıdan doğrulanmadı."
   }
 }
