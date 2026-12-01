@@ -1,0 +1,38 @@
+{
+  "denetim_tarihi": "2026-12-01",
+  "kapsam": "20261129_ana_kart_ek_enventer_1..5.ndjson",
+  "aciklama": "Yalnız 2.103 kaynak satırı için son yükleme denetimidir. Sayılar farklı yerleşim, sülale veya harita noktası sayısı değildir.",
+  "toplam_satir": 2103,
+  "il_ilce_yer_dolu": 1366,
+  "il_ilce_yer_eksik": 737,
+  "eslesme_kesin_isaretli": 932,
+  "hane_alani_dolu": 435,
+  "erkek_alani_dolu": 620,
+  "varak_alani_dolu": 13,
+  "oncelikli_eksik_tarihi_kaza": {
+    "VAN NEFS": 98,
+    "SİVEREK": 97,
+    "AYAZMEND": 69,
+    "EĞİN": 63,
+    "HAFİK": 47,
+    "KASTAMONU": 44,
+    "GEVAŞ": 41,
+    "TAVAS / KALE-İ TAVAS": 40,
+    "ÇEKMECE-İ SAĞİR": 39,
+    "VASTAN": 34,
+    "HAVASOR": 25,
+    "KARÇIKAN": 22
+  },
+  "bu_tur_duzeltmeler": [
+    "NFS.d.617: HEREKE/KÖRFEZ; TAVŞANCIL/DİLOVASI; AK KİLİSE-GÜZELTEPE/ÇAYIROVA",
+    "NFS.d.1444: İNEGÖL SİNANBEY, CUMA, YENİCE MAHALLELERİ",
+    "NFS.d.1502/1504: SÖĞÜT KIZILSARAY VE KÜRE"
+  ],
+  "notlar": [
+    "Karacakaya (İnegöl): Eski ve Yeni Karacakaya ayırımı nedeniyle tek yerleşime aktarılmadı.",
+    "Sıraca (Söğüt): Sırhoca ile otomatik aynılaştırılmadı.",
+    "Varak alanı yoksa PDF sayfası varak olarak kabul edilmedi.",
+    "Kaynak eşleşmesi kesin olmayan kayıtlar sülale ve harita kesin sayacına eklenmedi."
+  ],
+  "canli_site_kontrolu": "GitHub dosyaları doğrulandı; GitHub Pages tarayıcı görünümü bu turda doğrulanamadı."
+}
