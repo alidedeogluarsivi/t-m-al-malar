@@ -599,6 +599,45 @@ async function loadNationalArchive(){
   }
  }
  console.info('Koordinatlı sülale sözlüğü yerleşimleri:',familyGeoPlaces);
+ // Terme 1834 çalışma defterindeki okunmuş sülaleler resmi yerleşim koordinatına bağlanır.
+ // Bu kayıtlarda tekil NFS numarası bilinmediğinden yalnız sülale (yeşil) işareti eklenir.
+ try{
+  const censusPaths=Array.from({length:6},(_,i)=>'./catalog/samsun_1834_excel_toplu_0'+(i+1)+'_20261119.ndjson');
+  const [geoTerme,geoSalip,...archiveTexts]=await Promise.all([
+   json('./geo/points/TR-D-55-015.geojson'),json('./geo/points/TR-D-55-013.geojson'),
+   ...censusPaths.map(async p=>{const response=await fetch(p,{cache:'no-cache',signal:AbortSignal.timeout(16000)});if(!response.ok)throw Error(p);return response.text()})
+  ]);
+  const villageCoordinates=new Map();
+  for(const [district,gjson] of [['Terme',geoTerme],['Salıpazarı',geoSalip]]){
+   for(const feature of gjson.features||[]){
+    const ll=feature.geometry?.coordinates;
+    const name=feature.properties?.name;
+    if(name&&Array.isArray(ll)&&ll.length===2&&ll.every(Number.isFinite))
+     villageCoordinates.set(pointKey('Samsun',district,name),{name,lat:ll[1],lng:ll[0],ilce:district});
+   }
+  }
+  let linked=0;
+  for(const archiveText of archiveTexts){
+   for(const line of archiveText.split(/\\r?\\n/)){
+    if(!line.trim())continue;
+    const row=JSON.parse(line);
+    if(row.eslesme_kesin!==true||!row.ilce||!row.koy||!Array.isArray(row.sulaleler))continue;
+    const key=pointKey(row.il,row.ilce,row.koy),geo=villageCoordinates.get(key);
+    if(!geo)continue;
+    const names=ArchiveFamilyAudit.filterNames(row.sulaleler).filter(x=>typeof x==='string'&&x.trim());
+    if(!names.length)continue;
+    const current=archivePoints.get(key);
+    const target=current||{name:geo.name,il:'Samsun',ilce:geo.ilce,lat:geo.lat,lng:geo.lng,refs:[],families:[],family:0,kazas:[]};
+    if(!Number.isFinite(target.lat)||!Number.isFinite(target.lng)){target.lat=geo.lat;target.lng=geo.lng}
+    const known=new Set((target.families||[]).map(x=>norm(x)));
+    for(const name of names)if(!known.has(norm(name))){(target.families||(target.families=[])).push(name);known.add(norm(name))}
+    target.family=1;
+    archivePoints.set(key,target);
+    linked++;
+   }
+  }
+  console.info('1834 Terme aileleri resmi koordinatlarda:',linked);
+ }catch(error){console.warn('Terme 1834 sülale haritası:',error)}
  // National archive and individual district geometry can finish in either order.
  for(const geometryPoints of loadedPoints.values())reconcileOfficialNfsPoints(geometryPoints);
  archivePointList=[...archivePoints.values()];
