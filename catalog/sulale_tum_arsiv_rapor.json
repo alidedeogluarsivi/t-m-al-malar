@@ -140,6 +140,7 @@
     "catalog/sabanozu_1845_guncel_koy_tum_dogrulanmis_sulaleler.ndjson": 4,
     "catalog/sabanozu_1845_nfs3562_dogrulanmis_ek_kayitlar.ndjson": 0,
     "catalog/sabanozu_1895_1845_9yerlesim_hane_sulale_20261118.ndjson": 209,
+    "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson": 496,
     "catalog/samsun_1834_excel_toplu_01_20261119.ndjson": 93,
     "catalog/samsun_1834_excel_toplu_02_20261119.ndjson": 122,
     "catalog/samsun_1834_excel_toplu_03_20261119.ndjson": 70,
@@ -245,17 +246,17 @@
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 144,
     "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson": 77
   },
-  "source_rows": 29201,
-  "family_mentions": 77804,
-  "export_rows": 63900,
+  "source_rows": 29257,
+  "family_mentions": 78300,
+  "export_rows": 64396,
   "candidate": 15991,
   "source_missing": [],
   "family_stats": {
     "version": 1,
-    "records": 59592,
-    "unique_names": 13917,
-    "source_rows": 63900,
-    "places": 3400,
+    "records": 60088,
+    "unique_names": 13997,
+    "source_rows": 64396,
+    "places": 3441,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }

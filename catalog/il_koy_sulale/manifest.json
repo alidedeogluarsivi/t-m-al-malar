@@ -1,5 +1,5 @@
 {
-  "source_count": 244,
+  "source_count": 245,
   "province_count": 53,
   "provinces": {
     "03": {
@@ -256,9 +256,9 @@
     },
     "52": {
       "il": "ORDU",
-      "ilce": 10,
-      "koy": 92,
-      "confirmed_family_places": 1095,
+      "ilce": 13,
+      "koy": 133,
+      "confirmed_family_places": 1591,
       "candidate_family_places": 9
     },
     "53": {
