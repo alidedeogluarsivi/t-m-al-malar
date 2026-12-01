@@ -720,8 +720,15 @@ async function activateMapUI(opts){
   if(!mapActivation){
     statusEl.textContent='HARİTA HAZIRLANIYOR…';
     mapActivation=Promise.all([ensureMapBaseData(),loadMapAssets()]).then(function(){
+      if(!window.L)throw new Error('Harita kutuphanesi yuklenemedi');
       initBaseMap();
+      if(!baseMap)throw new Error('Harita baslatilamadi');
       showTurkey();
+    }).catch(function(error){
+      mapActivation=null;
+      console.error('Harita yukleme hatasi:',error);
+      statusEl.textContent='HARİTA YÜKLENEMEDİ · YENİDEN DENEMEK İÇİN HARİTAYI AÇIN';
+      throw error;
     });
   }
   await mapActivation;
