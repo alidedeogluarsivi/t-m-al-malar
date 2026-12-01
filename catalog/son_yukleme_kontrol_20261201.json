@@ -393,18 +393,31 @@
   },
   "rodos_harita_guncel_konum_20261201": {
     "tarih": "2026-12-01",
-    "kaynak": "BOA NFS.d.3802 (1840–1841)",
+    "kaynak": "BOA NFS.d.3802",
     "tarihi_kayit": 42,
     "koordinat_baglanan_kayit": 40,
-    "tekil_nokta": 38,
-    "konumu_kesinlesmemis": [
-      "MEMİ ŞEYH (NFS.d.3802 VARAK 86; 22 HANE, 44 ERKEK)",
-      "YENİCELİ (NFS.d.3802 VARAK 90; 37 HANE, 71 ERKEK)"
+    "tekil_harita_noktasi": 38,
+    "konum_bekleyen": [
+      {
+        "ad": "Memi Şeyh",
+        "varak": 86,
+        "hane": 22,
+        "erkek": 44,
+        "tarihi_harita": "1831 mahalle haritası XX",
+        "gps": "TEYİTSİZ"
+      },
+      {
+        "ad": "Yeniceli",
+        "varak": 90,
+        "hane": 37,
+        "erkek": 71,
+        "tarihi_harita": "1831 mahalle haritası XVIII; makalede Yeniçeli ve bir pasajda Yeniçeri; 1840/41 kaynakta Yeniceli ve Yenecili",
+        "gps": "TEYİTSİZ"
+      }
     ],
-    "yeni_harita_gosterimi": "Rodos merkezi arşiv işaretindeki iki konumsuz kayda varak numarası ve kaynaklı tarihî bölge bilgisi eklendi; sahte tekil GPS oluşturulmadı.",
-    "tarihi_harita_kaynagi": "Furkan Evliyaoğlu, Art-Sanat 17(2022), G.20; 1831 sayımı mahalleleri ve yapı eşleştirmeleri; Memi Şeyh XX, Yeniçeri XVIII.",
-    "kaynak_yili_ayrimi": "G.20, 1831 mahalleleri üzerine araştırmacı yorumudur; BOA NFS.d.3802 yılı 1840–1841'dir. Yeniceli/Yenecili ve Yeniçeri özdeşliği kesin değildir.",
-    "diger_kayit_duzeltmesi": "Varoş-u Cedîd BOA NFS.d.3802 transkripsiyonu KARYE olarak gösterilir; önceki çelişkili 'MAHALLE' katalog durum notu temizlendi.",
-    "canli_site": "GitHub commits completed; browser confirmation unavailable."
+    "son_kaynak_duzeltmesi": "1831 (Evliyaoğlu, 2022) metninde Yeniçeli adı geçer; önceki Yeniçeri eşleştirmesi tek doğru biçim olarak gösterilmez.",
+    "site_islevi": "index.html merge sırasında Rodos kaydının varak, tarihî mahalle bölgesi, harita no, okuma varyantı, konum adayı ve kaynak notları korunur. Ana harita dizin popup'ı ve yerleşim kartı bu verileri gösterir.",
+    "konum_uyarisi": "40 sayısı kesin nokta değil; güçlü, aday ve tarihî yapı referansı bir aradadır. Memi Şeyh ve Yeniceli'ye temelsiz GPS girilmedi.",
+    "canli_gorunum": "GitHub commit başarılı; canlı GitHub Pages tarayıcı testi yapılmadı."
   }
 }
