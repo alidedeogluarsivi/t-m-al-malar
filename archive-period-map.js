@@ -63,6 +63,69 @@
         className:'period-admin-name sancak', offset:[0,4]})
         .setLatLng([center.lat,center.lng]).setContent(label).addTo(layer);
     }
+    void drawKaza(layer,{pane,kazaNames:arguments[2]?.kazaNames}).catch(e=>console.warn('NFS kaza alanları yüklenemedi',e));
   }
-  window.ArchivePeriodMap = {load, draw};
+
+  // NFS numbers and verified modern village coordinates define an indicative kaza envelope.
+  // This is NOT an official Ottoman administrative boundary.
+  let kazaPromise=null;
+  const kazaState=new WeakMap();
+  function loadKaza(){
+    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261201-kaza1',{cache:'no-cache'})
+      .then(r=>{if(!r.ok)throw Error('Kaza verisi HTTP '+r.status);return r.json()})
+      .catch(e=>{kazaPromise=null;throw e});
+    return kazaPromise;
+  }
+  function drawKaza(layer,{pane,kazaNames}={}){
+    const previous=kazaState.get(layer);
+    if(previous){
+      if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
+      previous.labels?.clearLayers();
+    }
+    const state={token:(previous?.token||0)+1,labels:L.layerGroup().addTo(layer),map:layer._map,refresh:null};
+    kazaState.set(layer,state);
+    return loadKaza().then(data=>{
+      if(kazaState.get(layer)!==state)return 0;
+      const selected=kazaNames?new Set(kazaNames.map(v=>String(v||'').trim().toLocaleUpperCase('tr-TR'))):null;
+      const areas=(data.areas||[]).filter(a=>!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR')));
+      const centers=[];
+      for(const a of areas){
+        if(a.geometry?.type!=='Polygon'||!Array.isArray(a.geometry.coordinates))continue;
+        const outline=L.geoJSON({type:'Feature',geometry:a.geometry,properties:{}},{
+          pane,interactive:false,style:{color:'#151515',weight:1.7,opacity:.8,fillColor:'#e4d5bd',fillOpacity:.025}
+        });
+        outline.addTo(layer);
+        const center=interiorLabelPoint(a.geometry.type,a.geometry.coordinates);
+        if(center)centers.push({center,area:a});
+      }
+      const map=layer._map;
+      state.map=map;
+      if(!map)return areas.length;
+      const refresh=()=>{
+        if(kazaState.get(layer)!==state)return;
+        state.labels.clearLayers();
+        if(map.getZoom()<9)return;
+        const bounds=map.getBounds();
+        let count=0;
+        for(const {center,area} of centers){
+          if(!bounds.contains([center.lat,center.lng])||count>=80)continue;
+          const el=document.createElement('span');
+          el.textContent=area.kaza;
+          const small=document.createElement('small');
+          small.textContent='KAZA · NFS.d. '+(area.nfs||[]).join(', ');
+          el.append(small);
+          L.tooltip({permanent:true,direction:'center',interactive:false,
+            className:'period-admin-name kaza',offset:[0,0]})
+            .setLatLng([center.lat,center.lng]).setContent(el).addTo(state.labels);
+          count++;
+        }
+      };
+      state.refresh=refresh;
+      map.on('zoomend moveend',refresh);
+      refresh();
+      return areas.length;
+    });
+  }
+
+  window.ArchivePeriodMap = {load, draw, loadKaza, drawKaza};
 })();
