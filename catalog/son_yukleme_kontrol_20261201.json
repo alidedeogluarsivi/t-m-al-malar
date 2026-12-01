@@ -395,17 +395,18 @@
     "tarih": "2026-12-01",
     "kaynak": "BOA NFS.d.3802",
     "tarihi_kayit": 42,
-    "koordinat_baglanan_kayit": 39,
-    "tekil_nokta": 37,
-    "konumu_bekleyen": [
+    "koordinat_baglanan_kayit": 40,
+    "tekil_nokta": 38,
+    "koordinati_belirlenmeyen": [
       "Memi Şeyh",
-      "Yeniceli",
-      "Varoş-u Cedîd"
+      "Yeniceli"
     ],
-    "son_eklenen_adaylar": [
-      "Alemnâk Mescidi -> Arhengelos Mihail (yapı kimliği/konumu aday)",
-      "Fındıklı -> Kandilli -> Trianda/İalysos (1841 nüfus okuması farklı; orijinal defterden kesinleştirilmeli)"
+    "son_yeni_eslesme": "Varoş-u Cedîd -> Neochori/Niochori (güncel mahalle merkezi 36.44996,28.22153; aday: 1841'deki Yeni Varoş ile kimlik özdeşliği henüz kesinleşmedi)",
+    "bu_tur_ikincil_bolge_belirleme": [
+      "Memi Şeyh: Eski Kent doğusunda İlk Mihrab çevresi, tekil nokta teyitsiz",
+      "Yeniceli: Eski Kent doğusunda, kuzeyde deniz surları/güneyde Dolablı, alternatif okunuş Yeniçeri kontrol edilmeli"
     ],
-    "uyari": "39 rakamı harita noktasına bağlanan katalog kayıtlarının toplamıdır, kesin kimlik/koordinat doğrulaması anlamına gelmez. Aday harita simgeleri kesin konum değildir. Canlı site görsel doğrulaması yapılmadı."
+    "belirsizlik": "40 koordinat bağlantısı kesin yerleşim özdeşliği demek değildir; adaylar ve cami referansları ayırt edilir. Memi Şeyh ve Yeniceli için nokta uydurulmamıştır.",
+    "live_site": "GitHub kataloğu güncellendi; Pages canlı tarayıcı testi yapılmadı."
   }
 }
