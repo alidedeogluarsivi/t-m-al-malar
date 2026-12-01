@@ -2772,10 +2772,11 @@ async function loadArchiveCore(){
     if(!k||k==='||')return;
     let t=merged.get(k);
     if(!t){
-      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],tasarruf_sahibi_liste_gruplari:[],arsiv_karti:true};
+      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,guncel_ulke:r.guncel_ulke||'',defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],tasarruf_sahibi_liste_gruplari:[],arsiv_karti:true};
       merged.set(k,t)
     }
-    if(!t.bagli_oldugu_koy&&r.bagli_oldugu_koy)t.bagli_oldugu_koy=r.bagli_oldugu_koy;
+    if(!t.guncel_ulke&&r.guncel_ulke)t.guncel_ulke=r.guncel_ulke;
+     if(!t.bagli_oldugu_koy&&r.bagli_oldugu_koy)t.bagli_oldugu_koy=r.bagli_oldugu_koy;
     if(!t.yerlesim_turu&&r.yerlesim_turu)t.yerlesim_turu=r.yerlesim_turu;
     pushUnique(t.defterler,r.defterler,function(d){return norm(JSON.stringify([d&&d.defter,d&&d.yil,d&&d.tur,d&&d.varak,d&&d.sayfa,d&&d.tarihi_kaza,d&&d.sancak,d&&d.divan,d&&d.dosya,d&&d.asiret,d&&d.kayit_adi,d&&d.hane,d&&d.erkek]))});
     pushUnique(t.sulaleler,(r.sulaleler||[]).map(standardFamilyName).filter(Boolean),function(x){return searchNorm(typeof x==='object'?JSON.stringify(x):x)});
