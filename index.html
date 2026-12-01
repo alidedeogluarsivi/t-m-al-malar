@@ -2577,6 +2577,11 @@ function cleanOfficialDefter(d){
   if(tk&&!refs.length){
     return [Object.assign({},d,{defter:'TK.GM.d.'+tk[1],tur:d.tur||'TAPU / ARAZİ YOKLAMA'})];
   }
+  // KAYTAM manuscript numbers are not BOA NFS.d. catalogue identifiers.
+  const kaytam=String(d.defter||d.defter_no||'').match(/KAYTAM\s+(?:NFS\s*\.\s*d\s*\.)?\s*(\d{3,5})/i);
+  if(kaytam&&!refs.length){
+    return [Object.assign({},d,{defter:'KAYTAM NFS.d.'+kaytam[1],tur:d.tur||'NFS / KAYTAM KAYNAĞI'})];
+  }
   return refs.map(function(ref){
     const clean={defter:ref,tur:ref.includes('NFS.d.')?'NFS':'TMT'};
     for(const key of ['defter_adi','yil','hicri','varak','varak_turu','sayfa','hane','erkek','erkek_kayit_sira_sayisi','tarihi_kaza','tarihi_nahiye','koy_alti','eyalet','vilayet','tarihi_ad','sancak','divan','asiret','kayit_adi','eslesme_durumu','aciklama']){
