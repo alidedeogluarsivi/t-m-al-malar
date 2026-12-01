@@ -194,5 +194,25 @@
       "Sülale adları kanıtsız OĞULLARI biçimine çevrilmedi.",
       "Site index.html ortak yükleyiciye 7 standart katalog dosyası birer kez kaydedildi; canlı sitenin tarayıcıyla test edildiği iddia edilmez."
     ]
+  },
+  "sekiz_pdf_20261201_sulale_isleme": {
+    "tarih": "2026-12-01",
+    "amasra_settlement_rows": 76,
+    "amasra_family_links": 810,
+    "amasra_distinct_family_names": 478,
+    "amasra_settlement_rows_with_family": 75,
+    "amasra_unknown_family_rows": [
+      "Hayalli"
+    ],
+    "cankiri_cetince_households": 9,
+    "cankiri_cetince_person_entries": 23,
+    "cankiri_explicit_family_names": [
+      "CEBECİ OĞULLARI",
+      "PAŞA MEHMED OĞULLARI",
+      "YEŞİLLİ OĞULLARI",
+      "ŞEMSİ HÂCEZÂDE OĞULLARI"
+    ],
+    "kaynak": "BOA NFS.d.734 Tablo 8-9; BOA NFS.d.1833 Çetince Mahallesi transkripsiyon PDF s.63-65",
+    "not": "Hane numarası bulunmayan Amasra özet aile adları yalnız mahalle/divan ilişkisinde saklanmıştır. Aynı adın farklı köylerde tekrar geçmesi ayrı bağlantıdır. Bir Hayalli kaydı tabloda okunamayan adlardan oluşuyor. Güncel köy eşleşmesi kesinleşmeyen kayıtlar arşiv aramasında görünür, harita koordinatına zorla bağlanmaz."
   }
 }
