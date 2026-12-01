@@ -390,5 +390,26 @@
       "numarali_kisi_toplami": 292
     },
     "canli_site": "GitHub envanter katalogları güncellendi; harita ve sayaçların canlı görünümü tarayıcıdan doğrulanmadı."
+  },
+  "rodos_harita_guncel_konum_20261201": {
+    "kaynak": "BOA NFS.d.3802",
+    "tarihi_kayit": 42,
+    "modern_koordinatli_kayit": 12,
+    "tekil_modern_nokta": 11,
+    "guclu_ad_eslesmesi": 10,
+    "aday_eslesme": 2,
+    "konumu_henuz_dogrulanmayan": 30,
+    "harita_islevi": "Mevcut tek haritada 11 modern yerleşim noktasında 12 kaynak kayıt; 30 tarihî mahalle/karye ise Rodos şehir dizin noktasında. Noktalar kaynakta açıkça güncel mahalle koordinatı değil, modern yerleşim merkezidir.",
+    "gorsel": "Kırmızı NFS noktaları, sülale kaydında yeşil dış çizgi; olası eşleşmede sarı dolgu.",
+    "ayni_konumda_birlesen": "Kataviye ve Kataviye (Kıptiyân) = Kattavia güncel köyü",
+    "onaysiz_eslesmeler": [
+      "Çayır -> Tsairi",
+      "Kalatoz -> Kalathos"
+    ],
+    "dosyalar": [
+      "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
+      "index.html"
+    ],
+    "kontrol": "GitHub kodu ve koordinat verileri güncellendi. Canlı Pages tarayıcı doğrulaması yapılmadı."
   }
 }
