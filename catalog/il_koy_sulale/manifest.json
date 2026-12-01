@@ -1,5 +1,5 @@
 {
-  "source_count": 245,
+  "source_count": 246,
   "province_count": 53,
   "provinces": {
     "03": {
@@ -228,9 +228,9 @@
     },
     "43": {
       "il": "KÜTAHYA",
-      "ilce": 10,
-      "koy": 27,
-      "confirmed_family_places": 704,
+      "ilce": 12,
+      "koy": 71,
+      "confirmed_family_places": 1137,
       "candidate_family_places": 0
     },
     "44": {
