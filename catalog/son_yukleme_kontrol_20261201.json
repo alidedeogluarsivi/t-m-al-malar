@@ -257,14 +257,16 @@
       "kaynak_pdf_sayfalari": [
         25,
         26,
+        27,
+        28,
         40
       ],
-      "islenen_hane_sayisi": 9,
-      "islenen_kisi_satiri": 24,
+      "islenen_hane_sayisi": 16,
+      "islenen_kisi_satiri": 47,
+      "sulale_etiket_sayisi": 13,
       "mahalle_kaynak_toplam_hane": 35,
       "mahalle_kaynak_toplam_erkek": 110,
-      "sulale_etiket_sayisi": 8,
-      "not": "Kişi dökümü bazı ilk hanelerde kısmi. Hane 5 reis adının başı okunamadı, hane 9 reis baba adı ve yaşı okunamadı; bu alanlara uydurma bilgi yazılmadı."
+      "not": "Haneler 1-16 katalogda var; bazı hanelerde kişi ayrıştırması kısmi. Belirsiz okunuşlar tahminle tamamlanmadı. Hane 13 'kâtip' ve hane 16 'Memas çoban Sacir' ibareleri doğrulama gerektirir."
     },
     "rodos": {
       "kaynak": "BOA NFS.d.3802",
@@ -272,13 +274,15 @@
       "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
       "kaynak_pdf_sayfalari": [
         59,
-        60
+        60,
+        61,
+        62
       ],
-      "islenen_hane_sayisi": 20,
-      "islenen_kisi_satiri": 28,
-      "sulale_etiket_sayisi": 5,
-      "not": "Sülale olarak açık biçimde geçmeyen lakaplar ayrı korundu. Hane 19'da numro 28 kaynakta numro 27'den sonra gelmesine rağmen hane 19'a aittir. Ek tevellüd notları mevcut kişi sayısını artırmaz."
+      "islenen_hane_sayisi": 33,
+      "islenen_kisi_satiri": 55,
+      "sulale_etiket_sayisi": 6,
+      "not": "SADRİ ÇELEBİ'NİN NUMARALI 33 HANESİ VE NUMRO 1-55 KAYDEDİLDİ. NUMROSU OLMAYAN TEVELLÜD NOTLARI ŞAHIS SAYACINA AYRI EKLENMEDİ. BABA ADLARI UNVAN VE LAKAPLARDAN AYRI."
     },
-    "dogrulama": "Kaynak arşiv kayıtlarında hane numarası tekrar etmedi; GitHub'a yazılan kayıtlar okundu. Canlı site harita ve sayaçları ayrı doğrulanmadı."
+    "dogrulama": "GitHub kayıtları yeniden okunarak hane numaraları ve kişi satır toplamları kontrol edildi. Canlı site, harita ve sayaç tarayıcı doğrulaması bu turda yapılmadı."
   }
 }
