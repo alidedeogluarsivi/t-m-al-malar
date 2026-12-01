@@ -411,7 +411,10 @@ function loadRumeliMap(){
 }
 async function addRumeliArchiveLayer(layerGroup){
   if(!baseMap||!layerGroup)return;
-  const data=await loadRumeliMap(),rows=(data&&data.records)||[];
+  const results=await Promise.all([loadRumeliMap(),getJSON('geo/rodos_nfs3802_harita.json?v=20261201-rodos-pins-1').catch(function(e){console.warn('Rodos harita verisi alınamadı',e);return{records:[]}})]);
+  // The map might have been replaced while the two lightweight sources loaded.
+  if(!baseMap||!baseMap.hasLayer(layerGroup))return;
+  const data=results[0],rodosGeo=results[1],rows=(data&&data.records)||[];
   const pts=rows.filter(function(r){return r&&r.current&&Array.isArray(r.current.coordinates)&&r.current.coordinates.length===2});
   if(!baseMap.getPane('rumeliArchive')){baseMap.createPane('rumeliArchive');baseMap.getPane('rumeliArchive').style.zIndex='700';baseMap.getPane('rumeliArchive').style.pointerEvents='auto'}
   const renderer=L.svg({pane:'rumeliArchive',padding:.8}),g=L.layerGroup(),bounds=[];
@@ -429,10 +432,9 @@ async function addRumeliArchiveLayer(layerGroup){
   layerGroup.addLayer(g);
   // BOA NFS.d.3802: onayli/adayi gunumuz karye merkezi noktalarini ciz.
   // Koordinati bulunamayan mahalleler Rodos kent merkezinde tek dizin noktasinda.
-  const rodosRows=archive.filter(function(x){
-    return norm(x.ilce||'')===norm('RODOS') &&
-      norm(x.guncel_ulke||'')===norm('YUNANİSTAN') &&
-      (x.defterler||[]).some(function(d){return norm(d.defter||'')===norm('BOA NFS.d.3802')})
+  // Use the independent compact Rhodes map feed: never wait for all large archives.
+  const rodosRows=((rodosGeo&&rodosGeo.records)||[]).filter(function(x){
+    return norm(x.ilce||'')===norm('RODOS')&&norm(x.guncel_ulke||'')===norm('YUNANİSTAN')
   });
   if(rodosRows.length){
     const grouped=new Map(),unmapped=[];
@@ -468,7 +470,7 @@ async function addRumeliArchiveLayer(layerGroup){
           button.addEventListener('click',function(ev){
             L.DomEvent.stopPropagation(ev);
             const rec=sorted[Number(button.getAttribute('data-rodos-record'))];
-            if(rec)showRecord(rec.koy,rec,rec.ilce,rec.il)
+            if(rec){const full=archive.find(function(x){return norm(x.ilce||'')===norm('RODOS')&&norm(x.koy||'')===norm(rec.koy||'')&&norm(x.guncel_ulke||'')===norm('YUNANİSTAN')});showRecord(rec.koy,full||rec,rec.ilce,rec.il)}
           })
         })
       });
