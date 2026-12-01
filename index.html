@@ -448,7 +448,9 @@ async function addRumeliArchiveLayer(layerGroup){
       const sorted=rows.slice().sort(function(a,b){return String(a.koy||'').localeCompare(String(b.koy||''),'tr')});
       const html=sorted.map(function(r,i){
         const suffix=r.koordinat_durumu==='ADAY'?' · EŞLEŞME ADAYI':r.koordinat_durumu==='TARİHÎ YAPI REFERANSI ADAY'?' · YAPI EŞLEŞMESİ ADAYI':r.koordinat_durumu==='TARİHÎ YAPI REFERANSI'?' · TARİHÎ YAPI REFERANSI':r.koordinat_durumu==='YIKILMIŞ YAPI ALANI REFERANSI'?' · YIKILMIŞ YAPI ÇEVRESİ':'';
-        return '<button type="button" data-rodos-record="'+i+'" style="display:block;width:100%;text-align:left;padding:7px 6px;border:0;border-bottom:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700">'+esc(r.koy||r.tarihi_karye)+' <small style="font-weight:400">'+esc(String(r.hane||0))+' HANE · '+esc(String(r.erkek||0))+' ERKEK'+esc(suffix)+'</small></button>';
+        const folio=r.tarihi_varak?' · VARAK '+esc(String(r.tarihi_varak)):'';
+        const zone=!r.guncel_koordinat&&r.tarihi_konum_bolgesi?'<span style="display:block;font-size:11px;font-weight:400;color:#555;margin-top:3px">'+esc(r.tarihi_konum_bolgesi)+' · KESİN GPS YOK</span>':'';
+        return '<button type="button" data-rodos-record="'+i+'" style="display:block;width:100%;text-align:left;padding:7px 6px;border:0;border-bottom:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700">'+esc(r.koy||r.tarihi_karye)+' <small style="font-weight:400">'+esc(String(r.hane||0))+' HANE · '+esc(String(r.erkek||0))+' ERKEK'+folio+esc(suffix)+'</small>'+zone+'</button>';
       }).join('');
       return '<div style="width:320px;max-width:85vw"><b>'+esc(title)+'</b><div>RODOS · YUNANİSTAN · BOA NFS.d.3802</div><small>'+esc(notice)+'</small><div style="max-height:270px;overflow:auto;margin-top:7px">'+html+'</div></div>'
     }
