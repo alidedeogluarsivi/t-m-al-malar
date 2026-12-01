@@ -87,7 +87,7 @@ function draw(fit=false) {
   const sanjak = norm($('sanjak').value);
   const rows = active.records.filter(row => !sanjak || norm(row[3]) === sanjak);
   const areas = active.areas.filter(([level,,name]) => level === 1 && (!sanjak || norm(name) === sanjak));
-  ArchivePeriodMap.draw(boundaries,areas,{onSelect:showArea});
+  ArchivePeriodMap.draw(boundaries,areas,{onSelect:showArea,kazaNames:sanjak?rows.map(row=>row[4]):null});
   const displayed=new Set();
   for(const row of rows){
     if(!$('points').checked||row[9]==null||!row[14])continue;
