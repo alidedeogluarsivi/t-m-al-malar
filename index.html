@@ -1343,7 +1343,7 @@ function startNationwideVillageDots(){
   })().catch(function(e){nationwideDotsReadyPromise=null;console.warn('Toplu kırmızı nokta yükleme başarısız',e);return false});
   return nationwideDotsReadyPromise
 }
-function renderBaseTurkey(){
+function renderBaseTurkey(preserveView){
   useLeafletMap();initBaseMap();clearBaseLayer();
   const feats=(provinceData&&provinceData.features)||[];
   const outlines=L.geoJSON({type:'FeatureCollection',features:feats},{
@@ -1363,7 +1363,7 @@ function renderBaseTurkey(){
     return ll?{name:n,ll:ll,kind:'province',hasArchive:!!provinceArchiveCounts.get(norm(n)),onClick:function(){selectProvinceFeature(f)}}:null
   }).filter(Boolean),'country');
   statusEl.textContent='TURKIYE · BIR ILE TIKLAYIN → ILCELER';
-  if(outlines.getBounds().isValid())baseMap.fitBounds(outlines.getBounds(),{padding:[10,10]})
+  if(!preserveView&&outlines.getBounds().isValid())baseMap.fitBounds(outlines.getBounds(),{padding:[10,10]})
 }
 function addProvinceDistrictDensityDots(feats,layerGroup){
   if(!baseMap||!selectedProvince||!archive.length)return;
@@ -1561,10 +1561,10 @@ function clearMap(){while(svg.firstChild)svg.removeChild(svg.firstChild)}
 function addText(t,x,y,cls){const el=document.createElementNS(SVG_NS,'text');el.setAttribute('x',x);el.setAttribute('y',y);el.setAttribute('class','label '+cls);el.textContent=t;svg.appendChild(el)}
 function addDot(x,y,archiveHas){const c=document.createElementNS(SVG_NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',archiveHas?'3.5':'2.3');c.setAttribute('class','centerDot'+(archiveHas?' archiveDot':''));svg.appendChild(c)}
 function render(features,kind,onClick,showDots){clearMap();if(!features||!features.length){statusEl.textContent='Bu seviyede harita geometrisi bulunamadı.';updateHistoricalOverlay();return}const pr=projector(features);features.forEach(function(f){const p=document.createElementNS(SVG_NS,'path');p.setAttribute('d',geometryPath(f.geometry,pr));p.setAttribute('fill-rule','evenodd');p.setAttribute('class','geo '+kind+(f.properties&&f.properties._has?' has':''));p.addEventListener('click',function(){onClick(f)});svg.appendChild(p)});features.forEach(function(f){const cc=center(f,pr),name=(f.properties&&(f.properties._displayName||f.properties.name))||'';if(showDots)addDot(cc[0],cc[1],!!(f.properties&&f.properties._has));addText(name,cc[0],cc[1]-5,kind==='province'?'provinceLabel':kind==='district'?'districtLabel':'villageLabel')});svg.setAttribute('viewBox','0 0 1000 620');updateHistoricalOverlay()}
-function renderTurkeyOverview(){
+function renderTurkeyOverview(preserveView){
   clearMap();
   // First render must initialize Leaflet; otherwise legacy SVG hides all archive pins.
-  if(window.L){useLeafletMap();initBaseMap();renderBaseTurkey();updateHistoricalOverlay();return}
+  if(window.L){useLeafletMap();initBaseMap();renderBaseTurkey(!!preserveView);updateHistoricalOverlay();return}
   useSvgMap();
   const features=provinceData&&provinceData.features||[];
   if(!features.length){statusEl.textContent='İL HARİTA VERİSİ YÜKLENEMEDİ · YENİDEN DENEYİN';return}
@@ -2947,7 +2947,8 @@ async function loadArchiveCore(){
     salesMap=new Map((sales.items||[]).map(function(x){return[x.id,x]}));
   }catch(e){salesMap=new Map()}
   renderPreview();
-  if(level==='turkey' && mapActivation)renderTurkeyOverview();
+  // An archive refresh should not jump away from the village the user is viewing.
+  if(level==='turkey' && mapActivation)renderTurkeyOverview(true);
   // Koy koordinatlari yalniz secilen ilce ve 50km cevre icin yuklenir.
   return archive
 }
