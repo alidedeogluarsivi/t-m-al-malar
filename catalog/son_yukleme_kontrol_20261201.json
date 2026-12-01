@@ -38,9 +38,12 @@
   "son_eslesme_denetimi": {
     "tarih": "2026-12-01",
     "ilk_eksik_satir": 737,
-    "resmi_kaynakla_guncellenen": 26,
-    "kalan_kesinlestirilemeyen": 711,
+    "yerlesime_baglanan_kayit": 101,
+    "bagimsiz_koy_sayilmayacak_sulale_etiketi": 112,
+    "bagimsiz_koy_sayilmayacak_ciftlik_isletme": 39,
+    "mekansal_eslesmesi_acik_gercek_kayit": 485,
+    "eslesme_kesinligi": "Yalnız ad ve idari coğrafya/kaynak çapraz kontrolü olan kayıtlar",
     "denetim_dosyasi": "catalog/20261201_737_eksik_yerlesim_kayit_bazli_denetim.ndjson",
-    "not": "26 merkez mahalle/koy kaydinin asıl 20261129 envanter dosyalari güncellendi. Tarihi iskan, mahalle veya sadece sulale adini gunumuzde tekil köy gibi eşleştirmeyin. 711 satır için kesin teyit iddiası yoktur."
+    "not": "737=101+112+39+485; 112 sülale ve 39 çiftlik/işletme ayrı köy değildir, ancak arşiv kayıtları korunmuştur. Eski mahallelerin güncel mahallelere katılması bağımsız mahallenin sürekliliği anlamına gelmez. Canlı harita tarayıcıda uçtan uca denetlenmedi."
   }
 }
