@@ -12,7 +12,7 @@ function loadAll(){
    if(!response.ok)throw Error("KAYNAK DOSYASI "+response.status);
    const txt=await response.text();
    return txt.split(/\r?\n/).filter(Boolean).map(JSON.parse);
- })).then(function(arr){const rows=arr.flat();const el=$("sourceLineStat");if(el)el.textContent=rows.length.toLocaleString("tr-TR");return rows;}).catch(function(e){promise=null;throw e});
+ })).then(function(arr){const rows=arr.flat();return rows;}).catch(function(e){promise=null;throw e});
  return promise;
 }
 function aliasesFor(record,name){
@@ -60,7 +60,7 @@ function appendToCard(){
  if(!il||!ilce||!title || /İL BİLGİSİ|İLÇE BİLGİSİ/.test(title))return;
  const panel=make("div","section");
  panel.setAttribute("data-arsiv-source-panel","1");
- const h=make("h3",null,"28 PDF — YERLEŞİM KAYNAK ENVANTERİ");
+ const h=make("h3",null,"YERLEŞİMİN ARŞİV KAYNAKLARI");
  panel.appendChild(h);
  const status=make("div","notice","İLGİLİ KAYNAK SATIRLARI KONTROL EDİLİYOR…");
  panel.appendChild(status);
@@ -75,11 +75,8 @@ function appendToCard(){
    const frag=document.createDocumentFragment();
    for(const row of found.slice(0,240))frag.appendChild(sourceDetails(row));
    panel.appendChild(frag);
-   if(found.length>240)panel.appendChild(make("p",null,"İLK 240 SATIR GÖSTERİLİYOR. TAM DÖKÜMÜ ENVANTERDE AÇIN."));
-   const link=make("a","buyBtn","TÜM 2.103 KAYDI ENVANTERDE ARA");
-   link.href="./envanter-28-pdf-20261128.html?q="+encodeURIComponent(title);
-   link.style.cssText="display:block;text-decoration:none;text-align:center;margin-top:10px";
-   panel.appendChild(link);
+   if(found.length>240)panel.appendChild(make("p",null,"İLK 240 KAYNAK SATIRI GÖSTERİLİYOR."));
+   
  }).catch(function(error){if(root.contains(panel))status.textContent="KAYNAK VERİSİ YÜKLENEMEDİ: "+error.message;});
 }
 function install(){
