@@ -618,7 +618,7 @@ async function loadNationalArchive(){
   }
   let linked=0;
   for(const archiveText of archiveTexts){
-   for(const line of archiveText.split(/\\r?\\n/)){
+   for(const line of archiveText.split(/\r?\n/)){
     if(!line.trim())continue;
     const row=JSON.parse(line);
     if(row.eslesme_kesin!==true||!row.ilce||!row.koy||!Array.isArray(row.sulaleler))continue;
