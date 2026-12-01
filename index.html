@@ -413,7 +413,6 @@ async function addRumeliArchiveLayer(layerGroup){
   if(!baseMap||!layerGroup)return;
   const data=await loadRumeliMap(),rows=(data&&data.records)||[];
   const pts=rows.filter(function(r){return r&&r.current&&Array.isArray(r.current.coordinates)&&r.current.coordinates.length===2});
-  if(!pts.length)return;
   if(!baseMap.getPane('rumeliArchive')){baseMap.createPane('rumeliArchive');baseMap.getPane('rumeliArchive').style.zIndex='700';baseMap.getPane('rumeliArchive').style.pointerEvents='auto'}
   const renderer=L.svg({pane:'rumeliArchive',padding:.8}),g=L.layerGroup(),bounds=[];
   pts.forEach(function(r){
@@ -460,7 +459,7 @@ async function addRumeliArchiveLayer(layerGroup){
       const isMonument=rows.some(function(r){return r.koordinat_durumu==='TARİHÎ YAPI REFERANSI'||r.koordinat_durumu==='TARİHÎ YAPI REFERANSI ADAY'||r.koordinat_durumu==='YIKILMIŞ YAPI ALANI REFERANSI'});
       const marker=L.circleMarker(ll,{renderer:renderer,pane:'rumeliArchive',radius:unmappedGroup?10:7.5,color:familyCount?'#167344':'#820a0a',weight:familyCount?3:2,fillColor:candidate?'#e9a123':isMonument?'#9c3b6b':'#d7191c',fillOpacity:1});
       marker.bindTooltip(esc(title)+' · '+rows.length+' ARŞİV KAYDI',{permanent:!unmappedGroup&&!isMonument,direction:'right',offset:[9,0],className:'mapHoverLabel',opacity:1});
-      const note=unmappedGroup?'Bu işaret, kesin mevkii bulunmayan '+rows.length+' tarihî mahalle/karye için Rodos merkezindeki dizindir; mahallelerin gerçek ayrı koordinatları değildir.':candidate?'Güncel ad eşleştirmesi adaydır; konum, önerilen modern yerleşim merkezidir.':isMonument?'Bu nokta ilgili tarihî mahallenin adını taşıyan yapı, dönüştürülmüş kilise veya günümüze kalmış yapı kalıntısının referans konumudur. Yapıların bir kısmı yıkılmıştır; 1840 tarihli mahalle merkezi veya sınırı değildir.':'Nokta, eşleştirilen güncel yerleşimin merkez koordinatıdır.';
+      const note=unmappedGroup?'Bu işaret, kesin mevkii bulunmayan '+rows.length+' tarihî mahalle/karye için Rodos merkezindeki dizindir; mahallelerin gerçek ayrı koordinatları değildir.':candidate?'Bu işaret ADAY eşleştirmedir; ilgili yer adı ya da tarihî yapının kimliği henüz kesin doğrulanmamıştır. Mahalle sınırı/merkezi olarak değerlendirilmez.':isMonument?'Bu nokta ilgili tarihî mahallenin adını taşıyan yapı, dönüştürülmüş kilise veya günümüze kalmış yapı kalıntısının referans konumudur. Yapıların bir kısmı yıkılmıştır; 1840 tarihli mahalle merkezi veya sınırı değildir.':'Nokta, eşleştirilen güncel yerleşimin merkez koordinatıdır.';
       marker.bindPopup(function(){return rodosPopupRows(rows,title,note)},{maxWidth:375});
       marker.on('popupopen',function(event){
         const el=event.popup&&event.popup.getElement();if(!el)return;
@@ -2815,7 +2814,7 @@ async function loadArchiveCore(){
     // Without this, Rhodes historical quarter records lose their actual source map
     // region and the main map popup wrongly presents them as unlocated with no folio.
     if(norm(r.ilce||'')===norm('RODOS')&&norm(r.guncel_ulke||'')===norm('YUNANİSTAN')){
-      ['tarihi_varak','tarihi_konum_bolgesi','tarihi_harita_no','tarihi_harita_kaynagi','tarihi_harita_guven','tarihi_ad_okuma_varyantlari','koordinat_eslesme_notu','koordinat_turu','koordinat_kaynagi','fon_defter','tarihi_kaza','tur'].forEach(function(field){
+      ['tarihi_varak','tarihi_konum_bolgesi','tarihi_harita_no','tarihi_harita_kaynagi','tarihi_harita_guven','tarihi_ad_okuma_varyantlari','koordinat_eslesme_notu','koordinat_turu','koordinat_kaynagi','fon_defter','tarihi_kaza','tur','yil','hane','erkek','tarihi_yerlesim_kaydi','eslesme_kesin','tarihi_karye','koordinat_eslesme_notu'].forEach(function(field){
         if((t[field]==null||t[field]==='')&&r[field]!=null)t[field]=r[field]
       })
       if(!t.guncel_yer_adi&&r.guncel_yer_adi)t.guncel_yer_adi=r.guncel_yer_adi
