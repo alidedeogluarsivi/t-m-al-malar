@@ -5,3 +5,7 @@
  .period-admin-name.vilayet{color:#124435;font-size:14px}
  .map-legend .history-boundary{width:16px;height:0;background:none;border-radius:0;border-top:2px solid #13634b}
  .map-legend .history-boundary.sancak{border-top:2px dashed #285778}
+
+ .period-admin-name.kaza{color:#161616;font-size:11px;font-weight:900;text-transform:uppercase;max-width:165px;white-space:normal}
+ .period-admin-name.kaza small{font-size:7px;color:#2c2c2c}
+ .map-legend .history-boundary.kaza{border-top:2px solid #161616}
