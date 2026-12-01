@@ -447,7 +447,7 @@ async function addRumeliArchiveLayer(layerGroup){
     function rodosPopupRows(rows,title,notice){
       const sorted=rows.slice().sort(function(a,b){return String(a.koy||'').localeCompare(String(b.koy||''),'tr')});
       const html=sorted.map(function(r,i){
-        const suffix=r.koordinat_durumu==='ADAY'?' · EŞLEŞME ADAYI':r.koordinat_durumu==='TARİHÎ YAPI REFERANSI ADAY'?' · YAPI EŞLEŞMESİ ADAYI':r.koordinat_durumu==='TARİHÎ YAPI REFERANSI'?' · TARİHÎ YAPI REFERANSI':'';
+        const suffix=r.koordinat_durumu==='ADAY'?' · EŞLEŞME ADAYI':r.koordinat_durumu==='TARİHÎ YAPI REFERANSI ADAY'?' · YAPI EŞLEŞMESİ ADAYI':r.koordinat_durumu==='TARİHÎ YAPI REFERANSI'?' · TARİHÎ YAPI REFERANSI':r.koordinat_durumu==='YIKILMIŞ YAPI ALANI REFERANSI'?' · YIKILMIŞ YAPI ÇEVRESİ':'';
         return '<button type="button" data-rodos-record="'+i+'" style="display:block;width:100%;text-align:left;padding:7px 6px;border:0;border-bottom:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700">'+esc(r.koy||r.tarihi_karye)+' <small style="font-weight:400">'+esc(String(r.hane||0))+' HANE · '+esc(String(r.erkek||0))+' ERKEK'+esc(suffix)+'</small></button>';
       }).join('');
       return '<div style="width:320px;max-width:85vw"><b>'+esc(title)+'</b><div>RODOS · YUNANİSTAN · BOA NFS.d.3802</div><small>'+esc(notice)+'</small><div style="max-height:270px;overflow:auto;margin-top:7px">'+html+'</div></div>'
@@ -455,7 +455,7 @@ async function addRumeliArchiveLayer(layerGroup){
     function addRodosMarker(ll,rows,title,unmappedGroup){
       const familyCount=rows.reduce(function(n,r){return n+(r.sulaleler||[]).length},0);
       const candidate=rows.some(function(r){return r.koordinat_durumu==='ADAY'||r.koordinat_durumu==='TARİHÎ YAPI REFERANSI ADAY'});
-      const isMonument=rows.some(function(r){return r.koordinat_durumu==='TARİHÎ YAPI REFERANSI'||r.koordinat_durumu==='TARİHÎ YAPI REFERANSI ADAY'});
+      const isMonument=rows.some(function(r){return r.koordinat_durumu==='TARİHÎ YAPI REFERANSI'||r.koordinat_durumu==='TARİHÎ YAPI REFERANSI ADAY'||r.koordinat_durumu==='YIKILMIŞ YAPI ALANI REFERANSI'});
       const marker=L.circleMarker(ll,{renderer:renderer,pane:'rumeliArchive',radius:unmappedGroup?10:7.5,color:familyCount?'#167344':'#820a0a',weight:familyCount?3:2,fillColor:candidate?'#e9a123':isMonument?'#9c3b6b':'#d7191c',fillOpacity:1});
       marker.bindTooltip(esc(title)+' · '+rows.length+' ARŞİV KAYDI',{permanent:!unmappedGroup&&!isMonument,direction:'right',offset:[9,0],className:'mapHoverLabel',opacity:1});
       const note=unmappedGroup?'Bu işaret, kesin mevkii bulunmayan '+rows.length+' tarihî mahalle/karye için Rodos merkezindeki dizindir; mahallelerin gerçek ayrı koordinatları değildir.':candidate?'Güncel ad eşleştirmesi adaydır; konum, önerilen modern yerleşim merkezidir.':isMonument?'Bu nokta ilgili tarihî mahallenin adını taşıyan yapı, dönüştürülmüş kilise veya günümüze kalmış yapı kalıntısının referans konumudur. Yapıların bir kısmı yıkılmıştır; 1840 tarihli mahalle merkezi veya sınırı değildir.':'Nokta, eşleştirilen güncel yerleşimin merkez koordinatıdır.';
