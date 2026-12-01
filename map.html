@@ -512,8 +512,8 @@ async function loadNationalArchive(refresh=false){
   EmlakCensus.loadAdditions().catch(error=>{console.warn('Ek katalog listesi:',error);return []})
  ]);
  const [data,geocodedFamilies]=await Promise.all([
-  json('./geo/archive-points.json?v=20261201-map-repair-fast5'),
-  json('./geo/archive-family-points.json?v=20261201-map-repair-fast5')
+  json('./geo/archive-points.json?v=20261201-bespdf-nfs-v7'),
+  json('./geo/archive-family-points.json?v=20261201-bespdf-soy-v7')
    .catch(error=>{console.warn('Sülale nokta dizini:',error);return []})
  ]);
  const [published,additions]=refresh?await supplemental:await Promise.race([
