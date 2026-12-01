@@ -395,40 +395,34 @@
     "tarih": "2026-12-01",
     "kaynak": "BOA NFS.d.3802",
     "tarihi_kayit": 42,
-    "koordinatli_kayit": 24,
-    "tekil_isaretli_konum": 22,
-    "konumu_belirlenmemis_kayit": 18,
-    "guncel_yerlesim_ve_aday_kayit": 17,
-    "tarihi_yapi_referansi_kayit": 7,
-    "son_eklenen_yapi_referanslari": [
-      "Tireli Hamza Bey -> Hamza Bey Camii",
-      "Camii Kebir -> Saint John yıkılmış yapı kalıntısı",
-      "Hanzâde -> Aya Triada / Hanzâde Mescidi",
-      "Enderun -> Panagia tou Kastrou / Enderun Camii"
+    "koordinatli_kayit": 34,
+    "tekil_konum_sayisi": 32,
+    "konumu_bulunmayan": 8,
+    "tarihi_yapi_referansi": 17,
+    "aday_konum": 5,
+    "son_eklenenler": [
+      "Sadri Çelebi -> Agios Markos",
+      "Takyeci -> Agia Paraskevi",
+      "Bab-ı Mesdud -> Agios Athanasios",
+      "Piyâleddin -> Agios Fanourios",
+      "Hüdayi -> Agios Theodoros",
+      "Dolablı -> Agia Triada (Yahudi mahallesi)",
+      "İlk Mihrab -> Agia Ekaterini",
+      "Kavaklı -> Agios Spyridon",
+      "Kadı Mescidi -> Agios Konstantinos-Eleni",
+      "Sığındı -> Agios Artemios (ADAY)"
     ],
-    "yerel_yapisal_referanslar": "Rodos Belediyesi tarihî yapılar rehberi; mimarlık tarihi yayınları; güncel koordinat siteleri",
-    "mahalle_merkezi_uyarisi": "Yapı referansları, sur içi tarihî mahalle merkez/sınırı anlamına gelmez. Cami-i Kebir 1856'da yıkılmıştır.",
-    "konumu_bekleyen_adlar": [
-      "Sadri Çelebi",
-      "Takyeci",
+    "kalan_kayitlar": [
       "Abdulcelil Bey",
-      "Bâb-ı Mesdud",
-      "Piyâleddin",
       "Alemnâk",
-      "Hüdayi",
-      "Dolablı",
       "Çizmeci Ali Ağa",
-      "İlk Mihrab",
       "Memi Şeyh",
       "Yeniceli",
       "Demirli",
-      "Kavaklı",
-      "Kadı Mescidi",
-      "Sığındı",
       "Fındıklı",
       "Varoş-u Cedîd"
     ],
-    "guncel_harita": "index.html üzerinden mevcut tek haritaya bağlı, ayrı Rodos menüsü yok; kaynak kataloğundaki koordinatlar işlenir",
-    "canli_site": "GitHub değişiklikleri kaydedildi, Pages tarayıcı üzerinden görsel doğrulaması yapılmadı."
+    "referans_kural": "Koordinatlar tarihî mahalle sınırları değil, adları kaynaklarda eşleşen cami/mescit/kilise yapı konumlarıdır. Mahalle adı benzer ancak kesinleşmeyen Sığındı eşleşmesi adaydır.",
+    "harita_davranisi": "Tek ana haritada işaretler, sur içi yapı etiketleri üzerine gelindiğinde açılır; eski koddan 42 kayıt yerine 34 koordinatlı, 8 merkez dizininde kayıtsız koordinat. Aynı modern köydeki tarihî kayıtlar tek nokta."
   }
 }
