@@ -122,21 +122,10 @@
     card.append(cover, content, close);
     document.body.append(card);
   }
-  function useUnifiedHomeMap() {
-    if (!document.querySelector('iframe.home-map')) return;
-    const legacyMap = document.getElementById('mapCard');
-    if (legacyMap) legacyMap.style.display = 'none';
-    window.showRecordOnMap = record => {
-      if (!record) return;
-      const params = new URLSearchParams({il:record.il||'',ilce:record.ilce||'',koy:record.koy||''});
-      window.location.assign('./map.html?'+params);
-    };
-  }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { addAtkaracalarBookPromotion(); useUnifiedHomeMap(); }, {once:true});
+    document.addEventListener('DOMContentLoaded', addAtkaracalarBookPromotion, {once:true});
   } else {
     addAtkaracalarBookPromotion();
-    useUnifiedHomeMap();
   }
   window.EmlakCensus = {load, loadAdditions: () => Promise.all(additions.map(loadCatalog)).then(rows => rows.flat()), withoutDuplicates};
 })();

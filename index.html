@@ -223,12 +223,12 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 <a href="./dergi.html">HAFTALIK E-DERGİ</a>
 <a href="./haberler.html">BASINDA BİZ</a>
 </nav>
-<iframe class="home-map" src="./map.html?embed=1&amp;v=20261201-bespdf-full-v8" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
+<iframe class="home-map" id="unifiedHomeMap" src="./map.html?embed=1&amp;v=20261202-unified" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
 
 <section class="hero">
 <div class="eyebrow">ALİDEDEOĞLU ARŞİVİ · DİJİTAL KÜLLİYAT</div>
 <h1>Osmanlı Nüfus, Temettuat ve Sülale Arşivi</h1>
-<p>Önce arşivde arayın; bulunan köy, sülale veya defter kayıtlarını listeden açın. Konumu görmek isterseniz sonuç üzerindeki <b>HARİTADA GÖSTER</b> düğmesine basın. Harita yalnız istendiğinde yüklenir.</p>
+<p>Arşivde köy, sülale veya defter arayın. Sonuçtaki <b>HARİTADA GÖSTER</b> düğmesi üstteki ortak haritaya gider.</p>
 
 </section>
 
@@ -256,21 +256,21 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 
 <div class="quickbar" style="margin-top:8px"><button id="qSearch" type="button">🔎 SÜLALE / ARŞİV ARA</button><button id="qMap" type="button">🗺 HARİTAYI AÇ</button><button id="qTop" type="button">↑ BAŞA DÖN</button><span id="qStatus" class="qstatus">HAZIR</span></div><div class="searchbar"><b>Arşivde ara</b><input id="search" autocomplete="off" enterkeyhint="search" aria-label="Arşiv ve sülale araması" placeholder="Sülale, köy, hane veya defter no yazın…"><button id="searchBtn" class="searchBtn" type="button">ARA</button><small>İl · ilçe · köy · hane ve Türkiye dağılımı.</small></div>
 
-<div class="workbench mapOpen" id="workbench">
+<div class="workbench mapClosed" id="workbench">
 <aside class="sidebar">
-<div class="sidehead"><div class="eyebrow">KOLAY BULUCU</div><h2>İl → İlçe → Köy</h2><p>Seçim kutuları harita geometrisinden bağımsız çalışır. Harita sınırı varsa aynı anda görüntülenir.</p></div>
+<div class="sidehead"><div class="eyebrow">KOLAY BULUCU</div><h2>İl → İlçe → Köy</h2><p>İl ve ilçe seçerek arşiv yerleşimlerini listeleyin.</p></div>
 <div class="sidebody">
 
 <div class="step">1. İL SEÇ &nbsp;→&nbsp; 2. İLÇE SEÇ &nbsp;→&nbsp; 3. KÖY / MAHALLE SEÇ</div>
 <div class="stickyLocationSearch" aria-label="Sabit yerleşim sorgulama"><div class="stickyLocationTitle">SABİT YERLEŞİM SORGULAMA · İL / İLÇE / KÖY / KÖY ALTI</div><div class="stickyLocationFields"><div class="field"><label>İL</label><select id="provinceSelect"><option value="">İL SEÇİN</option></select></div>
 <div class="field"><label>İLÇE</label><select id="districtSelect" disabled><option value="">ÖNCE İL SEÇİN</option></select></div>
-<div class="field"><label>MAHALLE / KÖY</label><select id="villageSelect" disabled><option value="">ÖNCE İLÇE SEÇİN</option></select></div><div class="field"><label>MAHALLE / KÖY ALTI YERLEŞİM</label><select id="subsettlementSelect" disabled><option value="">ÖNCE MAHALLE / KÖY SEÇİN</option></select></div></div></div><div id="sideInfo" class="sideInfo"><div class="sideInfoEmpty">HARİTADA BİR İLE TIKLAYIN.</div></div>
+<div class="field"><label>MAHALLE / KÖY</label><select id="villageSelect" disabled><option value="">ÖNCE İLÇE SEÇİN</option></select></div><div class="field"><label>MAHALLE / KÖY ALTI YERLEŞİM</label><select id="subsettlementSelect" disabled><option value="">ÖNCE MAHALLE / KÖY SEÇİN</option></select></div></div></div><div id="sideInfo" class="sideInfo"><div class="sideInfoEmpty">LİSTEDEN BİR İL SEÇİN.</div></div>
 <div class="listhead"><b>KÖY / MAHALLELER</b><small id="villageCount">—</small></div>
 <div id="villageList" class="vlist"><div class="empty">İl ve ilçe seçildiğinde yerleşimler burada listelenecek.</div></div>
 </div>
 </aside>
 
-<section class="mapcard" id="mapCard" aria-label="Arşiv çalışma haritası">
+<section class="mapcard" id="mapCard" hidden aria-hidden="true" style="display:none!important">
 <div class="maptop"><div id="crumb" class="crumb">TÜRKİYE</div><div id="status" class="mapstatus">İLİN ÜZERİNE TIKLAYIN</div></div>
 <div class="histTools"><button id="period1830Btn" data-period="nfs" type="button">1830–1850 · NÜFUS DEFTERLERİ</button><button id="period1890Btn" data-period="1890" type="button">1890 · OSMANLI İDARÎ</button><button id="modernLayerBtn" data-period="modern" class="active" type="button">GÜNÜMÜZ</button></div><div id="histInfo" class="histInfo"></div><div id="histPeriodNote" class="histPeriodNote">GÜNÜMÜZ İL · İLÇE · KÖY SINIRLARI</div>
 <div id="baseMap" class="baseMap" aria-label="Harita altlığı"></div><div id="mapZoomHint" class="mapZoomHint">YAKLAŞTIKÇA YER ADLARI AÇILIR</div><div id="mapInfoCard" class="mapInfoCard"><button id="mapInfoClose" type="button">×</button><div id="mapInfoTitle" class="mapInfoTitle">TÜRKİYE</div><div id="mapInfoBody" class="mapInfoBody">HARİTADA BİR İLE TIKLAYIN.</div></div><svg id="mapSvg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-label="Türkiye arşiv haritası" style="display:none"></svg>
@@ -782,61 +782,27 @@ async function ensureMapBaseData(){
   }).catch(function(e){console.warn('Harita temel verisi yüklenemedi',e)}).finally(function(){mapBaseDataPromise=null});
   return mapBaseDataPromise
 }
-async function activateMapUI(opts){
-  opts=opts||{};
-  const wb=document.getElementById('workbench'),mc=document.getElementById('mapCard'),dock=document.getElementById('mapDock');
-  if(wb){wb.classList.remove('mapClosed');wb.classList.add('mapOpen')}
-  if(mc)mc.classList.remove('mapDormant');
-  if(dock)dock.classList.add('open');
-  if(!mapActivation){
-    statusEl.textContent='HARİTA HAZIRLANIYOR…';
-    mapActivation=Promise.all([ensureMapBaseData(),loadMapAssets()]).then(function(){
-      if(!window.L)throw new Error('Harita kutuphanesi yuklenemedi');
-      initBaseMap();
-      if(!baseMap)throw new Error('Harita baslatilamadi');
-      showTurkey();
-    }).catch(function(error){
-      mapActivation=null;
-      console.error('Harita yukleme hatasi:',error);
-      statusEl.textContent='HARİTA YÜKLENEMEDİ · YENİDEN DENEMEK İÇİN HARİTAYI AÇIN';
-      throw error;
-    });
-  }
-  await mapActivation;
-  if(baseMap)baseMap.invalidateSize();
-  if(opts.scroll!==false&&mc)mc.scrollIntoView({behavior:'smooth',block:'start'});
-  return Promise.resolve()
+async function activateMapUI(){
+  // The lower workbench is a settlement list; its old map engine stays inactive.
+  await ensureMapBaseData();
 }
-async function showRecordOnMap(r){
-  if(!r)return;
-  await activateMapUI({scroll:false});
-  const il=canonicalProvince(r.il||''),ilce=r.ilce||'',koy=r.koy||'';
-  if(norm(il)===norm('RUMELİ')){
-    await selectRumeliProvince();
-    if(ilce)await selectRumeliDistrict(ilce);
-    if(koy)showRecord(koy,r,ilce,'RUMELİ');
-    if(norm(ilce)===norm('RODOS')&&baseMap){const target=Array.isArray(r.guncel_koordinat)?r.guncel_koordinat:[36.4432,28.2272];baseMap.setView(target,11)}
-  }else{
-    const pid=PROVINCE_MAP[il];
-    if(pid)await selectProvinceByName(il,pid);
-    const local=districtList.find(function(d){return String(d.parent_id||'')===String(pid||'')&&norm(d.name)===norm(ilce)});
-    if(local){
-      let gf=null;
-      if(districtGeo)gf=(districtGeo.features||[]).find(function(x){const p=x.properties||{};return p.id===local.id||(norm(p.name)===norm(local.name)&&String(p.parent_id||'')===String(pid||''))});
-      await selectDistrict(local,gf);
-      if(koy){
-        openVillage(koy);
-        try{
-          const pg=await loadDistrictPointGeo(local);
-          const pf=(pg.features||[]).find(function(x){return norm((x.properties||{}).name||'')===norm(koy)});
-          const ll=pf&&featureLabelLatLng(pf);
-          if(ll&&baseMap)baseMap.setView(ll,Math.max(baseMap.getZoom(),13))
-        }catch(e){}
-      }
-    }else if(koy)showRecord(koy,r,ilce,il)
+function focusUnifiedHomeMap(record){
+  const frame=document.getElementById('unifiedHomeMap');
+  const url=new URL('./map.html',location.href);
+  url.searchParams.set('embed','1');
+  url.searchParams.set('v','20261202-unified');
+  if(record){
+    for(const [key,value] of Object.entries({il:record.il,ilce:record.ilce,koy:record.koy})){
+      if(value)url.searchParams.set(key,value);
+    }
+    if(frame.src!==url.href)frame.src=url.href;
   }
-  const panel=document.getElementById('searchPanel');if(panel)panel.classList.remove('show');
-  const mc=document.getElementById('mapCard');if(mc)mc.scrollIntoView({behavior:'smooth',block:'start'})
+  frame.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function showRecordOnMap(record){
+  if(!record)return;
+  document.getElementById('searchPanel')?.classList.remove('show');
+  focusUnifiedHomeMap(record);
 }
 function initBaseMap(){
   if(baseMap||!window.L)return;
@@ -1976,7 +1942,6 @@ async function selectRumeliProvince(){
   statusEl.textContent='RUMELİ · '+list.length+' KAZA · KAZAYA TIKLAYIN';
   const si=document.getElementById('sideInfo');if(si)si.innerHTML='<div class="sideInfoEmpty"><b>RUMELİ ARŞİV İLİ</b><br>Tarihî kazalar → köy/karyeler → NFS kayıtları.</div>';
   vList.querySelectorAll('[data-rumeli-district]').forEach(function(el){el.onclick=function(){const x=list.find(function(d){return d.id===el.getAttribute('data-rumeli-district')});if(x)selectRumeliDistrict(x.name)}});
-  clearMap();useLeafletMap();initBaseMap();clearBaseLayer();adminLayer=L.layerGroup().addTo(baseMap);await addRumeliArchiveLayer(adminLayer);
 }
 async function selectRumeliDistrict(name){
   await loadArchive();await loadRumeliMap();
@@ -1991,13 +1956,7 @@ async function selectRumeliDistrict(name){
   vCount.textContent=currentVillages.length+' KÖY / KARYE';
   statusEl.textContent='RUMELİ · '+name.toLocaleUpperCase('tr-TR')+' · '+currentVillages.length+' KÖY / KARYE';
   vList.querySelectorAll('[data-rumeli-village]').forEach(function(el){el.onclick=function(){const x=currentVillages[Number(el.getAttribute('data-rumeli-village'))];if(x)showRecord(x.name,x.record,name,'RUMELİ')}});
-  clearMap();useLeafletMap();initBaseMap();clearBaseLayer();adminLayer=L.layerGroup().addTo(baseMap);
-  const data=await loadRumeliMap(),pts=((data&&data.records)||[]).filter(function(r){const k=(r.historical&&((r.historical.kaza_corrected||r.historical.kaza||r.historical.kaza_raw)))||'';return norm(k)===norm(name)&&r.current&&Array.isArray(r.current.coordinates)});
-  const g=L.layerGroup(),bounds=[];
-  pts.forEach(function(r){const ll=r.current.coordinates,yer=(r.historical&&r.historical.yer&&r.historical.yer[0])||r.current.settlement||'';const m=L.circleMarker(ll,{radius:8,color:'#6f0000',weight:2,fillColor:'#d7191c',fillOpacity:1});m.bindTooltip(yer+' → '+(r.current.settlement||''),{permanent:true,direction:'right',offset:[8,0],className:'mapHoverLabel'});g.addLayer(m);bounds.push(ll)});
-  adminLayer.addLayer(g);
-  if(norm(name)===norm('RODOS')){await addRumeliArchiveLayer(adminLayer);baseMap.fitBounds([[35.94,27.72],[36.48,28.3]],{padding:[24,24],maxZoom:10});}
-  else if(bounds.length)baseMap.fitBounds(L.latLngBounds(bounds),{padding:[30,30],maxZoom:9});
+
 }
 async function selectProvinceByName(name,id){
   const requestId=++districtRequestSeq;
@@ -3242,7 +3201,7 @@ function renderFamilyDistribution(rows,q){
   vList.innerHTML=provinceItems.map(function(x,i){return'<div class="vitem has" data-family-province="'+i+'"><span><b>'+esc(x.name)+'</b><br><small>'+x.count+' KÖY / MAHALLE</small></span><span class="badge">'+x.count+'</span></div>'}).join('');
   vList.querySelectorAll('[data-family-province]').forEach(function(el){el.onclick=function(){const x=provinceItems[Number(el.getAttribute('data-family-province'))];if(x)renderFamilyProvince(x.name)}});
   vCount.textContent=placeCount+' YER';
-  document.querySelector('.mapcard').scrollIntoView({behavior:'smooth',block:'start'})
+  document.querySelector('.sidebar').scrollIntoView({behavior:'smooth',block:'start'})
 }
 function recordSubmittedFinderSearch(){
  const el=document.getElementById('finderSearch');
@@ -3452,8 +3411,8 @@ document.getElementById('close').onclick=function(){drawer.classList.remove('ope
 document.getElementById('homeBtn').onclick=showTurkey;
 const mapInfoClose=document.getElementById('mapInfoClose');if(mapInfoClose)mapInfoClose.onclick=function(){document.getElementById('mapInfoCard').style.display='none'};
 document.getElementById('qSearch').onclick=function(){const s=document.getElementById('finderSearch');s.scrollIntoView({behavior:'smooth',block:'center'});s.focus({preventScroll:true})};
-document.getElementById('qMap').onclick=function(){window.location.href='./map.html'};
-const mapDockBtn=document.getElementById('mapDockBtn');if(mapDockBtn)mapDockBtn.onclick=function(){window.location.href='./map.html'};
+document.getElementById('qMap').onclick=function(){focusUnifiedHomeMap()};
+const mapDockBtn=document.getElementById('mapDockBtn');if(mapDockBtn)mapDockBtn.onclick=function(){focusUnifiedHomeMap()};
 document.getElementById('qTop').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
 document.getElementById('backBtn').onclick=function(){if(level==='district'&&selectedProvince){if(norm(selectedProvince.name)===norm('RUMELİ'))selectRumeliProvince();else{const n=selectedProvince.name,id=selectedProvince.id;selectProvinceByName(n,id)}}else showTurkey()};
 document.addEventListener('click',function(e){if(!e.target.closest('#search')&&!e.target.closest('#searchBtn')&&!e.target.closest('#searchPanel'))document.getElementById('searchPanel').classList.remove('show')});
@@ -3600,25 +3559,6 @@ bindHistoricalControls();
         durumlar:['GÜNCEL HARİTA GEOMETRİSİ VE EŞLEŞME KONTROL EDİLMELİ']};
       return showRecordOnMap(record)
     }).catch(function(e){console.warn('Sülale harita bağlantısı açılamadı',e);statusEl.textContent='KÖY HARİTA BAĞLANTISI YÜKLENEMEDİ'});
-  }
-  // Harita gizli kalmasin: ekranda gorunmeye basladiginda kur ve boyutunu yenile.
-  const visibleMapCard=document.getElementById('mapCard');
-  if(visibleMapCard){
-    const startVisibleMap=function(){
-      activateMapUI({scroll:false}).catch(function(e){
-        console.warn('Harita otomatik açılış:',e);
-        statusEl.textContent='HARİTA YÜKLENEMEDİ · HARİTA DÜĞMESİYLE TEKRAR DENEYİN';
-        mapActivation=null;
-      })
-    };
-    if('IntersectionObserver' in window){
-      const mapVisibleObserver=new IntersectionObserver(function(entries){
-        if(!entries.some(function(e){return e.isIntersecting}))return;
-        mapVisibleObserver.disconnect();
-        startVisibleMap();
-      },{rootMargin:'250px 0px 250px 0px'});
-      mapVisibleObserver.observe(visibleMapCard);
-    }else startVisibleMap();
   }
   const preview=document.getElementById('previewTitle');
   const observer=new IntersectionObserver(function(entries){
