@@ -1,10 +1,10 @@
 {
-  "source_count": 244,
+  "source_count": 245,
   "missing": [],
   "invalid_json": [],
-  "records": 29205,
-  "with_families": 19963,
-  "with_registers": 18662,
+  "records": 29261,
+  "with_families": 20005,
+  "with_registers": 18718,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -104353,6 +104353,62 @@
     {
       "path": "catalog/sabanozu_1845_nfs3562_dogrulanmis_ek_kayitlar.ndjson",
       "line": 4
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+      "line": 14
     },
     {
       "path": "catalog/samsun_1834_excel_toplu_02_20261119.ndjson",
