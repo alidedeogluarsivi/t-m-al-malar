@@ -8,11 +8,11 @@
     const needle=normalize(query);
     if(needle.length<3)return [];
     if(!index) {
-      const base=fetch('./geo/archive-family-points.json?v=20261201-unye1834').then(response=>{
+      const base=fetch('./geo/archive-family-points.json?v=20261201-unye1834-visible3').then(response=>{
         if(!response.ok)throw Error('Sülale dizini açılamadı');
         return response.json();
       });
-      const additions=window.EmlakCensus?.loadAdditions()||Promise.resolve([]);
+      const additions=(window.EmlakCensus?.loadAdditions()||Promise.resolve([])).catch(error=>{console.warn('Ek kataloglar olmadan sülale harita araması çalışıyor',error);return []});
       index=Promise.all([base,additions]).then(([groups,rows])=>{
         const placeKey = (il,ilce,name) => [il,ilce,name.replace(/\s+(?:mahallesi|köyü)$/iu,'')].map(fold).join('|');
         const places=new Map();
@@ -59,7 +59,7 @@
       const label=document.createElement('span');
       label.textContent=place.name+' · '+place.matches.join(', ');
       L.circleMarker([place.lat,place.lng],{pane:'archiveFamilyMatches',radius:6,weight:1.4,color:'#fff',
-        fillColor:'#1769ce',fillOpacity:1,bubblingMouseEvents:false})
+        fillColor:'#188357',fillOpacity:1,bubblingMouseEvents:false})
         .bindTooltip(label).on('click',()=>select(place)).addTo(layer);
     }
   }
