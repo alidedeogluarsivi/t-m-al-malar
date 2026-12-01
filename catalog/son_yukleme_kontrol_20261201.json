@@ -340,5 +340,55 @@
       ]
     },
     "dogrulama": "GitHub kataloğu güncellendi. GitHub Pages canlı harita/sayaç görünümü bağımsız tarayıcıyla henüz doğrulanmadı."
+  },
+  "sekiz_pdf_20261201_takyeci_tomarza_cami": {
+    "tarih": "2026-12-01",
+    "rodos_takyeci": {
+      "kaynak": "BOA NFS.d.3802",
+      "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
+      "kaynak_pdf_sayfalari": [
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "hane": 40,
+      "hane_ici_numarali_kisi": 72,
+      "hane_disi_bagimsiz_numarali_kisi": 5,
+      "toplam_numarali_kisi": 77,
+      "kaynak_toplam_hane": 40,
+      "kaynak_toplam_erkek": 77,
+      "bulunan_sulale_etiketi": 6,
+      "not": "Numro 73-77 kaynakta hane dışı hareket/iskân notlarıyla birlikte görünüyor ve rastgele bir haneye atanmamıştır. Kısmen okunamayan lakaplar şüpheli tutuldu."
+    },
+    "tomarza_cami": {
+      "kaynak": "KAYTAM NFS.d.3432",
+      "katalog": "catalog/20261201_cankiri1833_tomarza3432_3433_16_baslik.ndjson",
+      "kaynak_pdf_sayfalari": [
+        30,
+        31,
+        32,
+        33,
+        43
+      ],
+      "kaynak_toplam_hane": 87,
+      "kaynak_toplam_erkek": 260,
+      "islenen_hane_basligi": 23,
+      "islenen_kisi_satiri": 54,
+      "islenen_sulale_etiketi": 14,
+      "not": "Kaynakta 11-23. haneler işlendi; 9. hane isimsiz sıbyan, 8. hane reis adı hasarlı. 16. hane 'bakırcı' ad/meslek ayrımı ve 19. hane baba adı doğrulanmayı bekler."
+    },
+    "rodos_ilk_dort_mahalle": {
+      "mahalleler": [
+        "SADRİ ÇELEBİ",
+        "SÜLEYMANİYE",
+        "TİRELİ HAMZA BEY",
+        "TAKYECİ"
+      ],
+      "kaynak_hane_toplami": 161,
+      "numarali_kisi_toplami": 292
+    },
+    "canli_site": "GitHub envanter katalogları güncellendi; harita ve sayaçların canlı görünümü tarayıcıdan doğrulanmadı."
   }
 }
