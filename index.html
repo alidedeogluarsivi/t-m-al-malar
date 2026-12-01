@@ -428,39 +428,52 @@ async function addRumeliArchiveLayer(layerGroup){
     g.addLayer(m);bounds.push(ll)
   });
   layerGroup.addLayer(g);
-  // Rodos NFS.d.3802: 42 tarihi mahalle/koy basligini, GUNUMUZ YUNANISTAN
-  // Rodos kent merkezindeki TEK ARSIV INDEKS NOKTASINDA goster.
-  // Mahalle koordinatlari teyit edilmeden farkli noktalara dagitilmaz.
+  // BOA NFS.d.3802: onayli/adayi gunumuz karye merkezi noktalarini ciz.
+  // Koordinati bulunamayan mahalleler Rodos kent merkezinde tek dizin noktasinda.
   const rodosRows=archive.filter(function(x){
     return norm(x.ilce||'')===norm('RODOS') &&
-      norm(x.guncel_ulke||x.il||'')===norm('YUNANİSTAN') &&
+      norm(x.guncel_ulke||'')===norm('YUNANİSTAN') &&
       (x.defterler||[]).some(function(d){return norm(d.defter||'')===norm('BOA NFS.d.3802')})
   });
   if(rodosRows.length){
-    const point=[36.4432,28.2272],fcount=rodosRows.reduce(function(n,x){return n+(x.sulaleler||[]).length},0);
-    const marker=L.circleMarker(point,{renderer:renderer,pane:'rumeliArchive',radius:11,color:fcount?'#197045':'#740000',weight:3.5,fillColor:'#cc2020',fillOpacity:1});
-    marker.bindTooltip('RODOS · BOA NFS.d.3802 · '+rodosRows.length+' YERLEŞİM KAYDI',{permanent:true,direction:'right',offset:[13,0],className:'mapHoverLabel',opacity:1});
-    function rodosHtml(){
-      const sorted=rodosRows.slice().sort(function(a,b){return String(a.koy||'').localeCompare(String(b.koy||''),'tr')});
-      const items=sorted.map(function(r,i){
-        const fam=(r.sulaleler||[]).length?' · '+r.sulaleler.length+' SÜLALE':'';
-        return '<button type="button" data-rodos-record="'+i+'" style="display:block;width:100%;text-align:left;padding:7px 6px;border:0;border-bottom:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700">'+esc(r.koy||r.tarihi_karye)+' <small style="font-weight:400">'+esc(String(r.hane||0))+' HANE · '+esc(String(r.erkek||0))+' ERKEK'+esc(fam)+'</small></button>';
-      }).join('');
-      return '<div style="width:310px;max-width:85vw"><b>RODOS · YUNANİSTAN</b><div>BOA NFS.d.3802 · 1840–1841</div><div>'+sorted.length+' TARİHÎ MAHALLE / YERLEŞİM KAYDI</div><small>İşaret Rodos merkezindeki arşiv bağlantısıdır; mahallelerin ayrı ayrı kesin koordinatları değildir.</small><div style="max-height:245px;overflow:auto;margin-top:7px">'+items+'</div></div>';
-    }
-    marker.bindPopup(rodosHtml,{maxWidth:365});
-    marker.on('popupopen',function(e){
-      const el=e.popup&&e.popup.getElement();if(!el)return;
-      const sorted=rodosRows.slice().sort(function(a,b){return String(a.koy||'').localeCompare(String(b.koy||''),'tr')});
-      el.querySelectorAll('[data-rodos-record]').forEach(function(btn){
-        btn.addEventListener('click',function(ev){
-          L.DomEvent.stopPropagation(ev);
-          const rec=sorted[Number(btn.getAttribute('data-rodos-record'))];
-          if(rec)showRecord(rec.koy,rec,rec.ilce,rec.il);
-        })
-      })
+    const grouped=new Map(),unmapped=[];
+    rodosRows.forEach(function(r){
+      const ll=r.guncel_koordinat;
+      if(!Array.isArray(ll)||ll.length!==2||!ll.every(Number.isFinite)){unmapped.push(r);return}
+      const k=ll.join(',');
+      if(!grouped.has(k))grouped.set(k,{ll:ll,rows:[],name:r.guncel_yer_adi||r.koy});
+      grouped.get(k).rows.push(r)
     });
-    g.addLayer(marker);
+    function rodosPopupRows(rows,title,notice){
+      const sorted=rows.slice().sort(function(a,b){return String(a.koy||'').localeCompare(String(b.koy||''),'tr')});
+      const html=sorted.map(function(r,i){
+        const suffix=r.koordinat_durumu==='ADAY'?' · EŞLEŞME ADAYI':'';
+        return '<button type="button" data-rodos-record="'+i+'" style="display:block;width:100%;text-align:left;padding:7px 6px;border:0;border-bottom:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700">'+esc(r.koy||r.tarihi_karye)+' <small style="font-weight:400">'+esc(String(r.hane||0))+' HANE · '+esc(String(r.erkek||0))+' ERKEK'+esc(suffix)+'</small></button>';
+      }).join('');
+      return '<div style="width:320px;max-width:85vw"><b>'+esc(title)+'</b><div>RODOS · YUNANİSTAN · BOA NFS.d.3802</div><small>'+esc(notice)+'</small><div style="max-height:270px;overflow:auto;margin-top:7px">'+html+'</div></div>'
+    }
+    function addRodosMarker(ll,rows,title,unmappedGroup){
+      const familyCount=rows.reduce(function(n,r){return n+(r.sulaleler||[]).length},0);
+      const candidate=rows.some(function(r){return r.koordinat_durumu==='ADAY'});
+      const marker=L.circleMarker(ll,{renderer:renderer,pane:'rumeliArchive',radius:unmappedGroup?10:7.5,color:familyCount?'#167344':'#820a0a',weight:familyCount?3:2,fillColor:candidate?'#e9a123':'#d7191c',fillOpacity:1});
+      marker.bindTooltip(esc(title)+' · '+rows.length+' ARŞİV KAYDI',{permanent:!unmappedGroup,direction:'right',offset:[9,0],className:'mapHoverLabel',opacity:1});
+      const note=unmappedGroup?'Bu işaret, kesin mevkii bulunmayan '+rows.length+' tarihî mahalle/karye için Rodos merkezindeki dizindir; mahallelerin gerçek ayrı koordinatları değildir.':candidate?'Güncel ad eşleştirmesi adaydır; konum, önerilen modern yerleşim merkezidir.':'Nokta, eşleştirilen güncel yerleşimin merkez koordinatıdır.';
+      marker.bindPopup(function(){return rodosPopupRows(rows,title,note)},{maxWidth:375});
+      marker.on('popupopen',function(event){
+        const el=event.popup&&event.popup.getElement();if(!el)return;
+        const sorted=rows.slice().sort(function(a,b){return String(a.koy||'').localeCompare(String(b.koy||''),'tr')});
+        el.querySelectorAll('[data-rodos-record]').forEach(function(button){
+          button.addEventListener('click',function(ev){
+            L.DomEvent.stopPropagation(ev);
+            const rec=sorted[Number(button.getAttribute('data-rodos-record'))];
+            if(rec)showRecord(rec.koy,rec,rec.ilce,rec.il)
+          })
+        })
+      });
+      g.addLayer(marker)
+    }
+    grouped.forEach(function(item){addRodosMarker(item.ll,item.rows,item.name.toLocaleUpperCase('tr-TR'),false)});
+    if(unmapped.length)addRodosMarker([36.4432,28.2272],unmapped,'RODOS TARİHÎ MAHALLE / EŞLEŞME BEKLEYENLER',true)
   }
   // Rumeli noktalari arka planda eklenir; ana harita gorunumu degistirilmez.
   // Kullanici Rumeli'yi secerse o bolgenin haritasi ayrica odaklanir.
@@ -777,7 +790,8 @@ async function showRecordOnMap(r){
   if(norm(il)===norm('RUMELİ')){
     await selectRumeliProvince();
     if(ilce)await selectRumeliDistrict(ilce);
-    if(koy)showRecord(koy,r,ilce,'RUMELİ')
+    if(koy)showRecord(koy,r,ilce,'RUMELİ');
+    if(norm(ilce)===norm('RODOS')&&baseMap){const target=Array.isArray(r.guncel_koordinat)?r.guncel_koordinat:[36.4432,28.2272];baseMap.setView(target,11)}
   }else{
     const pid=PROVINCE_MAP[il];
     if(pid)await selectProvinceByName(il,pid);
@@ -1916,7 +1930,9 @@ async function selectRumeliDistrict(name){
   const data=await loadRumeliMap(),pts=((data&&data.records)||[]).filter(function(r){const k=(r.historical&&((r.historical.kaza_corrected||r.historical.kaza||r.historical.kaza_raw)))||'';return norm(k)===norm(name)&&r.current&&Array.isArray(r.current.coordinates)});
   const g=L.layerGroup(),bounds=[];
   pts.forEach(function(r){const ll=r.current.coordinates,yer=(r.historical&&r.historical.yer&&r.historical.yer[0])||r.current.settlement||'';const m=L.circleMarker(ll,{radius:8,color:'#6f0000',weight:2,fillColor:'#d7191c',fillOpacity:1});m.bindTooltip(yer+' → '+(r.current.settlement||''),{permanent:true,direction:'right',offset:[8,0],className:'mapHoverLabel'});g.addLayer(m);bounds.push(ll)});
-  adminLayer.addLayer(g);if(bounds.length)baseMap.fitBounds(L.latLngBounds(bounds),{padding:[30,30],maxZoom:9});
+  adminLayer.addLayer(g);
+  if(norm(name)===norm('RODOS')){await addRumeliArchiveLayer(adminLayer);baseMap.fitBounds([[35.94,27.72],[36.48,28.3]],{padding:[24,24],maxZoom:10});}
+  else if(bounds.length)baseMap.fitBounds(L.latLngBounds(bounds),{padding:[30,30],maxZoom:9});
 }
 async function selectProvinceByName(name,id){
   const requestId=++districtRequestSeq;
@@ -2772,10 +2788,11 @@ async function loadArchiveCore(){
     if(!k||k==='||')return;
     let t=merged.get(k);
     if(!t){
-      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,guncel_ulke:r.guncel_ulke||'',defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],tasarruf_sahibi_liste_gruplari:[],arsiv_karti:true};
+      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,guncel_ulke:r.guncel_ulke||'',guncel_koordinat:r.guncel_koordinat||null,guncel_yer_adi:r.guncel_yer_adi||'',koordinat_durumu:r.koordinat_durumu||'',defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],tasarruf_sahibi_liste_gruplari:[],arsiv_karti:true};
       merged.set(k,t)
     }
     if(!t.guncel_ulke&&r.guncel_ulke)t.guncel_ulke=r.guncel_ulke;
+     if(!t.guncel_koordinat&&r.guncel_koordinat){t.guncel_koordinat=r.guncel_koordinat;t.guncel_yer_adi=r.guncel_yer_adi||'';t.koordinat_durumu=r.koordinat_durumu||''}
      if(!t.bagli_oldugu_koy&&r.bagli_oldugu_koy)t.bagli_oldugu_koy=r.bagli_oldugu_koy;
     if(!t.yerlesim_turu&&r.yerlesim_turu)t.yerlesim_turu=r.yerlesim_turu;
     pushUnique(t.defterler,r.defterler,function(d){return norm(JSON.stringify([d&&d.defter,d&&d.yil,d&&d.tur,d&&d.varak,d&&d.sayfa,d&&d.tarihi_kaza,d&&d.sancak,d&&d.divan,d&&d.dosya,d&&d.asiret,d&&d.kayit_adi,d&&d.hane,d&&d.erkek]))});
