@@ -247,5 +247,39 @@
     "gunumuz_eslesme": "Fihristte bütün kayıtların tarihi kazası Tire; güncel ilçe/köy kesinliği ayrıca teyit edilmeden harita koordinatı atanmamalı.",
     "sayac_kurali": "78 kaynak satırı, 78 ayrı güncel köy veya 78 harita noktası değildir. Çiftlik tekrarları ve aşiret adları köy sayacına müstakil köy olarak girmez.",
     "kayit_degisim_durumu": "Kaynak fihristinin 78 özgün satırı korunmuştur; bu denetim sayaç ve harita için sınıflandırmadır."
+  },
+  "sekiz_pdf_20261201_tomarza_rodos_hane_aktarimi": {
+    "tarih": "2026-12-01",
+    "tomarza": {
+      "kaynak": "KAYTAM Tomarza I-3432",
+      "katalog": "catalog/20261201_cankiri1833_tomarza3432_3433_16_baslik.ndjson",
+      "mahalle": "YUKARI MAHALLE",
+      "kaynak_pdf_sayfa": [
+        25,
+        40
+      ],
+      "kaynak_toplam_hane": 35,
+      "kaynak_toplam_erkek": 110,
+      "ilk_hane_islenen": 2,
+      "ilk_hanelerde_baba_adi_acik_kisi": 5,
+      "sulaleler": [
+        "DEDEOĞULLARI",
+        "YALINKILINÇOĞULLARI"
+      ],
+      "not": "İlk 2 hanede tüm şahıslar henüz ayrıştırılmadı. Kaynak nüfus toplamları tam mahalle içindir."
+    },
+    "rodos": {
+      "kaynak": "BOA NFS.d.3802",
+      "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
+      "mahalle": "SADRİ ÇELEBİ",
+      "kaynak_pdf_sayfa": 59,
+      "ilk_hane_islenen": 3,
+      "ilk_hanelerde_kisi": 6,
+      "sulaleler": [
+        "GEDİKOĞULLARI"
+      ],
+      "not": "ZEYBEK aile lakabı kanıtsız OĞULLARI sülalesine dönüştürülmedi; Rodos Yunanistan'da olduğundan Türkiye haritasına yanlış nokta atanmaz."
+    },
+    "site_durumu": "Katalog GitHub'a yazıldı; canlı harita, arama ve sayaçlar tarayıcıdan bağımsız doğrulanmadı."
   }
 }
