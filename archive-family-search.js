@@ -4,16 +4,25 @@
   const fold = name => name.toLocaleLowerCase('tr').normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
   const normalize = name => fold(name).replace(/(?:ogullari|ogullary|oglu)$/,'');
+  let mapIndex;
+  function loadMapIndex() {
+    if (!mapIndex) {
+      mapIndex = fetch('./geo/archive-map-index.json.gz?v=20261202-unified').then(async response => {
+        if (!response.ok || !response.body) throw Error('Ortak harita dizini açılamadı');
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));
+        return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+      }).catch(error => { mapIndex=null; throw error; });
+    }
+    return mapIndex;
+  }
   async function find(query) {
     const needle=normalize(query);
     if(needle.length<3)return [];
     if(!index) {
-      const base=fetch('./geo/archive-family-points.json?v=20261201-bespdf-full-v8').then(response=>{
-        if(!response.ok)throw Error('Sülale dizini açılamadı');
-        return response.json();
-      });
+      const base=loadMapIndex();
       const additions=(window.EmlakCensus?.loadAdditions()||Promise.resolve([])).catch(error=>{console.warn('Ek kataloglar olmadan sülale harita araması çalışıyor',error);return []});
-      index=Promise.all([base,additions]).then(([groups,rows])=>{
+      index=Promise.all([base,additions]).then(([data,rows])=>{
         const placeKey = (il,ilce,name) => [il,ilce,name.replace(/\s+(?:mahallesi|köyü)$/iu,'')].map(fold).join('|');
         const places=new Map();
         const add=(il,ilce,name,lat,lng,families)=>{
@@ -23,7 +32,14 @@
           if(existing)for(const family of accepted)existing.families.set(normalize(family),family);
           else places.set(id,{name,lat,lng,il,ilce,families:new Map(accepted.map(family=>[normalize(family),family]))});
         };
-        for(const [il,ilce,villages] of groups)for(const [name,lat,lng,families] of villages)add(il,ilce,name,lat,lng,families);
+        for (const [district, villages] of Object.entries(data.districts)) {
+          const [il,ilce] = data.districtLabels[district];
+          for (const [name,lat,lng,,families] of villages) add(il,ilce,name,lat,lng,families);
+        }
+        for (const row of data.rodos || []) {
+          const [lat,lng] = String(row.koordinat_durumu).includes('ADAY') ? [] : row.guncel_koordinat || [];
+          add(row.il,row.ilce,row.koy,lat,lng,row.sulaleler || []);
+        }
         for(const {il,ilce,koy,konum,sulaleler,eslesme_kesin,tarihi_yerlesim_kaydi} of rows){
           if(!il||!ilce||!koy||eslesme_kesin===false||tarihi_yerlesim_kaydi)continue;
           const [lng,lat]=konum||[null,null];
@@ -68,5 +84,5 @@
     if(located.length)map.fitBounds(L.latLngBounds(located.map(place=>[place.lat,place.lng])),
       {padding:[32,32],maxZoom:11,animate:false});
   }
-  window.ArchiveFamilySearch = {createLayer,find,show,fit};
+  window.ArchiveFamilySearch = {createLayer,find,show,fit,loadMapIndex};
 })();

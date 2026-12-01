@@ -141,7 +141,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script>if(!window.L)document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><'+'/script>');</script>
 <script src="./archive-metrics.js?v=20261130-unified-01"></script>
 <script src="./archive-family-audit.js?v=1"></script>
-<script src="./archive-family-search.js?v=20261201-bespdf-soy-v8"></script>
+<script src="./archive-family-search.js?v=20261202-unified"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
 <script src="./archive-period-map.js?v=20261201-bespdf-kaza-v8"></script>
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
@@ -511,11 +511,7 @@ async function loadNationalArchive(refresh=false){
   EmlakCensus.load().catch(error=>{console.warn('Ek NFS katalogları:',error);return []}),
   EmlakCensus.loadAdditions().catch(error=>{console.warn('Ek katalog listesi:',error);return []})
  ]);
- const [data,geocodedFamilies]=await Promise.all([
-  json('./geo/archive-points.json?v=20261201-bespdf-full-v8'),
-  json('./geo/archive-family-points.json?v=20261201-bespdf-full-v8')
-   .catch(error=>{console.warn('Sülale nokta dizini:',error);return []})
- ]);
+ const data=await ArchiveFamilySearch.loadMapIndex();
  const [published,additions]=refresh?await supplemental:await Promise.race([
   supplemental,new Promise(resolve=>setTimeout(()=>resolve([[],[]]),1400))
  ]);
@@ -532,7 +528,7 @@ async function loadNationalArchive(refresh=false){
  for(const [id,rows] of Object.entries(data.districts||{})){
   const district=districtById.get(id),il=provinceById.get(district?.parent_id);
   if(!il)continue;
-  for(const [name,lat,lng,family,refs,families,kazas] of rows){
+  for(const [name,lat,lng,refs,families,kazas] of rows){
    const cleanFamilies=ArchiveFamilyAudit.filterNames(families);
    if(ArchiveFamilyAudit.records.some(r=>r.coords&&r.coords[0]===lat&&r.coords[1]===lng))cleanFamilies.push(ArchiveFamilyAudit.name);
    if(!(refs||[]).length&&!cleanFamilies.length)continue;
@@ -616,25 +612,17 @@ async function loadNationalArchive(refresh=false){
    }
   }catch(error){console.warn('Yeni NFS harita karti yuklenemedi',path,error)}
  }));
- // Sözlükteki koordinatı bulunan sülaleleri yerleşim noktalarına birleştir; adaylara tahminî koordinat verme.
- let familyGeoPlaces=0;
- for(const group of geocodedFamilies||[]){
-  const [il,ilce,villages]=group;
-  if(!il||!ilce||!Array.isArray(villages))continue;
-  for(const entry of villages){
-   const [name,lat,lng,names]=entry;
-   if(!name||!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)continue;
-   const accepted=ArchiveFamilyAudit.filterNames(names||[]).filter(x=>typeof x==='string'&&x.trim());
-   if(!accepted.length)continue;
-   const key=pointKey(il,ilce,name),old=archivePoints.get(key);
-   const place=old||{name,il,ilce,lat,lng,refs:[],families:[],family:0,kazas:[]};
-   if(!Number.isFinite(place.lat)||!Number.isFinite(place.lng)){place.lat=lat;place.lng=lng}
-   const known=new Set((place.families||[]).map(x=>norm(x)));
-   for(const family of accepted)if(!known.has(norm(family))){(place.families||(place.families=[])).push(family);known.add(norm(family))}
-   place.family=1;archivePoints.set(key,place);familyGeoPlaces++;
-  }
+ // Rodos uses the same point and settlement-card registry as Turkish records.
+ for(const row of data.rodos||[]){
+  const {il,ilce,koy,sulaleler,guncel_koordinat,koordinat_durumu}=row;
+  const [lat,lng]=String(koordinat_durumu).includes('ADAY')?[]:guncel_koordinat||[];
+  const k=pointKey(il,ilce,koy);
+  const families=ArchiveFamilyAudit.filterNames(sulaleler||[]);
+  const place={name:koy,il,ilce,lat,lng,refs:[[3802,'RODOS']],families,family:families.length?1:0,kazas:['RODOS']};
+  if(!records.has(k))insertArchive({...row,defterler:[{defter:'BOA NFS.d.3802',yil:row.yil,tarihi_kaza:'RODOS',kayit_adi:koy,hane:row.hane,erkek:row.erkek,varak:row.tarihi_varak,aciklama:row.koordinat_eslesme_notu}]});
+  if(Number.isFinite(lat)&&Number.isFinite(lng))archivePoints.set(k,place);
+  else publishedPlaces.set(k,place);
  }
- console.info('Koordinatlı sülale sözlüğü yerleşimleri:',familyGeoPlaces);
  // Terme 1834 çalışma defterindeki okunmuş sülaleler resmi yerleşim koordinatına bağlanır.
  // Bu kayıtlarda tekil NFS numarası bilinmediğinden yalnız sülale (yeşil) işareti eklenir.
  try{
@@ -837,7 +825,7 @@ function registerCards(rows){
 }
 function showDetails(p){
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
- let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il)+' / '+esc(p.ilce)+'</div>';
+ let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
  if(!item&&!list.length&&!loadedArchive)html+='<div class="source">YERLEŞİM ARŞİV KAYITLARI YÜKLENİYOR</div>';
  const matches=familyResults.find(place=>pointKey(place.il,place.ilce,place.name)===pointKey(p.il,p.ilce,p.name));
@@ -1152,7 +1140,7 @@ function renderFinder(){
   const oldNames=matchingRecords.map(r=>[r.tarihi_karye,r.tarihi_kaza,(r.defterler||[]).map(d=>d.tarihi_ad||'').join(' ')]).flat().filter(Boolean);
   const label=norm([p.name,p.il,p.ilce,...oldNames].join(' '));
   if(register?!p.refs.some(([code])=>String(code)===register):!(label.includes(query)||(placeQuery&&placeNameKey(p.name).includes(placeQuery))))continue;
-  choices.push({name:p.name,info:p.il+' / '+p.ilce+(register?' · NFS.d.'+register:''),open:()=>selectPlace(p)});
+  choices.push({name:p.name,info:(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+p.ilce+(register?' · NFS.d.'+register:''),open:()=>selectPlace(p)});
  }
  if(!register){
   const existing=new Set();
@@ -1165,7 +1153,7 @@ function renderFinder(){
   }
  }
  const matches=choices.sort((a,b)=>Number(!!b.family)-Number(!!a.family)||
-  Number(norm(b.name)===query)-Number(norm(a.name)===query)||a.name.localeCompare(b.name,'tr')).slice(0,35);
+  Number(norm(b.name)===query)-Number(norm(a.name)===query)||a.name.localeCompare(b.name,'tr')).slice(0,query==='rodos'||register==='3802'?60:35);
  root.hidden=false;
  if(!matches.length){
   const empty=document.createElement('p');empty.textContent='Eşleşen yerleşim bulunamadı.';root.append(empty);
@@ -1279,11 +1267,11 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
    if(!il||!ilce||!koy)return;
-   const p=archivePoints.get(pointKey(il,ilce,koy));
+   const key=pointKey(il,ilce,koy),p=archivePoints.get(key)||publishedPlaces.get(key);
    if(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){
     map.setView([p.lat,p.lng],Math.max(11,map.getZoom()));
     selectPlace(p);
-   }else status('SÖZLÜK KAYDI BULUNDU; BU YERLEŞİMİN DOĞRULANMIŞ HARİTA KOORDİNATI HENÜZ YOK.');
+   }else if(p){selectPlace(p);status('YERLEŞİM KARTI AÇILDI · HARİTA KONUMU TEYİT BEKLİYOR')}else status('SÖZLÜK KAYDI BULUNDU; BU YERLEŞİMİN DOĞRULANMIŞ HARİTA KOORDİNATI HENÜZ YOK.');
   }).catch(error=>{console.warn('Nokta dizini:',error);status('ARŞİV NOKTALARI YÜKLENEMEDİ · YERLEŞİM MENÜSÜNÜ KULLANABİLİRSİNİZ')});
  }catch(e){status('HARİTA VERİSİ AÇILAMADI: '+String(e.message||e))}
 })();

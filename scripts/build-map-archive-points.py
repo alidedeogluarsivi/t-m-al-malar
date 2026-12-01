@@ -1,5 +1,6 @@
 """Join archival documents to the site's existing settlement coordinates."""
 import argparse
+import gzip
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -218,6 +219,29 @@ def main():
     family_index = [[*district_labels[district], rows] for district, rows in family_places.items()]
     destination.with_name("archive-family-points.json").write_text(
         json.dumps(family_index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
+    )
+    # The interactive map and family search consume the same point records.
+    # Keep the existing uncompressed exports for archival build scripts.
+    family_by_place = {
+        (district, place_key(row[0])): row[3]
+        for district, rows in family_places.items()
+        for row in rows
+    }
+    unified = {
+        "districtLabels": district_labels,
+        "districts": {
+            district: [
+                [name, lat, lon, refs, family_by_place.get((district, place_key(name)), []), kazas]
+                for name, lat, lon, _, refs, _, kazas in rows
+            ] for district, rows in groups.items()
+        },
+        "unmapped": missing,
+    }
+    rodos = read(ROOT / "geo/rodos_nfs3802_harita.json")["records"]
+    unified["rodos"] = rodos
+    payload = json.dumps(unified, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    destination.with_name("archive-map-index.json.gz").write_bytes(
+        gzip.compress(payload, compresslevel=9, mtime=0)
     )
     print(f"{nfs_count} NFS, {family_count} family-only, {missing} without coordinates")
 
