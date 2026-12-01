@@ -2649,6 +2649,12 @@ async function loadArchiveCore(){
         if(!row)return;
         const x=sanitizeArchiveFamilyRecord(row);
         if(x._summary)return
+        // Preserve historic-only village records in unified search, but do not plot
+        // unverified historical place names as exact modern village coordinates.
+        if(x.tarihi_yerlesim_kaydi && x.eslesme_kesin!==true){
+          historicalSettlementArchive.push(x);
+          return;
+        }
         if(!x.il&&x.ilce)x.il=inferProvinceFromDistrict(x.ilce);
         if(x.il&&x.ilce&&x.koy){
           // Kaynağı doğrulanmış tarihî köyü benzer adlı güncel köylere çoğaltma.
