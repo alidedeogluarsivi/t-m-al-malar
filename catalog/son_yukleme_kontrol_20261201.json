@@ -259,30 +259,40 @@
         26,
         27,
         28,
+        29,
+        30,
         40
       ],
-      "islenen_hane_sayisi": 16,
-      "islenen_kisi_satiri": 47,
-      "sulale_etiket_sayisi": 13,
+      "katalog_hane_sayisi": 35,
+      "katalog_kisi_satiri": 95,
       "mahalle_kaynak_toplam_hane": 35,
       "mahalle_kaynak_toplam_erkek": 110,
-      "not": "Haneler 1-16 katalogda var; bazı hanelerde kişi ayrıştırması kısmi. Belirsiz okunuşlar tahminle tamamlanmadı. Hane 13 'kâtip' ve hane 16 'Memas çoban Sacir' ibareleri doğrulama gerektirir."
+      "katalog_sulale_etiketi": 20,
+      "kalan_kaynak_kisi_farki": 15,
+      "not": "35 kaynak hane başlığının tamamı işlendi ancak 1-16 hanelerin bir kısmı ve okunamayan satırlarda henüz 15 kişi farkı vardır. Kişi sayısı tam tercüme değildir. Hane 21 numarasız isimsiz sıbyan notu; hane 23 kaynak sıra 4 tekrarlı. ZEBUNLUOĞULLARI/ZEBUNOĞULLARI kaynak varyantı otomatik birleştirilmedi."
     },
-    "rodos": {
+    "rodos_sadri_celebi": {
       "kaynak": "BOA NFS.d.3802",
-      "mahalle": "SADRİ ÇELEBİ",
+      "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
+      "katalog_hane_sayisi": 33,
+      "katalog_kisi_satiri": 55,
+      "durum": "NUMARALI HANE 1-33, NUMRO 1-55 İŞLENDİ; NUMARASIZ TEVELLÜD NOTLARI EK ŞAHIS SAYILMADI."
+    },
+    "rodos_suleymaniye": {
+      "kaynak": "BOA NFS.d.3802",
       "katalog": "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson",
       "kaynak_pdf_sayfalari": [
-        59,
-        60,
-        61,
-        62
+        62,
+        63,
+        64,
+        65,
+        66
       ],
-      "islenen_hane_sayisi": 33,
-      "islenen_kisi_satiri": 55,
-      "sulale_etiket_sayisi": 6,
-      "not": "SADRİ ÇELEBİ'NİN NUMARALI 33 HANESİ VE NUMRO 1-55 KAYDEDİLDİ. NUMROSU OLMAYAN TEVELLÜD NOTLARI ŞAHIS SAYACINA AYRI EKLENMEDİ. BABA ADLARI UNVAN VE LAKAPLARDAN AYRI."
+      "katalog_hane_sayisi": 43,
+      "katalog_kisi_satiri": 82,
+      "katalog_sulale_etiketi": 4,
+      "not": "1-43 numaralı hane, 1-82 numrolu kişi işlendi. Numro 82 Abdülkerim'in hane ilişkisi kesinleşmedi; 43. hane sonunda ayrı şerhle tutulmuştur. Baba adları unvandan ayrıdır."
     },
-    "dogrulama": "GitHub kayıtları yeniden okunarak hane numaraları ve kişi satır toplamları kontrol edildi. Canlı site, harita ve sayaç tarayıcı doğrulaması bu turda yapılmadı."
+    "kontrol": "Katalog kayıtları GitHub'a yazıldı. Canlı site harita ve sayaç görünümü bu turda doğrulanmadı."
   }
 }
