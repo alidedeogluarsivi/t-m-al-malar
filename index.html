@@ -1199,7 +1199,25 @@ function refreshNationwideLabels(){
  nationwideVillagePointCache.forEach(function(item){if(item&&item.ll&&bounds.contains(item.ll)&& (level!=='province'||(selectedProvince&&norm(canonicalProvince(item.il))===norm(canonicalProvince(selectedProvince.name)))))items.push(item)});
  nationwideLabelLayer=L.layerGroup().addTo(baseMap);
  const limit=z>=13?180:z>=11?120:60;
- items.slice(0,limit).forEach(function(item){
+ // Render only non-overlapping village labels at the current zoom. Dots remain
+ // visible and clickable even if the corresponding name cannot fit on screen.
+ const occupied=[],chosen=[];
+ items.sort(function(a,b){
+   const aRows=archiveIndex.get(key(a.il,a.ilce,a.koy))||[],bRows=archiveIndex.get(key(b.il,b.ilce,b.koy))||[];
+   const aF=aRows.some(function(r){return (r.sulaleler||[]).length>0}),bF=bRows.some(function(r){return (r.sulaleler||[]).length>0});
+   return Number(bF)-Number(aF)||String(a.koy||'').localeCompare(String(b.koy||''),'tr')
+ });
+ for(const item of items){
+   if(chosen.length>=limit)break;
+   const pt=baseMap.latLngToContainerPoint(item.ll);
+   const width=Math.min(210,Math.max(90,String(item.koy||'').length*8+22));
+   const height=z>=11?34:28;
+   const box={l:pt.x-9,r:pt.x+width,t:pt.y-height/2,b:pt.y+height/2};
+   if(occupied.some(function(b){return box.l<b.r&&box.r>b.l&&box.t<b.b&&box.b>b.t}))continue;
+   occupied.push(box);
+   chosen.push(item)
+ }
+ chosen.forEach(function(item){
   const rows=archiveIndex.get(key(item.il,item.ilce,item.koy))||[];
   const d=rows.flatMap(function(r){return r.defterler||[]}).find(function(x){return x&&x.defter});
   const title=esc(item.koy),detail=d?[(d.tarihi_kaza||''),String(d.defter||'').replace(/^BOA\s*/,'')].filter(Boolean).join(' · '):'';
