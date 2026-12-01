@@ -1198,7 +1198,16 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   $('province').innerHTML='<option value="">İL SEÇİN</option>'+provinces.map(p=>'<option value="'+esc(p.properties.name)+'">'+esc(p.properties.name)+'</option>').join('');
   for(const row of ArchiveFamilyAudit.archiveRows())insertArchive(row,true);
   resetCountry();
-  void loadNationalArchive().catch(error=>{console.warn('Nokta dizini:',error);status('ARŞİV NOKTALARI YÜKLENEMEDİ · YERLEŞİM MENÜSÜNÜ KULLANABİLİRSİNİZ')});
+  void loadNationalArchive().then(()=>{
+   const params=new URLSearchParams(location.search);
+   const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
+   if(!il||!ilce||!koy)return;
+   const p=archivePoints.get(pointKey(il,ilce,koy));
+   if(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){
+    map.setView([p.lat,p.lng],Math.max(11,map.getZoom()));
+    selectPlace(p);
+   }else status('SÖZLÜK KAYDI BULUNDU; BU YERLEŞİMİN DOĞRULANMIŞ HARİTA KOORDİNATI HENÜZ YOK.');
+  }).catch(error=>{console.warn('Nokta dizini:',error);status('ARŞİV NOKTALARI YÜKLENEMEDİ · YERLEŞİM MENÜSÜNÜ KULLANABİLİRSİNİZ')});
  }catch(e){status('HARİTA VERİSİ AÇILAMADI: '+String(e.message||e))}
 })();
 })();
