@@ -34,5 +34,13 @@
     "Varak alanı yoksa PDF sayfası varak olarak kabul edilmedi.",
     "Kaynak eşleşmesi kesin olmayan kayıtlar sülale ve harita kesin sayacına eklenmedi."
   ],
-  "canli_site_kontrolu": "GitHub dosyaları doğrulandı; GitHub Pages tarayıcı görünümü bu turda doğrulanamadı."
+  "canli_site_kontrolu": "GitHub dosyaları doğrulandı; GitHub Pages tarayıcı görünümü bu turda doğrulanamadı.",
+  "son_eslesme_denetimi": {
+    "tarih": "2026-12-01",
+    "ilk_eksik_satir": 737,
+    "resmi_kaynakla_guncellenen": 26,
+    "kalan_kesinlestirilemeyen": 711,
+    "denetim_dosyasi": "catalog/20261201_737_eksik_yerlesim_kayit_bazli_denetim.ndjson",
+    "not": "26 merkez mahalle/koy kaydinin asıl 20261129 envanter dosyalari güncellendi. Tarihi iskan, mahalle veya sadece sulale adini gunumuzde tekil köy gibi eşleştirmeyin. 711 satır için kesin teyit iddiası yoktur."
+  }
 }
