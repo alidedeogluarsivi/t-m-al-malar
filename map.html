@@ -136,6 +136,8 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <section id="detail" aria-labelledby="detailTitle"><div class="dhead"><div><small>YERLEŞİM ARŞİVİ</small><strong id="detailTitle">KÖY</strong></div><button id="close" type="button" class="close" aria-label="Kapat">×</button></div><div id="detailBody"></div></section>
 </div></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>if(!window.L)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"><'+'/script>');</script>
+<script>if(!window.L)document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><'+'/script>');</script>
 <script src="./archive-metrics.js?v=20261130-unified-01"></script>
 <script src="./archive-family-audit.js?v=1"></script>
 <script src="./archive-family-search.js?v=20261201-unye1834-yesil3"></script>
@@ -146,6 +148,18 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script>
 (function(){
 'use strict';
+const bootStatus=document.getElementById('status');
+if(!window.L){
+ if(bootStatus)bootStatus.textContent='HARİTA KÜTÜPHANESİ YÜKLENEMEDİ · BAĞLANTI VEYA CDN ERİŞİMİNİ KONTROL EDİN';
+ return;
+}
+const required=['ArchiveFamilyAudit','ArchiveFamilySearch','ArchivePeriodMap','EmlakCensus'];
+const missing=required.filter(name=>!window[name]);
+if(missing.length){
+ if(bootStatus)bootStatus.textContent='HARİTA MODÜLÜ EKSİK: '+missing.join(', ')+' · SAYFAYI YENİLEYİN';
+ return;
+}
+if(bootStatus)bootStatus.textContent='HARİTA ALTLIĞI AÇILIYOR · ARŞİV NOKTALARI SONRA EKLENECEK';
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embedded');
 if(document.body.classList.contains('embedded'))document.body.dataset.layoutVersion='20261125-b';
 const $=id=>document.getElementById(id), norm=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ç/g,'c');
