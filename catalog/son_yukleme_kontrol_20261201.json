@@ -392,49 +392,43 @@
     "canli_site": "GitHub envanter katalogları güncellendi; harita ve sayaçların canlı görünümü tarayıcıdan doğrulanmadı."
   },
   "rodos_harita_guncel_konum_20261201": {
+    "tarih": "2026-12-01",
     "kaynak": "BOA NFS.d.3802",
     "tarihi_kayit": 42,
-    "koordinatli_kayit": 20,
-    "tekil_isaretli_konum": 18,
-    "konumu_belirlenmemis_kayit": 22,
-    "guncel_koy_merkezi_ve_aday_toplam_kayit": 17,
-    "tarihi_yapi_referansi_kayit": 3,
-    "eski_yerlesim_eslesme_adaylari": [
-      "Çayır -> Tsairi",
-      "Kalatoz -> Kalathos",
-      "Kalamine -> Epano Kalamonas",
-      "Kalamine (Sağır) -> Kato Kalamonas"
+    "koordinatli_kayit": 24,
+    "tekil_isaretli_konum": 22,
+    "konumu_belirlenmemis_kayit": 18,
+    "guncel_yerlesim_ve_aday_kayit": 17,
+    "tarihi_yapi_referansi_kayit": 7,
+    "son_eklenen_yapi_referanslari": [
+      "Tireli Hamza Bey -> Hamza Bey Camii",
+      "Camii Kebir -> Saint John yıkılmış yapı kalıntısı",
+      "Hanzâde -> Aya Triada / Hanzâde Mescidi",
+      "Enderun -> Panagia tou Kastrou / Enderun Camii"
     ],
-    "tarihi_yapi_referanslari": [
-      {
-        "mahalle": "Süleymaniye",
-        "referans": "Süleymaniye Camii",
-        "koordinat": [
-          36.44394,
-          28.22423
-        ],
-        "kaynak": "https://mapcarta.com/36994572"
-      },
-      {
-        "mahalle": "Recep Paşa",
-        "referans": "Recep Paşa Camii",
-        "koordinat": [
-          36.44164,
-          28.22655
-        ],
-        "kaynak": "https://mapcarta.com/36994574"
-      },
-      {
-        "mahalle": "İbrahim Paşa",
-        "referans": "İbrahim Paşa Camii",
-        "koordinat": [
-          36.44282,
-          28.22799
-        ],
-        "kaynak": "https://mapcarta.com/W165402559"
-      }
+    "yerel_yapisal_referanslar": "Rodos Belediyesi tarihî yapılar rehberi; mimarlık tarihi yayınları; güncel koordinat siteleri",
+    "mahalle_merkezi_uyarisi": "Yapı referansları, sur içi tarihî mahalle merkez/sınırı anlamına gelmez. Cami-i Kebir 1856'da yıkılmıştır.",
+    "konumu_bekleyen_adlar": [
+      "Sadri Çelebi",
+      "Takyeci",
+      "Abdulcelil Bey",
+      "Bâb-ı Mesdud",
+      "Piyâleddin",
+      "Alemnâk",
+      "Hüdayi",
+      "Dolablı",
+      "Çizmeci Ali Ağa",
+      "İlk Mihrab",
+      "Memi Şeyh",
+      "Yeniceli",
+      "Demirli",
+      "Kavaklı",
+      "Kadı Mescidi",
+      "Sığındı",
+      "Fındıklı",
+      "Varoş-u Cedîd"
     ],
-    "kural": "Cami yapısı koordinatları tarihî mahallenin kesin merkez/sınır noktası gibi gösterilmez; mor dolgulu özel tarihî yapı referansı noktası ve açıklaması kullanılır.",
-    "gorsel_durum": "GitHub kod ve katalog değişiklikleri kaydedildi. Canlı site tarayıcıdan doğrulanamadı."
+    "guncel_harita": "index.html üzerinden mevcut tek haritaya bağlı, ayrı Rodos menüsü yok; kaynak kataloğundaki koordinatlar işlenir",
+    "canli_site": "GitHub değişiklikleri kaydedildi, Pages tarayıcı üzerinden görsel doğrulaması yapılmadı."
   }
 }
