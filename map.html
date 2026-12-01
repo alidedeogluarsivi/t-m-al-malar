@@ -489,8 +489,29 @@ function renderOverview(){
  }
  largeArchiveDots=large;renderedOverviewVersion=archiveVersion;
 }
-async function loadNationalArchive(){
- const [data,published,additions,geocodedFamilies]=await Promise.all([json('./geo/archive-points.json?v=20261201-unye1834-visible3'),EmlakCensus.load().catch(error=>{console.warn('Ek NFS katalogları yüklenemedi:',error);return []}),EmlakCensus.loadAdditions().catch(error=>{console.warn('Ek katalog listesi yüklenemedi:',error);return []}),json('./geo/archive-family-points.json?v=20261201-unye1834-visible3').catch(error=>{console.warn('Sülale nokta dizini yüklenemedi:',error);return []})]);
+let archiveSupplementReloadScheduled=false;
+async function loadNationalArchive(refresh=false){
+ // Harita ilk açılışta yüzlerce katalogun inmesini beklemez. Önce gerçek koordinat noktalarını çiz.
+ const supplemental=Promise.all([
+  EmlakCensus.load().catch(error=>{console.warn('Ek NFS katalogları:',error);return []}),
+  EmlakCensus.loadAdditions().catch(error=>{console.warn('Ek katalog listesi:',error);return []})
+ ]);
+ const [data,geocodedFamilies]=await Promise.all([
+  json('./geo/archive-points.json?v=20261201-map-repair-fast5'),
+  json('./geo/archive-family-points.json?v=20261201-map-repair-fast5')
+   .catch(error=>{console.warn('Sülale nokta dizini:',error);return []})
+ ]);
+ const [published,additions]=refresh?await supplemental:await Promise.race([
+  supplemental,new Promise(resolve=>setTimeout(()=>resolve([[],[]]),1400))
+ ]);
+ if(!refresh&&!archiveSupplementReloadScheduled){
+  archiveSupplementReloadScheduled=true;
+  // Ağır kataloglar tamamlandığında eksik bilgileri mevcut tek haritaya ekle.
+  void supplemental.then(([morePublished,moreAdditions])=>{
+   if((morePublished.length>published.length||moreAdditions.length>additions.length))
+    void loadNationalArchive(true).catch(error=>console.warn('Ek harita kayıtları:',error));
+  });
+ }
  const districtById=new Map(districts.map(d=>[d.id,d]));
  const provinceById=new Map(provinces.map(p=>[provinceID(p),p.properties.name]));
  for(const [id,rows] of Object.entries(data.districts||{})){
