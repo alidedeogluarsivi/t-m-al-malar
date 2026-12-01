@@ -2,7 +2,7 @@
   "tarih": "2026-12-01",
   "tur": "ARŞİV KAYNAK İNDEKSİ — BİRLEŞİK HARİTA/SÜLALE SÖZLÜĞÜ",
   "asil_yerlesim_dosyasi": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
-  "toplam_karye_ve_mahalle_satiri": 184,
+  "toplam_karye_ve_mahalle_satiri": 185,
   "kaynaklar": [
     {
       "dosya": "BERGAMA1838(1).pdf",
@@ -14,7 +14,9 @@
         "BOA NFS.d.1289"
       ],
       "kaynakta_transkripsiyon": true,
-      "yerlesim_ayrintisi": "Bergama merkezi mahalle ve bağlı köyleri ile Ilıca ve Nevahi defterlerinin başlıkları kaynak sayfalarından çıkarıldı. Sülale-lakapların köy bazında tamamı henüz ayrılmadı."
+      "yerlesim_ayrintisi": "BOA NFS.d.1278, 1285, 1289 kaynakları ve 1838 Bergama s.70-97 lakap tabloları köy/mahalle bazında eşleştirildi; 2331 OĞULLARI etiketli yerleşim kaydı. Güncel adresi belirlenen köyler yeşil harita noktasına aktarıldı.",
+      "koy_bazinda_ogullari_sulale_yer_kayitlari": 2331,
+      "nufus_mahallesi_ve_karye": 91
     },
     {
       "dosya": "incesu.pdf",
@@ -66,5 +68,9 @@
       "durum": "Taranmış 107 sayfalık çalışma. Karye/mezraa bazında XVI. yüzyıl verileri tam okunmadan NFS haritasına ve OĞULLARI soy dizinine aktarılmayacak.",
       "kaynakta_transkripsiyon": false
     }
-  ]
+  ],
+  "harita_eslesmesi_yapilan_kayit": 76,
+  "koy_bazinda_ogullari_sulale_kayitlari": 2775,
+  "harita_eslesmeli_sulale_yerlesim_kayitlari": 60,
+  "aciklama": "Kaynaklardan 184 ilk fihrist + Ilıca-i Bergama Zagnos lakap tablosundan bir mahalle = 185 kayıt. Dağardı 45 köy: 444 aile-köy adı. Bergama 91 karye/mahalle başlığı: 2331 lakap-köy adı. Site harita noktaları modern yeri bulunan kayıtlarla sınırlıdır. İncesu ve Anamur kişi/hane lakaplarını aileye göre ayrıştırma tamamlanmadı."
 }
