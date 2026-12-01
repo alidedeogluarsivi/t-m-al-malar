@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const additions = [
+    './catalog/atkaracalar_1845_nfs1885_1879_sulale_fihristi.ndjson',
     './catalog/aksaray_gulagac_kizilkaya_nfs3489_3490.ndjson',
     './catalog/izmir_odemis_1831_nfs3039_guncel.ndjson?v=20261128-yeni-eslesmeler',
     './catalog/eskisehir_1841_1842_nfs1533_guncel.ndjson?v=20261128-yeni-eslesmeler',
