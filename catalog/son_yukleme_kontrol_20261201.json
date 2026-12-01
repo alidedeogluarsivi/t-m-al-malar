@@ -38,12 +38,97 @@
   "son_eslesme_denetimi": {
     "tarih": "2026-12-01",
     "ilk_eksik_satir": 737,
-    "yerlesime_baglanan_kayit": 101,
+    "yerlesime_baglanan_kayit": 178,
     "bagimsiz_koy_sayilmayacak_sulale_etiketi": 112,
     "bagimsiz_koy_sayilmayacak_ciftlik_isletme": 39,
-    "mekansal_eslesmesi_acik_gercek_kayit": 485,
-    "eslesme_kesinligi": "Yalnız ad ve idari coğrafya/kaynak çapraz kontrolü olan kayıtlar",
+    "mekansal_eslesmesi_acik_gercek_kayit": 408,
+    "acik_kazalar": [
+      {
+        "tarihi_kaza": "SİVEREK",
+        "satir": 87
+      },
+      {
+        "tarihi_kaza": "EĞİN",
+        "satir": 62
+      },
+      {
+        "tarihi_kaza": "AYAZMEND",
+        "satir": 34
+      },
+      {
+        "tarihi_kaza": "TAVAS / KALE-İ TAVAS",
+        "satir": 26
+      },
+      {
+        "tarihi_kaza": "İNEGÖL",
+        "satir": 21
+      },
+      {
+        "tarihi_kaza": "HAFİK",
+        "satir": 21
+      },
+      {
+        "tarihi_kaza": "KUSUN",
+        "satir": 19
+      },
+      {
+        "tarihi_kaza": "VAN NEFS",
+        "satir": 18
+      },
+      {
+        "tarihi_kaza": "KASTAMONU",
+        "satir": 17
+      },
+      {
+        "tarihi_kaza": "HEMŞİN",
+        "satir": 16
+      },
+      {
+        "tarihi_kaza": "Vastan",
+        "satir": 16
+      },
+      {
+        "tarihi_kaza": "Gevaş",
+        "satir": 13
+      },
+      {
+        "tarihi_kaza": "CÂNİB-İ ŞEHİR",
+        "satir": 12
+      },
+      {
+        "tarihi_kaza": "Karçıkan",
+        "satir": 11
+      },
+      {
+        "tarihi_kaza": "KENGİRİ",
+        "satir": 11
+      },
+      {
+        "tarihi_kaza": "NEVÂHİ-İ ERMENEK",
+        "satir": 7
+      },
+      {
+        "tarihi_kaza": "TARSUS MERKEZ",
+        "satir": 6
+      },
+      {
+        "tarihi_kaza": "GÖKBÜZE (GEBZE)",
+        "satir": 4
+      },
+      {
+        "tarihi_kaza": "Havasor",
+        "satir": 3
+      },
+      {
+        "tarihi_kaza": "POSOF",
+        "satir": 2
+      },
+      {
+        "tarihi_kaza": "SÖĞÜT",
+        "satir": 2
+      }
+    ],
     "denetim_dosyasi": "catalog/20261201_737_eksik_yerlesim_kayit_bazli_denetim.ndjson",
-    "not": "737=101+112+39+485; 112 sülale ve 39 çiftlik/işletme ayrı köy değildir, ancak arşiv kayıtları korunmuştur. Eski mahallelerin güncel mahallelere katılması bağımsız mahallenin sürekliliği anlamına gelmez. Canlı harita tarayıcıda uçtan uca denetlenmedi."
+    "not": "737 başlangıç eksik satır = 178 eşleştirilen + 112 sülale etiketi + 39 çiftlik işletmesi + 408 açık. Kesin eşleşmeyen satırlar güvenli biçimde korunur; bir eski köyün bugünkü mahalleyle aynı adını taşıması tek başına kesin konum kanıtı değildir. GitHub Pages canlı harita tarayıcı görünümü burada ayrıca doğrulanmadı."
   }
 }
