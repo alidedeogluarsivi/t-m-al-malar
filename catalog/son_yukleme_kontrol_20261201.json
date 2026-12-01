@@ -393,18 +393,18 @@
   },
   "rodos_harita_guncel_konum_20261201": {
     "tarih": "2026-12-01",
-    "kaynak": "BOA NFS.d.3802",
-    "tarihi_kayit_basligi": 42,
+    "kaynak": "BOA NFS.d.3802 (1840–1841)",
+    "tarihi_kayit": 42,
     "koordinat_baglanan_kayit": 40,
-    "haritada_tekil_konum": 38,
-    "koordinati_henuz_belirlenmeyen": [
-      "Memi Şeyh",
-      "Yeniceli"
+    "tekil_nokta": 38,
+    "konumu_kesinlesmemis": [
+      "MEMİ ŞEYH (NFS.d.3802 VARAK 86; 22 HANE, 44 ERKEK)",
+      "YENİCELİ (NFS.d.3802 VARAK 90; 37 HANE, 71 ERKEK)"
     ],
-    "kaynak_kontrolu": "NFS.d.3802 transkripsiyon fihristi: Memi Şeyh VARAK 86; Yenecili VARAK 90; Varoş-u Cedîd VARAK 166 KARYE. 737266.pdf Tablo 1 (PDF s.34): Karye-i Varoş-u Cedîd.",
-    "tur_duzeltmesi": "Varoş-u Cedîd kaydı 3802 kaynağına bağlı katalogda KARYE olarak gösterildi; alternatif 2022 fihristinde MAHALLE adı da kaynak notunda korundu.",
-    "tarihi_harita": "Furkan Evliyaoğlu 2022 tarihî mahalle haritası G.20: Memi Şeyh XX; Yeniçeri XVIII. Yeniceli/Yenecili ve Yeniçeri eşitliği orijinal defter görüntüsü olmadan kesin sayılmadı.",
-    "kontrol_turleri": "Katalog GPS adayı bulunan 40 kaydın bir kısmı mahallenin değil adlandırıcı mescidin konumudur, bazıları sadece tarihî fonetik adaydır. İki mahalle için bölge kanıtı olup kesin GPS yok.",
-    "site": "GitHub dosyaları değişti; canlı GitHub Pages gösterimi tarayıcıdan doğrulanmadı."
+    "yeni_harita_gosterimi": "Rodos merkezi arşiv işaretindeki iki konumsuz kayda varak numarası ve kaynaklı tarihî bölge bilgisi eklendi; sahte tekil GPS oluşturulmadı.",
+    "tarihi_harita_kaynagi": "Furkan Evliyaoğlu, Art-Sanat 17(2022), G.20; 1831 sayımı mahalleleri ve yapı eşleştirmeleri; Memi Şeyh XX, Yeniçeri XVIII.",
+    "kaynak_yili_ayrimi": "G.20, 1831 mahalleleri üzerine araştırmacı yorumudur; BOA NFS.d.3802 yılı 1840–1841'dir. Yeniceli/Yenecili ve Yeniçeri özdeşliği kesin değildir.",
+    "diger_kayit_duzeltmesi": "Varoş-u Cedîd BOA NFS.d.3802 transkripsiyonu KARYE olarak gösterilir; önceki çelişkili 'MAHALLE' katalog durum notu temizlendi.",
+    "canli_site": "GitHub commits completed; browser confirmation unavailable."
   }
 }
