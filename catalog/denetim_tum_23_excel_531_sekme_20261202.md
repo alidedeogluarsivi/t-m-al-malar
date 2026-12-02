@@ -102,3 +102,13 @@ Bu toplamlar önceki 23 Excel teknik tarama kapsamına **ek dosya** olarak sayı
 - Dikencik ikinci Excel kaynak bölümü: 13 hane, 29 erkek; ilk Dikencik bölümü 11 hane, 41 erkek ve sitede zaten var.
 - İki kaynak bölümü `catalog/carsamba_1834_topulca_dikencik_ikinci_bolum_20261202.ndjson` olarak **mevcut tek fihriste** bağlandı; güncel köy/koordinat uydurulmadı.
 - Ayrıntılı rapor: `catalog/denetim_carsamba_1834_128_sekme_hane_nufus_20261202.md`.
+
+## Çarşamba 1834 — 122 yerleşimde sülale/lakap kaynak ayrımı
+
+Üç Çarşamba NFS.d.975 katalogunda **122 tarihî başlık, 1.901 hane** denetlendi:
+
+- **1.472** hane açık `oğlu` sınıfında, **309** hane lakaptan türetilen sınıfta, **120** hane belirsiz sınıfta.
+- **1.503** eski köy–sülale adının **1.220'si** aynı yerleşimde en az bir `EXPLICIT_OGLU` hane ile destekleniyor.
+- Yalnız lakap türetmesine dayanan **283** ilişki `sulale_lakap_adaylari` alanına taşındı. Kaynak hane kayıtları ve ham lakaplar korunuyor.
+- NFS fihristinde kesinlik iddiası olmayan sülale adayları ayrı gösteriliyor ve aranabiliyor.
+- Detay raporu: `catalog/denetim_carsamba_1834_128_sekme_sulale_kanit_20261202.md`.
