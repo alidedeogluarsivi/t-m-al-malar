@@ -247,19 +247,22 @@
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 144,
     "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson": 77,
     "catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson": 180,
-    "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson": 48
+    "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson": 48,
+    "catalog/eldivan_1845_bes_tarihi_yerlesim_sulaleler_20261202.ndjson": 117,
+    "catalog/eldivan_1845_merkez_215hane_sulaleler_20261202.ndjson": 141,
+    "catalog/simav_cavdir_1840_nfs1629_25_hane_kaynak_20261202.ndjson": 6
   },
-  "source_rows": 29451,
-  "family_mentions": 81311,
-  "export_rows": 67407,
-  "candidate": 16102,
+  "source_rows": 29458,
+  "family_mentions": 81586,
+  "export_rows": 67671,
+  "candidate": 16360,
   "source_missing": [],
   "family_stats": {
     "version": 1,
-    "records": 63098,
-    "unique_names": 14672,
-    "source_rows": 67407,
-    "places": 3584,
+    "records": 63357,
+    "unique_names": 14747,
+    "source_rows": 67671,
+    "places": 3590,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
