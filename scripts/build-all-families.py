@@ -31,6 +31,10 @@ def families(o):
     if name_ok(n): names.append(n)
     for h in o.get("haneler",[]) if isinstance(o.get("haneler"),list) else []:
         if isinstance(h,dict):
+            # A nickname-only label is retained as evidence but must never
+            # re-enter the confirmed surname feed through the household field.
+            if h.get("okuma_turu") == "LAKAP_DERIVED" or h.get("sulale_kanit_durumu","").startswith("LAKAPTAN"):
+                continue
             n=get(h,["sulale","sülale","sulale_adi","sulale_adi_standart"])
             if name_ok(n): names.append(n)
     return list(dict.fromkeys(names))
