@@ -1204,7 +1204,7 @@ function renderFinder(){
    if(existing.has(key))continue;
    existing.add(key);
    choices.push({name:result.name,info:result.il+' / '+result.ilce+(result.historical?' · TARİHÎ KAYIT · KONUM TEYİTSİZ':'')+' · '+result.matches.join(', '),
-    family:true,place:result,open:()=>result.historical?window.location.assign('./kaza-nfs-fihristleri.html?ara='+encodeURIComponent(result.matches[0]||result.name)):selectPlace(archivePoints.get(key)||result)});
+    family:true,place:result,open:()=>result.historical?window.location.assign('./kaza-nfs-fihristleri.html?'+new URLSearchParams({ara:result.matches[0]||'',karye:result.name,bolge:result.ilce}).toString()):selectPlace(archivePoints.get(key)||result)});
   }
  }
  showSearchPoints(choices);
