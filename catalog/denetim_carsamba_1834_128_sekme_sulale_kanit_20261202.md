@@ -31,3 +31,13 @@ Sülale sözlüğü ve harita için **yalnız `sulaleler` alanının yayınlanma
 - `catalog/carsamba_1834_tercume_122_karye_sulale_parca_1_20261119.ndjson` — 42 başlık
 - `catalog/carsamba_1834_tercume_122_karye_sulale_parca_2_20261119.ndjson` — 42 başlık
 - `catalog/carsamba_1834_tercume_122_karye_sulale_parca_3_20261119.ndjson` — 38 başlık
+
+## 2 Aralık — Sülale Sözlüğü ortak derleyici tutarlılık düzeltmesi
+
+Katalogdaki `sulaleler` listesi 1.220 açık `oğlu` ilişkisine indirilmiş olsa da `scripts/build-all-families.py` eski hâlinde `haneler[].sulale` alanından isimleri **yeniden otomatik derlediği** için 283 lakap adayını kesin sözlüğe geri katabilmekteydi.
+
+- Derleyicide `haneler[].okuma_turu == LAKAP_DERIVED` veya `sulale_kanit_durumu` lakap türetmesi bildiren kayıtlar **kesin aile adlarının otomatik girdi listesine alınmıyor**; özgün hane verileri kaynak dosyasında korunuyor.
+- `eslesme_kesin:false` ve `tarihi_yerlesim_kaydi:true` işaretli tarihî yerleşimler, ortak il/ilçe/köy listesinde doğrulanmış modern konum sayılmıyor.
+- `sulale-sozlugu.html` içindeki sıkıştırılmış ortak sözlük URL'sinin önbellek sürümü yenilendi.
+- GitHub Actions `Compile complete family dictionary` ilk derleyici kodu değişikliği için **completed/success** raporladı. Ardından yapılan aday-yerleşim düzeltmesinin derlemesi kontrol anında **in_progress** idi; canlı yayın ve son dağıtım sonucu ayrıca kontrol edilmelidir.
+- GitHub kaynağından tekrar okuma: 122 yerleşim, 1.901 hane, 1.220 açık-oğlu sülale ilişkisi, 283 ayrı lakap adayı, 309 lakaptan türetilen hane etiketi.
