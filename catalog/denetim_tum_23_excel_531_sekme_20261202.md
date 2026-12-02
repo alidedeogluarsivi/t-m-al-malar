@@ -112,3 +112,11 @@ Bu toplamlar önceki 23 Excel teknik tarama kapsamına **ek dosya** olarak sayı
 - Yalnız lakap türetmesine dayanan **283** ilişki `sulale_lakap_adaylari` alanına taşındı. Kaynak hane kayıtları ve ham lakaplar korunuyor.
 - NFS fihristinde kesinlik iddiası olmayan sülale adayları ayrı gösteriliyor ve aranabiliyor.
 - Detay raporu: `catalog/denetim_carsamba_1834_128_sekme_sulale_kanit_20261202.md`.
+
+## Afyon / Sandıklı–Hocalar: NFS 1692/1708 iki Excel sekmesi kontrolü
+
+- `afyon(1).xlsx` içinde **74 kaynak başlıklı `sandıklı 1708` sekmesi kendi ilk satırında 1692 numaralı defteri** gösteriyor; `sandıklı-1834 (2)` ve `hocalar` sekmeleri ise **1708** gösteriyor. İki kaynak başlığının aynı arşiv defteri olduğu henüz doğrulanmadı.
+- `sandıklı-1834 (2)` başlıklı iki sütunlu fihristte **68 tarihî sıra**, `hocalar` sayfasında **11 sıra** kontrol edildi. Hocalar'daki 11 satır **varak + sayfa + hane + erkek** değerleriyle 68 sıralı fihriste birebir uyuyor.
+- Hocalar sayfasının 11 satır toplamı **331 hane, 1.178 erkek**; en alttaki `TOPLAM` satırı **313 hane / 1.130 erkek**. Fark **18 hane / 48 erkek** = Tavıl/Davulga satırı; neden kesinleşmedi.
+- 11 tarihî kaynak kayıtları `catalog/afyon_hocalar_sandikli_1834_nfs1708_11_cift_sekme_20261202.ndjson` içinde korundu ve mevcut NFS fihristine bağlandı. Güncel köy koordinatı eklenmedi.
+- Ayrıntılı rapor: `catalog/denetim_afyon_sandikli_hocalar_1708_1692_20261202.md`.
