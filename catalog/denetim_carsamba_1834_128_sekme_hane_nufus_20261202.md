@@ -58,3 +58,22 @@ Bu dosya mevcut `kaza-nfs-fihristleri.html` kaynak listesine bağlandı. Haritad
 ## Açık denetim
 
 123 sekmenin ham hane/sülale isimlerinin satır satır mevcut site verileriyle birebir eşleşme kontrolü, ayrıca sayfa 2'nin ve fihrist sekmelerinin coğrafî eşleşmesi **tamamlanmadı**. Orijinal NFS varaklarının okunması gerekir. Nüfus başlıklarındaki sayılar bir araya getirilip kaza toplamı olarak ilan edilmemelidir.
+
+## 2 Aralık — Altı köyde hane sıra numarası doğrulaması
+
+Excel'in `Hane N` etiketleri sekme boyunca yeniden `openpyxl` ile tarandı. Aşağıdaki altı köyün her birinde numaralar **1'den son haneye kadar eksiksiz ve tekrarsızdır**; tutarsızlık, üstte yazılı toplam ile etiket dizisi arasındadır. **Bu gözlem özgün Osmanlıca nüfus defterindeki doğru hane sayısını tek başına belirlemez.**
+
+| Köy | Üstte yazılı | Numaralı etiket | Son hane / satır | Son hane reisi |
+|---|---:|---:|---|---|
+| Akkuzulu | 17 | 18 | 18 / 68 | Topçuoğlu Ali, 5 yaş |
+| Cacil (Paşayazı) | 15 | 14 | 14 / 45 | Muslu oğlu Halis, 35 yaş |
+| Kuşdoğanlı | 21 | 20 | 20 / 84 | Topal Ömer'in oğlu Muhammet, 36 yaş |
+| Küçük Yaykın | 17 | 16 | 16 / 63 | Kara İbrahim, 46 yaş |
+| Kürtün | 18 | 19 | 19 / 57 | Osmanoğlu Ali, 55 yaş |
+| Namazlu | 19 | 18 | 18 / 82 | Delünün oğlu Hüseyin, 40 yaş |
+
+Altı mevcut köy kartının `excel_hane_sayim_denetimi` alanına kaynak sekmesi, iki sayı, son hane satırı ve hane reisi eklendi; `durumlar` uyarıları da güncellendi. **Hiçbir hane, sülale veya yerleşim kartı oluşturulmadı veya silinmedi.** Yayımlanmış hane sayılarını kaynak belgesinden teyit olmadan değiştirmedik.
+
+- `catalog/carsamba_1834_tercume_122_karye_sulale_parca_1_20261119.ndjson` — 2 kayıt güncellendi.
+- `catalog/carsamba_1834_tercume_122_karye_sulale_parca_2_20261119.ndjson` — 4 kayıt güncellendi.
+- Dikencik'te ayrı iki bölüme ait hane numaraları **ayrı** tutulmaktadır; aynı hata grubuna alınmaz.
