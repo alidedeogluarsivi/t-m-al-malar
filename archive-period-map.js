@@ -68,7 +68,19 @@
 
   const kazaState=new WeakMap();
   function loadKaza(){
-    return load('kaza-mahalle-alanlari').catch(async () => {
+    return load('kaza-mahalle-alanlari').then(async data => {
+      try{
+        const response=await fetch('./historical/nfs/kastamonu-havza-sinirlari.json');
+        if(!response.ok)throw Error('Kastamonu sınırları HTTP '+response.status);
+        const regional=await response.json();
+        const edits=new Map(regional.clip.map(area=>[area.kaza+'|'+area.method,area.geometry]));
+        const areas=data.areas.map(area=>{
+          const key=area.kaza+'|'+area.method;
+          return edits.has(key)?{...area,geometry:edits.get(key)}:area;
+        }).filter(area=>area.geometry);
+        return {...data,areas:[...regional.areas,...areas]};
+      }catch(error){console.warn('Kastamonu havza sınırları:',error);return data;}
+    }).catch(async () => {
       const response=await fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-kazalar-genel');
       if(!response.ok)throw Error('Kaza verisi HTTP '+response.status);
       const data=await response.json();
@@ -88,7 +100,7 @@
       if(kazaState.get(layer)!==state)return 0;
       const selected=kazaNames?new Set(kazaNames.map(v=>String(v||'').trim().toLocaleUpperCase('tr-TR'))):null;
       const areas=(data.areas||[]).filter(a=>
-        (showEstimates||a.method==='mahalle_alani')&&
+        (showEstimates||a.method!=='koy_konumu')&&
         (!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR'))));
       const centers=[];
       for(const a of areas){
@@ -114,7 +126,7 @@
           const el=document.createElement('span');
           el.textContent=area.display_name||area.kaza;
           const small=document.createElement('small');
-          small.textContent=(area.kind||'KAZA')+(area.method==='koy_konumu'?' · NOKTA TAHMİNİ':'')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
+          small.textContent=(area.kind||'KAZA')+(area.candidate?' · ADAY':'')+(area.method==='koy_konumu'?' · NOKTA TAHMİNİ':'')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
           el.append(small);
           L.tooltip({permanent:true,direction:'center',interactive:false,
             className:'period-admin-name kaza',offset:[0,0]})
