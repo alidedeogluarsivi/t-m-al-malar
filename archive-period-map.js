@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const sanjakStyle = {color:'#285778', dashArray:'7 5', weight:2.7};
+  const sanjakStyle = {color:'#285778', stroke:false};
   const files = new Map();
 
   function load(name) {
@@ -71,7 +71,7 @@
   let kazaPromise=null;
   const kazaState=new WeakMap();
   function loadKaza(){
-    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-bafra-yakakent',{cache:'no-cache'})
+    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-akyoruk',{cache:'no-cache'})
       .then(r=>{if(!r.ok)throw Error('Kaza verisi HTTP '+r.status);return r.json()})
       .catch(e=>{kazaPromise=null;throw e});
     return kazaPromise;
@@ -112,7 +112,7 @@
           const el=document.createElement('span');
           el.textContent=area.display_name||area.kaza;
           const small=document.createElement('small');
-          small.textContent='KAZA · NFS.d. '+(area.nfs||[]).join(', ');
+          small.textContent=(area.kind||'KAZA')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
           el.append(small);
           L.tooltip({permanent:true,direction:'center',interactive:false,
             className:'period-admin-name kaza',offset:[0,0]})
