@@ -104,11 +104,12 @@ body.embedded #detail.open{position:absolute;right:8px;top:8px;bottom:8px;left:a
 body.embedded .map-place-label{max-width:145px;white-space:normal;font-size:10px;line-height:1.15}
 body.embedded .map-place-label span{font-size:9px}
 body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
+.hgm-atlas{position:absolute;top:10px;right:10px;z-index:500;padding:6px 9px;border:1px solid #acbdc9;border-radius:6px;background:#fff;color:#17384e;font-size:.78rem;text-decoration:none}
 </style><link rel="stylesheet" href="./settlement-administration.css?v=20261127">
 </head>
 <body>
 <header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
- <input id="archiveQuery" type="search" autocomplete="off" aria-label="Arşiv haritasında ara" aria-controls="archiveResults" placeholder="Köy, ilçe, NFS kodu veya sülale">
+ <input id="archiveQuery" type="search" autocomplete="off" aria-label="Arşiv haritasında ara" aria-controls="archiveResults" placeholder="Köy, eski ad, ilçe, defter veya sülale">
  <button type="submit" aria-label="Haritada ara">Ara</button>
  <div id="archiveResults" hidden aria-label="Arşiv arama sonuçları"></div>
 </form></header>
@@ -133,6 +134,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
  <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
  <span id="familyLegend" style="display:none"><i class="legend-match"></i>Sülale araması</span>
 </div>
+<a class="hgm-atlas" href="https://atlas.harita.gov.tr/" target="_blank" rel="noopener noreferrer">HGM Atlas’ı aç</a>
 <div id="status" role="status">Harita hazırlanıyor…</div></div>
 <section id="detail" aria-labelledby="detailTitle"><div class="dhead"><div><small>YERLEŞİM ARŞİVİ</small><strong id="detailTitle">KÖY</strong></div><button id="close" type="button" class="close" aria-label="Kapat">×</button></div><div id="detailBody"></div></section>
 </div></main>
@@ -585,7 +587,7 @@ async function loadNationalArchive(refresh=false){
  ];
  await Promise.all(nfsCardFiles.map(async function(path){
   try{
-   const response=await fetch(path+'?v=20261202-agzikara-mevkii',{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+   const response=await fetch(path+'?v=20261202-yeradlari',{cache:'no-cache',signal:AbortSignal.timeout(15000)});
    if(!response.ok)throw Error('HTTP '+response.status);
    const text=await response.text();
    for(const line of text.split(/\r?\n/)){
@@ -828,6 +830,30 @@ function showDetails(p){
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
  let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
+ const nameHistory=new Map();
+ const related=new Map();
+ for(const row of list){
+  for(const d of row.defterler||[]){
+   const name=d.kayit_adi||d.tarihi_ad||row.tarihi_karye;
+   const register=registerTitle(d.defter,d.tur);
+   if(!name||!d.yil||!register)continue;
+   nameHistory.set(norm([name,d.yil,register].join('|')),{name,year:d.yil,register});
+  }
+  for(const place of row.iliskili_yerlesimler||[]){
+   if(place.il&&place.ilce&&place.koy&&place.etiket)related.set(pointKey(place.il,place.ilce,place.koy),place);
+  }
+ }
+ if(nameHistory.size){
+  const names=[...nameHistory.values()].sort((a,b)=>String(a.year).localeCompare(String(b.year),'tr',{numeric:true}));
+  html+='<h2 class="archive-section">Tarihî yer adları</h2><ul>'+names.map(item=>'<li><b>'+esc(item.name)+'</b> · '+esc(item.year)+' · '+esc(item.register)+'</li>').join('')+'</ul>';
+ }
+ if(related.size){
+  html+='<div class="source">'+[...related.values()].map(place=>{
+   const params=new URLSearchParams({il:place.il,ilce:place.ilce,koy:place.koy});
+   if(document.body.classList.contains('embedded'))params.set('embed','1');
+   return '<div><a href="?'+esc(params.toString())+'">'+esc(place.etiket)+' · '+esc(place.koy)+'</a></div>';
+  }).join('')+'</div>';
+ }
  if(!item&&!list.length&&!loadedArchive)html+='<div class="source">YERLEŞİM ARŞİV KAYITLARI YÜKLENİYOR</div>';
  const matches=familyResults.find(place=>pointKey(place.il,place.ilce,place.name)===pointKey(p.il,p.ilce,p.name));
  if(matches)html+='<div class="source"><b>SÜLALE EŞLEŞMESİ</b><div>'+matches.matches.map(esc).join(' · ')+'</div></div>';
@@ -1123,8 +1149,9 @@ function renderFinder(){
  if(!finderOpen||query.length<2){root.hidden=true;return []}
  const register=query.match(/^(?:nfs[ .-]*(?:d[ .-]*)?)?0*(\d+)$/)?.[1];
  const familyOnly=/^sulale\s*:/i.test(query);
- const placeQuery=placeNameKey(query),choices=[];
- if(!register&&!familyOnly){
+ const temettuat=query.match(/^(?:(?:ml[ .-]*vrd[ .-]*)?tmt)[ .-]*(?:d[ .-]*)?0*(\d+)$/)?.[1];
+ const placeQuery=placeNameKey(query),terms=query.split(' '),choices=[];
+ if(!register&&!temettuat&&!familyOnly){
   for(const province of provinces){
    const name=province.properties.name;
    if(norm(name).includes(query))choices.push({name,info:'İl',open:()=>openProvince(name)});
@@ -1138,12 +1165,22 @@ function renderFinder(){
  }
  for(const p of familyOnly?[]:[...archivePointList,...publishedPlaces.values()]){
   const matchingRecords=records.get(pointKey(p.il,p.ilce,p.name))||[];
-  const oldNames=matchingRecords.map(r=>[r.tarihi_karye,r.tarihi_kaza,(r.defterler||[]).map(d=>d.tarihi_ad||'').join(' ')]).flat().filter(Boolean);
-  const label=norm([p.name,p.il,p.ilce,...oldNames].join(' '));
-  if(register?!p.refs.some(([code])=>String(code)===register):!(label.includes(query)||(placeQuery&&placeNameKey(p.name).includes(placeQuery))))continue;
-  choices.push({name:p.name,info:(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+p.ilce+(register?' · NFS.d.'+register:''),open:()=>selectPlace(p)});
+  const historicalNames=matchingRecords.flatMap(row=>[
+   row.tarihi_karye,row.tarihi_kaza,row.mahalle,
+   ...(row.defterler||[]).flatMap(d=>[d.tarihi_ad,d.kayit_adi,d.tarihi_kaza,d.tarihi_nahiye,d.divan,d.koy_alti])
+  ]).filter(Boolean);
+  const label=norm([p.name,p.il,p.ilce,...historicalNames].join(' '));
+  const matchedRegister=!!register&&matchingRecords.some(row=>(row.defterler||[]).some(d=>
+   String(d.defter||'').match(/\bNFS\.d\.0*(\d+)/i)?.[1]===register));
+  const matchedTemettuat=!!temettuat&&matchingRecords.some(row=>(row.defterler||[]).some(d=>
+   String(d.defter||'').match(/\bTMT[ .-]*(?:d[ .-]*)?0*(\d+)/i)?.[1]===temettuat));
+  if(temettuat?!matchedTemettuat:register?!(p.refs||[]).some(([code])=>String(code)===register)&&!matchedRegister:
+   !(terms.every(term=>label.includes(term))||(placeQuery&&placeNameKey(p.name).includes(placeQuery))))continue;
+  const historicalName=!register&&historicalNames.find(name=>norm(name).includes(query)&&norm(name)!==norm(p.name));
+  choices.push({name:p.name,info:(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+p.ilce+
+   (register?' · NFS.d.'+register:temettuat?' · TMT.d.'+temettuat:historicalName?' · '+historicalName:''),open:()=>selectPlace(p)});
  }
- if(!register){
+ if(!register&&!temettuat){
   const existing=new Set();
   for(const result of familyResults){
    const key=pointKey(result.il,result.ilce,result.name);
