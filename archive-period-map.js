@@ -71,7 +71,7 @@
   let kazaPromise=null;
   const kazaState=new WeakMap();
   function loadKaza(){
-    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261201-bespdf-kaza-v8',{cache:'no-cache'})
+    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-ortak-kaza-sinirlari',{cache:'no-cache'})
       .then(r=>{if(!r.ok)throw Error('Kaza verisi HTTP '+r.status);return r.json()})
       .catch(e=>{kazaPromise=null;throw e});
     return kazaPromise;
@@ -90,9 +90,9 @@
       const areas=(data.areas||[]).filter(a=>!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR')));
       const centers=[];
       for(const a of areas){
-        if(a.geometry?.type!=='Polygon'||!Array.isArray(a.geometry.coordinates))continue;
+        if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
         const outline=L.geoJSON({type:'Feature',geometry:a.geometry,properties:{}},{
-          pane,interactive:false,style:{color:'#151515',weight:1.7,opacity:.8,fillColor:'#e4d5bd',fillOpacity:.025}
+          pane,interactive:false,style:{color:'#151515',weight:2,opacity:1,fillColor:'#e4d5bd',fillOpacity:.025}
         });
         outline.addTo(layer);
         const center=interiorLabelPoint(a.geometry.type,a.geometry.coordinates);
@@ -110,7 +110,7 @@
         for(const {center,area} of centers){
           if(!bounds.contains([center.lat,center.lng])||count>=80)continue;
           const el=document.createElement('span');
-          el.textContent=area.kaza;
+          el.textContent=area.display_name||area.kaza;
           const small=document.createElement('small');
           small.textContent='KAZA · NFS.d. '+(area.nfs||[]).join(', ');
           el.append(small);
