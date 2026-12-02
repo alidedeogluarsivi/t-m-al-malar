@@ -1,5 +1,5 @@
 {
-  "source_count": 251,
+  "source_count": 252,
   "province_count": 53,
   "provinces": {
     "03": {
@@ -75,8 +75,8 @@
     "74": {
       "il": "BARTIN",
       "ilce": 4,
-      "koy": 19,
-      "confirmed_family_places": 173,
+      "koy": 20,
+      "confirmed_family_places": 207,
       "candidate_family_places": 7
     },
     "69": {
@@ -326,9 +326,9 @@
     },
     "67": {
       "il": "ZONGULDAK",
-      "ilce": 4,
-      "koy": 8,
-      "confirmed_family_places": 53,
+      "ilce": 5,
+      "koy": 9,
+      "confirmed_family_places": 68,
       "candidate_family_places": 0
     },
     "17": {

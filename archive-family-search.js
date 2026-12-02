@@ -41,7 +41,7 @@
   }
   function loadMapIndex() {
     if (!mapIndex) {
-      mapIndex = fetch('./geo/archive-map-index.json.gz?v=20261202-unified').then(async response => {
+      mapIndex = fetch('./geo/archive-map-index.json.gz?v=20261203-bartin').then(async response => {
         if (!response.ok || !response.body) throw Error('Ortak harita dizini açılamadı');
         const bytes = new Uint8Array(await response.arrayBuffer());
         if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));

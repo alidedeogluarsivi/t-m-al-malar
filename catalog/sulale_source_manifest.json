@@ -2,6 +2,7 @@
   "version": "2026-12-02-eldivan-ten-historical-groups",
   "kind": "archival-family-source-list",
   "paths": [
+    "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
     "catalog/kayit_taramasi_akdag_guncel.ndjson",
     "catalog/kayit_taramasi_akdag_tarihi.ndjson",
     "catalog/kayit_taramasi_ayas_guncel.ndjson",
