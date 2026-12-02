@@ -112,7 +112,7 @@ async function loadSource(source){
     note:row.yerlesim_eslesme_kaynagi?item.aciklama:'',title:item.defter_adi||'',hane:item.hane??row.hane??'',
     erkek:item.erkek??row.erkek??'',erkekKayit:!!item.erkek_kayit_sira_sayisi,
     pdfRange:item.kaynak_pdf_sayfa_araligi||'',koyDegeri:row.koy||'',modern:modern.filter(Boolean).join(' / '),
-    families:source.kind==='envanter'?(row.sulale_kayitlari||[]).filter(f=>f.defter===item.defter).map(f=>f.ad):row.sulaleler||[],rawLabels:row.ham_hane_lakaplari||[],householdRows:Array.isArray(row.haneler)?row.haneler:[],
+    families:source.kind==='envanter'&&Array.isArray(row.sulale_kayitlari)&&row.sulale_kayitlari.length?row.sulale_kayitlari.filter(f=>f.defter===item.defter).map(f=>f.ad):(row.sulaleler||[]),rawLabels:row.ham_hane_lakaplari||[],householdRows:Array.isArray(row.haneler)?row.haneler:[],
     hane_diger:row.hane_kaynakli||'',kaynak:item.kaynak_dosya||source.file.split('?')[0]});
   }
  }
