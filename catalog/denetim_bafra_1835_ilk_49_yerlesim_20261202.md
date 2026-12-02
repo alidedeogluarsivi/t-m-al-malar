@@ -45,3 +45,18 @@ Yeni denetim kaydı: `catalog/bafra_1835_burunca_calkoy_elalan_hane_denetimi_202
 Öne çıkan yazım karşılıkları: Aktekke–AKTEKYE, Çelikalan–ÇELİK ALANI, Dedeli–DEDELÜ, Demşek (Ortadurak)–DEMŞEK, Gazibeyli–GAZİBEYLÜ, İlyaslu–İLYASLI.
 
 Açık denetimler: Ceman Hadis / Cuma Hariz, Çavşur / Çağşur, Gelemağrı / Gelemekari, İlalan / Elalan / İlalanı ve müstakil çiftlik, taife veya mahalle başlıkları.
+
+## Tam Excel yeniden okuması — 2 Aralık 2026 düzeltmesi
+
+Tam kaynak Excel taramasında **1.851 satır / 94 yerleşim başlığı** bulundu.
+
+- İlk 49 başlık: **961 satır**. Önceki 957 sayısı, bir ara okumada 4 Gazibeyli satırının dışarıda kalmasından kaynaklanır.
+- Sonraki 45 başlık: **890 satır**.
+- Bütün 94 başlığın tarihî NFS.d.972 dizinindeki karşılaştırması: **38 birebir başlık**, **34 güçlü yazım/başlık varyantı**, **22 teyit gerektiren başlık**.
+- İlk 49 başlıkta ilk 29 farklı adın **14'ü güçlü başlık eşleşmesi** (389 satır), **15'i açık inceleme** (243 satır). Kalan 20 başlık birebir eşleşir.
+- Sonraki 45 başlıkta **18 birebir**, **20 güçlü başlık eşleşmesi** (393 satır), **7 açık inceleme** (106 satır).
+- Açık inceleme başlıkları toplam 22 tanedir, 349 kaynak satırını kapsar. Bunlar mutlaka eksik köy değildir: çiftlik, taife, mahalle, kişi grubu veya imla belirsizliği olabilir.
+
+İkinci bölümün satır bazlı ad eşleştirme kaydı: `catalog/bafra_1835_ikinci_45_yerlesim_ad_denetimi_20261202.ndjson`.
+
+**Önemli:** Bu çalışma yalnız **yerleşim başlığı eşleştirmesi**dir. 1.851 hane/lakap kaydının tamamının hane düzeyinde doğrulandığı veya siteye yüklendiği anlamına gelmez. Yeni tarihî eşleştirmeler için mükerrer sülale kartı oluşturulmadı.
