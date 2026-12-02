@@ -133,3 +133,10 @@ Bu toplamlar önceki 23 Excel teknik tarama kapsamına **ek dosya** olarak sayı
 - İki kaynak dosyası mevcut tek NFS fihristine bağlandı; modern koordinat, yeni sülale veya ikinci köy kartı üretilmedi.
 
 Ayrıntılı çapraz rapor: `catalog/denetim_afyon_sandikli_hocalar_1708_1692_20261202.md`.
+
+## Ağçasu ve Acıklı — 2 küçük Excel'in yeni kaynak denetimi
+
+- **`AĞCASU(1).xlsx` / Ağçasu 1845 (Excel başlığı NFS.d.2079):** 15 hane, **44 erkek sıra**, **11 yazılı sülale**. Sitedeki 1845 Akçasu sülale kartında **İMAM OĞULLARI** eksikti; 11. hane / 34. sıra / Sancak Mustafa b. Mehmed (1818) kaynak satırıyla eklendi; 1840 ayrı kaydı korunuyor. Hane 14'te baba adı boş. 44 erkek için 2 yaş–doğum yılı uyuşmazlığı var.
+- Yeni kaynak: `catalog/agcasu_1845_nfs2079_15_hane_44_erkek_20261202.ndjson`, mevcut NFS fihristine bağlandı.
+- **`ACIKLI KÖYÜ(1).xlsx` / Acıklı 1834–1844:** 83 kaynak satırının 32'sinde doğum yılı 1834 sonrası. Çarşamba Acıklu NFS.d.975 ilk sayım kaydındaki **18 hane / 50 erkek** sayılarına bu takip kayıtları eklenerek sahte 83 erkek toplamı üretilmedi. Var olan köy kartına `ek_excel_kaynak_denetimi` bilgisi kondu.
+- Detay raporu: `catalog/denetim_agcasu_acikli_excel_20261202.md`.
