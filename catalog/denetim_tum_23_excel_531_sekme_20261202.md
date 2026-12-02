@@ -67,3 +67,27 @@
 `afyon(1).xlsx` / `sandıklı 1708` sekmesinde **74 sıra numaralı başlık** bulundu. Kaynak satırı `1834 Sandıklı NFS 1692` dese de sekme adı `1708` olduğundan arşiv numarasını kesinleştirmeden işaretledik.
 
 `catalog/sandikli_1834_74_ham_excel_fihrist_1692_1708_denetim_20261202.ndjson`: 74 ham başlık, kaynak sayfa/numara sütunu ve Excel satırları korunmuştur; aşiret kayıtları yeni köy gibi sayılmamış, soru işaretli Osmanlıca okumalar düzeltilmemiştir. Mevcut tek NFS fihristine **künyesi teyitsiz ham kaynak** olarak bağlanmıştır. Güncel köy eşleşmesi, hane/erkek sayısı, harita koordinatı ve sülale adları bu kaynak için uydurulmadı.
+
+## 2 Aralık — Artvin ve Ankara kaynak-satır eşleştirme devamı
+
+### Ardanuç — NFS.d.2761
+
+`artvin(1).xlsx`: `DEFTER` (48 tarihî fihrist sırası) ile `ESKİYENİ` (49 eski–yeni ad çifti) sekmeleri karşılaştırıldı.
+
+- 45 fihrist sırasında eski/yeni ad için Excel içi karşılık **adayı** bulundu.
+- 3 okuma açık kaldı: **SIBAHA/SAYNAHA?**, **NUÇ TALUR DERUNAN?**, **UNGATHU?**.
+- **ANÇLU → ANÇGORA → ANAÇLI** güçlü fakat Osmanlıca asıl okuma bekleyen adaydır.
+- `catalog/ardanuc_1835_nfs2761_48_excel_ham_fihrist_20261202.ndjson` dosyasındaki 45 satıra `eskiyeni_guncel_ad_adayi` notu eklendi; `eslesme_kesin:false` korundu.
+- Kaynak raporu: `catalog/ardanuc_1835_nfs2761_eskiyeni_eslesme_denetimi_20261202.md`.
+
+### Ankara / Bâlâ — NFS.d.1768
+
+`ankara(2).xlsx` / `BALANAHİYE-1840` sekmesinin kendi belge başlığı **1842, BOA NFS.d.1768** olarak geçmektedir. Tüm **49 tarihî kayıt**, sayfa + ad + hane + erkek nüfus ölçütleriyle sitedeki `catalog/ankara_nfs_eslesmeleri.ndjson` ve `catalog/ankara_hasanoglan_tarihi_nfs_20261126.ndjson` ile karşılaştırıldı.
+
+- Mevcut kataloglarda **16 satır birebir** bulunuyor; bunlardan biri Hasanoğlan.
+- **33 satır** tam kaynak anahtarına göre bulunmadı. Bunların başka adla/defterle/kaynak dizininde mevcut olmadıkları henüz kanıtlanmadı.
+- Kaynak-satır eksikleri `catalog/bala_1842_nfs1768_33_excel_kaynak_farki_20261202.ndjson` dosyasına işlendi ve **mevcut NFS fihrist ekranına** bağlandı.
+- Örnek: Üreğil (s.3, 8 hane, 30 erkek), Kayaş (s.3, 13 hane, 30 erkek), Solfasol (s.6, 34 hane, 94 erkek).
+- Tarihî defter künyesi korunarak yanlış güncel köy/harita koordinatı eşleştirmesi yapılmadı.
+
+Bu toplamlar önceki 23 Excel teknik tarama kapsamına **ek dosya** olarak sayılmamalıdır; aynı 23 dosyanın satır düzeyindeki yeni analizleridir.
