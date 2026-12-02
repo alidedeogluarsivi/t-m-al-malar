@@ -57,6 +57,9 @@ def corrupt_place(value):
     x=txt(value).upper().replace(" ","")
     return x in {"YL","DYL","YDL","YLL","YLI","YIL","Y"} or (len(x)<=3 and x.isalpha() and x not in {"ADA","ÇAM","LÖK","OVA"})
 def is_candidate(o, il, ilce, koy):
+    # A historical locality without a confirmed modern match must not be
+    # promoted to a verified present-day village simply because names exist.
+    if o.get("eslesme_kesin") is False or o.get("tarihi_yerlesim_kaydi") is True:return True
     if not all([il,ilce,koy]) or any(s.upper() in EMPTY for s in [il,ilce,koy]):return True
     if corrupt_place(koy) or corrupt_place(ilce):return True
     check=get(o,["EŞLEŞME DURUMU","DOĞRULAMA","yerlesim_eslesme_durumu","eslesme_durumu"])
