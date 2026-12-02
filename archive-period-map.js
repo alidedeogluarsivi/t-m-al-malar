@@ -68,9 +68,14 @@
 
   const kazaState=new WeakMap();
   function loadKaza(){
-    return load('kaza-mahalle-alanlari');
+    return load('kaza-mahalle-alanlari').catch(async () => {
+      const response=await fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-kazalar-genel');
+      if(!response.ok)throw Error('Kaza verisi HTTP '+response.status);
+      const data=await response.json();
+      return {...data,areas:data.areas.map(area=>({...area,method:'koy_konumu'}))};
+    });
   }
-  function drawKaza(layer,{pane,kazaNames,showEstimates=false}={}){
+  function drawKaza(layer,{pane,kazaNames,showEstimates=true}={}){
     const previous=kazaState.get(layer);
     if(previous){
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
