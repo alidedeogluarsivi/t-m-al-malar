@@ -91,3 +91,14 @@
 - Tarihî defter künyesi korunarak yanlış güncel köy/harita koordinatı eşleştirmesi yapılmadı.
 
 Bu toplamlar önceki 23 Excel teknik tarama kapsamına **ek dosya** olarak sayılmamalıdır; aynı 23 dosyanın satır düzeyindeki yeni analizleridir.
+
+## Çarşamba 1834 — 128 Excel sekmesi derin denetimi
+
+`çarşamba 1834 (Otomatik kaydedildi)(1).xlsx` kaynak dosyasının **128 sekmesi** yeniden satır satır tarandı: 123 sekmede hane toplamı, 119 sekmede nüfus toplamı başlığı okundu. Özetlerde görünen sayılar kaynak bölümleri ve olası tekrarlar ayrıştırılmadan Çarşamba'nın kesin nüfusu kabul edilemez.
+
+- **7 sekmede** yazılı hane ile gözlenen en büyük hane numarası arasında fark görüldü; Dikencik dosyasında iki ayrı bölümü bulunduğundan iki toplamın karıştığı anlaşıldı.
+- **13 sekmede** numaralı şahıs satır sayısı ile yazılı nüfus başlığı uyuşmuyor; bazı satırlar yıldız veya ek notlarla yazıldığından bunlar kesin yanlış nüfus olarak işaretlenmedi.
+- Yukarı Kavacık'ın **Topulca Mahallesi**: 3 hane, 9 erkek (ayrı alt yerleşim kaynak bölümü).
+- Dikencik ikinci Excel kaynak bölümü: 13 hane, 29 erkek; ilk Dikencik bölümü 11 hane, 41 erkek ve sitede zaten var.
+- İki kaynak bölümü `catalog/carsamba_1834_topulca_dikencik_ikinci_bolum_20261202.ndjson` olarak **mevcut tek fihriste** bağlandı; güncel köy/koordinat uydurulmadı.
+- Ayrıntılı rapor: `catalog/denetim_carsamba_1834_128_sekme_hane_nufus_20261202.md`.
