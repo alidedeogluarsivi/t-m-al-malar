@@ -3,7 +3,7 @@
   let index;
   const fold = name => name.toLocaleLowerCase('tr').normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
-  const normalize = name => fold(name).replace(/(?:ogullari|ogullary|oglu)$/,'');
+  const normalize = name => fold(String(name ?? '')).replace(/[^a-z0-9]/g,'').replace(/(?:ogullari|ogullary|oglu)$/,'');
   let mapIndex;
   let historicIndex;
   function loadHistoricIndex() {
