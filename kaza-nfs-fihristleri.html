@@ -88,6 +88,7 @@ const sources=[
  {region:'KARS / ŞÜREGEL',file:'catalog/kars_suregel_nfs2785_1835_56_karye_fihrist_20261125.ndjson',kind:'kars'},
  {region:'ÜĞÜZ / OĞUZ',file:'catalog/uguz_1891_1845_8koy_fihrist.ndjson',kind:'uguz'}
 ];
+const deepLink=new URLSearchParams(window.location.search);
 const $=id=>document.getElementById(id),norm=s=>String(s||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[ıİ]/g,'i'),safe=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[x])),nonempty=v=>v!=null&&String(v).trim()!=='';let rows=[],filtered=[],limit=100,failed=[];
 async function loadSource(source){
  const r=await fetch(source.file,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
@@ -127,7 +128,7 @@ function options(){
 function render(reset=true){
  if(reset)limit=100;
  const q=norm($('q').value),region=$('region').value,kaza=$('district').value;
- filtered=rows.filter(r=>(!region||r.region===region)&&(!kaza||r.kaza===kaza)&&(!q||norm([r.region,r.kaza,r.name,r.koyDegeri,r.defter,r.title,r.yil,r.modern,...r.families,...(r.rawLabels||[]),...(r.householdRows||[]).flatMap(h=>[h.hane_no,h.sulale,h.ham_kayit,h.lakap_ve_adi,h.hane_reisi,h.kayit_metni])].join(' ')).includes(q)));
+ filtered=rows.filter(r=>(!region||r.region===region)&&(!kaza||r.kaza===kaza)&&(!deepLink.has('karye')||norm(r.name)===norm(deepLink.get('karye')))&&(!deepLink.has('bolge')||norm(r.region).includes(norm(deepLink.get('bolge'))))&&(!q||norm([r.region,r.kaza,r.name,r.koyDegeri,r.defter,r.title,r.yil,r.modern,...r.families,...(r.rawLabels||[]),...(r.householdRows||[]).flatMap(h=>[h.hane_no,h.sulale,h.ham_kayit,h.lakap_ve_adi,h.hane_reisi,h.kayit_metni])].join(' ')).includes(q)));
  $('visible').textContent=filtered.length.toLocaleString('tr-TR')+' ARAMA SONUCU';
  $('results').innerHTML=filtered.slice(0,limit).map(r=>'<article class="entry"><h2>'+safe(r.name)+'</h2><p>'+safe(r.region)+' · '+safe(r.kaza)+'</p><p class="code">'+safe(r.defter)+(r.title?' · '+safe(r.title):'')+'</p><p>'+[r.yil&&'YIL: '+safe(r.yil),r.varak&&(r.varakTuru==='VARAK / FİHRİST NO'?'VARAK / FİHRİST NO: ':'VARAK: ')+safe(r.varak),r.sayfa&&'DEFTER SAYFA: '+safe(r.sayfa),r.pdfPage&&'KAYNAK PDF: '+safe(r.pdfPage)+'. SAYFA',r.editionPage&&'ÇEVRİYAZI SAYFA: '+safe(r.editionPage),r.pdfRange&&'PDF SAYFA ARALIĞI: '+safe(r.pdfRange)].filter(Boolean).join(' · ')+'</p><p>'+[r.hane!==''&&'HANE: '+safe(r.hane),r.hane_diger&&!r.hane&&'HANE (TEZ): '+safe(r.hane_diger),r.erkek!==''&&(r.erkekKayit?'ERKEK SIRA KAYDI: ':'ERKEK: ')+safe(r.erkek)].filter(Boolean).join(' · ')+'</p>'+(r.modern?'<p><b>GÜNÜMÜZ:</b> '+safe(r.modern)+'</p>':'')+(r.note?'<p>'+safe(r.note)+'</p>':'')+(r.families.length?'<p style="color:#147449"><b>SÜLALE:</b> '+r.families.map(safe).join(' · ')+'</p>':'')+(r.rawLabels?.length?'<p><b>HAM HANE / LAKAP ('+r.rawLabels.length+' KAYIT):</b> '+r.rawLabels.map(safe).join(' · ')+'</p>':'')+(r.householdRows?.length?'<details><summary>HANE DİZİNİ ('+r.householdRows.length+' KAYIT)</summary><div class="household-list">'+r.householdRows.map(h=>'<p><b>HANE '+safe(h.hane_no??'BELİRTİLMEMİŞ')+'</b> · '+safe(h.sulale||h.ham_kayit||h.lakap_ve_adi||h.hane_reisi||h.kayit_metni||'KAYIT AYRINTISI')+'</p>').join('')+'</div></details>':'')+'<small>KAYNAK DOSYASI: '+safe(r.kaynak.split('/').pop())+'</small></article>').join('')||'<p>Bu ölçütlere uyan kayıt bulunamadı.</p>';
  $('more').hidden=filtered.length<=limit;
@@ -172,7 +173,7 @@ $('more').onclick=()=>{limit+=100;render(false)};
  $('region').innerHTML='<option value="">TÜM BÖLGELER</option>'+[...new Set(sources.map(s=>s.region))].map(region=>'<option value="'+safe(region)+'">'+safe(region)+'</option>').join('');
  $('total').textContent=rows.length.toLocaleString('tr-TR')+' KAYNAK FİHRİST SATIRI';
  $('sources').textContent=failed.length?'YÜKLENEMEYEN: '+failed.join(', '):sources.length+' KAYNAK DOSYASI OKUNDU';
- const requested=new URLSearchParams(window.location.search).get('ara');
+ const requested=deepLink.get('ara');
  if(requested)$('q').value=requested;
  options();render();
 })().catch(e=>{$('total').textContent='KAYNAK OKUMA HATASI';console.error(e)});
