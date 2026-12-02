@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-26-oncelikli-kaynak-kontrolu",
+  "version": "2026-12-02-kargi-1840",
   "kind": "archival-family-source-list",
   "paths": [
     "catalog/kayit_taramasi_akdag_guncel.ndjson",
@@ -142,7 +142,9 @@
     "catalog/sabanozu_1845_guncel_koy_tum_dogrulanmis_sulaleler.ndjson",
     "catalog/sabanozu_1845_nfs3562_dogrulanmis_ek_kayitlar.ndjson",
     "catalog/sabanozu_1895_1845_9yerlesim_hane_sulale_20261118.ndjson",
-    "catalog/bes_pdf_karye_fihristi_20261201.ndjson","catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson","catalog/samsun_1834_excel_toplu_01_20261119.ndjson",
+    "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+    "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson",
+    "catalog/samsun_1834_excel_toplu_01_20261119.ndjson",
     "catalog/samsun_1834_excel_toplu_02_20261119.ndjson",
     "catalog/samsun_1834_excel_toplu_03_20261119.ndjson",
     "catalog/samsun_1834_excel_toplu_04_20261119.ndjson",
@@ -245,12 +247,13 @@
     "catalog/denizli_cal_isabey_hacibekirogullari_1832_1855_20261126.ndjson",
     "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson",
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson",
-    "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson"
+    "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
+    "catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson"
   ],
   "notes": "S,a,m,s,u,n, ,1,8,3,4, ,E,x,c,e,l, ,a,k,t,a,r,ı,m,ı,:, ,t,a,r,i,h,î, ,k,a,r,y,e,l,e,r,,, ,a,ç,ı,k, ,o,ğ,u,l, ,l,a,k,a,p,l,a,r,ı,,, ,h,a,n,e, ,b,i,l,g,i,l,e,r,i,;, ,g,ü,n,c,e,l, ,k,ö,y,ü, ,b,e,l,i,r,s,i,z, ,k,a,y,ı,t,l,a,r, ,k,e,s,i,n, ,e,ş,l,e,ş,m,e, ,s,a,y,ı,l,m,a,z,;, ,d,e,f,t,e,r, ,n,u,m,a,r,a,s,ı, ,k,a,y,n,a,k, ,s,a,y,f,a,s,ı, ,b,a,z,ı,n,d,a, ,d,o,ğ,r,u,l,a,n,m,a,l,ı,d,ı,r,.,\n,2,0,2,6,-,1,1,-,2,1,:, ,S,ü,l,a,l,e, ,k,a,y,n,a,k,l,a,r,ı, ,y,a,l,n,ı,z, ,B,O,A, ,N,F,S,.,d,., ,/, ,M,L,.,V,R,D,.,T,M,T,.,d,., ,d,e,f,t,e,r, ,n,u,m,a,r,a,s,ı, ,v,e, ,b,e,l,g,e,l,i, ,v,a,r,a,k, ,i,l,e, ,g,ö,s,t,e,r,i,l,i,r,;, ,P,D,F,/,t,e,z,/,k,i,t,a,p, ,a,d,ı, ,k,a,y,n,a,k, ,s,a,y,ı,l,m,a,z,.,NFS.d.2785: 56 köyde köy satırlarının erkek toplamı 2135, defter fihrist genel toplamı 2125; fark 10, kaynak düzeltilmeden korundu.,catalog/oncelikli_kaynak_kontrolu_20261126.ndjson | 2026-11-30 Rize 76 + Karakulak 1 aday lakap kaydi derleme listesine eklendi; kesin sülale sayisi değildir.",
   "counts": {
     "root": 6,
-    "catalog": 126
+    "catalog": 127
   },
   "rebuild_scope": "all_provinces_all_districts_all_villages",
   "sivas_27_revision": "2026-11-21-kucukyuregil-mismilirmak",
