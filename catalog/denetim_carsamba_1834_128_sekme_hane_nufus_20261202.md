@@ -77,3 +77,34 @@ Altı mevcut köy kartının `excel_hane_sayim_denetimi` alanına kaynak sekmesi
 - `catalog/carsamba_1834_tercume_122_karye_sulale_parca_1_20261119.ndjson` — 2 kayıt güncellendi.
 - `catalog/carsamba_1834_tercume_122_karye_sulale_parca_2_20261119.ndjson` — 4 kayıt güncellendi.
 - Dikencik'te ayrı iki bölüme ait hane numaraları **ayrı** tutulmaktadır; aynı hata grubuna alınmaz.
+
+## 2 Aralık — 13 köy sekmesinin şahıs sıra numaralarıyla tekrar kontrolü
+
+Önceki rapordaki `numarayla başlayan şahıs satırı` sayısı ayrı yöntemle denetlendi: kaynaktaki **4. sütunda** sayı + ayırıcı ile başlayan satırlar sayıldı, sıra tekrarları ve atlamalar tespit edildi. Bu sayılar özgün NFS defterinin doğru nüfusu anlamına gelmez.
+
+| Sekme | Yazılı nüfus | Sayıyla başlayan satır | Son numara | Ayrıntı |
+|---|---:|---:|---:|---|
+| Bereket | 24 | 26 | 26 | 1–26 kesintisiz; 2 fark |
+| Kocakavak / Cıbacalı | 49 | 50 | 50 | 1–50 kesintisiz; 1 fark |
+| Cilme / Demiraslan | 126 | 136 | 126 | 67–76 numaraları ikinci kez kullanılmış |
+| Hacıbeylü | 74 | 75 | 74 | 21 iki şahısta tekrar edilmiş |
+| Karacalu | 23 | 23 | 23 | **Önceki 22 satır uyarısı yanlıştı; geri çekildi** |
+| Küçük Yaykın | 57 | 47 | 57 | 36–45 numaraları atlanmış |
+| Muslucalı | 69 | 70 | 69 | 14 ve 62 tekrar; 16 yok |
+| Ordu | 77 | 78 | 77 | 12 iki defa yazılmış |
+| Yukarı Kavacık / Seyfelü Ülya | 45 | 47 | 44 | **Topulca alt mahallesiyle iki bölüm birlikte sayılmış**; 47 kıyaslanamaz |
+| Yukarı Hacımaslu / Yukarı Esenli | 55 | 40 | 50 | 28 tekrar; başka sıra atlamaları var |
+| Büyüklü | 104 | 93 | 104 | 50–59 yok; 95. satırda `75Oğlu Muhammed-1`, 140. satırda `*Oğlu Hüseyin-5` |
+| Dikencik | 41 (ilk bölüm) | 70 (iki bölüm) | 41 | Ayrı 41 ve 29 erkek nüfus bölümleri; toplamlar **birleştirilmemeli** |
+| Karaoğlan | 24 | 25 | 24 | 4 numarası 7 ve 9. satırda tekrar |
+
+### Doğrudan kaynak satırı örnekleri
+
+- **Cilme/Demiraslan:** `67-Kavaklıoğlu Hatip Ali-40` (Excel 94. satır) ve `67-Oğlu Ahmet-23` (108. satır) aynı sırayı taşıyor. 68–76 da tekrarlanmış.
+- **Hacıbeylü:** `21-Salih oğlu Hasan-13` (29. satır) ve `21-Dedemoğlu Molla Muhammet-65` (31. satır).
+- **Ordu:** `12-Diğer Karındaşı İbrahim-14` (20. satır) ve `12-Laz oğlu Mustafa-25` (22. satır).
+- **Karaoğlan:** `4-Karındaşı Mehmet-2` (7. satır) ve `4-Kör Mustafa-71` (9. satır).
+
+Bu 13 denetim mevcut üç Çarşamba NFS.d.975 katalog parçasına `excel_nufus_sira_denetimi` alanıyla işlendi. Mevcut köy, hane ve erkek toplamları **değiştirilmedi**. Bunlar otomatik veri düzeltme kararı değil, aslî defter kontrol listeleridir.
+
+**Önceki rapordaki '13 nüfus farkı' ifadesi teknik denetim uyarısıdır:** Karacalu örneği gerçek fark değildir; Dikencik ve Yukarı Kavacık ise birden fazla sayım bölümü taşır. Bu sebeple 13'ü kesin hatalı köy sayısı olarak kullanmayınız.
