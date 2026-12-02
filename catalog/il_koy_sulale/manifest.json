@@ -209,8 +209,8 @@
       "il": "KIRŞEHİR",
       "ilce": 6,
       "koy": 39,
-      "confirmed_family_places": 1214,
-      "candidate_family_places": 0
+      "confirmed_family_places": 1194,
+      "candidate_family_places": 20
     },
     "41": {
       "il": "KOCAELİ",
@@ -230,8 +230,8 @@
       "il": "KÜTAHYA",
       "ilce": 12,
       "koy": 71,
-      "confirmed_family_places": 1138,
-      "candidate_family_places": 0
+      "confirmed_family_places": 983,
+      "candidate_family_places": 155
     },
     "44": {
       "il": "MALATYA",
@@ -251,15 +251,15 @@
       "il": "NİĞDE",
       "ilce": 8,
       "koy": 12,
-      "confirmed_family_places": 87,
-      "candidate_family_places": 0
+      "confirmed_family_places": 86,
+      "candidate_family_places": 1
     },
     "52": {
       "il": "ORDU",
       "ilce": 13,
       "koy": 133,
-      "confirmed_family_places": 1591,
-      "candidate_family_places": 9
+      "confirmed_family_places": 1278,
+      "candidate_family_places": 322
     },
     "53": {
       "il": "RİZE",
@@ -272,8 +272,8 @@
       "il": "SAMSUN",
       "ilce": 14,
       "koy": 471,
-      "confirmed_family_places": 6001,
-      "candidate_family_places": 492
+      "confirmed_family_places": 5880,
+      "candidate_family_places": 613
     },
     "54": {
       "il": "SAKARYA",
@@ -314,8 +314,8 @@
       "il": "UŞAK",
       "ilce": 9,
       "koy": 18,
-      "confirmed_family_places": 509,
-      "candidate_family_places": 0
+      "confirmed_family_places": 294,
+      "candidate_family_places": 215
     },
     "66": {
       "il": "YOZGAT",
@@ -363,8 +363,8 @@
       "il": "İZMİR",
       "ilce": 13,
       "koy": 140,
-      "confirmed_family_places": 3307,
-      "candidate_family_places": 0
+      "confirmed_family_places": 1341,
+      "candidate_family_places": 1966
     },
     "63": {
       "il": "ŞANLIURFA",
