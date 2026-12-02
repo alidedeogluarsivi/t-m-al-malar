@@ -73,9 +73,9 @@
     for(const place of matches){
       if(!Number.isFinite(place.lat)||!Number.isFinite(place.lng))continue;
       const label=document.createElement('span');
-      label.textContent=place.name+' · '+place.matches.join(', ');
-      L.circleMarker([place.lat,place.lng],{pane:'archiveFamilyMatches',radius:6,weight:1.4,color:'#fff',
-        fillColor:'#188357',fillOpacity:1,bubblingMouseEvents:false})
+      label.textContent=[place.name,...(place.matches||[])].join(' · ');
+      L.circleMarker([place.lat,place.lng],{pane:'archiveFamilyMatches',radius:10,weight:2,color:'#fff',
+        fillColor:'#1769ce',fillOpacity:1,bubblingMouseEvents:false})
         .bindTooltip(label).on('click',()=>select(place)).addTo(layer);
     }
   }
