@@ -120,3 +120,16 @@ Bu toplamlar önceki 23 Excel teknik tarama kapsamına **ek dosya** olarak sayı
 - Hocalar sayfasının 11 satır toplamı **331 hane, 1.178 erkek**; en alttaki `TOPLAM` satırı **313 hane / 1.130 erkek**. Fark **18 hane / 48 erkek** = Tavıl/Davulga satırı; neden kesinleşmedi.
 - 11 tarihî kaynak kayıtları `catalog/afyon_hocalar_sandikli_1834_nfs1708_11_cift_sekme_20261202.ndjson` içinde korundu ve mevcut NFS fihristine bağlandı. Güncel köy koordinatı eklenmedi.
 - Ayrıntılı rapor: `catalog/denetim_afyon_sandikli_hocalar_1708_1692_20261202.md`.
+
+## Afyon / Sandıklı NFS.d.1708 — 68 sıra kaynak-fihrist kontrolü tamamlandı
+
+`afyon(1).xlsx` / `sandıklı-1834 (2)` iki sütun bloğunun **68 sırası** işlendi. `hocalar` sekmesinde aynı varak/sayfa/hane/erkek bilgileriyle bulunan **11 sıra**, önceki katalogda yer alıyordu; **diğer 57 sıra** `catalog/sandikli_1834_nfs1708_57_kalan_fihrist_karsilastirma_20261202.ndjson` dosyasına eklendi.
+
+- **12/57** sıra mevcut Sandıklı NFS.d.1708 kaza-eşleşme katalogundaki aynı yerleşim adı ve mevcut sayısal alanlarla karşılık buldu.
+- **45/57** sıra bu **seçili** katalogla birebir karşılaşmadı; başka arşiv dosyalarında bulunmadığı kanıtlanmaz.
+- 57 satırın **9'u köy değildir** (5 mahalle, 3 aşiret, 1 iskân/gelme açıklaması).
+- İlk 74 satırlık `sandıklı 1708` sekmesinin başlığı **NFS.d.1692**, 68 sıralı `sandıklı-1834 (2)` başlığı **NFS.d.1708** yazdığı için bu iki belge numarası kesinleşmeden birleştirilmedi.
+- **68 sıra = önceki 11 + yeni kaynak 57**; çift sayılmış 11 Hocalar satırı yeni kaynak dosyasına yeniden alınmadı.
+- İki kaynak dosyası mevcut tek NFS fihristine bağlandı; modern koordinat, yeni sülale veya ikinci köy kartı üretilmedi.
+
+Ayrıntılı çapraz rapor: `catalog/denetim_afyon_sandikli_hocalar_1708_1692_20261202.md`.
