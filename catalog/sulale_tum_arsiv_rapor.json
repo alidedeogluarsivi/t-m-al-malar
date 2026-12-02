@@ -246,19 +246,20 @@
     "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson": 488,
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 144,
     "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson": 77,
-    "catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson": 180
+    "catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson": 180,
+    "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson": 48
   },
-  "source_rows": 29447,
-  "family_mentions": 81263,
-  "export_rows": 67359,
-  "candidate": 16054,
+  "source_rows": 29451,
+  "family_mentions": 81311,
+  "export_rows": 67407,
+  "candidate": 16102,
   "source_missing": [],
   "family_stats": {
     "version": 1,
-    "records": 63050,
-    "unique_names": 14664,
-    "source_rows": 67359,
-    "places": 3580,
+    "records": 63098,
+    "unique_names": 14672,
+    "source_rows": 67407,
+    "places": 3584,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
