@@ -66,35 +66,32 @@
     void drawKaza(layer,{pane,kazaNames:arguments[2]?.kazaNames}).catch(e=>console.warn('NFS kaza alanları yüklenemedi',e));
   }
 
-  // NFS numbers and verified modern village coordinates define an indicative kaza envelope.
-  // This is NOT an official Ottoman administrative boundary.
-  let kazaPromise=null;
   const kazaState=new WeakMap();
   function loadKaza(){
-    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-kazalar-genel',{cache:'no-cache'})
-      .then(r=>{if(!r.ok)throw Error('Kaza verisi HTTP '+r.status);return r.json()})
-      .catch(e=>{kazaPromise=null;throw e});
-    return kazaPromise;
+    return load('kaza-mahalle-alanlari');
   }
-  function drawKaza(layer,{pane,kazaNames}={}){
+  function drawKaza(layer,{pane,kazaNames,showEstimates=false}={}){
     const previous=kazaState.get(layer);
     if(previous){
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
-      previous.labels?.clearLayers();
+      layer.removeLayer(previous.labels);
+      layer.removeLayer(previous.outlines);
     }
-    const state={token:(previous?.token||0)+1,labels:L.layerGroup().addTo(layer),map:layer._map,refresh:null};
+    const state={token:(previous?.token||0)+1,labels:L.layerGroup().addTo(layer),outlines:L.layerGroup().addTo(layer),map:layer._map,refresh:null};
     kazaState.set(layer,state);
     return loadKaza().then(data=>{
       if(kazaState.get(layer)!==state)return 0;
       const selected=kazaNames?new Set(kazaNames.map(v=>String(v||'').trim().toLocaleUpperCase('tr-TR'))):null;
-      const areas=(data.areas||[]).filter(a=>!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR')));
+      const areas=(data.areas||[]).filter(a=>
+        (showEstimates||a.method==='mahalle_alani')&&
+        (!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR'))));
       const centers=[];
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
         const outline=L.geoJSON({type:'Feature',geometry:a.geometry,properties:{}},{
-          pane,interactive:false,style:{color:'#151515',weight:2,opacity:1,fillColor:'#e4d5bd',fillOpacity:.025}
+          pane,interactive:false,style:{color:a.method==='koy_konumu'?'#777':'#151515',weight:2,opacity:1,fillColor:'#e4d5bd',fillOpacity:.025}
         });
-        outline.addTo(layer);
+        outline.addTo(state.outlines);
         const center=interiorLabelPoint(a.geometry.type,a.geometry.coordinates);
         if(center)centers.push({center,area:a});
       }
@@ -112,7 +109,7 @@
           const el=document.createElement('span');
           el.textContent=area.display_name||area.kaza;
           const small=document.createElement('small');
-          small.textContent=(area.kind||'KAZA')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
+          small.textContent=(area.kind||'KAZA')+(area.method==='koy_konumu'?' · NOKTA TAHMİNİ':'')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
           el.append(small);
           L.tooltip({permanent:true,direction:'center',interactive:false,
             className:'period-admin-name kaza',offset:[0,0]})
