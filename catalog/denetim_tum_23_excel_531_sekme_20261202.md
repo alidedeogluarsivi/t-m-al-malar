@@ -1,0 +1,63 @@
+# 2 Aralık 2026 — TÜM ERİŞİLEBİLİR EXCEL DOSYALARI / KAYNAK ENVANTER DENETİMİ
+
+## Kapsam ve metodoloji
+
+- Yerel çalışma ortamında erişilebilen **23 .xlsx dosyası** tam tarandı.
+- **531 çalışma sayfası** ve **104.418 boş olmayan çalışma sayfası satırı** okundu.
+- `openpyxl` salt-okunur modda, her sekmede `reset_dimensions()` uygulanarak, tanımlı yazıcı alanı/range sınırı kullanılmadan tarama yapıldı.
+- 23 dosyada okuma hatası çıkmadı. Sayılar **hane, şahıs, sülale, tekil köy veya yüklenmiş site kaydı sayısı değildir.** Aynı bilgi farklı sayfalarda ve Excel sürümlerinde tekrar edebilir.
+- Buradaki kapsam, bu oturumda diske erişilebilen 23 Excel'dir. Önceki diğer sohbetlerde kullanılmış fakat çalışma ortamında bulunmayan dosyalar için **tam tarandı** iddiası kurulmaz.
+
+## Dosya listesi ve kaynak amacı
+
+| Dosya | Sekme | Dolu satır | İnceleme notu |
+|---|---:|---:|---|
+| 1 NOLU TERCÜME TASLAĞI(3).xlsx | 2 | 261 | Çeltikçi iki tercüme sayfası |
+| 1835 bafra köyleri nufus sayımı (Otomatik kaydedildi)(1).xlsx | 117 | 12.645 | Bafra ilk sürüm; 94 tarihî başlık karşılaştırıldı |
+| 1835 bafra köyleri nufus sayımı(2).xlsx | 124 | 15.335 | Bafra ikinci sürüm; 7. hane Tekye kaydı işlendi |
+| 1837_BOYABAD_SARAYDUZU_SULALE_LISTESI(2).xlsx | 2 | 4.797 | Boyabad/Saraydüzü sülale listesi; 515 kaynak satırı denetimi mevcut |
+| 6 NOLU E-SATIŞ(2).xlsx | 3 | 138 | Simav Çavdır NFS.d.1629 tercüme |
+| 8 NOLU(2).xlsx | 2 | 226 | Aşağıyağcılar tercüme çalışması |
+| ABANA(1).xlsx | 2 | 778 | Kastamonu Abana/Bozkurt yerleşim ve sülale fihristi |
+| ACIKLI KÖYÜ(1).xlsx | 4 | 139 | Acıklı köyü 1834–1844 tercüme ve kaynak listesi |
+| ADANA(2).xlsx | 1 | 38 | Cebel-i Kozan 1851 NFS fihristi; mevcut katalogla sayı farkları denetlenecek |
+| AKKUŞ-TUZAK 1840 EXCEL(1).xlsx | 1 | 97 | Akkuş Tuzak 1840 köy tercümesi |
+| ALAÇAM defter analız(2).xlsx | 15 | 15.211 | Alaçam kişi, yaş, köy ve istatistik fihristleri |
+| ARIM(1).xlsx | 4 | 2.290 | Çarşamba Arım ve çevresi nüfus ve coğrafî kaynaklar |
+| AĞCASU(1).xlsx | 1 | 62 | Ağcasu sülale ve hane listesi |
+| BOYABAD KAZASI SÜLALELER(2).xlsx | 2 | 10.761 | Boyabad 1837 NFS.d.852 ve Saraydüzü kaynakları |
+| ELDİVAN_1845_FİHRİST_SIRALI_TASLAK(8).xlsx | 2 | 1.965 | Eldivan 1845 sıralı hane/sülale fihristi |
+| afyon(1).xlsx | 26 | 1.792 | Afyon Sandıklı, Bolvadin, Çay ve Sincanlı NFS başlıkları; bazı defter no/sekme adı farklı |
+| aileler-cemaatler alaçam(1).xlsx | 11 | 16.742 | Alaçam aile lakabı, modern soyadı açıklaması ve köy listeleri; ham lakap otomatik sülale değildir |
+| ankara(2).xlsx | 31 | 1.692 | Ankara Çubuk, Bâlâ, Haymana, Nallıhan ve diğer kaza fihristleri |
+| artvin(1).xlsx | 7 | 279 | Ardanuç 1835 NFS.d.2761; DEFTER sekmesinin 48 başlığı kaynak-fihriste eklendi |
+| arşiv(1).xlsx | 40 | 12.031 | Çeşitli bölgeler ve Osmanlı defter künyeleri; karışık envanter |
+| ÇORUM KARGI 1840(1).xlsx | 1 | 242 | Kargı 1840 NFS.d.1865, mevcut 236 hane ve sülale çalışmasıyla ilişkilendirildi |
+| çarşamba 1834 (Otomatik kaydedildi)(1).xlsx | 128 | 6.497 | Çarşamba 1834 çok sekmeli köy ve sülale çalışması |
+| çıldır (Otomatik kaydedildi)(1).xlsx | 5 | 400 | Çıldır-Posof-Mirhev 1835 NFS.d.2762/2774 fihristleri |
+| **TOPLAM** | **531** | **104.418** | **23 Excel** |
+
+## Doğrulanan ve mevcut siteyle ilişkilendirilen başlıca işler
+
+- **Bafra:** iki Excel sürümü karşılaştırıldı. 94 tekil tarihî NFS.d.972 karye başlığı, 1.468 tarihî karye-sülale adı ilişkisi (hane/şahıs toplamı değil), ayrıca kaynak türü ve NFS.d.990 denetimi.
+- **Alaçam:** 52 güncel kart, 40 tarihî başlık altında; 745 tarihî başlık-sülale ilişkisi. Ham lakap ile doğrulanmış sülale ayrı tutuldu.
+- **Boyabad/Saraydüzü:** mevcut `catalog/denetim_20261202_boyabad_eldivan.md` dosyasındaki 515 kaynak satırı farkı ve sülale adı okuma riskleri incelenmiş; yeniden mükerrer kart açılmamalı.
+- **Eldivan:** mevcut köy/hane/sülale fihristleri ve 16 tarihî yerleşim/mahalle başlığına ait kontrol notları korunuyor.
+- **Çorum/Kargı:** NFS.d.1865 236 hane dizini önceden siteye bağlanmış.
+- **Çıldır, Posof, Mirhev:** mevcut NFS.d.2762/2774 tarihî fihristleri korunuyor.
+- **Artvin/Ardanuç:** `artvin(1).xlsx` / `DEFTER` sekmesindeki **48 tarihî başlık**, `catalog/ardanuc_1835_nfs2761_48_excel_ham_fihrist_20261202.ndjson` olarak **kaynak türünde kaydedildi ve mevcut NFS fihristi sayfasına bağlandı**. Güncel parantezli adlar ve soru işaretli okumalar teyitsizdir.
+
+## Henüz kesinleştirilmemiş bölümler
+
+1. **Afyon/Sandıklı:** `sandıklı 1708` sekmesinin ilk satırında `NFS 1692` yazıyor; defter numaraları ve sayfa/varak değerleri doğrudan tek deftere bağlanmadan evvel doğrulanmalı.
+2. **Ankara:** Çubuk, Bâlâ, Haymana, Nallıhan çok sayıda başlık; mevcut siteyle tek tek defter/varak/kaza kontrolü gerekiyor.
+3. **Artvin:** 48 kayıt kaynak düzeyinde işlendi; modern ilçe/köy eşleştirmesi ve koordinat doğrulaması yok.
+4. **Çarşamba / Arım / Boyabad:** hane ve lakap dizinlerinin mevcut siteye birebir satır düzeyinde fark kontrolü tamamlanmadı.
+5. **Abana, Tuzak, Ağcasu, Açıklı, Çeltikçi, Aşağıyağcılar, Simav/Çavdır:** belge ve sülale içeriğinin satır düzeyinde son fihrist kontrolü devam ediyor.
+6. **arşiv(1).xlsx:** çok bölgeli kaynak defter künyelerinin, benzer isimli yerleşimleri ve aynı defterin tekrarlarını ayıran denetimi tamamlanmadı.
+
+## Koruma ilkesi
+
+- Eski kaydı silme, kaynak görünümü olmadan hane/varak numarası uydurma, parantez içindeki güncel köyü kesin eşleştirme veya yalnız lakaptan yeni `OĞULLARI` sülalesi üretme.
+- Kaynak-only tarihî kayıtlar **haritada koordinat uydurularak** nokta yapılmaz.
+- Siteye yüklenen GitHub kaynakları ile canlı tarayıcıda fiilen görünen sonuçlar farklı denetimlerdir; canlı dağıtım bu raporda doğrulanmadı.
