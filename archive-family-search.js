@@ -90,9 +90,8 @@
     for (const {families,...place} of historicPlaces) {
       const matches=families.filter(([,key])=>key.includes(needle)).map(([name])=>name);
       if(!matches.length)continue;
-      if(found.some(row=>normalize(row.il)===normalize(place.il)
-        &&normalize(row.ilce)===normalize(place.ilce)
-        &&normalize(row.name)===normalize(place.name)))continue;
+      // Preserve archival evidence even if a current map point has the same village name.
+      // The historic result has no verified coordinates and opens its own NFS source.
       found.push({...place,matches});
     }
     if(normalize(ArchiveFamilyAudit.name).includes(needle)){
