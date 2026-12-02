@@ -1200,7 +1200,7 @@ function renderFinder(){
  if(!register&&!temettuat){
   const existing=new Set();
   for(const result of familyResults){
-   const key=pointKey(result.il,result.ilce,result.name);
+   const key=pointKey(result.il,result.ilce,result.name)+(result.historical?'|TARİHÎ KAYNAK':'');
    if(existing.has(key))continue;
    existing.add(key);
    choices.push({name:result.name,info:result.il+' / '+result.ilce+(result.historical?' · TARİHÎ KAYIT · KONUM TEYİTSİZ':'')+' · '+result.matches.join(', '),
