@@ -172,6 +172,8 @@ $('more').onclick=()=>{limit+=100;render(false)};
  $('region').innerHTML='<option value="">TÜM BÖLGELER</option>'+[...new Set(sources.map(s=>s.region))].map(region=>'<option value="'+safe(region)+'">'+safe(region)+'</option>').join('');
  $('total').textContent=rows.length.toLocaleString('tr-TR')+' KAYNAK FİHRİST SATIRI';
  $('sources').textContent=failed.length?'YÜKLENEMEYEN: '+failed.join(', '):sources.length+' KAYNAK DOSYASI OKUNDU';
+ const requested=new URLSearchParams(window.location.search).get('ara');
+ if(requested)$('q').value=requested;
  options();render();
 })().catch(e=>{$('total').textContent='KAYNAK OKUMA HATASI';console.error(e)});
 </script></body></html>
