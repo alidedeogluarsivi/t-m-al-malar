@@ -71,7 +71,7 @@
   let kazaPromise=null;
   const kazaState=new WeakMap();
   function loadKaza(){
-    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-bafra-guney',{cache:'no-cache'})
+    if(!kazaPromise)kazaPromise=fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-bafra-yakakent',{cache:'no-cache'})
       .then(r=>{if(!r.ok)throw Error('Kaza verisi HTTP '+r.status);return r.json()})
       .catch(e=>{kazaPromise=null;throw e});
     return kazaPromise;
