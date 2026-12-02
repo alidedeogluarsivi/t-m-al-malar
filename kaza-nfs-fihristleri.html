@@ -112,7 +112,7 @@ async function loadSource(source){
     name,defter:item.defter||row.defter||'',yil:item.yil||row.yil||'',
     varak:item.varak||row.varak||'',varakTuru:item.varak_turu,sayfa:item.sayfa||row.sayfa||'',
     pdfPage:item.kaynak_pdf_sayfa||item.pdf_sayfa||'',editionPage:item.kaynak_yayin_sayfa||'',
-    note:row.yerlesim_eslesme_kaynagi?item.aciklama:'',title:item.defter_adi||'',hane:item.hane??row.hane??'',
+    note:row.eskiyeni_guncel_ad_adayi?'EXCEL ESKİYENİ ADAYI (GÜNCEL KÖY/KONUM TEYİTSİZ): '+row.eskiyeni_guncel_ad_adayi:(row.yerlesim_eslesme_kaynagi?item.aciklama:''),title:item.defter_adi||'',hane:item.hane??row.hane??'',
     erkek:item.erkek??row.erkek??'',erkekKayit:!!item.erkek_kayit_sira_sayisi,
     pdfRange:item.kaynak_pdf_sayfa_araligi||'',koyDegeri:row.koy||'',modern:modern.filter(Boolean).join(' / '),
     families:source.kind==='envanter'&&Array.isArray(row.sulale_kayitlari)&&row.sulale_kayitlari.length?row.sulale_kayitlari.filter(f=>f.defter===item.defter).map(f=>f.ad):(row.sulaleler||[]),rawLabels:row.ham_hane_lakaplari||[],householdRows:Array.isArray(row.haneler)?row.haneler:[],
