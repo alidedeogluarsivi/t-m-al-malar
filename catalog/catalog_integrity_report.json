@@ -1,10 +1,10 @@
 {
-  "source_count": 247,
+  "source_count": 248,
   "missing": [],
   "invalid_json": [],
-  "records": 29451,
-  "with_families": 20146,
-  "with_registers": 18908,
+  "records": 29455,
+  "with_families": 20150,
+  "with_registers": 18912,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -52757,6 +52757,22 @@
     {
       "path": "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson",
       "line": 75
+    },
+    {
+      "path": "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 4
     }
   ],
   "family_without_register": [
