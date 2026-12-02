@@ -140,3 +140,9 @@ Ayrıntılı çapraz rapor: `catalog/denetim_afyon_sandikli_hocalar_1708_1692_20
 - Yeni kaynak: `catalog/agcasu_1845_nfs2079_15_hane_44_erkek_20261202.ndjson`, mevcut NFS fihristine bağlandı.
 - **`ACIKLI KÖYÜ(1).xlsx` / Acıklı 1834–1844:** 83 kaynak satırının 32'sinde doğum yılı 1834 sonrası. Çarşamba Acıklu NFS.d.975 ilk sayım kaydındaki **18 hane / 50 erkek** sayılarına bu takip kayıtları eklenerek sahte 83 erkek toplamı üretilmedi. Var olan köy kartına `ek_excel_kaynak_denetimi` bilgisi kondu.
 - Detay raporu: `catalog/denetim_agcasu_acikli_excel_20261202.md`.
+
+## Çeltikçi 1839 ve Kargı 1840 — yeni ayrıntılı hane kontrolü
+
+- **`1 NOLU TERCÜME TASLAĞI(3).xlsx` / Kirmasti Çeltikçi, NFS.d.1462 (1839):** 39 hane ve sıra 1–82 eksiksiz. 36 farklı ham sülale/lakap yazımından 28'i açık `OĞULLARI` biçiminde, 8'i farklı unvan/lakap türündedir. 4 ek tevellüd (1839/1842) ilk sayım sırasına yeniden eklenmedi. İki yaş/yıl uyuşmazlığı, iki Hicrî yıl/eksik Miladî alanı tespit edildi. Kaynak: `catalog/kirmasti_celtikci_1839_nfs1462_39_hane_82_erkek_20261202.ndjson`; tek NFS fihristine bağlandı. Aynı Excel'deki **Çankırı Fene 1836 NFS.d.1834** kaydıyla birleştirilmedi.
+- **`ÇORUM KARGI 1840(1).xlsx` / Kargı NFS.d.1865:** mevcut katalogdaki 3 tarihî mahallenin **236 hane** kaydı yeniden tek tek doğrulandı. İmambeğ 92/226, Mihrîhatun 92/212, Orta 52/144; **236 hane, 582 erkek**. Katalogdaki boş hane/erkek özet alanları ve denetim notları tamamlandı; aynı 236 hane yeniden yüklenmedi. `catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson` tek NFS fihristine bağlandı.
+- Ayrıntılı rapor: `catalog/denetim_celtikci_kargi_excel_20261202.md`.
