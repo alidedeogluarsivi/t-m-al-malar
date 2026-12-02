@@ -41,3 +41,15 @@ Sekme sonundaki `GÜRE, İHSANİYE, KOCAGÖL, VİRANCIK, KOZLUCA` adları `1834 
 - Kaynak sayı uyuşmazlığı otomatik olarak düzeltilmedi.
 
 **Açık iş:** Diğer 57 Sandıklı 1708 satırının mevcut site kartlarıyla tekil karşılaştırılması; 1692/1708 defter numarası farklılığının özgün BOA defter görüntüleri üzerinden kontrolü.
+
+## Tamamlanan ek kontrol — NFS.d.1708 fihristinin diğer 57 sırası
+
+`afyon(1).xlsx` / `sandıklı-1834 (2)` sekmesinde iki yan sütun bloğu birlikte okundu: 1–68 sıra **tam ve tekrarsız**. `hocalar` sekmesindeki 11 kayıt aynı **varak/sayfa/hane/erkek** anahtarıyla ayrıldı (sıra 15, 33, 38, 40, 41, 42, 44, 45, 52, 53, 68). Kalan **57 sıra**, `catalog/sandikli_1834_nfs1708_57_kalan_fihrist_karsilastirma_20261202.ndjson` dosyasına kaydedildi.
+
+- **12 sıra** mevcut `catalog/kaza_yerlesim_eslesmeleri_20261127.ndjson` kataloğundaki Sandıklı NFS.d.1708 kartlarıyla **yerleşim adı + varsa hane + varsa erkek** alanları üzerinden örtüşüyor: Kuyucak, Dutağacı, Bektaş, Dodurga, Yayman, Susuz, Kızılca, Saltık, Sorkun, Yavaşlar, Kargın ve Selçik. Bazılarında mevcut karttaki hane/erkek alanı boş olabilir; bu durumda eşleşme **aynı isimli kaynak kaydıyla** sınırlıdır, tam sayısal doğrulama değildir.
+- **45 sıra** adı geçen **seçili katalogda** aynı anahtarla eşleşmedi. Bu, tüm GitHub/site verilerinde bulunmadığı veya yeni bir modern köy olduğu anlamına gelmez.
+- 57 sıranın **5'i mahalle** (Aca, Çay, Cumaher, Hisar, Çakır), **3'ü aşiret** (Akdağ ?, Akdağ Horzum, Özbekli), **1'i iskân/gelme açıklaması** (Altundaş ve Sandıklı'dan gelenler). Dolayısıyla yalnız **48 sıra**, ilk elemede tarihî yerleşim başlığı olarak tasnif edildi. Bu 48'in bağımsız karye olduğu yine orijinal defterden teyit gerektirir.
+- İlk 11 Hocalar kaydı + diğer 57 kayıt = **68 fihrist sırası**. İlk 74 sıralı ve kendi başlığında **NFS.d.1692** yazan `sandıklı 1708` sekmesi **bunlardan ayrı tutuluyor**.
+- Kaynak fihristinin 57 yeni satırında Excel'deki **varak, sayfa, hane, erkek, sıra ve özgün yer adı** korunur. Güncel köy adı, koordinat, sülale ve kaynak satırından görülmeyen hane reisi uydurulmadı.
+
+İki farklı kaynak kataloğu, `kaza-nfs-fihristleri.html` içindeki **aynı NFS fihristi** sayfasına bağlandı. Canlı site önbelleği ve harita yayını ayrıca doğrulanmalıdır.
