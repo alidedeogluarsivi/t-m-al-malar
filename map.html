@@ -129,8 +129,8 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
  <span title="Sülale adı henüz kayıtlı olmayan NFS fihrist yerleşimleri"><i class="legend-nfs"></i>NFS / KIRMIZI <b id="nfsCount"></b></span>
  <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>SÜLALE / YEŞİL <b id="familyCount"></b></span>
  <span><i class="history-boundary kaza"></i>Yaklaşık kaza sınırı</span>
- <span><i class="history-boundary sancak"></i>Sancak sınırı</span>
- <span id="periodCoverage" title="Konumu eşleştirilen karyelerden türetilmiştir.">1831–1850 · NFS köylerinden yaklaşık kaza/sancak sınırları</span>
+
+ <span id="periodCoverage" title="Konumu eşleştirilen karyelerden türetilmiştir.">1831–1850 · Yaklaşık tarihî kaza ve nahiye sınırları</span>
  <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
  <span id="familyLegend" style="display:none"><i class="legend-match"></i>Sülale araması</span>
 </div>
@@ -145,7 +145,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script src="./archive-family-audit.js?v=1"></script>
 <script src="./archive-family-search.js?v=20261202-unified"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
-<script src="./archive-period-map.js?v=20261202-ortak-kaza-sinirlari"></script>
+<script src="./archive-period-map.js?v=20261202-akyoruk"></script>
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261202-atkaracalar"></script>
 <script>
@@ -174,7 +174,7 @@ const periodPane=map.createPane('archivePeriodBoundaries');
 periodPane.style.zIndex='400';
 periodPane.style.pointerEvents='none';
 const periodBoundaries=L.layerGroup().addTo(map);
-void ArchivePeriodMap.load('period-areas').then(areas=>ArchivePeriodMap.draw(periodBoundaries,areas,{pane:'archivePeriodBoundaries'}))
+void ArchivePeriodMap.drawKaza(periodBoundaries,{pane:'archivePeriodBoundaries'})
  .catch(error=>{console.warn('Tarihî sınırlar:',error);$('periodCoverage').textContent='Tarihî sınırlar yüklenemedi';});
 const boundaryPane=map.createPane('districtBoundaries');
 boundaryPane.style.zIndex='390';
