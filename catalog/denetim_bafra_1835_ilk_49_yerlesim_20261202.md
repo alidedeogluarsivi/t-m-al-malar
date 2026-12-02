@@ -32,3 +32,16 @@ Yeni denetim kaydı: `catalog/bafra_1835_burunca_calkoy_elalan_hane_denetimi_202
 2. 1835 tarihli Excel ve 1834–1844 kapsayan NFS.d.972 dizinlerinin birebir aynı nüfus cetveli olduğu kaynak seviyesinde ispatlanmadı. Bu nedenle hane numarası farkı otomatik düzeltme gerekçesi olamaz.
 3. Ayrı olarak tarihî dizinde bulunan aile lakapları, kullanıcıya mükerrer yeni sülale olarak sunulmamalı.
 4. Bu kontrol ilk 957 kaynak satırıyla sınırlıdır; Bafra Excel'in tamamı denetlenmiş gibi gösterilmemelidir.
+
+## 2 Aralık 2026 — İkinci ad eşleştirme kontrolü
+
+Önceden tarihî dizin başlığıyla birebir eşleşmeyen 29 kaynaktaki yerleşim ifadesi ayrıca karşılaştırıldı:
+
+- **14 tarihî ad**, yazım farkı veya parantez/mahalle eki giderildiğinde tarihî sülale dizinindeki güçlü aday başlıkla örtüştü; **385 kaynak satırını** kapsar.
+- **15 ad**, çoklu aday veya çiftlik/taife/mahalle niteliği nedeniyle belirsiz kaldı; **243 kaynak satırını** kapsar.
+- **Bu 29 adın tamamı ayrıca veri denetim dizinine işlendi**: `catalog/bafra_1835_29_tarihi_ad_eslesme_denetimi_20261202.ndjson`.
+- Bu sonuçlar modern yerleşim eşleştirmesi veya aynı nüfus sayımı/hane özdeşliği değildir. Yeni köy/sülale kartları açılmadı.
+
+Öne çıkan yazım karşılıkları: Aktekke–AKTEKYE, Çelikalan–ÇELİK ALANI, Dedeli–DEDELÜ, Demşek (Ortadurak)–DEMŞEK, Gazibeyli–GAZİBEYLÜ, İlyaslu–İLYASLI.
+
+Açık denetimler: Ceman Hadis / Cuma Hariz, Çavşur / Çağşur, Gelemağrı / Gelemekari, İlalan / Elalan / İlalanı ve müstakil çiftlik, taife veya mahalle başlıkları.
