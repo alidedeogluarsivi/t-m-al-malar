@@ -1204,7 +1204,7 @@ function renderFinder(){
    if(existing.has(key))continue;
    existing.add(key);
    choices.push({name:result.name,info:result.il+' / '+result.ilce+' · '+result.matches.join(', '),
-    family:true,place:result,open:()=>selectPlace(archivePoints.get(key)||result)});
+    family:true,place:result,open:()=>result.historical?window.location.assign('./kaza-nfs-fihristleri.html?ara='+encodeURIComponent(result.matches[0]||result.name)):selectPlace(archivePoints.get(key)||result)});
   }
  }
  showSearchPoints(choices);
@@ -1240,7 +1240,7 @@ async function updateFamilySearch(fit){
    recordMapSearch('family',query);
    clearNearby();setDetailOpen(false);selectedPlace=null;
    ArchiveFamilySearch.fit(map,found);
-   status(found.length+' YERLEŞİM · SÜLALE ARAMASI');
+   status(found.filter(place=>Number.isFinite(place.lat)&&Number.isFinite(place.lng)).length+' HARİTA KONUMU · '+found.filter(place=>place.historical).length+' TARİHÎ KAYIT · SÜLALE ARAMASI');
   }
   renderFinder();
   return found.length>0;
