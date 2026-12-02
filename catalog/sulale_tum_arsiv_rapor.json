@@ -106,7 +106,7 @@
     "catalog/corum_iskilip_sehrikurucay_1830_1845_20261121.ndjson": 10,
     "catalog/corum_osmancik_kuzhayat_nfs2257_1846_20261113.ndjson": 21,
     "catalog/eflani_trasli_3513_1845_20261113.ndjson": 1,
-    "catalog/eldivan_1845_okunmus_5koy_sulale_20261118.ndjson": 82,
+    "catalog/eldivan_1845_okunmus_5koy_sulale_20261118.ndjson": 83,
     "catalog/gelingiras_1846_nfs2176_1845_tmt_fihrist_20261119.ndjson": 0,
     "catalog/hacihamza_1845_excel_44_eksik_sulale_20261118.ndjson": 44,
     "catalog/hacihamza_1845_obruk_sakizcayi_koy_alti_20261118.ndjson": 12,
@@ -247,17 +247,17 @@
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 144,
     "catalog/rize_karakulak_lakap_adaylari_sayac_derlemesi_20261130.ndjson": 77
   },
-  "source_rows": 29443,
-  "family_mentions": 81082,
-  "export_rows": 67178,
+  "source_rows": 29444,
+  "family_mentions": 81083,
+  "export_rows": 67179,
   "candidate": 16054,
   "source_missing": [],
   "family_stats": {
     "version": 1,
-    "records": 62869,
+    "records": 62870,
     "unique_names": 14605,
-    "source_rows": 67178,
-    "places": 3576,
+    "source_rows": 67179,
+    "places": 3577,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
