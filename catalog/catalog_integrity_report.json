@@ -2,9 +2,9 @@
   "source_count": 252,
   "missing": [],
   "invalid_json": [],
-  "records": 29549,
+  "records": 29594,
   "with_families": 20159,
-  "with_registers": 19006,
+  "with_registers": 19051,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -90925,6 +90925,186 @@
     {
       "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
       "line": 84
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 88
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 89
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 90
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 91
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 92
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 93
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 94
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 95
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 96
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 97
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 98
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 99
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 100
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 101
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 102
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 103
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 104
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 105
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 106
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 107
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 108
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 109
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 110
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 111
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 112
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 113
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 114
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 115
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 116
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 117
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 118
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 119
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 120
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 121
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 122
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 123
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 124
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 125
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 126
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 127
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 128
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 129
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 130
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 131
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 132
     },
     {
       "path": "catalog/kayit_taramasi_akdag_guncel.ndjson",
