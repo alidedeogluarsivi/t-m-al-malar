@@ -54,7 +54,7 @@
     const needle=normalize(query);
     if(needle.length<3)return [];
     if(!index) {
-      const base=loadMapIndex();
+      const base=loadMapIndex().catch(error=>{console.warn('Harita dizini okunamadı, tarihî sülale araması korunacak',error);return {districts:{},districtLabels:{},rodos:[]};});
       const additions=(window.EmlakCensus?.loadAdditions()||Promise.resolve([])).catch(error=>{console.warn('Ek kataloglar olmadan sülale harita araması çalışıyor',error);return []});
       index=Promise.all([base,additions]).then(([data,rows])=>{
         const placeKey = (il,ilce,name) => [il,ilce,name.replace(/\s+(?:mahallesi|köyü)$/iu,'')].map(fold).join('|');
