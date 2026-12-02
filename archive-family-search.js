@@ -12,7 +12,7 @@
         {il:'Samsun',ilce:'Bafra',url:'./catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson'},
         {il:'Samsun',ilce:'Alaçam',url:'./catalog/alacam_1834_1837_40_tarihi_yerlesim_tekil_sulale_20261202.ndjson'}
       ];
-      historicIndex = Promise.all(sources.map(async source => {
+      historicIndex = Promise.allSettled(sources.map(async source => {
         const response = await fetch(source.url, {cache:'no-cache'});
         if (!response.ok) throw Error('Tarihî sülale kaynağı HTTP '+response.status);
         const text = await response.text();
@@ -24,9 +24,16 @@
             families:ArchiveFamilyAudit.filterNames(row.sulaleler)
               .map(name=>[name,normalize(name)])
           }));
-      })).then(groups => groups.flat()).catch(error => {
-        console.warn('Tarihî sülale dizini alınamadı',error);
+      })).then(results => {
+        const rows=[];
+        for (const result of results) {
+          if (result.status==='fulfilled') rows.push(...result.value);
+          else console.warn('Bir tarihî sülale kaynağı okunamadı',result.reason);
+        }
+        return rows;
+      }).catch(error => {
         historicIndex=null;
+        console.warn('Tarihî sülale dizini alınamadı',error);
         return [];
       });
     }
