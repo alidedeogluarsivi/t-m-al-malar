@@ -1,10 +1,10 @@
 {
-  "source_count": 248,
+  "source_count": 251,
   "missing": [],
   "invalid_json": [],
-  "records": 29455,
-  "with_families": 20150,
-  "with_registers": 18912,
+  "records": 29462,
+  "with_families": 20156,
+  "with_registers": 18919,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -52773,6 +52773,30 @@
     {
       "path": "catalog/eldivan_1845_dort_tarihi_yerlesim_sulaleler_20261202.ndjson",
       "line": 4
+    },
+    {
+      "path": "catalog/eldivan_1845_bes_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/eldivan_1845_bes_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/eldivan_1845_bes_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/eldivan_1845_bes_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/eldivan_1845_bes_tarihi_yerlesim_sulaleler_20261202.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/eldivan_1845_merkez_215hane_sulaleler_20261202.ndjson",
+      "line": 1
     }
   ],
   "family_without_register": [
@@ -123401,6 +123425,10 @@
     {
       "path": "catalog/eksik_yerlesim_ekleri_20261127.ndjson",
       "line": 133
+    },
+    {
+      "path": "catalog/simav_cavdir_1840_nfs1629_25_hane_kaynak_20261202.ndjson",
+      "line": 1
     }
   ],
   "duplicate_ids": [
