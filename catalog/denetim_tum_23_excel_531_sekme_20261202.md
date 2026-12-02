@@ -61,3 +61,9 @@
 - Eski kaydı silme, kaynak görünümü olmadan hane/varak numarası uydurma, parantez içindeki güncel köyü kesin eşleştirme veya yalnız lakaptan yeni `OĞULLARI` sülalesi üretme.
 - Kaynak-only tarihî kayıtlar **haritada koordinat uydurularak** nokta yapılmaz.
 - Siteye yüklenen GitHub kaynakları ile canlı tarayıcıda fiilen görünen sonuçlar farklı denetimlerdir; canlı dağıtım bu raporda doğrulanmadı.
+
+## Ek işleme — Sandıklı 1834 ham fihristi
+
+`afyon(1).xlsx` / `sandıklı 1708` sekmesinde **74 sıra numaralı başlık** bulundu. Kaynak satırı `1834 Sandıklı NFS 1692` dese de sekme adı `1708` olduğundan arşiv numarasını kesinleştirmeden işaretledik.
+
+`catalog/sandikli_1834_74_ham_excel_fihrist_1692_1708_denetim_20261202.ndjson`: 74 ham başlık, kaynak sayfa/numara sütunu ve Excel satırları korunmuştur; aşiret kayıtları yeni köy gibi sayılmamış, soru işaretli Osmanlıca okumalar düzeltilmemiştir. Mevcut tek NFS fihristine **künyesi teyitsiz ham kaynak** olarak bağlanmıştır. Güncel köy eşleşmesi, hane/erkek sayısı, harita koordinatı ve sülale adları bu kaynak için uydurulmadı.
