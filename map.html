@@ -134,7 +134,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
  <span id="periodCoverage">1831–1850 · NFS ve güncel köy alanları</span>
  <span><a href="https://github.com/ttezer/turkiye-harita-verisi/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">Köy alanı kaynakları</a></span>
  <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
- <span id="familyLegend" style="display:none"><i class="legend-match"></i>Sülale araması</span>
+ <span id="familyLegend" style="display:none"><i class="legend-match"></i>Arama sonucu</span>
 </div>
 <a class="hgm-atlas" href="https://atlas.harita.gov.tr/" target="_blank" rel="noopener noreferrer">HGM Atlas’ı aç</a>
 <div id="status" role="status">Harita hazırlanıyor…</div></div>
@@ -145,7 +145,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script>if(!window.L)document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><'+'/script>');</script>
 <script src="./archive-metrics.js?v=20261130-unified-01"></script>
 <script src="./archive-family-audit.js?v=1"></script>
-<script src="./archive-family-search.js?v=20261202-unified"></script>
+<script src="./archive-family-search.js?v=20261202-mavi-sonuclar"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
 <script src="./archive-period-map.js?v=20261202-sinirlar-acik"></script>
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
@@ -1149,6 +1149,17 @@ function closeFinder(){
  finderOpen=false;
  $('archiveResults').hidden=true;
 }
+function showSearchPoints(choices){
+ const unique=new Map();
+ for(const {place} of choices){
+  if(!place||!Number.isFinite(place.lat)||!Number.isFinite(place.lng))continue;
+  unique.set(pointKey(place.il,place.ilce,place.name),place);
+ }
+ const found=[...unique.values()];
+ ArchiveFamilySearch.show(familySearchLayer,found,selectPlace);
+ $('familyLegend').style.display=found.length?'inline-flex':'none';
+ return found;
+}
 function renderFinder(){
  const input=$('archiveQuery'),root=$('archiveResults'),query=norm(input.value).trim().replace(/\s+/g,' ');
  root.replaceChildren();
@@ -1184,7 +1195,7 @@ function renderFinder(){
    !(terms.every(term=>label.includes(term))||(placeQuery&&placeNameKey(p.name).includes(placeQuery))))continue;
   const historicalName=!register&&historicalNames.find(name=>norm(name).includes(query)&&norm(name)!==norm(p.name));
   choices.push({name:p.name,info:(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+p.ilce+
-   (register?' · NFS.d.'+register:temettuat?' · TMT.d.'+temettuat:historicalName?' · '+historicalName:''),open:()=>selectPlace(p)});
+   (register?' · NFS.d.'+register:temettuat?' · TMT.d.'+temettuat:historicalName?' · '+historicalName:''),place:p,open:()=>selectPlace(p)});
  }
  if(!register&&!temettuat){
   const existing=new Set();
@@ -1193,9 +1204,10 @@ function renderFinder(){
    if(existing.has(key))continue;
    existing.add(key);
    choices.push({name:result.name,info:result.il+' / '+result.ilce+' · '+result.matches.join(', '),
-    family:true,open:()=>selectPlace(archivePoints.get(key)||result)});
+    family:true,place:result,open:()=>selectPlace(archivePoints.get(key)||result)});
   }
  }
+ showSearchPoints(choices);
  const matches=choices.sort((a,b)=>Number(!!b.family)-Number(!!a.family)||
   Number(norm(b.name)===query)-Number(norm(a.name)===query)||a.name.localeCompare(b.name,'tr')).slice(0,query==='rodos'||register==='3802'?60:35);
  root.hidden=false;
@@ -1223,9 +1235,7 @@ async function updateFamilySearch(fit){
   const found=await ArchiveFamilySearch.find(query);
   if(token!==familyQueryId)return false;
   familyResults=found;
-  ArchiveFamilySearch.show(familySearchLayer,found,place=>
-    selectPlace(archivePoints.get(pointKey(place.il,place.ilce,place.name))||place));
-  $('familyLegend').style.display=found.length?'inline-flex':'none';
+
   if(fit&&found.length){
    recordMapSearch('family',query);
    clearNearby();setDetailOpen(false);selectedPlace=null;
@@ -1250,7 +1260,15 @@ $('archiveFind').onsubmit=async e=>{
  if(await updateFamilySearch(true)){closeFinder();return}
  if($('archiveQuery').value!==submitted)return;
  const first=renderFinder()?.[0];
- if(first){recordMapSearch('village',first.name);closeFinder();first.open()}
+ if(first){
+  recordMapSearch('village',first.name);
+  const located=familySearchLayer.getLayers().map(marker=>marker.getLatLng());
+  closeFinder();
+  if(located.length>1&&first.place){
+   clearNearby();setDetailOpen(false);selectedPlace=null;
+   map.fitBounds(L.latLngBounds(located),{padding:[32,32],maxZoom:11,animate:false});
+  }else first.open();
+ }
 };
 $('archiveFind').onkeydown=e=>{
  if(e.key==='Escape'){$('archiveQuery').focus();closeFinder()}
@@ -1313,6 +1331,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
    if(!il||!ilce||!koy)return;
    const key=pointKey(il,ilce,koy),p=archivePoints.get(key)||publishedPlaces.get(key);
    if(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){
+    showSearchPoints([{place:p}]);
     map.setView([p.lat,p.lng],Math.max(11,map.getZoom()));
     selectPlace(p);
    }else if(p){selectPlace(p);status('YERLEŞİM KARTI AÇILDI · HARİTA KONUMU TEYİT BEKLİYOR')}else status('SÖZLÜK KAYDI BULUNDU; BU YERLEŞİMİN DOĞRULANMIŞ HARİTA KOORDİNATI HENÜZ YOK.');
