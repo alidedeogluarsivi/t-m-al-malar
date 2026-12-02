@@ -153,3 +153,11 @@ Ayrıntılı çapraz rapor: `catalog/denetim_afyon_sandikli_hocalar_1708_1692_20
 - Kaynak: `catalog/fene_nahnuz_1836_nfs1834_excel_kismi_tercume_20261203.ndjson`.
 - `8 NOLU(2).xlsx` Balat/Dursunbey Aşağıyağcılar **1841, NFS.d.1459 (Excel başlığı)**: aynı içeriği tekrar eden iki sekme; yalnız **38 hane, 103 erkek** sayıldı. 23 ham adın 22'si açık `OĞULLARI`, `İMAM HANESİ` ayrı tutuldu. **37. hane baba adı boş**, 61. sıranın Miladî doğum alanı **18411** yazıyor. Kaynak: `catalog/asagi_yagcilar_1841_nfs1459_38_hane_103_erkek_20261203.ndjson`.
 - Her ikisi tek NFS fihristine bağlandı. Ayrıntılı rapor: `catalog/denetim_fene_nahnuz_asagi_yagcilar_20261203.md`.
+
+## 3 Aralık — Adana Cebel-i Kozan 1851 NFS 3712–3715 71 kaydın mükerrerlik ve tür denetimi
+
+- `ADANA(2).xlsx` fihristinde **71 tekil kayıt**, dört ayrı BOA NFS defter başlığı (`3712` 35, `3713` 4, `3714` 19, `3715` 13) vardır.
+- Excel kaynak fihristindeki 1–71 sıra numarası **iki yan sütun bloğunda** yazılıydı; mevcut katalog satırları ise dönüşümlü düzende bulunduğundan kimlik numaraları kaynak sırası olarak yorumlanmamalıdır. Mevcut `catalog/cebelikozan_1851_nfs3712_3715_71_fihrist_20261202.ndjson` dosyasındaki 71 kartın tamamına **özgün sıra, Excel satırı, kaynak bloku ve başlık türü** eklendi; yeniden 71 kayıt açılmadı.
+- Kaynak türü: **56 aşiret, 8 tarihî yerleşim adayı, 6 mevki/alt bölüm ve 1 adı eksik** (59. sıra).
+- 71 satırın sayısal özetleri **723 hane, 1.347 erkek**; farklı kaynak türleri olduğu için 71 bağımsız köy toplamı olarak kullanılmaz.
+- Denetim raporu: `catalog/denetim_adana_cebelikozan_71_excel_20261203.md`.
