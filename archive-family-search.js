@@ -5,6 +5,33 @@
     .replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
   const normalize = name => fold(name).replace(/(?:ogullari|ogullary|oglu)$/,'');
   let mapIndex;
+  let historicIndex;
+  function loadHistoricIndex() {
+    if (!historicIndex) {
+      const sources = [
+        {il:'Samsun',ilce:'Bafra',url:'./catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson'},
+        {il:'Samsun',ilce:'Alaçam',url:'./catalog/alacam_1834_1837_40_tarihi_yerlesim_tekil_sulale_20261202.ndjson'}
+      ];
+      historicIndex = Promise.all(sources.map(async source => {
+        const response = await fetch(source.url, {cache:'no-cache'});
+        if (!response.ok) throw Error('Tarihî sülale kaynağı HTTP '+response.status);
+        const text = await response.text();
+        return text.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
+          .filter(row => row.tarihi_karye && Array.isArray(row.sulaleler))
+          .map(row => ({
+            il:source.il, ilce:source.ilce, name:row.tarihi_karye,
+            lat:null, lng:null, historical:true,
+            families:ArchiveFamilyAudit.filterNames(row.sulaleler)
+              .map(name=>[name,normalize(name)])
+          }));
+      })).then(groups => groups.flat()).catch(error => {
+        console.warn('Tarihî sülale dizini alınamadı',error);
+        historicIndex=null;
+        return [];
+      });
+    }
+    return historicIndex;
+  }
   function loadMapIndex() {
     if (!mapIndex) {
       mapIndex = fetch('./geo/archive-map-index.json.gz?v=20261202-unified').then(async response => {
@@ -48,10 +75,19 @@
         return [...places.values()].map(place=>({...place,families:[...place.families].map(([key,name])=>[name,key])}));
       }).catch(error=>{index=null;throw error});
     }
-    const found=(await index).flatMap(({families,...place})=>{
+    const [locatedPlaces,historicPlaces]=await Promise.all([index,loadHistoricIndex()]);
+    const found=locatedPlaces.flatMap(({families,...place})=>{
       const matches=families.filter(([,key])=>key.includes(needle)).map(([name])=>name);
       return matches.length?[{...place,matches}]:[];
     });
+    for (const {families,...place} of historicPlaces) {
+      const matches=families.filter(([,key])=>key.includes(needle)).map(([name])=>name);
+      if(!matches.length)continue;
+      if(found.some(row=>normalize(row.il)===normalize(place.il)
+        &&normalize(row.ilce)===normalize(place.ilce)
+        &&normalize(row.name)===normalize(place.name)))continue;
+      found.push({...place,matches});
+    }
     if(normalize(ArchiveFamilyAudit.name).includes(needle)){
       for(const {il,ilce,koy,coords} of ArchiveFamilyAudit.records){
         if(!coords)continue;
