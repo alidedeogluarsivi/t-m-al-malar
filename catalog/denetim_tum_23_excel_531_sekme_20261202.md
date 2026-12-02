@@ -146,3 +146,10 @@ Ayrıntılı çapraz rapor: `catalog/denetim_afyon_sandikli_hocalar_1708_1692_20
 - **`1 NOLU TERCÜME TASLAĞI(3).xlsx` / Kirmasti Çeltikçi, NFS.d.1462 (1839):** 39 hane ve sıra 1–82 eksiksiz. 36 farklı ham sülale/lakap yazımından 28'i açık `OĞULLARI` biçiminde, 8'i farklı unvan/lakap türündedir. 4 ek tevellüd (1839/1842) ilk sayım sırasına yeniden eklenmedi. İki yaş/yıl uyuşmazlığı, iki Hicrî yıl/eksik Miladî alanı tespit edildi. Kaynak: `catalog/kirmasti_celtikci_1839_nfs1462_39_hane_82_erkek_20261202.ndjson`; tek NFS fihristine bağlandı. Aynı Excel'deki **Çankırı Fene 1836 NFS.d.1834** kaydıyla birleştirilmedi.
 - **`ÇORUM KARGI 1840(1).xlsx` / Kargı NFS.d.1865:** mevcut katalogdaki 3 tarihî mahallenin **236 hane** kaydı yeniden tek tek doğrulandı. İmambeğ 92/226, Mihrîhatun 92/212, Orta 52/144; **236 hane, 582 erkek**. Katalogdaki boş hane/erkek özet alanları ve denetim notları tamamlandı; aynı 236 hane yeniden yüklenmedi. `catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson` tek NFS fihristine bağlandı.
 - Ayrıntılı rapor: `catalog/denetim_celtikci_kargi_excel_20261202.md`.
+
+## 3 Aralık — Fene/Nahnuz 1836 ve Aşağıyağcılar 1841 kaynak karşılaştırması
+
+- `1 NOLU TERCÜME TASLAĞI(3).xlsx` ilk sekme: Fene/Çankırı **1836, NFS.d.1834 (Excel başlığı)** — **22 hane / 16 ham ad**, 14 yazılı `OĞULLARI` ve iki lakap; **yalnız 18–22. hanelere ait 49–61 sıralı 13 şahıs** ayrıntılı tercüme edilmiş. Ayrı Nahnuz **3 hane**, Oruç ve Kazak Oğulları. 1845 Eldivan Fene/Nahnuz NFS.d.1843 kayıtlarıyla birleştirilmedi.
+- Kaynak: `catalog/fene_nahnuz_1836_nfs1834_excel_kismi_tercume_20261203.ndjson`.
+- `8 NOLU(2).xlsx` Balat/Dursunbey Aşağıyağcılar **1841, NFS.d.1459 (Excel başlığı)**: aynı içeriği tekrar eden iki sekme; yalnız **38 hane, 103 erkek** sayıldı. 23 ham adın 22'si açık `OĞULLARI`, `İMAM HANESİ` ayrı tutuldu. **37. hane baba adı boş**, 61. sıranın Miladî doğum alanı **18411** yazıyor. Kaynak: `catalog/asagi_yagcilar_1841_nfs1459_38_hane_103_erkek_20261203.ndjson`.
+- Her ikisi tek NFS fihristine bağlandı. Ayrıntılı rapor: `catalog/denetim_fene_nahnuz_asagi_yagcilar_20261203.md`.
