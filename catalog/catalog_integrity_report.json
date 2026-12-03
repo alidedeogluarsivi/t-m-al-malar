@@ -2,9 +2,9 @@
   "source_count": 252,
   "missing": [],
   "invalid_json": [],
-  "records": 29594,
+  "records": 29600,
   "with_families": 20159,
-  "with_registers": 19051,
+  "with_registers": 19057,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -91105,6 +91105,30 @@
     {
       "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
       "line": 132
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 133
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 134
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 135
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 136
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 137
+    },
+    {
+      "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+      "line": 138
     },
     {
       "path": "catalog/kayit_taramasi_akdag_guncel.ndjson",
