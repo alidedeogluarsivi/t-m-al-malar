@@ -146,7 +146,7 @@
       const areas=(data.areas||[]).filter(a=>
         (!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR'))));
       const centers=[];
-      const gerze=areas.find(a=>String(a.kaza).toLocaleUpperCase('tr-TR')==='GERZE');
+      const gerze=(data.areas||[]).find(a=>String(a.kaza).toLocaleUpperCase('tr-TR')==='GERZE');
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
         const borderGeometry=gerze && /^SARAY\s*\(DİKMEN\)$/i.test(a.kaza) && gerze.geometry?.type==='Polygon'
