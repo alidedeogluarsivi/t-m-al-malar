@@ -113,7 +113,7 @@
     if (!kazaData) {
       const sources = Array.from({length:8}, (_, index) =>
         'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
-      sources.push('sinop-kaza-havzalari.json');
+      sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json');
       kazaData = Promise.all(sources.map(source =>
         fetch('./historical/nfs/' + source + '?v=20261203-kargi-hacihamza')
           .then(response => {
@@ -125,7 +125,7 @@
         for (const part of parts) {
           for (const area of part.areas) areas.set(area.kaza, area);
         }
-        return {areas:[...areas.values()]};
+        return {areas:[...areas.values()],points:parts.flatMap(part => part.points || [])};
       })
         .catch(error => {kazaData = null; throw error;});
     }
@@ -166,11 +166,33 @@
       const map=layer._map;
       state.map=map;
       if(!map)return areas.length;
+      const fihristPoints = data.points.filter(p =>
+        !selected || selected.has(p.kaza.toLocaleUpperCase('tr-TR')));
       const refresh=()=>{
         if(kazaState.get(layer)!==state)return;
         state.labels.clearLayers();
         if(map.getZoom()<9)return;
         const bounds=map.getBounds();
+        if (map.getZoom() >= 11) {
+          const visible = fihristPoints.filter(p => bounds.contains([p.coordinates[1],p.coordinates[0]]));
+          for (const point of visible.slice(0,150)) {
+            const [lng,lat] = point.coordinates;
+            const detail = document.createElement('div');
+            const title = document.createElement('strong');
+            title.textContent = point.name + ' · ' + point.kaza;
+            detail.append(title);
+            for (const record of point.nfs) {
+              const line = document.createElement('div');
+              line.textContent = 'BOA NFS.d. ' + record.no + ' · ' + record.historic +
+                (record.page ? ' · Varak/sayfa ' + record.page : '');
+              detail.append(line);
+            }
+            L.circleMarker([lat,lng],{radius:3.5,color:'#a73322',weight:1,
+              fillColor:'#a73322',fillOpacity:.9,bubblingMouseEvents:false})
+              .bindTooltip(detail,{direction:'top'})
+              .bindPopup(detail.cloneNode(true)).addTo(state.labels);
+          }
+        }
         let count=0;
         for(const {center,area} of centers){
           if(!bounds.contains([center.lat,center.lng])||count>=80)continue;
