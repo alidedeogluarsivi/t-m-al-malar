@@ -164,6 +164,8 @@ villageArchiveCards.set(archiveVillageKey("YOZGAT","ŞEFAATLİ","DEDELİ"),{
 
 const recordMap=new Map; let all=[],current=[],visible=0;let errors=[];let catalogComplete=false;
 function add(row,candidate,audited=false){
+ row.source=[...new Set(originalOttomanRefs([row.source,row.defter].filter(Boolean).join(' ')))].join(' · ');
+ row.defter=originalOttomanRefs(row.defter).join(', ');
  if(!audited&&ArchiveFamilyAudit.isReviewed(row.name))return;
  const name=standardFamilyLabel(row.name);if(!valid(name))return;
  const city=upper(row.il),district=upper(row.ilce),place=upper(row.koy),subplace=upper(row.koyAlti),street=upper(row.sokak),avenue=upper(row.cadde);
