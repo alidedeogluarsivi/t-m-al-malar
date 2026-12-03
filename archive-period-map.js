@@ -71,7 +71,7 @@
   function loadKaza(){
     if (!kazaData) {
       kazaData = Promise.all(Array.from({length:8}, (_, index) =>
-        fetch('./historical/nfs/kaza-fihrist-1831-1850-' + (index + 1) + '.json')
+        fetch('./historical/nfs/kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json')
           .then(response => {
             if (!response.ok) throw Error('Kaza sınırları HTTP ' + response.status);
             return response.json();
@@ -99,8 +99,8 @@
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
         const outline=L.geoJSON({type:'Feature',geometry:a.geometry,properties:{}},{
-          pane,interactive:false,style:{color:'#000',weight:a.kind==='NAHİYE'?1.2:3.5,
-            dashArray:a.kind==='NAHİYE'?'3 5':null,opacity:1,fill:false,smoothFactor:0}
+          pane,interactive:false,style:{color:'#000',weight:a.kind&&a.kind!=='KAZA'?1.4:3.5,
+            dashArray:a.kind&&a.kind!=='KAZA'?'3 5':null,opacity:1,fill:false,smoothFactor:0}
         });
         outline.addTo(state.outlines);
         const center=interiorLabelPoint(a.geometry.type,a.geometry.coordinates);
