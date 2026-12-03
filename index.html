@@ -343,7 +343,8 @@ function localSourcesFor(il,ilce,koy){
   return localSourceIndex.get(key(canonicalProvince(il||''),ilce||'',koy||''))||[];
 }
 function localSourcesSection(rows,cls){
-  if(!rows||!rows.length)return '';
+  rows=(rows||[]).flatMap(function(x){return originalRegisterRefs([x.kaynak,x.ozet,x.defter].filter(Boolean).join(' ')).map(function(ref){return {tarih:x.tarih,tur:'DEVLET ARŞİVLERİ',kaynak:ref}})});
+  if(!rows.length)return '';
   const wrap=cls==='section'?'section':'sideInfoSec';
   const rec=cls==='section'?'record':'sideInfoRecord';
   return '<div class="'+wrap+'"><h3'+(cls==='section'?'':' class="title"')+'>YEREL KAYNAKLAR / TARİHÎ OLAYLAR</h3>'+
@@ -2439,7 +2440,7 @@ function renderSideVillage(name,r,ilce,il){
   const defs=(r.defterler||[]).filter(function(d){return d&&Object.keys(d).some(function(k){return d[k]!=null&&d[k]!==''})});
   if(defs.length){
     body+='<div class="sideInfoSec"><b class="title">NFS / TEMETTUAT</b>'+defs.map(function(d){
-      const parts=[d.tur,d.asiret?'AŞİRET '+d.asiret:'',d.kayit_adi?'DEFTERDE '+d.kayit_adi:'',d.defter,d.defter_adi,d.yil,d.varak?(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'KÖY BAŞLANGIÇ VARAĞI ':'VARAK ')+d.varak:'',d.sayfa?'SAYFA '+d.sayfa:'',d.hane?'HANE '+d.hane:'',d.erkek?(d.erkek_kayit_sira_sayisi?'ERKEK SIRA KAYDI ':'ERKEK ')+d.erkek:''].filter(Boolean);
+      const parts=[d.tur,d.asiret?'AŞİRET '+d.asiret:'',d.kayit_adi?'DEFTERDE '+d.kayit_adi:'',d.defter,d.yil,d.varak?(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'KÖY BAŞLANGIÇ VARAĞI ':'VARAK ')+d.varak:'',d.sayfa?'SAYFA '+d.sayfa:'',d.hane?'HANE '+d.hane:'',d.erkek?(d.erkek_kayit_sira_sayisi?'ERKEK SIRA KAYDI ':'ERKEK ')+d.erkek:''].filter(Boolean);
       const hist=[d.tarihi_kaza||d.kaza,d.sancak||d.tarihi_sancak,d.vilayet||d.eyalet||d.tarihi_vilayet||d.tarihi_eyalet].filter(Boolean);
       return'<div class="sideInfoRecord"><strong>'+esc(parts.join(' · '))+'</strong>'+(hist.length?'<br>'+esc(hist.join(' → ')):'')+(d.divan?'<br>DİVAN: '+esc(d.divan):'')+(d.eslesme_durumu?'<br>'+esc(d.eslesme_durumu):'')+(d.aciklama?'<br>'+esc(d.aciklama):'')+'</div>'
     }).join('')+'</div>'
@@ -2449,7 +2450,7 @@ function renderSideVillage(name,r,ilce,il){
   if(archiveLayerPrefs.families&&fams.length)body+='<div class="sideInfoSec"><b class="title">SÜLALE / LAKAP</b><div class="sideInfoTags">'+Array.from(new Set(fams.map(function(x){return typeof x==='object'?JSON.stringify(x):String(x)}))).map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+'</div></div>';
   const staff=(r.gorevli_notlari||[]).filter(isSafeHistoricalStaff);
   if(staff.length)body+='<div class="sideInfoSec"><b class="title">İMAM / MUHTAR / GÖREVLİ</b>'+staff.slice(0,30).map(function(x){return'<div class="sideInfoRecord">'+esc(typeof x==='object'?JSON.stringify(x):x)+'</div>'}).join('')+'</div>';
-  const pdfs=(r.kaynak_pdf||[]).filter(function(x){return /^https?:\/\//i.test(String(x||''))});
+  const pdfs=[];
   if(pdfs.length)body+='<div class="sideInfoSec"><b class="title">ARŞİV PDF</b>'+pdfs.map(function(x){const u=String(x||'');return /^https?:\/\//i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" style="display:block;margin:8px 0;padding:10px 12px;border-radius:10px;background:#17384e;color:#fff;text-decoration:none;font-weight:900;text-align:center">📄 PDF DOSYASINI AÇ</a>':'<div class="sideInfoRecord">'+esc(u)+'</div>'}).join('')+'</div>';
   if(local.length)body+=localSourcesSection(local,'side');
   setSideInfo(name,(ilce||'')+' / '+(il||''),body);
@@ -2492,8 +2493,7 @@ function showRecord(name,r,ilce,il){
       h+='<div class="section"><h3>NFS / TEMETTUAT FİHRİSTİ</h3>';
       defs.forEach(function(d){
         const lines=valueLine('TÜR',d.tur)
-          +valueLine('DEFTER ADI',d.defter_adi)
-          +valueLine('DEFTER NO',d.defter)
+                    +valueLine('DEFTER NO',d.defter)
           +valueLine('YIL',d.yil)
           +valueLine('AŞİRET',d.asiret)
           +valueLine('DEFTERDEKİ KAYIT ADI',d.kayit_adi)
@@ -2537,7 +2537,8 @@ function showRecord(name,r,ilce,il){
       h+='<div class="section"><h3>KÖY EŞLEŞMESİ KONTROL EDİLECEK SÜLALELER</h3><div class="notice">BU İSİMLERİN GÜNCEL MUHTARLIK EŞLEŞMESİ KESİNLEŞMEDİ.</div>'+r.overlayCandidates.map(function(x){return '<span class="family">'+esc(x)+' (ADAY)</span>'}).join('')+'</div>';
     }
     if((r.overlaySources||[]).length){
-      h+='<div class="section"><h3>TOPLU ÇALIŞMA KAYNAKLARI</h3>'+r.overlaySources.map(function(x){return '<div class="record">'+esc(x)+'</div>'}).join('')+'</div>';
+      const archiveRefs=[...new Set(r.overlaySources.flatMap(originalRegisterRefs))];
+      if(archiveRefs.length)h+='<div class="section"><h3>DEVLET ARŞİVLERİ DEFTERLERİ</h3>'+archiveRefs.map(function(x){return '<div class="record">'+esc(x)+'</div>'}).join('')+'</div>';
     }
     if(staff.length){
       h+='<div class="section"><h3>İMAM / MUHTAR / KETHÜDA / GÖREVLİ</h3>'+staff.map(function(x){return'<div class="record">'+esc(typeof x==='object'?JSON.stringify(x):x)+'</div>'}).join('')+'</div>'
