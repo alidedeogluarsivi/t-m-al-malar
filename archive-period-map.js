@@ -147,13 +147,17 @@
         (!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR'))));
       const centers=[];
       const gerze=(data.areas||[]).find(a=>String(a.kaza).toLocaleUpperCase('tr-TR')==='GERZE');
+      const hacihamza=(data.areas||[]).find(a=>String(a.kaza).toLocaleUpperCase('tr-TR')==='HACIHAMZA');
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
-        const borderGeometry=gerze && /^SARAY\s*\(DİKMEN\)$/i.test(a.kaza) && gerze.geometry?.type==='Polygon'
-          ? outsideBorder(a.geometry,gerze.geometry) : a.geometry;
+        let borderGeometry=a.geometry;
+        if(gerze && /^SARAY\s*\(DİKMEN\)$/i.test(a.kaza) && gerze.geometry?.type==='Polygon')
+          borderGeometry=outsideBorder(borderGeometry,gerze.geometry);
+        if(hacihamza && a.kaza==='Kargı' && hacihamza.geometry?.type==='Polygon')
+          borderGeometry=outsideBorder(borderGeometry,hacihamza.geometry);
         const outline=L.geoJSON({type:'Feature',geometry:borderGeometry,properties:{}},{
           pane,interactive:false,style:{color:'#000',weight:a.kind&&a.kind!=='KAZA'?1.4:3.5,
-            dashArray:a.kind&&a.kind!=='KAZA'?'3 5':null,opacity:1,fill:false,smoothFactor:0}
+            dashArray:a.method?.includes('taslak')?'6 5':(a.kind&&a.kind!=='KAZA'?'3 5':null),opacity:1,fill:false,smoothFactor:0}
         });
         outline.addTo(state.outlines);
         const center=interiorLabelPoint(a.geometry.type,a.geometry.coordinates);
