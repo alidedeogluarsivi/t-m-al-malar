@@ -115,7 +115,7 @@
         'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
       sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json','dazkiri-aky-fihristi.json');
       kazaData = Promise.all(sources.map(source =>
-        fetch('./historical/nfs/' + source + '?v=20261203-aky-divan-kargi-hacihamza')
+        fetch('./historical/nfs/' + source + '?v=20261204-aky-892')
           .then(response => {
             if (!response.ok) throw Error('Kaza sınırları HTTP ' + response.status);
             return response.json();
@@ -192,7 +192,9 @@
             for (const [code,record] of references) {
               const line = document.createElement('div');
               line.textContent = 'BOA ' + code + ' ' + record.no + ' · ' + record.historic +
-                (record.page ? ' · Varak/sayfa ' + record.page : '');
+                (record.varak ? ' · Varak ' + record.varak : record.page ? ' · Varak/sayfa ' + record.page : '') +
+                (Number.isInteger(record.erkek) ? ' · ' + record.erkek + ' erkek' : '') +
+                (record.note ? ' · ' + record.note : '');
               detail.append(line);
             }
             L.circleMarker([lat,lng],{radius:3.5,color:'#a73322',weight:1,
