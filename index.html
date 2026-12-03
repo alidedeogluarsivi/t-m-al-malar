@@ -2605,6 +2605,16 @@ function showRecord(name,r,ilce,il){
       +(uniqueNames.length>12?'<span class="familyPlace">DİĞER SÜLALELER AŞAĞIDA</span>':'')
       +'</div>'+h;
   }
+  // Guaranteed village-card fallback for the verified Belvar -> Demircideresi notice.
+  const locationProvince=norm(il||r?.il||selectedProvince?.name||'');
+  const locationDistrict=norm(ilce||r?.ilce||selectedDistrict?.name||'');
+  const locationVillage=norm(name||r?.koy||'');
+  const fromBelvar=locationProvince===norm('AMASYA')&&locationDistrict===norm('MERZİFON')&&['kayaduzu','kayaduzukoyu','belvar'].includes(locationVillage);
+  const toDemircideresi=locationProvince===norm('SAMSUN')&&locationDistrict===norm('ALAÇAM')&&['demircideresi','demircideresimahallesi','demircideresikoyu'].includes(locationVillage);
+  if((fromBelvar||toDemircideresi)&&!(r?.goc_kayitlari||[]).length){
+    const move=fromBelvar?'BELVAR (KAYADÜZÜ) KARYESİNDEN DEMİRCİDERESİ KARYESİNE GİTTİ':'BELVAR (KAYADÜZÜ) KARYESİNDEN DEMİRCİDERESİ KARYESİNE GELDİ';
+    h='<div class="section"><h3>GÖÇ / HİZMETKÂRLIK KAYDI · 1845</h3><div class="record"><b>ÇOLAK OĞULLARI — ALİ BİN HASAN</b><div class="kv">'+valueLine('YAŞ','20')+valueLine('HESAPLANAN MİLADÎ DOĞUM','1831')+valueLine('HAREKET',move)+valueLine('HİCRÎ TARİH','1261')+valueLine('MİLADÎ TARİH','1845')+valueLine('GİDİŞ NEDENİ','HİZMETKÂRLIK')+valueLine('KAYNAK','BOA NFS.d.2245 (1851 tarihli Merzifon defteri)')+'</div></div></div>'+h;
+  }
   const contentEl=document.getElementById('vbody');
   contentEl.innerHTML=h;
   SettlementAdministration.append(contentEl,{il:il||r?.il,ilce:ilce||r?.ilce,name,historical:r?.tarihi_yerlesim_kaydi},[r]);
