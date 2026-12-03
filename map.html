@@ -820,7 +820,7 @@ function registerCards(rows){
    const title=registerTitle(d.defter,d.tur);
    if(!title)continue;
    const fields=[
-    ['Defter adı',d.defter_adi],['Tarihî kaza',d.tarihi_kaza||row.tarihi_kaza],['Nahiye',d.tarihi_nahiye],['Sancak',d.sancak],['Günümüz köy altı',d.koy_alti||row.mahalle],
+    ['Tarihî kaza',d.tarihi_kaza||row.tarihi_kaza],['Nahiye',d.tarihi_nahiye],['Sancak',d.sancak],['Günümüz köy altı',d.koy_alti||row.mahalle],
     ['Divan',d.divan],['Defterdeki ad',d.kayit_adi||d.tarihi_ad||row.tarihi_karye],
     ['Yıl',d.yil],[d.varak_turu==='VARAK / FİHRİST NO'?'Varak / fihrist no':'Varak',d.varak],['Sayfa',d.sayfa],['Hane',d.hane],[d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek',d.erkek]
    ].filter(([,value])=>value!=null&&String(value).trim());
@@ -881,7 +881,7 @@ function showDetails(p){
  if(allFamilies.length)html+='<div class="source"><b>KAYITLI SÜLALE ADLARI</b><div>'+allFamilies.map(esc).join(' · ')+'</div></div>';
  if(list.length){
   for(const source of list.flatMap(r=>r.yerel_kaynaklar||[])){
-   const citation=source.kaynak?'<div>'+(/^https:\/\//i.test(source.url||'')?'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.kaynak)+'</a>':esc(source.kaynak))+'</div>':'';
+   const citation=(String(source.kaynak||'').match(/(?:BOA\s*)?(?:NFS\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*\d+/gi)||[]).map(x=>'<div>'+esc(x.replace(/^BOA\s*/i,'BOA '))+'</div>').join('');
    html+='<div class="source"><b>'+esc([source.tarih,source.tur].filter(Boolean).join(' · '))+'</b><div>'+esc(source.ozet)+'</div>'+citation+'</div>';
   }
   const tapuGroups=list.flatMap(r=>r.tasarruf_sahibi_liste_gruplari||[]);
