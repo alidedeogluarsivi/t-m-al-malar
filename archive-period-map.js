@@ -149,7 +149,7 @@
       const gerze=areas.find(a=>String(a.kaza).toLocaleUpperCase('tr-TR')==='GERZE');
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
-        const borderGeometry=gerze && /^SARAY\\s*\\(DİKMEN\\)$/i.test(a.kaza) && gerze.geometry?.type==='Polygon'
+        const borderGeometry=gerze && /^SARAY\s*\(DİKMEN\)$/i.test(a.kaza) && gerze.geometry?.type==='Polygon'
           ? outsideBorder(a.geometry,gerze.geometry) : a.geometry;
         const outline=L.geoJSON({type:'Feature',geometry:borderGeometry,properties:{}},{
           pane,interactive:false,style:{color:'#000',weight:a.kind&&a.kind!=='KAZA'?1.4:3.5,
