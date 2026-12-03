@@ -3,7 +3,7 @@
 <title>Yeradları Haritası | Alidedeoğlu Arşivi</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-<link rel="stylesheet" href="./archive-period-map.css?v=20261201-kaza1">
+<link rel="stylesheet" href="./archive-period-map.css?v=20261203-kaza-sinirlari">
 <style>
 :root{--ink:#1c2b27;--mut:#687871;--line:#e1e7df;--green:#174e3f;--red:#cf2028}
 *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f7f8f4}
@@ -120,8 +120,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <select id="village" aria-label="Köy veya mahalle" disabled><option value="">ÖNCE İLÇE SEÇİN</option></select>
 <select id="hamlet" aria-label="Bağlı yerleşim" disabled><option value="">KÖY ALTI MAHALLE</option></select>
 <input id="search" placeholder="Köy / mahalle ara" aria-label="Yerleşim ara">
-<label class="sub"><input id="modernBorders" type="checkbox" style="width:auto;min-height:0"> Günümüz ilçe sınırları</label>
-<label class="sub"><input id="kazaEstimates" type="checkbox" checked style="width:auto;min-height:0"> Önceki nokta tahminleri</label>
+<label class="sub"><input id="modernBorders" type="checkbox" checked style="width:auto;min-height:0"> Günümüz ilçe sınırları</label>
 <div id="nearby" hidden><button id="clearNearby" type="button">Çevre seçimini kaldır</button></div>
 <button id="back" type="button" style="border:1px solid #cbd4cc;background:#f6faf6;border-radius:6px;padding:8px">ÜST SEVİYEYE DÖN</button>
 </div><div class="listtop"><span id="listTitle">İLLER</span><span class="tiny" id="listCount"></span></div><div id="items"></div>
@@ -129,9 +128,10 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <div class="map-legend" aria-label="Harita işaretleri">
  <span title="Sülale adı henüz kayıtlı olmayan NFS fihrist yerleşimleri"><i class="legend-nfs"></i>NFS / KIRMIZI <b id="nfsCount"></b></span>
  <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>SÜLALE / YEŞİL <b id="familyCount"></b></span>
- <span><i class="history-boundary kaza"></i>Köy alanlarına dayalı yaklaşık kaza sınırı</span>
+ <span><i class="history-boundary kaza"></i>Tarihî kaza sınırı (yaklaşık)</span>
 
- <span id="periodCoverage">1831–1850 · NFS ve güncel köy alanları</span>
+ <span><i class="history-boundary modern"></i>Günümüz ilçe sınırı</span>
+ <span id="periodCoverage">1831–1850 · NFS kayıtları ve günümüz ilçe sınırları</span>
  <span><a href="https://github.com/ttezer/turkiye-harita-verisi/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">Köy alanı kaynakları</a></span>
  <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
  <span id="familyLegend" style="display:none"><i class="legend-match"></i>Arama sonucu</span>
@@ -147,7 +147,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script src="./archive-family-audit.js?v=1"></script>
 <script src="./archive-family-search.js?v=20261203-bartin-konum"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
-<script src="./archive-period-map.js?v=20261202-kastamonu-havzasi"></script>
+<script src="./archive-period-map.js?v=20261203-kaza-sinirlari"></script>
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261202-atkaracalar"></script>
 <script>
@@ -177,13 +177,12 @@ periodPane.style.zIndex='400';
 periodPane.style.pointerEvents='none';
 const periodBoundaries=L.layerGroup().addTo(map);
 function drawHistoricalBoundaries(){
- void ArchivePeriodMap.drawKaza(periodBoundaries,{pane:'archivePeriodBoundaries',showEstimates:$('kazaEstimates').checked})
+ void ArchivePeriodMap.drawKaza(periodBoundaries,{pane:'archivePeriodBoundaries'})
   .catch(error=>{console.warn('Tarihî sınırlar:',error);$('periodCoverage').textContent='Tarihî sınırlar yüklenemedi';});
 }
-$('kazaEstimates').onchange=drawHistoricalBoundaries;
 drawHistoricalBoundaries();
 const boundaryPane=map.createPane('districtBoundaries');
-boundaryPane.style.zIndex='390';
+boundaryPane.style.zIndex='410';
 boundaryPane.style.pointerEvents='none';
 const pointPane=map.createPane('archivePoints');
 pointPane.style.zIndex='430';
@@ -1132,7 +1131,7 @@ async function loadViewportPoints(){
   if($('modernBorders').checked&&boundaryIds!==signature){
    if(visibleBoundaries)map.removeLayer(visibleBoundaries);
    visibleBoundaries=L.geoJSON({type:'FeatureCollection',features},
-    {pane:'districtBoundaries',interactive:false,style:{color:'#2f5679',weight:1.35,dashArray:'5 4',fill:false}})
+    {pane:'districtBoundaries',interactive:false,style:{color:'#2168c4',weight:1.25,dashArray:'5 5',fill:false,smoothFactor:0}})
     .addTo(map);
    boundaryIds=signature;
   }

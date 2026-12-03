@@ -200,9 +200,9 @@ $('modern').onchange=async()=>{
     if(!modern){
       const res=await fetch('./geo/districts.geojson');
       if(!res.ok)throw Error(res.status);
-      modern=L.geoJSON(await res.json(),{interactive:false,style:{color:'#556b77',weight:1,fill:false}});
+      modern=L.geoJSON(await res.json(),{interactive:false,style:{color:'#2168c4',weight:1.25,dashArray:'5 5',fill:false,smoothFactor:0}});
     }
-    if($('modern').checked)modern.addTo(map).bringToBack();
+    if($('modern').checked)modern.addTo(map).bringToFront();
   }catch(error){$('modern').checked=false;$('status').textContent='Günümüz ilçe sınırları yüklenemedi.';}
 };
 $('query').oninput=()=>{++searchId;familySearchLayer.clearLayers()};
@@ -211,6 +211,7 @@ $('sanjak').onchange=()=>draw(true);
 
 (async()=>{
   try{
+    void $('modern').onchange();
     const [atlas,areas]=await Promise.all([load('atlas'),load('period-areas')]);
     metadata=atlas;
     active={areas,records:[]};

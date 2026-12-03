@@ -43,7 +43,7 @@
     return best;
   }
 
-  function draw(layer, areas, {onSelect, pane} = {}) {
+  function draw(layer, areas, {onSelect, pane, kazaNames} = {}) {
     for (const area of areas) {
       const [level, , sancak, , , type, coordinates] = area;
       if (level !== 1) continue;
@@ -63,31 +63,14 @@
         className:'period-admin-name sancak', offset:[0,4]})
         .setLatLng([center.lat,center.lng]).setContent(label).addTo(layer);
     }
-    void drawKaza(layer,{pane,kazaNames:arguments[2]?.kazaNames}).catch(e=>console.warn('NFS kaza alanları yüklenemedi',e));
+    void drawKaza(layer,{pane,kazaNames}).catch(e=>console.warn('NFS kaza alanları yüklenemedi',e));
   }
 
   const kazaState=new WeakMap();
   function loadKaza(){
-    return load('kaza-mahalle-alanlari').then(async data => {
-      try{
-        const response=await fetch('./historical/nfs/kastamonu-havza-sinirlari.json');
-        if(!response.ok)throw Error('Kastamonu sınırları HTTP '+response.status);
-        const regional=await response.json();
-        const edits=new Map(regional.clip.map(area=>[area.kaza+'|'+area.method,area.geometry]));
-        const areas=data.areas.map(area=>{
-          const key=area.kaza+'|'+area.method;
-          return edits.has(key)?{...area,geometry:edits.get(key)}:area;
-        }).filter(area=>area.geometry);
-        return {...data,areas:[...regional.areas,...areas]};
-      }catch(error){console.warn('Kastamonu havza sınırları:',error);return data;}
-    }).catch(async () => {
-      const response=await fetch('./historical/nfs/kaza-nfs-yaklasik-20261201.json?v=20261202-kazalar-genel');
-      if(!response.ok)throw Error('Kaza verisi HTTP '+response.status);
-      const data=await response.json();
-      return {...data,areas:data.areas.map(area=>({...area,method:'koy_konumu'}))};
-    });
+    return load('kaza-sinirlari-1831-1850');
   }
-  function drawKaza(layer,{pane,kazaNames,showEstimates=true}={}){
+  function drawKaza(layer,{pane,kazaNames}={}){
     const previous=kazaState.get(layer);
     if(previous){
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
@@ -100,13 +83,13 @@
       if(kazaState.get(layer)!==state)return 0;
       const selected=kazaNames?new Set(kazaNames.map(v=>String(v||'').trim().toLocaleUpperCase('tr-TR'))):null;
       const areas=(data.areas||[]).filter(a=>
-        (showEstimates||a.method!=='koy_konumu')&&
         (!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR'))));
       const centers=[];
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
         const outline=L.geoJSON({type:'Feature',geometry:a.geometry,properties:{}},{
-          pane,interactive:false,style:{color:a.method==='koy_konumu'?'#777':'#151515',weight:2,opacity:1,fillColor:'#e4d5bd',fillOpacity:.025}
+          pane,interactive:false,style:{color:'#000',weight:a.kind==='NAHİYE'?1.2:3.5,
+            dashArray:a.kind==='NAHİYE'?'3 5':null,opacity:1,fill:false,smoothFactor:0}
         });
         outline.addTo(state.outlines);
         const center=interiorLabelPoint(a.geometry.type,a.geometry.coordinates);
@@ -126,7 +109,7 @@
           const el=document.createElement('span');
           el.textContent=area.display_name||area.kaza;
           const small=document.createElement('small');
-          small.textContent=(area.kind||'KAZA')+(area.candidate?' · ADAY':'')+(area.method==='koy_konumu'?' · NOKTA TAHMİNİ':'')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
+          small.textContent=(area.kind||'KAZA')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
           el.append(small);
           L.tooltip({permanent:true,direction:'center',interactive:false,
             className:'period-admin-name kaza',offset:[0,0]})
