@@ -2527,7 +2527,7 @@ function showRecord(name,r,ilce,il){
     }
     if(archiveLayerPrefs.families&&(r.sulale_kayitlari||[]).length){
       h+='<div class="section"><h3>KAYNAKTA GEÇEN SÜLALE / LAKAP KAYITLARI</h3>'+r.sulale_kayitlari.map(function(f){
-        return '<div class="record"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',f.defter,f.defter_adi,f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.hane&&'HANE '+f.hane,f.kaynak,f.aday&&'SOY BAĞI / KAYIT TEYİDİ BEKLİYOR'].filter(Boolean).join(' · '))+'</div></div>'
+        return '<div class="record"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',originalRegisterRefs([f.defter,f.kaynak].join(' ')).join(' / '),f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.hane&&'HANE '+f.hane,f.aday&&'SOY BAĞI / KAYIT TEYİDİ BEKLİYOR'].filter(Boolean).join(' · '))+'</div></div>'
       }).join('')+'</div>'
     }
     if(archiveLayerPrefs.families&&fams.length){
