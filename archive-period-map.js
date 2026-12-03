@@ -3,9 +3,9 @@
   const sanjakStyle = {color:'#285778', stroke:false};
   const files = new Map();
 
-  function load(name, version = '') {
+  function load(name) {
     if (files.has(name)) return files.get(name);
-    const pending = fetch('./historical/nfs/' + name + '.txt' + version)
+    const pending = fetch('./historical/nfs/' + name + '.txt')
       .then(async res => {
         if (!res.ok) throw Error('HTTP ' + res.status);
         const encoded = (await res.text()).trim();
@@ -67,8 +67,19 @@
   }
 
   const kazaState=new WeakMap();
+  let kazaData;
   function loadKaza(){
-    return load('kaza-sinirlari-1831-1850', '?v=20261203-kaza-butunlugu');
+    if (!kazaData) {
+      kazaData = Promise.all(Array.from({length:8}, (_, index) =>
+        fetch('./historical/nfs/kaza-fihrist-1831-1850-' + (index + 1) + '.json')
+          .then(response => {
+            if (!response.ok) throw Error('Kaza sınırları HTTP ' + response.status);
+            return response.json();
+          })
+      )).then(parts => ({areas:parts.flatMap(part => part.areas)}))
+        .catch(error => {kazaData = null; throw error;});
+    }
+    return kazaData;
   }
   function drawKaza(layer,{pane,kazaNames}={}){
     const previous=kazaState.get(layer);
