@@ -3,9 +3,9 @@
   const sanjakStyle = {color:'#285778', stroke:false};
   const files = new Map();
 
-  function load(name) {
+  function load(name, version = '') {
     if (files.has(name)) return files.get(name);
-    const pending = fetch('./historical/nfs/' + name + '.txt')
+    const pending = fetch('./historical/nfs/' + name + '.txt' + version)
       .then(async res => {
         if (!res.ok) throw Error('HTTP ' + res.status);
         const encoded = (await res.text()).trim();
@@ -68,7 +68,7 @@
 
   const kazaState=new WeakMap();
   function loadKaza(){
-    return load('kaza-sinirlari-1831-1850');
+    return load('kaza-sinirlari-1831-1850', '?v=20261203-kaza-butunlugu');
   }
   function drawKaza(layer,{pane,kazaNames}={}){
     const previous=kazaState.get(layer);

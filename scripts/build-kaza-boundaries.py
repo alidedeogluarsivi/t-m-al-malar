@@ -3,14 +3,14 @@
 Run from the repository root with Shapely 2.1 or later.
 """
 import base64
-from collections import defaultdict
+from collections import Counter, defaultdict
 import gzip
 import json
 from pathlib import Path
 import re
 import unicodedata
 
-from shapely import MultiPoint, Point, force_2d, make_valid, set_precision, union_all, voronoi_polygons
+from shapely import Point, force_2d, make_valid, set_precision, union_all
 from shapely.affinity import scale
 from shapely.geometry import Polygon, mapping, shape
 from shapely.strtree import STRtree
@@ -50,17 +50,6 @@ def projected(geometry):
     return set_precision(union_all(list(polygons(make_valid(geometry)))), GRID)
 
 
-def split_district(district, seeds):
-    owners = set(seeds.values())
-    if len(owners) == 1:
-        yield next(iter(owners)), district
-        return
-    cells = voronoi_polygons(MultiPoint(list(seeds)), extend_to=district, ordered=True)
-    for owner, cell in zip(seeds.values(), cells.geoms, strict=True):
-        piece = district.intersection(set_precision(cell, GRID), grid_size=GRID)
-        yield owner, piece
-
-
 def main():
     modern = read(Path('geo/districts.geojson'))['features']
     districts = [projected(shape(feature['geometry'])) for feature in modern]
@@ -69,17 +58,22 @@ def main():
     local = read(Path('districts-local.json'))
     provinces = read(Path('official-addresses/manifest.json'))['provinces']
     district_names = {}
+    local_names = {}
     for entry in local:
         province = name_key(provinces[entry['plate_code']])
         district = name_key(entry['name'])
         if entry['id'] in by_id:
             district_names[province, district] = by_id[entry['id']]
+            local_names[by_id[entry['id']]] = district
             if district == province:
                 district_names[province, 'merkez'] = by_id[entry['id']]
 
     register_names = defaultdict(set)
     for start in (1831, 1836, 1841, 1846):
-        for number, _, _, _, _, names, *_ in unpack(f'defter-{start}'):
+        for number, _, _, _, _, names, _, summary in unpack(f'defter-{start}'):
+            section = re.search(r'kazasına\s+t[âa]bi\s+(.+?)\s+kazas[ıi]\b', summary, re.I)
+            if len(names) == 1 and section and not re.search(r'[,;]|\sve\s', section[1], re.I):
+                names = [section[1]]
             register_names[number].update(names)
 
     old = unpack('kaza-mahalle-alanlari')['areas']
@@ -103,8 +97,8 @@ def main():
         entry['nfs'].update(area['nfs'])
 
     def district_for(point, preferred):
-        if preferred is not None and districts[preferred].covers(point):
-            return preferred
+        if preferred is not None:
+            return preferred if districts[preferred].buffer(GRID * 2).covers(point) else None
         matches = district_index.query(point, predicate='intersects')
         return int(matches[0]) if len(matches) == 1 else None
 
@@ -130,6 +124,9 @@ def main():
         if district is None:
             return
         key = name_key(name)
+        if key == 'saray' and number in (939, 940):
+            key = 'saraydikmen'
+            name = 'Saray (Dikmen)'
         if not key:
             return
         entry = metadata.setdefault(key, {'kaza': name, 'nfs': set()})
@@ -161,71 +158,131 @@ def main():
                     claim(x, y, keys[name_key(name)], number, 1, by_id.get(ident))
 
     prior_index = STRtree([item[1] for item in prior])
-    covered = {}
-    verified = []
+    assignments = {}
+    evidence = {}
     for i, district in enumerate(districts):
         points = {}
         for coord, choices in sorted(claims[i].items()):
             best = max(rank for rank, _ in choices)
             owners = {owner for rank, owner in choices if rank == best}
             if len(owners) == 1:
-                owner = next(iter(owners))
-                points[coord] = owner
-                verified.append((Point(coord), owner))
+                points[coord] = next(iter(owners))
+        votes = Counter(points.values())
         matches = documented[i]
-        if not points and len(matches) == 1:
+        modern_name = local_names.get(i)
+        if votes:
+            strongest = votes.most_common()
+            if modern_name in votes and votes[modern_name] >= 2:
+                chosen = modern_name
+            elif len(strongest) == 1 or strongest[0][1] > strongest[1][1]:
+                chosen = strongest[0][0]
+            elif len(matches) == 1 and next(iter(matches)) in votes:
+                chosen = next(iter(matches))
+            else:
+                continue
+            assignments[i] = chosen
+            evidence[i] = points
+        elif len(matches) == 1:
             owner, label = next(iter(matches.items()))
             metadata.setdefault(owner, {'kaza': label, 'nfs': set()})
-            point = district.representative_point()
-            points[(point.x, point.y)] = owner
-        if not points:
-            # Use earlier published kaza footprints only where village evidence is absent.
-            for j in sorted(prior_index.query(district, predicate='intersects')):
-                owner, geometry, method = prior[j]
-                overlap = district.intersection(geometry, grid_size=GRID)
-                if overlap.area < max(district.area * .07, .00008):
-                    continue
-                for part in polygons(overlap):
-                    if part.area >= max(district.area * .03, .00004):
-                        point = part.representative_point()
-                        points.setdefault((point.x, point.y), owner)
-        if points:
-            covered[i] = points
+            assignments[i] = owner
+        else:
+            footprints = defaultdict(list)
+            for j in prior_index.query(district, predicate='intersects'):
+                owner, geometry, _ = prior[j]
+                footprints[owner].append(district.intersection(geometry, grid_size=GRID))
+            coverage = sorted(((union_all(parts, grid_size=GRID).area, owner)
+                               for owner, parts in footprints.items()), reverse=True)
+            if coverage and coverage[0][0] >= district.area * .30:
+                if len(coverage) == 1 or coverage[0][0] >= coverage[1][0] * 1.35:
+                    assignments[i] = coverage[0][1]
 
-    # Fill enclosed ground without extending an outer boundary across districts
-    # for which the published data provides no territorial evidence.
-    extent = union_all([districts[i] for i in covered], grid_size=GRID)
+    # Change a modern district border only where a published village polygon
+    # actually meets the neighboring kaza supported by that village's records.
+    territory = {i: districts[i] for i in assignments}
+    transfers = defaultdict(list)
+    for i, points in evidence.items():
+        owner = assignments[i]
+        rivals = {key for key, count in Counter(points.values()).items() if key != owner and count >= 2}
+        if not rivals:
+            continue
+        ident = modern[i]['properties']['id']
+        file = Path('geo/villages') / f'{ident}.geojson'
+        if not file.exists():
+            continue
+        neighbors = defaultdict(list)
+        district = districts[i]
+        for j in district_index.query(district, predicate='intersects'):
+            if j != i and assignments.get(j) in rivals:
+                neighbors[assignments[j]].append(districts[j])
+        if not neighbors:
+            continue
+        boundaries = {key: union_all(parts, grid_size=GRID) for key, parts in neighbors.items()}
+        claimed_points = [Point(xy) for xy in points]
+        claimed_owners = list(points.values())
+        point_index = STRtree(claimed_points)
+        accepted = []
+        for feature in read(file)['features']:
+            if not feature.get('geometry'):
+                continue
+            piece = projected(shape(feature['geometry'])).intersection(territory[i], grid_size=GRID)
+            keys = {claimed_owners[j] for j in point_index.query(piece, predicate='covers')}
+            if len(keys) != 1:
+                continue
+            key = next(iter(keys))
+            if key in boundaries and piece.intersection(boundaries[key], grid_size=GRID).length > GRID * 20:
+                accepted.append(piece)
+                transfers[key].extend(polygons(piece))
+        if accepted:
+            territory[i] = district.difference(union_all(accepted, grid_size=GRID), grid_size=GRID)
+
+    pieces = defaultdict(list)
+    for i, geom in territory.items():
+        pieces[assignments[i]].extend(polygons(geom))
+    for owner, parts in transfers.items():
+        pieces[owner].extend(parts)
+    land = union_all(districts, grid_size=GRID)
+    mainland = max(polygons(land), key=lambda part: part.area)
+    shapes = {}
+    for owner, pieces_for_owner in pieces.items():
+        dissolved = union_all(pieces_for_owner, grid_size=GRID)
+        parts = list(polygons(dissolved))
+        mainland_parts = [part for part in parts if mainland.covers(part.representative_point())]
+        if len(mainland_parts) > 1:
+            # Keep the coherent mainland territory with the strongest local
+            # evidence. Real islands remain on their own land geometry.
+            stationed = [(Point(xy), i) for i, points in evidence.items()
+                          if assignments[i] == owner for xy, key in points.items() if key == owner]
+            def support(part):
+                local = [i for point, i in stationed if part.covers(point)]
+                return (any(local_names.get(i) == owner for i in local), len(local), part.area)
+
+            main = max(mainland_parts, key=support)
+            parts = [part for part in parts
+                     if part is main or not mainland.covers(part.representative_point())]
+        shapes[owner] = union_all(parts, grid_size=GRID)
+
+    # A void surrounded by mapped kazas inherits the neighbor with the longest
+    # common edge. It never acquires a border made by cutting its interior.
+    extent = union_all(list(shapes.values()), grid_size=GRID)
     holes = union_all([Polygon(ring) for part in polygons(extent) for ring in part.interiors],
                       grid_size=GRID).difference(extent, grid_size=GRID)
-    land = union_all(districts, grid_size=GRID)
     gaps = holes.intersection(land, grid_size=GRID)
-    all_seeds = {xy: owner for points in covered.values() for xy, owner in points.items()}
-    seed_coords = list(all_seeds)
-    seed_index = STRtree([Point(xy) for xy in seed_coords])
-    pieces = defaultdict(list)
-    for i, points in covered.items():
-        for owner, piece in split_district(districts[i], points):
-            pieces[owner].extend(polygons(piece))
+    owners = list(shapes)
+    shape_index = STRtree(list(shapes.values()))
     for gap in polygons(gaps):
-        # Interpolate from adjacent settlements along each enclosed gap.
-        search = gap.buffer(.35)
-        seeds = {seed_coords[i]: all_seeds[seed_coords[i]]
-                 for i in sorted(seed_index.query(search, predicate='intersects'))}
-        if not seeds:
-            xy = seed_coords[seed_index.nearest(gap)]
-            seeds = {xy: all_seeds[xy]}
-        for owner, piece in split_district(gap, seeds):
-            pieces[owner].extend(polygons(piece))
+        edges = [(gap.intersection(shapes[owners[j]], grid_size=GRID).length, owners[j])
+                 for j in shape_index.query(gap, predicate='intersects')]
+        if edges and max(edges)[0] > 0:
+            owner = max(edges)[1]
+            shapes[owner] = shapes[owner].union(gap, grid_size=GRID)
 
-    shapes = {owner: union_all(parts, grid_size=GRID) for owner, parts in pieces.items() if parts}
     target = extent.union(gaps, grid_size=GRID)
     partition = union_all(list(shapes.values()), grid_size=GRID)
     gap_area = target.difference(partition, grid_size=GRID).area
     excess_area = partition.difference(target, grid_size=GRID).area
     overlap_area = sum(g.area for g in shapes.values()) - partition.area
     assert max(gap_area, excess_area, overlap_area) < 1e-7, (gap_area, excess_area, overlap_area)
-    missed = sum(not shapes[owner].buffer(GRID * 2).covers(point) for point, owner in verified)
-    assert missed == 0, missed
 
     areas = []
     for owner, geometry in sorted(shapes.items()):
@@ -239,7 +296,7 @@ def main():
     payload = json.dumps({'areas': areas}, ensure_ascii=False, separators=(',', ':')).encode()
     target_file = DATA / 'kaza-sinirlari-1831-1850.txt'
     target_file.write_bytes(base64.b64encode(gzip.compress(payload, mtime=0)) + b'\n')
-    print(f'{len(shapes)} kaza, {len(covered)} ilçe, {len(verified)} yerleşim noktası, '
+    print(f'{len(shapes)} kaza, {sum(map(len, evidence.values()))} değerlendirilen yerleşim noktası, '
           f'{len(list(polygons(gaps)))} kapatılan boşluk. {target_file.stat().st_size} bayt.')
 
 
