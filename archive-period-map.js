@@ -70,13 +70,22 @@
   let kazaData;
   function loadKaza(){
     if (!kazaData) {
-      kazaData = Promise.all(Array.from({length:8}, (_, index) =>
-        fetch('./historical/nfs/kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json')
+      const sources = Array.from({length:8}, (_, index) =>
+        'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
+      sources.push('sinop-kaza-havzalari.json');
+      kazaData = Promise.all(sources.map(source =>
+        fetch('./historical/nfs/' + source)
           .then(response => {
             if (!response.ok) throw Error('Kaza sınırları HTTP ' + response.status);
             return response.json();
           })
-      )).then(parts => ({areas:parts.flatMap(part => part.areas)}))
+      )).then(parts => {
+        const areas = new Map();
+        for (const part of parts) {
+          for (const area of part.areas) areas.set(area.kaza, area);
+        }
+        return {areas:[...areas.values()]};
+      })
         .catch(error => {kazaData = null; throw error;});
     }
     return kazaData;
