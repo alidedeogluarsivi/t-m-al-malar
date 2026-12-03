@@ -378,6 +378,14 @@ function showVillage(vn,r){
  h+='<div class="section"><h3>ARŞİV TARAMASI / ÇALIŞMA DOSYALARI</h3>'+(scans.length?scans.slice(0,100).map(s=>'<div class="record"><b>'+esc(s.ad||'ARŞİV KAYDI')+'</b>'+(s.yil?' · '+esc(s.yil):'')+(s.tur?' · '+esc(s.tur):'')+'</div>').join(''):'<div class="empty">Ayrı tarama kaydı bulunmuyor.</div>')+'</div>';
  }
  const content=document.getElementById('vbody');
+ const placeProvince=norm(r?.il||selectedProvince?.name||'');
+ const placeDistrict=norm(r?.ilce||selectedDistrict?.name||'');
+ const placeVillage=norm(vn||r?.koy||'');
+ const fromBelvar=placeProvince===norm('AMASYA')&&placeDistrict===norm('MERZİFON')&&['kayaduzu','kayaduzukoyu','belvar'].includes(placeVillage);
+ const toDemircideresi=placeProvince===norm('SAMSUN')&&placeDistrict===norm('ALAÇAM')&&['demircideresi','demircideresimahallesi','demircideresikoyu'].includes(placeVillage);
+ if((fromBelvar||toDemircideresi)&&!(r?.goc_kayitlari||[]).length){
+    h='<div class="section"><h3>GÖÇ / HİZMETKÂRLIK KAYDI · 1845</h3><div class="record"><b>ÇOLAK OĞULLARI — ALİ BİN HASAN</b><p>20 YAŞ · HESAPLANAN DOĞUM 1831</p><p>AMASYA / MERZİFON / BELVAR (KAYADÜZÜ) → SAMSUN / ALAÇAM / DEMİRCİDERESİ</p><p>H.1261 / M.1845 · HİZMETKÂRLIK</p><b>KAYNAK: BOA NFS.d.2245 (1851 TARİHLİ MERZİFON DEFTERİ)</b></div></div>'+h;
+ }
  content.innerHTML=h;
  SettlementAdministration.append(content,{il:r?.il||selectedProvince?.name,ilce:r?.ilce||selectedDistrict?.name,
    name:vn,historical:r?.tarihi_yerlesim_kaydi},[r]);
