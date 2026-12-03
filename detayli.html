@@ -318,7 +318,7 @@ async function loadArchive(){const published=await EmlakCensus.load();const keep
   const k=key(r.il,r.ilce,r.koy),existing=archiveIndex.get(k);
   if(!existing){archiveIndex.set(k,r);continue}
   const appendUnique=(field)=>{const cur=existing[field]||[];const known=new Set(cur.map(x=>typeof x==='string'?norm(x):JSON.stringify(x)));for(const x of r[field]||[]){const v=typeof x==='string'?norm(x):JSON.stringify(x);if(v&&!known.has(v)){cur.push(x);known.add(v)}}existing[field]=cur};
-  for(const f of ['sulaleler','sulale_kayitlari','defterler','haneler','gorevli_notlari','taramalar','yerel_kaynaklar','durumlar','fihrist_kayitlari'])appendUnique(f);if(!existing.temettuat_1845&&r.temettuat_1845)existing.temettuat_1845=r.temettuat_1845;
+  for(const f of ['sulaleler','sulale_kayitlari','defterler','haneler','gorevli_notlari','taramalar','yerel_kaynaklar','durumlar','fihrist_kayitlari','goc_kayitlari','iliskili_yerlesimler'])appendUnique(f);if(!existing.temettuat_1845&&r.temettuat_1845)existing.temettuat_1845=r.temettuat_1845;
 }
 archive=[...archiveIndex.values(),...archive.filter(r=>r.tarihi_yerlesim_kaydi)];
 }
@@ -332,6 +332,7 @@ function showVillage(vn,r){
  document.getElementById('vtitle').textContent=vn;document.getElementById('vloc').textContent=r?.tarihi_yerlesim_kaydi?[r.tarihi_kaza,r.defterler?.[0]?.sancak].filter(Boolean).join(' / '):(r?.ilce||selectedDistrict?.name||'')+' / '+(r?.il||selectedProvince?.name||'');
  let h='';if(!r){h='<div class="empty"><b>HENÜZ EŞLEŞEN ARŞİV KAYDI YOK.</b><br>Bu köy haritada mevcut; arşiv kaydı kesinleştiğinde buraya eklenecek.</div>'}else{
  const defs=r.defterler||[],fam=r.sulaleler||[],scans=r.taramalar||[],gos=r.gorevli_notlari||[];
+ if((r.goc_kayitlari||[]).length)h+='<div class="section"><h3>GÖÇ / HİZMETKÂRLIK KAYITLARI</h3>'+r.goc_kayitlari.map(g=>'<div class="record"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><p>YAŞ '+esc(g.yas)+' · MİLADÎ DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+'</p><p>'+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+'</p><b>'+esc(g.defter)+'</b></div>').join('')+'</div>';
  h+='<div class="section"><h3>DEFTER VE NÜFUS BİLGİLERİ</h3>';if(!defs.length)h+='<div class="empty">Defter bilgisi henüz bağlanmadı.</div>';for(const d of defs.slice(0,80)){h+='<div class="record">'+(d.tur?'<b>'+esc(d.tur)+'</b><br>':'')+(d.defter?'Defter: <b>'+esc(d.defter)+'</b> ':'')+(d.defter_adi?' · '+esc(d.defter_adi):'')+(d.yil?'· Yıl: '+esc(d.yil):'')+(d.varak?'<br>'+(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'Köy başlangıç varağı':'Varak')+': <b>'+esc(d.varak)+'</b>':'')+(d.sayfa?' · Sayfa: '+esc(d.sayfa):'')+(d.kayit_adi?'<br>Tarihî yer: '+esc(d.kayit_adi):'')+(d.tarihi_kaza?'<br>Kaza: '+esc(d.tarihi_kaza):'')+(d.divan?' · Divan: '+esc(d.divan):'')+(d.koy_alti?' · Köy altı: '+esc(d.koy_alti):'')+(d.tarihi_nahiye?' · Nahiye: '+esc(d.tarihi_nahiye):'')+(d.hane?'<br>Hane: <b>'+esc(d.hane)+'</b>':'')+(d.erkek?' · '+(d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek')+': <b>'+esc(d.erkek)+'</b>':'')+(d.eslesme_durumu?'<br>'+esc(d.eslesme_durumu):'')+(d.aciklama?'<br>'+esc(d.aciklama):'')+'</div>'}h+='</div>';
 
  const bayatFihrist=r.fihrist_kayitlari||[];
