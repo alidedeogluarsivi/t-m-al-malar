@@ -115,7 +115,7 @@
         'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
       sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json','dazkiri-aky-fihristi.json');
       kazaData = Promise.all(sources.map(source =>
-        fetch('./historical/nfs/' + source + '?v=20261204-akyoruk-calkoy')
+        fetch('./historical/nfs/' + source + '?v=20261204-akyoruk-gokceagac-894')
           .then(response => {
             if (!response.ok) throw Error('Kaza sınırları HTTP ' + response.status);
             return response.json();
@@ -183,7 +183,7 @@
             const [lng,lat] = point.coordinates;
             const detail = document.createElement('div');
             const title = document.createElement('strong');
-            title.textContent = point.name + ' · ' + point.kaza;
+            title.textContent = point.name + ' · ' + (point.research ? 'Yerleşim eşleşmesi araştırılıyor' : point.kaza);
             detail.append(title);
             const references = [
               ...(point.nfs || []).map(record => ['NFS.d.',record]),
@@ -192,13 +192,16 @@
             for (const [code,record] of references) {
               const line = document.createElement('div');
               line.textContent = 'BOA ' + code + ' ' + record.no + ' · ' + record.historic +
+                (record.year ? ' · ' + record.year : '') +
+                (record.kaza ? ' · ' + record.kaza + ' kazası' : '') +
+                (Number.isInteger(record.hane) ? ' · ' + record.hane + ' hane' : '') +
                 (record.varak ? ' · Varak ' + record.varak : record.page ? ' · Varak/sayfa ' + record.page : '') +
                 (Number.isInteger(record.erkek) ? ' · ' + record.erkek + ' erkek' : '') +
                 (record.note ? ' · ' + record.note : '');
               detail.append(line);
             }
-            L.circleMarker([lat,lng],{radius:3.5,color:'#a73322',weight:1,
-              fillColor:'#a73322',fillOpacity:.9,bubblingMouseEvents:false})
+            L.circleMarker([lat,lng],{radius:3.5,color:point.research?'#9b6508':'#a73322',weight:1,
+              fillColor:point.research?'#fff4d8':'#a73322',fillOpacity:.9,bubblingMouseEvents:false})
               .bindTooltip(detail,{direction:'top'})
               .bindPopup(detail.cloneNode(true)).addTo(state.labels);
           }
