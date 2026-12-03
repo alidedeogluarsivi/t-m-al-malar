@@ -87,47 +87,5 @@
       return {...row, defterler:unique};
     };
   }
-  function addAtkaracalarBookPromotion() {
-    const section = document.querySelector('.archiveRecentSection');
-    if (!section || document.getElementById('atkaracalar-book-promotion')) return;
-    const card = document.createElement('aside');
-    card.id = 'atkaracalar-book-promotion';
-    card.setAttribute('aria-label', 'Atkaracalar ve Köyleri kitap tanıtımı');
-    card.style.cssText = 'position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9500;display:flex;align-items:center;gap:10px;width:min(284px,calc(100vw - 24px));padding:12px;background:#122942;color:#fff;border:1px solid #bf9651;border-radius:12px;box-shadow:0 5px 22px #0005';
-    const cover = document.createElement('img');
-    cover.src = './covers/atkaracalar-1845.webp';
-    cover.alt = 'Atkaracalar ve Köyleri 1845 Yılı Soy Kütüğü kitap kapağı';
-    cover.width = 360;
-    cover.height = 540;
-    cover.style.cssText = 'width:clamp(58px,14vw,76px);height:auto;flex:none;object-fit:contain;border-radius:4px';
-    const content = document.createElement('div');
-    content.style.minWidth = '0';
-    const title = document.createElement('h2');
-    title.textContent = 'Atkaracalar ve Köyleri';
-    title.style.cssText = 'color:inherit;font-size:17px;line-height:1.15;margin:0;padding-right:16px';
-    const description = document.createElement('p');
-    description.textContent = '1845 Yılı Soy Kütüğü · Ahmet Alidedeoğlu';
-    description.style.cssText = 'margin:8px 0 12px;color:#f5e6c7';
-    const buy = document.createElement('a');
-    buy.textContent = 'Shopier’de satın al';
-    buy.href = 'https://www.shopier.com/ahmetsel/53694365';
-    buy.target = '_blank';
-    buy.rel = 'noopener noreferrer';
-    buy.style.cssText = 'display:inline-block;padding:10px 14px;border-radius:7px;background:#f0cd82;color:#182638;font-weight:700;text-decoration:none';
-    content.append(title, description, buy);
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.textContent = '×';
-    close.setAttribute('aria-label', 'Kitap reklamını kapat');
-    close.style.cssText = 'position:absolute;right:5px;top:4px;width:27px;height:27px;border:0;border-radius:5px;background:transparent;color:#fff;font-size:23px;line-height:1;cursor:pointer';
-    close.addEventListener('click', () => card.remove());
-    card.append(cover, content, close);
-    document.body.append(card);
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', addAtkaracalarBookPromotion, {once:true});
-  } else {
-    addAtkaracalarBookPromotion();
-  }
   window.EmlakCensus = {load, loadAdditions: () => Promise.all(additions.map(loadCatalog)).then(rows => rows.flat()), withoutDuplicates};
 })();
