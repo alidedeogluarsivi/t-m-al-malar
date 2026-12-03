@@ -66,6 +66,47 @@
     void drawKaza(layer,{pane,kazaNames}).catch(e=>console.warn('NFS kaza alanları yüklenemedi',e));
   }
 
+  // A competing inland kaza must never overprint Gerze's verified mapped outline.
+  // Clip only the displayed border segments, preserving original source geometries.
+  function outsideBorder(geometry, blocker) {
+    const ring=blocker.coordinates[0];
+    function inside(p) {
+      let hit=false;
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+        const a=ring[i],b=ring[j];
+        if((a[1]>p[1])!==(b[1]>p[1]) &&
+            p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit;
+      }
+      return hit;
+    }
+    function crossings(a,b){
+      const ts=[0,1],dx=b[0]-a[0],dy=b[1]-a[1];
+      for(let i=0;i<ring.length-1;i++){
+        const p=ring[i],q=ring[i+1],ex=q[0]-p[0],ey=q[1]-p[1];
+        const d=dx*ey-dy*ex;
+        if(Math.abs(d)<1e-12)continue;
+        const t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/d;
+        const u=((p[0]-a[0])*dy-(p[1]-a[1])*dx)/d;
+        if(t>1e-8&&t<1-1e-8&&u>=0&&u<=1)ts.push(t);
+      }
+      return [...new Set(ts)].sort((x,y)=>x-y);
+    }
+    const polys=geometry.type==='MultiPolygon'?geometry.coordinates:[geometry.coordinates];
+    const lines=[];
+    for(const poly of polys)for(const path of poly){
+      for(let i=1;i<path.length;i++){
+        const a=path[i-1],b=path[i],ts=crossings(a,b);
+        for(let j=1;j<ts.length;j++){
+          const t0=ts[j-1],t1=ts[j],tm=(t0+t1)/2;
+          if(inside([a[0]+(b[0]-a[0])*tm,a[1]+(b[1]-a[1])*tm]))continue;
+          lines.push([[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],
+                      [a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1]]);
+        }
+      }
+    }
+    return {type:'MultiLineString',coordinates:lines};
+  }
+
   const kazaState=new WeakMap();
   let kazaData;
   function loadKaza(){
@@ -105,9 +146,12 @@
       const areas=(data.areas||[]).filter(a=>
         (!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR'))));
       const centers=[];
+      const gerze=areas.find(a=>String(a.kaza).toLocaleUpperCase('tr-TR')==='GERZE');
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
-        const outline=L.geoJSON({type:'Feature',geometry:a.geometry,properties:{}},{
+        const borderGeometry=gerze && /^SARAY\\s*\\(DİKMEN\\)$/i.test(a.kaza) && gerze.geometry?.type==='Polygon'
+          ? outsideBorder(a.geometry,gerze.geometry) : a.geometry;
+        const outline=L.geoJSON({type:'Feature',geometry:borderGeometry,properties:{}},{
           pane,interactive:false,style:{color:'#000',weight:a.kind&&a.kind!=='KAZA'?1.4:3.5,
             dashArray:a.kind&&a.kind!=='KAZA'?'3 5':null,opacity:1,fill:false,smoothFactor:0}
         });
