@@ -2448,6 +2448,9 @@ async function renderSideDistrict(il,ilce){
 }
 function renderSideVillage(name,r,ilce,il){
   let body='<div class="sideInfoSec"><b class="title">YERLEŞİM</b>'+esc([il,ilce,name].filter(Boolean).join(' / '))+'</div>';
+  if((r?.goc_kayitlari||[]).length){
+    body+='<div class="sideInfoSec"><b class="title">GÖÇ / HİZMETKÂRLIK KAYITLARI</b>'+r.goc_kayitlari.map(function(g){return '<div class="sideInfoRecord"><strong>'+esc(g.ad)+' — '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</strong><br>YAŞ: '+esc(g.yas)+' · HESAPLANAN DOĞUM: '+esc(g.miladi_dogum)+'<br>H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+'<br>'+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+'<br>KAYNAK: '+esc(g.defter)+'</div>'}).join('')+'</div>';
+  }
   const local=localSourcesFor(il,ilce,name).concat(r?.yerel_kaynaklar||[]);
   if(r&&r.eslesme_kesin===false)body+='<div class="sideInfoSec"><b>GÜNCEL KÖY EŞLEŞMESİ ADAY</b><p>BU KAYITTA TARİHÎ KÖY İLE GÜNCEL KÖY AYNI ADI TAŞIYOR; BELGE ÜZERİNDEN EK TEYİT GEREKİYOR.</p></div>';
   if(!r){
@@ -2858,7 +2861,7 @@ async function loadArchiveCore(){
     if(!k||k==='||')return;
     let t=merged.get(k);
     if(!t){
-      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,guncel_ulke:r.guncel_ulke||'',guncel_koordinat:r.guncel_koordinat||null,guncel_yer_adi:r.guncel_yer_adi||'',koordinat_durumu:r.koordinat_durumu||'',defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],tasarruf_sahibi_liste_gruplari:[],arsiv_karti:true};
+      t={id:k,il:canonicalProvince(r.il),ilce:r.ilce,koy:r.koy,guncel_ulke:r.guncel_ulke||'',guncel_koordinat:r.guncel_koordinat||null,guncel_yer_adi:r.guncel_yer_adi||'',koordinat_durumu:r.koordinat_durumu||'',defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],tasarruf_sahibi_liste_gruplari:[],goc_kayitlari:[],iliskili_yerlesimler:[],arsiv_karti:true};
       merged.set(k,t)
     }
     if(!t.guncel_ulke&&r.guncel_ulke)t.guncel_ulke=r.guncel_ulke;
@@ -2885,6 +2888,8 @@ async function loadArchiveCore(){
     pushUnique(t.yerel_kaynaklar,r.yerel_kaynaklar,JSON.stringify);
     pushUnique(t.durumlar,r.durumlar,function(x){return norm(x)});
     pushUnique(t.tasarruf_sahibi_liste_gruplari,r.tasarruf_sahibi_liste_gruplari,function(x){return JSON.stringify(x)});
+    pushUnique(t.goc_kayitlari,r.goc_kayitlari,function(x){return JSON.stringify(x)});
+    pushUnique(t.iliskili_yerlesimler,r.iliskili_yerlesimler,function(x){return JSON.stringify(x)});
     });
     await new Promise(function(resolve){setTimeout(resolve,0)})
   }
