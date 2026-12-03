@@ -113,7 +113,7 @@
     if (!kazaData) {
       const sources = Array.from({length:8}, (_, index) =>
         'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
-      sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json');
+      sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json');
       kazaData = Promise.all(sources.map(source =>
         fetch('./historical/nfs/' + source + '?v=20261203-kargi-hacihamza')
           .then(response => {
@@ -125,7 +125,11 @@
         for (const part of parts) {
           for (const area of part.areas) areas.set(area.kaza, area);
         }
-        return {areas:[...areas.values()],points:parts.flatMap(part => part.points || [])};
+        const points = new Map();
+        for (const part of parts) {
+          for (const point of part.points || []) points.set(JSON.stringify([point.kaza,point.coordinates]),point);
+        }
+        return {areas:[...areas.values()],points:[...points.values()]};
       })
         .catch(error => {kazaData = null; throw error;});
     }
