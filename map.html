@@ -837,6 +837,8 @@ function showDetails(p){
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
  let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
+ const movements=[...new Map(list.flatMap(r=>r.goc_kayitlari||[]).map(g=>[JSON.stringify([g.defter,g.kisi,g.baba_adi,g.hedef_yer]),g])).values()];
+ if(movements.length)html+='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYITLARI</b>'+movements.map(g=>'<div style="margin-top:8px"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><div>'+esc(g.yas)+' YAŞ · DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+' · '+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+' · '+esc(g.defter)+'</div></div>').join('')+'</div>';
  const nameHistory=new Map();
  const related=new Map();
  for(const row of list){
