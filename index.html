@@ -2440,7 +2440,7 @@ function renderSideVillage(name,r,ilce,il){
   const defs=(r.defterler||[]).filter(function(d){return d&&Object.keys(d).some(function(k){return d[k]!=null&&d[k]!==''})});
   if(defs.length){
     body+='<div class="sideInfoSec"><b class="title">NFS / TEMETTUAT</b>'+defs.map(function(d){
-      const parts=[d.tur,d.asiret?'AŞİRET '+d.asiret:'',d.kayit_adi?'DEFTERDE '+d.kayit_adi:'',d.defter,d.yil,d.varak?(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'KÖY BAŞLANGIÇ VARAĞI ':'VARAK ')+d.varak:'',d.sayfa?'SAYFA '+d.sayfa:'',d.hane?'HANE '+d.hane:'',d.erkek?(d.erkek_kayit_sira_sayisi?'ERKEK SIRA KAYDI ':'ERKEK ')+d.erkek:''].filter(Boolean);
+      const parts=[d.tur,d.asiret?'AŞİRET '+d.asiret:'',d.kayit_adi?'DEFTERDE '+d.kayit_adi:'',originalRegisterRefs(d.defter).join(' / '),d.yil,d.varak?(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'KÖY BAŞLANGIÇ VARAĞI ':'VARAK ')+d.varak:'',d.sayfa?'SAYFA '+d.sayfa:'',d.hane?'HANE '+d.hane:'',d.erkek?(d.erkek_kayit_sira_sayisi?'ERKEK SIRA KAYDI ':'ERKEK ')+d.erkek:''].filter(Boolean);
       const hist=[d.tarihi_kaza||d.kaza,d.sancak||d.tarihi_sancak,d.vilayet||d.eyalet||d.tarihi_vilayet||d.tarihi_eyalet].filter(Boolean);
       return'<div class="sideInfoRecord"><strong>'+esc(parts.join(' · '))+'</strong>'+(hist.length?'<br>'+esc(hist.join(' → ')):'')+(d.divan?'<br>DİVAN: '+esc(d.divan):'')+(d.eslesme_durumu?'<br>'+esc(d.eslesme_durumu):'')+(d.aciklama?'<br>'+esc(d.aciklama):'')+'</div>'
     }).join('')+'</div>'
@@ -2493,7 +2493,7 @@ function showRecord(name,r,ilce,il){
       h+='<div class="section"><h3>NFS / TEMETTUAT FİHRİSTİ</h3>';
       defs.forEach(function(d){
         const lines=valueLine('TÜR',d.tur)
-                    +valueLine('DEFTER NO',d.defter)
+                    +valueLine('DEFTER NO',originalRegisterRefs(d.defter).join(' / '))
           +valueLine('YIL',d.yil)
           +valueLine('AŞİRET',d.asiret)
           +valueLine('DEFTERDEKİ KAYIT ADI',d.kayit_adi)
@@ -2511,7 +2511,7 @@ function showRecord(name,r,ilce,il){
           +valueLine('EŞLEŞME',d.eslesme_durumu)
           +valueLine('KAYIT NOTU',d.aciklama);
         if(lines||d.defter){
-          h+='<div class="record">'+(lines?'<div class="kv">'+lines+'</div>':'')+(d.defter?'<div class="notice"><b>KAYNAK:</b> '+esc(d.defter)+(d.varak?' · '+(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'KÖY BAŞLANGIÇ VARAĞI ':'VARAK ')+esc(d.varak):'')+'</div>':'')+'</div>'
+          h+='<div class="record">'+(lines?'<div class="kv">'+lines+'</div>':'')+(originalRegisterRefs(d.defter).length?'<div class="notice"><b>KAYNAK:</b> '+esc(originalRegisterRefs(d.defter).join(' / '))+(d.varak?' · '+(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'KÖY BAŞLANGIÇ VARAĞI ':'VARAK ')+esc(d.varak):'')+'</div>':'')+'</div>'
         }
       });
       h+='</div>'
@@ -2551,9 +2551,9 @@ function showRecord(name,r,ilce,il){
     if(r.arsiv_karti===true&&!defs.some(function(d){return d&&hasDisplayValue(d.defter)})){
       h+='<div class="section"><h3>ARŞİV DURUMU</h3><div class="notice"><b>BU YERLEŞİM İÇİN KÖY/MAHALLE BAZLI ARŞİV ÇALIŞMASI MEVCUTTUR.</b><br>DEFTER NO ENVANTER KONTROLÜ DEVAM EDİYOR.</div></div>'
     }
-    const official=defs.filter(function(d){return d.defter});
+    const official=defs.filter(function(d){return originalRegisterRefs(d.defter).length});
     if(official.length){
-      h+='<div class="section"><h3>KAYNAK</h3>'+official.map(function(d){return'<div class="record"><b>'+esc(d.defter)+'</b>'+(d.varak?' · VARAK '+esc(d.varak):'')+'</div>'}).join('')+'</div>'
+      h+='<div class="section"><h3>KAYNAK</h3>'+official.map(function(d){return'<div class="record"><b>'+esc(originalRegisterRefs(d.defter).join(' / '))+'</b>'+(d.varak?' · VARAK '+esc(d.varak):'')+'</div>'}).join('')+'</div>'
     }
     const sale=salesMap.get(r.id);
     if(sale&&sale.sale){
