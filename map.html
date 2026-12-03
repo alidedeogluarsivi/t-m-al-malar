@@ -532,12 +532,14 @@ async function loadNationalArchive(refresh=false){
  }
  const districtById=new Map(districts.map(d=>[d.id,d]));
  const provinceById=new Map(provinces.map(p=>[provinceID(p),p.properties.name]));
+  // Pre-index audit positions to avoid repeated full-array scans for each map point.
+  const auditedCoords=new Set(ArchiveFamilyAudit.records.filter(r=>r.coords).map(r=>r.coords[0]+'|'+r.coords[1]));
  for(const [id,rows] of Object.entries(data.districts||{})){
   const district=districtById.get(id),il=provinceById.get(district?.parent_id);
   if(!il)continue;
   for(const [name,lat,lng,refs,families,kazas] of rows){
    const cleanFamilies=ArchiveFamilyAudit.filterNames(families);
-   if(ArchiveFamilyAudit.records.some(r=>r.coords&&r.coords[0]===lat&&r.coords[1]===lng))cleanFamilies.push(ArchiveFamilyAudit.name);
+   if(auditedCoords.has(lat+'|'+lng))cleanFamilies.push(ArchiveFamilyAudit.name);
    if(!(refs||[]).length&&!cleanFamilies.length)continue;
    const place={name,lat,lng,il,ilce:district.name,districtId:id,family:cleanFamilies.length?1:0,refs:refs||[],families:cleanFamilies,kazas};
    archivePoints.set(pointKey(il,district.name,name),place);
@@ -937,8 +939,8 @@ async function ingestNDJSON(path,keepLegacy){
  try{
   const response=await fetch(path,{signal:AbortSignal.timeout(18000)});if(!response.ok)throw Error(path+' HTTP '+response.status);
   const raw=await response.text(),lines=raw.split(/\r?\n/);
-  for(let i=0;i<lines.length;i+=250){
-   for(const line of lines.slice(i,i+250)){if(!line||line.indexOf('"_summary"')>=0)continue;try{const row=keepLegacy(JSON.parse(line));if(row)insertArchive(row)}catch(e){}}
+  for(let i=0;i<lines.length;i+=40){
+    for(const line of lines.slice(i,i+40)){if(!line||line.indexOf('"_summary"')>=0)continue;try{const row=keepLegacy(JSON.parse(line));if(row)insertArchive(row)}catch(e){}}
    await new Promise(done=>setTimeout(done,0))
   }
  }catch(e){console.warn('Arşiv okunamadı:',path,e)}
