@@ -2074,10 +2074,10 @@ function markerColor(status){return status==='family'?'#17834b':status==='nfs'?'
 function archiveMarkerFor(il,ilce,koy){return archiveMarkerStatus(mergeRecords(archiveIndex.get(key(il,ilce,koy))||[]))}
 function mergeRecords(rows){
   if(!rows||!rows.length)return null;
-  const base={id:rows.map(function(r){return r.id}).filter(Boolean).join(' + '),il:rows[0].il||null,ilce:rows[0].ilce||null,koy:rows[0].koy||null,defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[]};
-  const seen={defterler:new Set(),sulaleler:new Set(),sulale_kayitlari:new Set(),haneler:new Set(),gorevli_notlari:new Set(),taramalar:new Set(),kaynak_pdf:new Set(),yerel_kaynaklar:new Set(),durumlar:new Set()};
+  const base={id:rows.map(function(r){return r.id}).filter(Boolean).join(' + '),il:rows[0].il||null,ilce:rows[0].ilce||null,koy:rows[0].koy||null,defterler:[],sulaleler:[],sulale_kayitlari:[],haneler:[],gorevli_notlari:[],taramalar:[],kaynak_pdf:[],yerel_kaynaklar:[],durumlar:[],goc_kayitlari:[],iliskili_yerlesimler:[]};
+  const seen={defterler:new Set(),sulaleler:new Set(),sulale_kayitlari:new Set(),haneler:new Set(),gorevli_notlari:new Set(),taramalar:new Set(),kaynak_pdf:new Set(),yerel_kaynaklar:new Set(),durumlar:new Set(),goc_kayitlari:new Set(),iliskili_yerlesimler:new Set()};
   function pushUnique(field,val){const s=typeof val==='string'?val:JSON.stringify(val);if(!seen[field].has(s)){seen[field].add(s);base[field].push(val)}}
-  rows.forEach(function(r){['defterler','sulaleler','sulale_kayitlari','haneler','gorevli_notlari','taramalar','kaynak_pdf','yerel_kaynaklar','durumlar'].forEach(function(field){(r[field]||[]).forEach(function(v){pushUnique(field,v)})});if(!base.il&&r.il)base.il=r.il;if(!base.ilce&&r.ilce)base.ilce=r.ilce;if(!base.koy&&r.koy)base.koy=r.koy});
+  rows.forEach(function(r){['defterler','sulaleler','sulale_kayitlari','haneler','gorevli_notlari','taramalar','kaynak_pdf','yerel_kaynaklar','durumlar','goc_kayitlari','iliskili_yerlesimler'].forEach(function(field){(r[field]||[]).forEach(function(v){pushUnique(field,v)})});if(!base.il&&r.il)base.il=r.il;if(!base.ilce&&r.ilce)base.ilce=r.ilce;if(!base.koy&&r.koy)base.koy=r.koy});
   return base
 }
 const villageFamilyOverlayCache=new Map();
@@ -2504,6 +2504,7 @@ function showRecord(name,r,ilce,il){
         +'</div></div></div>'
     }
 
+    if((r.goc_kayitlari||[]).length){h+='<div class="section"><h3>GÖÇ / HİZMETKÂRLIK KAYITLARI</h3>'+r.goc_kayitlari.map(function(g){return '<div class="record"><b>'+esc(g.kisi)+' BİN '+esc(g.baba_adi)+' · '+esc(g.ad)+'</b><div class="kv">'+valueLine('YAŞ',g.yas)+valueLine('MİLADÎ DOĞUM (HESAPLANAN)',g.miladi_dogum)+valueLine('HAREKET',g.durum)+valueLine('HİCRÎ',g.hicri_hareket)+valueLine('MİLADÎ',g.miladi_hareket)+valueLine('GELDİĞİ KÖY',g.kaynak_yer)+valueLine('GİTTİĞİ KÖY',g.hedef_yer)+valueLine('SEBEP',g.hareket_nedeni)+valueLine('KAYNAK',g.defter)+'</div></div>'}).join('')+'</div>'}
     const defs=(r.defterler||[]).filter(function(d){return d&&Object.keys(d).some(function(k){return d[k]!=null&&d[k]!==''})});
     const fams=(r.sulaleler||[]).filter(function(x){return x!=null&&String(typeof x==='object'?JSON.stringify(x):x).trim()!==''});
     const houses=(r.haneler||[]).filter(function(x){return x&&genericObject(x)});
