@@ -804,14 +804,14 @@ function selectPlace(p){
  void ensureArchive();
  mobileClose();
 }
+function officialMapCitations(value){
+ const refs=[];
+ const re=/(?:BOA\s*)?(NFS\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*(\d+)/gi;
+ let m;while((m=re.exec(String(value||'')))){const ref='BOA '+(/^NFS/i.test(m[1])?'NFS.d.':'ML.VRD.TMT.d.')+m[2];if(!refs.includes(ref))refs.push(ref)}
+ return refs;
+}
 function registerTitle(value,type){
- const raw=String(value||'');
- const refs=[...raw.matchAll(/\bNFS\s*\.?\s*(?:d\s*\.?)?\s*(\d+)/gi)].map(match=>match[1]);
- if(refs.length&&!/TMT/i.test(raw))return [...new Set(refs)].map(n=>'NFS.d.'+n).join(' / ');
- if(/nfs|nufus/.test(norm(type))&&/^\s*\d+(?:[;, /]+\d+)*\s*$/.test(raw)){
-  return [...new Set(raw.match(/\d+/g))].map(n=>'NFS.d.'+n).join(' / ');
- }
- return raw.trim();
+ return officialMapCitations(value).join(' / ');
 }
 function registerCards(rows){
  const cards=new Map();
@@ -881,6 +881,7 @@ function showDetails(p){
  if(allFamilies.length)html+='<div class="source"><b>KAYITLI SÜLALE ADLARI</b><div>'+allFamilies.map(esc).join(' · ')+'</div></div>';
  if(list.length){
   for(const source of list.flatMap(r=>r.yerel_kaynaklar||[])){
+   if(!officialMapCitations([source.kaynak,source.ozet].join(' ')).length)continue;
    const citation=(String(source.kaynak||'').match(/(?:BOA\s*)?(?:NFS\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*\d+/gi)||[]).map(x=>'<div>'+esc(x.replace(/^BOA\s*/i,'BOA '))+'</div>').join('');
    html+='<div class="source"><b>'+esc([source.tarih,source.tur].filter(Boolean).join(' · '))+'</b><div>'+esc(source.ozet)+'</div>'+citation+'</div>';
   }
@@ -910,7 +911,7 @@ function showDetails(p){
   }
   const citations=list.flatMap(r=>r.sulale_kayitlari||[]);
   if(citations.length){
-   html+='<div class="source"><b>SÜLALE / LAKAP KAYITLARI</b>'+citations.map(f=>'<div style="margin-top:8px"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',f.defter,f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.varak&&'VARAK '+f.varak,f.hane&&'HANE '+f.hane,f.kaynak,f.aday&&'SOY BAĞI / KAYIT TEYİDİ BEKLİYOR'].filter(Boolean).join(' · '))+'</div></div>').join('')+'</div>'
+   html+='<div class="source"><b>SÜLALE / LAKAP KAYITLARI</b>'+citations.map(f=>'<div style="margin-top:8px"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',officialMapCitations([f.defter,f.kaynak].join(' ')).join(' / '),f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.varak&&'VARAK '+f.varak,f.hane&&'HANE '+f.hane,f.aday&&'SOY BAĞI / KAYIT TEYİDİ BEKLİYOR'].filter(Boolean).join(' · '))+'</div></div>').join('')+'</div>'
   }
   const citedNames=new Set(citations.map(f=>norm(f.ad)));
   const f=[...new Set(list.flatMap(r=>r.sulaleler||[]).filter(x=>typeof x==='string'&&x&&!citedNames.has(norm(x))))];
