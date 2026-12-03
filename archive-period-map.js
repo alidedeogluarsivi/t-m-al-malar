@@ -113,7 +113,7 @@
     if (!kazaData) {
       const sources = Array.from({length:8}, (_, index) =>
         'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
-      sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json');
+      sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json','dazkiri-aky-fihristi.json');
       kazaData = Promise.all(sources.map(source =>
         fetch('./historical/nfs/' + source + '?v=20261203-kargi-hacihamza')
           .then(response => {
@@ -185,9 +185,13 @@
             const title = document.createElement('strong');
             title.textContent = point.name + ' · ' + point.kaza;
             detail.append(title);
-            for (const record of point.nfs) {
+            const references = [
+              ...(point.nfs || []).map(record => ['NFS.d.',record]),
+              ...(point.tmt || []).map(record => ['ML.VRD.TMT.d.',record])
+            ];
+            for (const [code,record] of references) {
               const line = document.createElement('div');
-              line.textContent = 'BOA NFS.d. ' + record.no + ' · ' + record.historic +
+              line.textContent = 'BOA ' + code + ' ' + record.no + ' · ' + record.historic +
                 (record.page ? ' · Varak/sayfa ' + record.page : '');
               detail.append(line);
             }
