@@ -882,7 +882,7 @@ function showDetails(p){
  if(list.length){
   for(const source of list.flatMap(r=>r.yerel_kaynaklar||[])){
    if(!officialMapCitations([source.kaynak,source.ozet].join(' ')).length)continue;
-   const citation=(String(source.kaynak||'').match(/(?:BOA\s*)?(?:NFS\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*\d+/gi)||[]).map(x=>'<div>'+esc(x.replace(/^BOA\s*/i,'BOA '))+'</div>').join('');
+   const citation=officialMapCitations([source.kaynak,source.ozet].join(' ')).map(x=>'<div>'+esc(x)+'</div>').join('');
    html+='<div class="source"><b>'+esc([source.tarih,source.tur].filter(Boolean).join(' · '))+'</b><div>'+esc(source.ozet)+'</div>'+citation+'</div>';
   }
   const tapuGroups=list.flatMap(r=>r.tasarruf_sahibi_liste_gruplari||[]);
