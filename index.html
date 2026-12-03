@@ -2725,8 +2725,8 @@ async function loadArchiveCore(){
   settlementNameIndexes.clear();
   const published=await EmlakCensus.load();
   const publishedRows=[];
-  for(let offset=0;offset<published.length;offset+=100){
-    published.slice(offset,offset+100).forEach(r=>publishedRows.push(sanitizeArchiveFamilyRecord(structuredClone(r))));
+  for(let offset=0;offset<published.length;offset+=30){
+    published.slice(offset,offset+30).forEach(r=>publishedRows.push(sanitizeArchiveFamilyRecord(structuredClone(r))));
     await new Promise(resolve=>setTimeout(resolve,0));
   }
   historicalSettlementArchive=publishedRows.filter(r=>r.tarihi_yerlesim_kaydi);
@@ -2750,8 +2750,8 @@ async function loadArchiveCore(){
   if(!archiveTexts.length)throw new Error('Hiçbir arşiv dosyası yüklenemedi');
   for(const t of archiveTexts){
     const lines=t.split(/\r?\n/);
-    for(let offset=0;offset<lines.length;offset+=100){
-    lines.slice(offset,offset+100).forEach(function(line){
+    for(let offset=0;offset<lines.length;offset+=30){
+     lines.slice(offset,offset+30).forEach(function(line){
       if(!line.trim())return;
       try{
         const row=keepLegacy(JSON.parse(line));
@@ -2785,8 +2785,8 @@ async function loadArchiveCore(){
   try{
     const verified=await withTimeout(getText('catalog/sulale_verified_v2_compact.ndjson'),6500);
     const verifiedLines=verified.split(/\r?\n/);
-    for(let vi=0;vi<verifiedLines.length;vi+=100){
-      verifiedLines.slice(vi,vi+100).forEach(function(line){
+    for(let vi=0;vi<verifiedLines.length;vi+=30){
+       verifiedLines.slice(vi,vi+30).forEach(function(line){
       if(!line.trim())return;
       try{
         const item=JSON.parse(line);
@@ -2841,8 +2841,8 @@ async function loadArchiveCore(){
       arr.push(value);
     }
   }
-  for(let ri=0;ri<raw.length;ri+=100){
-    raw.slice(ri,ri+100).forEach(function(r){
+  for(let ri=0;ri<raw.length;ri+=30){
+     raw.slice(ri,ri+30).forEach(function(r){
     const k=key(canonicalProvince(r.il||''),r.ilce||'',r.koy||'');
     if(!k||k==='||')return;
     let t=merged.get(k);
@@ -2888,8 +2888,8 @@ async function loadArchiveCore(){
   familyIndex=new Map();
   provinceArchiveCounts=new Map();
   const provinceSeen=new Map();
-  for(let offset=0;offset<archive.length;offset+=100){
-  archive.slice(offset,offset+100).forEach(function(r){
+  for(let offset=0;offset<archive.length;offset+=30){
+   archive.slice(offset,offset+30).forEach(function(r){
     const k=key(r.il,r.ilce,r.koy);
     if(!archiveIndex.has(k))archiveIndex.set(k,[]);
     archiveIndex.get(k).push(r);
