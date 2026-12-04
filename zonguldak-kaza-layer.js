@@ -68,6 +68,7 @@
     const map = mapInstance();
     if (!map || !window.L) return;
     if (button) { button.disabled = true; button.textContent = 'SINIR YÜKLENİYOR…'; }
+    let visibleYear = '1831–1850';
     try {
       let areas = await data();
       let sourceYear = '1831–1850';
@@ -79,10 +80,11 @@
         areas = (fc.features || []).filter(f => {
           const p = f.properties || {};
           return p.Vilayet === 'Kastamonu' && p.Sanjak === 'Bolu' &&
-            /Eregli \(Karadeniz\)|Bartin/i.test(p.KazaName || '');
+            /Eregli \(Karadeniz\)|Bartin|Hamidiye \(Bolu\)/i.test(p.KazaName || '');
         }).map(f => ({kaza:f.properties.KazaName, geometry:f.geometry,
                       method:'1899 haritası, 1845 sınırı değildir', nfs:[]}));
         sourceYear = '1899';
+        visibleYear = '1899';
       }
       if (!areas.length) throw Error('Bu bölgede kaynaklı kaza sınırı bulunamadı');
       layer = L.geoJSON({
@@ -109,7 +111,7 @@
       console.warn('Zonguldak tarihî sınır katmanı yüklenemedi', err);
       if (button) button.title = String(err.message || err);
     } finally {
-      if (button) { button.disabled = false; button.textContent = '1831–1850 KAZA SINIRLARI'; }
+      if (button) { button.disabled = false; button.textContent = visibleYear === '1899' ? '1899 KAZA SINIRLARI (KARŞILAŞTIRMA)' : '1831–1850 KAZA SINIRLARI'; }
     }
   }
   function install() {
