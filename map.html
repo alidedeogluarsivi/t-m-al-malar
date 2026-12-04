@@ -588,6 +588,12 @@ async function loadNationalArchive(refresh=false){
 
  const districtIds=new Map(districts.map(d=>[districtKey(provinceById.get(d.parent_id),d.name),d.id]));
  const additionsIds=new Set(additions.map(row=>row.id));
+ // Bring existing published sources into cards without waiting for hundreds of
+ // legacy catalog requests; only the three historical Zonguldak-region provinces.
+ for(const row of published){
+  if(/^(zonguldak|bartin|karabuk)$/.test(norm(row.il||''))&&row.ilce&&row.koy)
+    insertArchive(row);
+ }
  for(const row of published){
   const {il,ilce,koy,konum,defterler,sulaleler}=row;
   if(!il||!ilce||!koy||row.tarihi_yerlesim_kaydi||row.eslesme_kesin===false)continue;
@@ -863,7 +869,14 @@ function registerTitle(value,type){
 function registerCards(rows){
  const cards=new Map();
  for(const row of rows){
-  for(const d of row.defterler||[]){
+  const officialDefs=(row.defterler||[]).filter(d=>d&&registerTitle(d.defter,d.tur));
+  // Older catalogues store the BOA register and population fields at row level.
+  // Show those source values only when there is no structured register already.
+  const fallback=!officialDefs.length&&registerTitle(row.fon_defter||row.defter||'',row.tur)
+   ? [{defter:row.fon_defter||row.defter,tur:row.tur,tarihi_kaza:row.tarihi_kaza,
+       kayit_adi:row.tarihi_karye||row.koy,yil:row.yil,varak:row.varak,
+       sayfa:row.sayfa,hane:row.hane,erkek:row.erkek}] : [];
+  for(const d of [...officialDefs,...fallback]){
    const title=registerTitle(d.defter,d.tur);
    if(!title)continue;
    const fields=[
