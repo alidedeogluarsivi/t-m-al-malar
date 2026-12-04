@@ -105,11 +105,10 @@ body.embedded .map-place-label{max-width:145px;white-space:normal;font-size:10px
 body.embedded .map-place-label span{font-size:9px}
 body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 .hgm-atlas{position:absolute;top:10px;right:10px;z-index:500;padding:6px 9px;border:1px solid #acbdc9;border-radius:6px;background:#fff;color:#17384e;font-size:.78rem;text-decoration:none}
-.zonguldak-focus{position:absolute;right:12px;bottom:32px;z-index:850;border:2px solid #17384e;border-radius:9px;background:#fffaf0;color:#142d3b;font-weight:900;box-shadow:0 3px 12px #0004;cursor:pointer;padding:10px 14px;font-size:13px;max-width:min(300px,65%);white-space:normal}.zonguldak-focus:disabled{opacity:.75}.embedded .zonguldak-focus{right:12px;bottom:34px;font-size:12px;padding:9px 10px}@media(max-width:620px){.zonguldak-focus{right:8px;bottom:36px;font-size:11px;padding:8px}}
-.leaflet-tooltip.zonguldak-kaza-label{background:#fffdf0;border:2px solid #161616;border-radius:4px;color:#101010;font-size:10px;font-weight:900;padding:2px 5px;box-shadow:0 2px 7px #0004;pointer-events:none}@media(max-width:670px){.leaflet-tooltip.zonguldak-kaza-label{font-size:9px;padding:1px 3px}}</style><link rel="stylesheet" href="./settlement-administration.css?v=20261127">
+</style><link rel="stylesheet" href="./settlement-administration.css?v=20261127">
 </head>
 <body>
-<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a class="map-zonguldak-link" href="./map.html?zonguldak=1&amp;v=20261204-zonguldak-dogrudan-1" target="_top">ZONGULDAK KAZALARI</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
+<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
  <input id="archiveQuery" type="search" autocomplete="off" aria-label="Arşiv haritasında ara" aria-controls="archiveResults" placeholder="Köy, eski ad, ilçe, defter veya sülale">
  <button type="submit" aria-label="Haritada ara">Ara</button>
  <div id="archiveResults" hidden aria-label="Arşiv arama sonuçları"></div>
@@ -126,7 +125,6 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <button id="back" type="button" style="border:1px solid #cbd4cc;background:#f6faf6;border-radius:6px;padding:8px">ÜST SEVİYEYE DÖN</button>
 </div><div class="listtop"><span id="listTitle">İLLER</span><span class="tiny" id="listCount"></span></div><div id="items"></div>
 </aside><div class="mapwrap"><div class="mapPane"><div id="map" aria-label="Yerleşim haritası"></div>
-<button id="zonguldakFocus" class="zonguldak-focus" type="button" title="Zonguldak bölgesini ve tarihî kaza sınırlarını göster">ZONGULDAK KAZALARI · SINIRLAR</button>
 <div class="map-legend" aria-label="Harita işaretleri">
  <span title="Sülale adı henüz kayıtlı olmayan NFS fihrist yerleşimleri"><i class="legend-nfs"></i>NFS / KIRMIZI <b id="nfsCount"></b></span>
  <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>SÜLALE / YEŞİL <b id="familyCount"></b></span>
@@ -183,44 +181,6 @@ function drawHistoricalBoundaries(){
   .catch(error=>{console.warn('Tarihî sınırlar:',error);$('periodCoverage').textContent='Tarihî sınırlar yüklenemedi';});
 }
 drawHistoricalBoundaries();
-// Zonguldak bolgesinin arsivde mevcut 1899 sinirlari ana haritada kendiliginden gorunur.
-// Bu poligonlar 1831-1850 siniri olarak gosterilmez ve NFS katmanina karistirilmaz.
-const zonguldakOverlayPane=map.createPane('zonguldakHistoricalKazas');
-zonguldakOverlayPane.style.zIndex='425';
-zonguldakOverlayPane.style.pointerEvents='auto';
-let zonguldakAutoLayer=null;
-async function showZonguldakHistoricalKazas(){
-  if(zonguldakAutoLayer)return;
-  try{
-    const response=await fetch('./historical/zonguldak-bolge-kaza-1899.geojson?v=20261204-main-boundaries-v3');
-    if(!response.ok)throw Error('Zonguldak bolgesi sinir dosyasi HTTP '+response.status);
-    const fc=await response.json();
-    if(!fc.features||fc.features.length!==3)throw Error('Kaza poligonlari eksik');
-    zonguldakAutoLayer=L.geoJSON(fc,{
-      pane:'zonguldakHistoricalKazas',
-      style:{color:'#151515',weight:3.3,opacity:.96,dashArray:'7 5',fillColor:'#c48819',fillOpacity:.065},
-      onEachFeature:function(f,poly){
-        const label=({'Eregli (Karadeniz) Kaza':'EREGLI','Bartin Kaza':'BARTIN','Hamidiye (Bolu) Kaza':'HAMIDIYE'})[f.properties?.kaza]||'KAZA';
-        poly.bindPopup('<b>'+label+' KAZASI</b><div>1899 TARIHLI OSMANLI SINIRI</div><small>1845 SINIRI OLDUGU KESIN DEGILDIR.</small>');
-        poly.bindTooltip(label+' 1899',{direction:'center',permanent:true,interactive:false,sticky:false,className:'zonguldak-kaza-label'});
-      }
-    }).addTo(map);
-    const legend=$('periodCoverage');
-    if(legend)legend.textContent='1831-1850 NFS kazalari (siyah) + Zonguldak bolgesi 1899 kaza sinirlari (kesik siyah, karsilastirma)';
-  }catch(error){
-    console.warn('Zonguldak tarihi kaza sinirlari ana haritaya yuklenemedi',error);
-    const legend=$('periodCoverage');
-    if(legend)legend.textContent='Zonguldak 1899 sinir kaynagi yuklenemedi; 1831-1850 katmani gorunuyor';
-  }
-}
-void showZonguldakHistoricalKazas();
-// Zonguldak bölgesi, site ana haritasında kullanılan gerçek Leaflet nesnesine bağlıdır.
-const zonguldakFocus = $('zonguldakFocus');
-if (zonguldakFocus) zonguldakFocus.addEventListener('click', function(){
-  map.fitBounds([[40.72,30.85],[42.18,33.35]],{padding:[16,16]});
-  void showZonguldakHistoricalKazas();
-  zonguldakFocus.textContent='ZONGULDAK KAZALARINI GÖSTER';
-});
 const boundaryPane=map.createPane('districtBoundaries');
 boundaryPane.style.zIndex='410';
 boundaryPane.style.pointerEvents='none';
@@ -1397,11 +1357,6 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   $('province').innerHTML='<option value="">İL SEÇİN</option>'+provinces.map(p=>'<option value="'+esc(p.properties.name)+'">'+esc(p.properties.name)+'</option>').join('');
   for(const row of ArchiveFamilyAudit.archiveRows())insertArchive(row,true);
   resetCountry();
-  // URL ile açılan Zonguldak görünümü, ana sayfa haritasından da erişilebilir.
-  if (new URLSearchParams(location.search).get('zonguldak') === '1') {
-    const focus = document.getElementById('zonguldakFocus');
-    if (focus) focus.click();
-  }
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
