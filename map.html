@@ -995,7 +995,7 @@ function showTokatUnmatchedCard(item){
 
 async function loadTokatExcelCards(){
  if(tokatExcelLoaded)return 0;
- const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-11');
+ const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-12');
  tokatUnmatchedFihrist=(payload.records||[]).filter(item=>!item.g);
  let added=0;
  for(const item of payload.records||[]){
