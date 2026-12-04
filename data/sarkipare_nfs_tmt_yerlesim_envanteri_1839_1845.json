@@ -27,14 +27,13 @@
       "tmt": "14623"
     },
     {
-      "tarihi": "CEYME / HIMA / ÇİME",
-      "guncel": "Çime",
+      "tarihi": "ÇİME",
+      "guncel": "ÇİME",
       "ilce": "Sulusaray",
       "nfs1839": {
         "sayfa": 3,
         "hane": 8,
-        "erkek": 27,
-        "okuma": "HIMA (ÇİME / CEYME olarak kabul)"
+        "erkek": 27
       },
       "nfs1840": {
         "varak": 12,
