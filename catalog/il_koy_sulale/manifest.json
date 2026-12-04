@@ -91,14 +91,14 @@
       "ilce": 16,
       "koy": 115,
       "confirmed_family_places": 1801,
-      "candidate_family_places": 3
+      "candidate_family_places": 4
     },
     "16": {
       "il": "BURSA",
       "ilce": 7,
-      "koy": 107,
+      "koy": 110,
       "confirmed_family_places": 2044,
-      "candidate_family_places": 28
+      "candidate_family_places": 43
     },
     "11": {
       "il": "BİLECİK",
@@ -196,7 +196,7 @@
       "ilce": 24,
       "koy": 139,
       "confirmed_family_places": 1200,
-      "candidate_family_places": 118
+      "candidate_family_places": 120
     },
     "38": {
       "il": "KAYSERİ",
@@ -278,16 +278,16 @@
     "53": {
       "il": "RİZE",
       "ilce": 8,
-      "koy": 49,
+      "koy": 53,
       "confirmed_family_places": 71,
-      "candidate_family_places": 61
+      "candidate_family_places": 65
     },
     "55": {
       "il": "SAMSUN",
       "ilce": 14,
-      "koy": 471,
-      "confirmed_family_places": 5805,
-      "candidate_family_places": 613
+      "koy": 476,
+      "confirmed_family_places": 5938,
+      "candidate_family_places": 573
     },
     "54": {
       "il": "SAKARYA",
@@ -355,9 +355,9 @@
     "19": {
       "il": "ÇORUM",
       "ilce": 13,
-      "koy": 133,
+      "koy": 134,
       "confirmed_family_places": 3281,
-      "candidate_family_places": 34
+      "candidate_family_places": 49
     },
     "17": {
       "il": "ÇANAKKALE",
@@ -388,5 +388,157 @@
       "candidate_family_places": 0
     }
   },
-  "unmapped_province_count": 945
+  "unmapped_province_count": 945,
+  "unmapped_province_examples": [
+    [
+      "Bozok",
+      "Akdağ",
+      "Alameddin"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Alifakihli"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Arpalık"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Ağcadam"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Ağcakışla"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Bebek"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Belağçaağıl"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Celal"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Elçili"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Emirbeyli"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Evci Ma’a Davutlu"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Fakralı"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Hasbey"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Hozman"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Karacalar"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Karayakub"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Kebiç"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Koçcugaz"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Koğurlu"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Kurtderesi"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Köseali"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Kürekçi"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Kızılcain"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Malaz"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Menteşe"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Ortakışla"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Ozan"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Peyik"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Rumdigin"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Sobuç Kavağı"
+    ]
+  ]
 }
