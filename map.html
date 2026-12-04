@@ -131,7 +131,6 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
  <span><i class="history-boundary kaza"></i>Tarihî kaza sınırı (yaklaşık)</span>
 
  <span><i class="history-boundary modern"></i>Günümüz ilçe sınırı</span>
- <span><button type="button" id="zonguldak1899" aria-pressed="false">Zonguldak · 1899 kaza sınırları</button></span>
  <span id="periodCoverage">1831–1850 · NFS kayıtları ve günümüz ilçe sınırları</span>
  <span><a href="https://github.com/ttezer/turkiye-harita-verisi/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">Köy alanı kaynakları</a></span>
  <span id="mapScopeNote" title="Haritada yalnız koordinatı bulunan arşiv yerleşimleri işaretlenir">HARİTA NOKTALARI YÜKLENİYOR</span>
@@ -148,7 +147,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script src="./archive-family-audit.js?v=1"></script>
 <script src="./archive-family-search.js?v=20261204-ayvansaray-beyseki"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
-<script src="./archive-period-map.js?v=20261203-kargi-hacihamza"></script>
+<script src="./archive-period-map.js?v=20261204-nfs-kumeleri"></script>
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261202-atkaracalar"></script>
 <script>
@@ -182,41 +181,6 @@ function drawHistoricalBoundaries(){
   .catch(error=>{console.warn('Tarihî sınırlar:',error);$('periodCoverage').textContent='Tarihî sınırlar yüklenemedi';});
 }
 drawHistoricalBoundaries();
-const zonguldakComparisonButton = $('zonguldak1899');
-let zonguldakComparison;
-zonguldakComparisonButton.addEventListener('click', async () => {
-  if (zonguldakComparison && map.hasLayer(zonguldakComparison)) {
-    map.removeLayer(zonguldakComparison);
-    zonguldakComparisonButton.setAttribute('aria-pressed', 'false');
-    return;
-  }
-  zonguldakComparisonButton.disabled = true;
-  try {
-    if (!zonguldakComparison) {
-      const response = await fetch('./historical/zonguldak-bolge-kaza-1899.geojson?v=20261204');
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      zonguldakComparison = L.geoJSON(await response.json(), {
-        pane: 'archivePeriodBoundaries',
-        interactive: false,
-        style: {color: '#181818', weight: 3, dashArray: '9 5', fill: false},
-        onEachFeature(feature, outline) {
-          outline.bindTooltip(esc(feature.properties.kaza) + ' · 1899', {
-            permanent: true, direction: 'center', interactive: false
-          });
-        }
-      });
-    }
-    zonguldakComparison.addTo(map);
-    map.fitBounds(zonguldakComparison.getBounds(), {padding: [22, 22], maxZoom: 9});
-    zonguldakComparisonButton.setAttribute('aria-pressed', 'true');
-    zonguldakComparisonButton.title = '1899 · R. Huber / Amasyalı HGIS';
-  } catch (error) {
-    $('periodCoverage').textContent = 'Zonguldak 1899 sınırları yüklenemedi';
-    console.warn('Zonguldak 1899 sınırları:', error);
-  } finally {
-    zonguldakComparisonButton.disabled = false;
-  }
-});
 const boundaryPane=map.createPane('districtBoundaries');
 boundaryPane.style.zIndex='410';
 boundaryPane.style.pointerEvents='none';
