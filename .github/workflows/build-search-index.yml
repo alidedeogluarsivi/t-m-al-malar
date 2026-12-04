@@ -1,11 +1,6 @@
 name: Update public search name index
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/build-search-index.py
-      - catalog/**
-      - archive_verified.ndjson
   schedule:
     - cron: '45 5 * * 1'
 permissions:
