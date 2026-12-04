@@ -67,10 +67,40 @@ def is_candidate(o, il, ilce, koy):
     if any(any(t in txt(x).upper() for t in ["EŞLEŞMESİ KONTROL EDİLECEK","GÜNCEL ADRES DOĞRULAMASI","GÜNCEL YERLEŞİM EŞLEŞMESİ DOĞRULANMADI","AİDİYETİ DOĞRULANMADI","KONTROL BEKLİYOR","EŞLEŞME BEKLİYOR"]) for x in (o.get("durumlar") or []) if isinstance(x,str)):return True
     if "TARİHÎ KAYIT" in koy.upper() and "BEKLİYOR" in koy.upper():return True
     return False
+# A source may preserve historic kaza/karye while omitting modern address fields.
+# Only reuse an actual, explicitly confirmed modern crosswalk from other catalog rows.
+import unicodedata
+def name_key(value):
+    x=unicodedata.normalize("NFD",txt(value).casefold().replace("ı","i"))
+    return "".join(c for c in x if unicodedata.category(c)!="Mn" and c.isalnum())
+def existing_modern_match(o):
+    if o.get("eslesme_kesin") is False or o.get("tarihi_yerlesim_kaydi") is True:return False
+    status=get(o,["EŞLEŞME DURUMU","yerlesim_eslesme_durumu","eslesme_durumu","DOĞRULAMA"])
+    return not any(t in status.upper() for t in ["ADAY","BEKLİYOR","BELİRSİZ","DOĞRULANMADI","ŞÜPHE"])
+def location(o):
+    return (get(o,["İL","il","bugunku_il","guncel_il","guncel_il_adi"]),
+            get(o,["İLÇE","ilce","bugunku_ilce","guncel_ilce","guncel_ilce_adi"]),
+            get(o,["KÖY","KÖY/KARYE/MAHALLE","koy","bugunku_koy","guncel_koy","guncel_yerlesim"]))
+def historic(o):
+    return (get(o,["tarihi_kaza","TARİHÎ KAZA","kaza"]),
+            get(o,["tarihi_karye","tarihi_ad","TARİHÎ KARYE","eski_ad","eski_koy_adi"]))
+paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
+crosswalk={}
+for rel in paths:
+    p=ROOT/rel
+    if not p.is_file():continue
+    with p.open(encoding="utf-8-sig") as reader:
+        for line in reader:
+            try:o=json.loads(line)
+            except (ValueError,TypeError):continue
+            if not isinstance(o,dict) or not existing_modern_match(o):continue
+            il,ilce,koy=location(o)
+            kaza,karye=historic(o)
+            if not (il and ilce and koy and kaza and karye):continue
+            crosswalk.setdefault((name_key(kaza),name_key(karye)),set()).add((il,ilce,koy))
 seen={}
 records=[]
-report={"files":{},"source_rows":0,"family_mentions":0,"export_rows":0,"candidate":0,"source_missing":[]}
-paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
+report={"files":{},"source_rows":0,"family_mentions":0,"export_rows":0,"candidate":0,"source_missing":[],"recovered_current_matches":0,"historic_provenance_rows":0}
 for rel in paths:
     p=ROOT/rel
     if not p.is_file():
@@ -85,16 +115,27 @@ for rel in paths:
         report["source_rows"]+=1
         names=families(o)
         if not names:continue
-        il=get(o,["İL","il","bugunku_il"])
-        ilce=get(o,["İLÇE","ilce","bugunku_ilce"])
-        koy=get(o,["KÖY","KÖY/KARYE/MAHALLE","koy","bugunku_koy"])
+        il,ilce,koy=location(o)
+        tarih_kaza,tarih_karye=historic(o)
+        recovered=False
+        if not (il and ilce and koy) and tarih_kaza and tarih_karye:
+            matches=crosswalk.get((name_key(tarih_kaza),name_key(tarih_karye)),set())
+            if len(matches)==1:
+                mi,md,mv=next(iter(matches))
+                if (not il or name_key(il)==name_key(mi)) and (not ilce or name_key(ilce)==name_key(md)) and (not koy or name_key(koy)==name_key(tarih_karye) or name_key(koy)==name_key(mv)):
+                    il,ilce,koy=mi,md,mv
+                    recovered=True
+        # A known historic kaza identifies the archival provenance, not a modern district.
+        # Keep historical village visible in the dictionary without inventing today's location.
+        if not koy and tarih_karye:koy=tarih_karye
+        if not il and name_key(tarih_kaza)=="bafra":il="SAMSUN"
         child=get(o,["KÖY ALTI YERLEŞİMİ","KÖY ALTI","BAĞLI MAHALLE","koy_alti_yerlesimi","koy_alti","bagli_mahalle","mezra","ciftlik"])
         sokak=get(o,["SOKAK","SOKAK ADI","sokak_adi","sokak"])
         cadde=get(o,["CADDE","CADDE ADI","cadde_adi","cadde"])
         defter=first_defter(o)
         year=first_year(o)
         hane=first_hane(o)
-        candidate=is_candidate(o,il,ilce,koy)
+        candidate=is_candidate(o,il,ilce,koy) or (bool(tarih_kaza and tarih_karye) and not recovered and not all(location(o)))
         source=get(o,["KAYNAK PDF","ARŞİV PDF NO"])
         explicit_candidates=set(txt(x).casefold() for x in o.get("overlayCandidates",[]) if isinstance(x,str))
         for name in names:
@@ -103,6 +144,8 @@ for rel in paths:
                 name="KÖSEMAHMUD OĞULLARI"
             family_candidate=candidate or name.casefold() in explicit_candidates
             report["family_mentions"]+=1
+            report["recovered_current_matches"]+=int(recovered)
+            report["historic_provenance_rows"]+=int(bool(tarih_kaza or tarih_karye))
             key=(il.casefold(),ilce.casefold(),koy.casefold(),child.casefold(),name.casefold(),defter,hane)
             if key in seen:
                 previous=records[seen[key]]
@@ -116,6 +159,7 @@ for rel in paths:
                  "KÖY ALTI":child,"SOKAK":sokak,"CADDE":cadde,
                  "DEFTER NO":defter,"DEFTER YILI":year,"HANE NO":hane,
                  "KAYNAK PDF":source,"KAYNAK DOSYA":rel,
+                 "TARİHÎ KAZA":tarih_kaza,"TARİHÎ KARYE":tarih_karye,
                  "EŞLEŞME DURUMU":"ADAY — GÜNCEL YERLEŞİM DOĞRULANMADI" if family_candidate else "KAYNAKTAKİ YERLEŞİM"}
             records.append(row)
             file_count+=1
@@ -173,7 +217,7 @@ for plate,content in PROVINCIAL.items():
                              "confirmed_family_places":sum(len(v["families"]) for d in content["districts"].values() for v in d.values()),
                              "candidate_family_places":sum(len(v["candidate_families"]) for d in content["districts"].values() for v in d.values())}
     (TARGET/(plate+".json")).write_text(json.dumps(content,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
-(TARGET/"manifest.json").write_text(json.dumps({"source_count":len(paths),"province_count":len(PROVINCIAL),"provinces":province_summary,"unmapped_province_count":len(missing_province)},ensure_ascii=False,indent=2),encoding="utf-8")
+(TARGET/"manifest.json").write_text(json.dumps({"source_count":len(paths),"province_count":len(PROVINCIAL),"provinces":province_summary,"unmapped_province_count":len(missing_province),"unmapped_province_examples":sorted(set(missing_province))[:30]},ensure_ascii=False,indent=2),encoding="utf-8")
 print("Village-to-family overlays:",len(PROVINCIAL),"provinces; unresolved province rows:",len(missing_province))
 # Publish each province separately so villages open quickly.
 
