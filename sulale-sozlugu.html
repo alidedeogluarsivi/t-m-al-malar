@@ -114,6 +114,8 @@ function officialArchiveCitation(d){
  return refs.map(ref=>ref+(folio?" · "+(d.varak_turu==="KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI"?"KÖY BAŞLANGIÇ VARAĞI ":"VARAK ")+folio:"")).join(" · ");
 }
 const deltaArchivePaths=[
+  "catalog/istanbul_fatih_ayvansaray_balat_nfs34_129_20261204.ndjson",
+  "catalog/ordu_mesudiye_beyseki_karabela_20261204.ndjson",
   "catalog/atkaracalar_1845_nfs1885_1879_sulale_fihristi.ndjson",
   "catalog/erzincan_otlukbeli_karakulak_1853_1854_tapu_arazi_yoklama_isimler_20261129.ndjson",
   "catalog/rize_1835_nfs1143_108_tarihi_yerlesim_20261129.ndjson",
@@ -421,14 +423,21 @@ function render(reset){
   return;
  }
  if(!grouped.length){
-  const card=(koy.value&&!query.value.trim())?villageArchiveCards.get(archiveVillageKey(il.value,ilce.value,koy.value)):null;
+  const placeQuery=comparePlace(query.value);
+  const matchedCards=placeQuery?[...villageArchiveCards.values()].filter(card=>comparePlace(card.koy)===placeQuery&&(!il.value||norm(il.value)===norm(card.il))&&(!ilce.value||norm(ilce.value)===norm(card.ilce))):[];
+  const card=placeQuery?(matchedCards.length===1?matchedCards[0]:null):(koy.value?villageArchiveCards.get(archiveVillageKey(il.value,ilce.value,koy.value)):null);
   if(card&&(card.defterler?.length||card.sulaleler?.length||card.durumlar?.length)){
     const section=document.createElement("div");section.className="empty";section.style.textAlign="left";
-    const d=card.defterler?.[0]||{};
-    const head=document.createElement("strong");head.textContent=card.sulaleler?.length?"BU YERLEŞİMİN SÜLALE KAYITLARI ARŞİVDE VAR; ARAMA EŞLEŞMESİ DENETLENİYOR.":"BU YERLEŞİMİN ARŞİV KARTI VAR; SÜLALE LİSTESİ BULUNMADI.";section.append(head);
-    const p=document.createElement("p");p.textContent="TARİHÎ AD: "+(d.tarihi_ad||card.koy)+" · KAZA: "+(d.tarihi_kaza||"BELİRTİLMEDİ")+" · SANCAK: "+(d.sancak||"BELİRTİLMEDİ");section.append(p);
-    const detail=document.createElement("p");detail.textContent="KAYNAK: "+((card.defterler||[]).map(d=>officialArchiveCitation(d)).filter(Boolean).join(" · ")||"DEFTER KÜNYESİ DENETLENİYOR")+" · SAYFA: "+(d.sayfa||d.varak||"—")+" · HANE: "+(d.hane||"—")+" · ERKEK: "+(d.erkek||"—");section.append(detail); if(card.sulaleler?.length){const families=document.createElement("p");families.textContent="SÜLALELER: "+card.sulaleler.join(" · ");section.append(families)}
-    const note=document.createElement("p");note.textContent=card.sulaleler?.length?"ARŞİVDEKİ SÜLALE ADLARI GÖSTERİLİYOR. DEFTER VE GÜNCEL YERLEŞİM EŞLEŞMELERİ AYRICA DENETLENMELİDİR.":"SÜLALE ADI HENÜZ TESPİT EDİLMEMİŞTİR; NÜFUS FİHRİSTİ KAYDI KORUNUR.";section.append(note);
+    const head=document.createElement("strong");head.textContent=[card.il,card.ilce,card.koy].join(" / ");section.append(head);
+    for(const d of card.defterler||[]){
+      const detail=document.createElement("p");
+      detail.textContent=[officialArchiveCitation(d),d.yil,d.kayit_adi||d.tarihi_ad,d.hane!=null?"HANE "+d.hane:"",d.erkek!=null?"ERKEK "+d.erkek:"",d.aciklama].filter(Boolean).join(" · ");
+      section.append(detail);
+    }
+    if(card.sulaleler?.length){const families=document.createElement("p");families.textContent="SÜLALELER: "+card.sulaleler.join(" · ");section.append(families)}
+    const link=document.createElement("a");link.textContent="HARİTADA GÖSTER";
+    link.href="./map.html?"+new URLSearchParams({il:card.il,ilce:card.ilce,koy:card.koy});
+    section.append(link);
     byId("results").replaceChildren(section);
   }else byId("results").innerHTML='<div class="empty">BU FİLTRELERLE EŞLEŞEN SÜLALE KAYDI BULUNAMADI. ADAY KAYITLARI GÖSTERMEYİ DENEYEBİLİRSİNİZ.</div>';
  }
