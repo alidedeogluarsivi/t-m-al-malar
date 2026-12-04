@@ -108,7 +108,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 </style><link rel="stylesheet" href="./settlement-administration.css?v=20261127">
 </head>
 <body>
-<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
+<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><button id="zonguldakFocus" type="button" title="Zonguldak bölgesini ve tarihî kaza sınırlarını göster">ZONGULDAK KAZALARI</button><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
  <input id="archiveQuery" type="search" autocomplete="off" aria-label="Arşiv haritasında ara" aria-controls="archiveResults" placeholder="Köy, eski ad, ilçe, defter veya sülale">
  <button type="submit" aria-label="Haritada ara">Ara</button>
  <div id="archiveResults" hidden aria-label="Arşiv arama sonuçları"></div>
@@ -181,6 +181,45 @@ function drawHistoricalBoundaries(){
   .catch(error=>{console.warn('Tarihî sınırlar:',error);$('periodCoverage').textContent='Tarihî sınırlar yüklenemedi';});
 }
 drawHistoricalBoundaries();
+// Zonguldak bölgesi, site ana haritasında kullanılan gerçek Leaflet nesnesine bağlıdır.
+let zonguldakReferenceLayer = null;
+const zonguldakFocus = $('zonguldakFocus');
+if (zonguldakFocus) zonguldakFocus.addEventListener('click', async function(){
+  map.fitBounds([[40.72,30.85],[42.18,33.35]],{padding:[16,16]});
+  if (zonguldakReferenceLayer) {
+    map.removeLayer(zonguldakReferenceLayer);
+    zonguldakReferenceLayer = null;
+    zonguldakFocus.textContent = 'ZONGULDAK KAZALARI';
+    return;
+  }
+  zonguldakFocus.disabled = true;
+  zonguldakFocus.textContent = 'KAZA SINIRLARI YÜKLENİYOR';
+  try {
+    const response = await fetch('./historical/kazas_boundaries_1899.geojson?v=20261204-zonguldak');
+    if (!response.ok) throw Error('Kaynak sınır dosyası: '+response.status);
+    const json = await response.json();
+    const selected = (json.features||[]).filter(f=>{
+      const p=f.properties||{};
+      return p.Vilayet==='Kastamonu' && p.Sanjak==='Bolu' &&
+        /Eregli \\(Karadeniz\\)|Bartin|Hamidiye \\(Bolu\\)/i.test(p.KazaName||'');
+    });
+    if (!selected.length) throw Error('Bölge kazaları bulunamadı');
+    zonguldakReferenceLayer=L.geoJSON({type:'FeatureCollection',features:selected},{
+      style:{color:'#101820',weight:3,fillColor:'#edb757',fillOpacity:.05,dashArray:'8 4'},
+      onEachFeature:function(feature,shape){
+        const p=feature.properties||{};
+        const name=String(p.KazaName||'Kaza').replace(/[&<>]/g,'');
+        shape.bindPopup('<b>'+name+'</b><div>1899 TARİHLİ KARŞILAŞTIRMA SINIRI</div><small>1831–1850 tarihli kesin kaza sınırı değildir.</small>');
+      }
+    }).addTo(map);
+    $('periodCoverage').textContent='ZONGULDAK: 1899 EREĞLİ / BARTIN / HAMİDİYE KARŞILAŞTIRMA SINIRLARI; 1831–1850 KATMANI AYRIDIR.';
+    zonguldakFocus.textContent='1899 KAZA SINIRLARINI GİZLE';
+  } catch (error) {
+    console.warn('Zonguldak sınır katmanı',error);
+    zonguldakFocus.title=String(error.message||error);
+    zonguldakFocus.textContent='ZONGULDAK KAZALARI';
+  } finally {zonguldakFocus.disabled=false;}
+});
 const boundaryPane=map.createPane('districtBoundaries');
 boundaryPane.style.zIndex='410';
 boundaryPane.style.pointerEvents='none';
@@ -582,6 +621,9 @@ async function loadNationalArchive(refresh=false){
  }
  // Yeni NFS kaynaklarinin dogrulanmis modern yerlerini harita kartlarina bagla.
  const nfsCardFiles=[
+  './catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson',
+  './catalog/zonguldak_carsamba_eslesmeleri_20261204.ndjson',
+  './catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson',
   './catalog/mamali_kizilkoca_2092_verified_20261112.ndjson',
   './catalog/20261129_ana_site_ek_kesin_nfs_20261129.ndjson',
   './catalog/inegol_nfs1444_36_eslesmis_ana_site_20261129.ndjson',
