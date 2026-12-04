@@ -110,8 +110,25 @@
         {
           "ozgun": "Zerkeoğlu",
           "ad": "ZERKE OĞULLARI"
+        },
+        {
+          "ozgun": "Dervişoğlu",
+          "ad": "DERVİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıhalilzâde",
+          "ad": "HACIHALİL OĞULLARI"
+        },
+        {
+          "ozgun": "Hacılarlıhüseyinoğlu",
+          "ad": "HACILARLIHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Hazinedaroğlu",
+          "ad": "HAZİNEDAR OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "KARATEKİN"
     },
     {
       "mahalle": "ŞEYH OSMAN",
@@ -305,10 +322,6 @@
           "ad": "KEPENAK OĞULLARI"
         },
         {
-          "ozgun": "Kınıklısüleymanoğlu Kırbeğizade",
-          "ad": "KINIKLISÜLEYMANOĞLU KIRBEĞİ OĞULLARI"
-        },
-        {
           "ozgun": "Kibrilioğlu",
           "ad": "KİBRİLİ OĞULLARI"
         },
@@ -435,8 +448,33 @@
         {
           "ozgun": "Zillioğlu",
           "ad": "ZİLLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıalioğlu",
+          "ad": "HACIALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıbayramoğlu",
+          "ad": "HACIBAYRAM OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıhasanoğlu",
+          "ad": "HACIHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Hacı İlyas oğlu",
+          "ad": "HACI İLYAS OĞULLARI"
+        },
+        {
+          "ozgun": "Kınıklısüleymanoğlu",
+          "ad": "KINIKLISÜLEYMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Kırbeğizade",
+          "ad": "KIRBEĞİ OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "MİMAR SİNAN"
     },
     {
       "mahalle": "TAŞMESCİD",
@@ -544,8 +582,25 @@
         {
           "ozgun": "Zaimzâde",
           "ad": "ZAİM OĞULLARI"
+        },
+        {
+          "ozgun": "Kantarcızâde",
+          "ad": "KANTARCI OĞULLARI"
+        },
+        {
+          "ozgun": "Karahafızoğlu",
+          "ad": "KARAHAFIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Kiracıoğlu",
+          "ad": "KİRACI OĞULLARI"
+        },
+        {
+          "ozgun": "Körhasanoğlu",
+          "ad": "KÖRHASAN OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "CUMHURİYET"
     },
     {
       "mahalle": "YOĞURTÇU",
@@ -698,7 +753,8 @@
           "ozgun": "Zencircioğlu",
           "ad": "ZENCİRCİ OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "ALİ BEY / MİMAR SİNAN"
     },
     {
       "mahalle": "YAPAR",
@@ -854,8 +910,25 @@
         {
           "ozgun": "Zurakcıkızıoğlu",
           "ad": "ZURAKCIKIZI OĞULLARI"
+        },
+        {
+          "ozgun": "İmamoğlu",
+          "ad": "İMAM OĞULLARI"
+        },
+        {
+          "ozgun": "Kabakoğlu",
+          "ad": "KABAK OĞULLARI"
+        },
+        {
+          "ozgun": "Karahafızoğlu",
+          "ad": "KARAHAFIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Karamustafaoğlu",
+          "ad": "KARAMUSTAFA OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "MİMAR SİNAN (TABLO) / ALİ BEY (METİN)"
     },
     {
       "mahalle": "ÇUKUR",
@@ -961,10 +1034,6 @@
           "ad": "HALİL OĞULLARI"
         },
         {
-          "ozgun": "Hânizâde Hatîbzâde",
-          "ad": "HÂNİZÂDE HATÎB OĞULLARI"
-        },
-        {
           "ozgun": "Hoşabcıoğlu",
           "ad": "HOŞABCI OĞULLARI"
         },
@@ -1067,8 +1136,17 @@
         {
           "ozgun": "Yağlıoğlu",
           "ad": "YAĞLI OĞULLARI"
+        },
+        {
+          "ozgun": "Hatîbzâde",
+          "ad": "HATÎB OĞULLARI"
+        },
+        {
+          "ozgun": "Hânizâde",
+          "ad": "HÂNİ OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "CUMHURİYET"
     },
     {
       "mahalle": "İMÂRET",
@@ -1281,7 +1359,8 @@
           "ozgun": "Tosunhâcızâde",
           "ad": "TOSUNHÂCI OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "MİMAR SİNAN / CUMHURİYET"
     },
     {
       "mahalle": "DEBBAĞHÂNE",
@@ -1601,8 +1680,25 @@
         {
           "ozgun": "Yüzbaşızâde",
           "ad": "YÜZBAŞI OĞULLARI"
+        },
+        {
+          "ozgun": "Durakoğlu",
+          "ad": "DURAK OĞULLARI"
+        },
+        {
+          "ozgun": "Elmalızâde",
+          "ad": "ELMALI OĞULLARI"
+        },
+        {
+          "ozgun": "Emirahmedoğlu",
+          "ad": "EMİRAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Emirhüseyinoğlu",
+          "ad": "EMİRHÜSEYİN OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "TABAKHANE"
     },
     {
       "mahalle": "KARATAŞ",
@@ -1950,8 +2046,25 @@
         {
           "ozgun": "Yunusoğlu",
           "ad": "YUNUS OĞULLARI"
+        },
+        {
+          "ozgun": "İşnekalioğlu",
+          "ad": "İŞNEKALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kalaycıosmanoğlu",
+          "ad": "KALAYCIOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Kapısızoğlu",
+          "ad": "KAPISIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Karaömeroğlu",
+          "ad": "KARAÖMER OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "KARATAŞ"
     },
     {
       "mahalle": "KAYSERPEK",
@@ -2364,7 +2477,8 @@
           "ozgun": "Zağrızoğlu",
           "ad": "ZAĞRIZ OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "EŞLEŞME DOĞRULANMADI"
     },
     {
       "mahalle": "KAL'A-İ KANGIRI",
@@ -2408,8 +2522,29 @@
         {
           "ozgun": "Sarınınoğlu",
           "ad": "SARININ OĞULLARI"
+        },
+        {
+          "ozgun": "Kasımoğlu",
+          "ad": "KASIM OĞULLARI"
+        },
+        {
+          "ozgun": "Kedihasanoğlu",
+          "ad": "KEDİHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Köralioğlu",
+          "ad": "KÖRALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Köseahmedoğlu",
+          "ad": "KÖSEAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Sadeddinoğlu",
+          "ad": "SADEDDİN OĞULLARI"
         }
-      ]
+      ],
+      "guncel_mahalle_karsiligi": "TARİHÎ KALE ALANI"
     }
   ]
 }
