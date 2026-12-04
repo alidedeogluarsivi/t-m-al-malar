@@ -1,5 +1,5 @@
 {
-  "source_count": 346,
+  "source_count": 347,
   "province_count": 55,
   "provinces": {
     "03": {
@@ -319,10 +319,10 @@
     },
     "61": {
       "il": "TRABZON",
-      "ilce": 8,
-      "koy": 71,
-      "confirmed_family_places": 1002,
-      "candidate_family_places": 1345
+      "ilce": 9,
+      "koy": 95,
+      "confirmed_family_places": 1214,
+      "candidate_family_places": 1553
     },
     "64": {
       "il": "UŞAK",
