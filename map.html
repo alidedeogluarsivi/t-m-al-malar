@@ -105,10 +105,11 @@ body.embedded .map-place-label{max-width:145px;white-space:normal;font-size:10px
 body.embedded .map-place-label span{font-size:9px}
 body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 .hgm-atlas{position:absolute;top:10px;right:10px;z-index:500;padding:6px 9px;border:1px solid #acbdc9;border-radius:6px;background:#fff;color:#17384e;font-size:.78rem;text-decoration:none}
+.zonguldak-focus{position:absolute;right:12px;bottom:32px;z-index:850;border:2px solid #17384e;border-radius:9px;background:#fffaf0;color:#142d3b;font-weight:900;box-shadow:0 3px 12px #0004;cursor:pointer;padding:10px 14px;font-size:13px;max-width:min(300px,65%);white-space:normal}.zonguldak-focus:disabled{opacity:.75}.embedded .zonguldak-focus{right:12px;bottom:34px;font-size:12px;padding:9px 10px}@media(max-width:620px){.zonguldak-focus{right:8px;bottom:36px;font-size:11px;padding:8px}}
 </style><link rel="stylesheet" href="./settlement-administration.css?v=20261127">
 </head>
 <body>
-<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><button id="zonguldakFocus" type="button" title="Zonguldak bölgesini ve tarihî kaza sınırlarını göster">ZONGULDAK KAZALARI</button><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
+<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
  <input id="archiveQuery" type="search" autocomplete="off" aria-label="Arşiv haritasında ara" aria-controls="archiveResults" placeholder="Köy, eski ad, ilçe, defter veya sülale">
  <button type="submit" aria-label="Haritada ara">Ara</button>
  <div id="archiveResults" hidden aria-label="Arşiv arama sonuçları"></div>
@@ -125,6 +126,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <button id="back" type="button" style="border:1px solid #cbd4cc;background:#f6faf6;border-radius:6px;padding:8px">ÜST SEVİYEYE DÖN</button>
 </div><div class="listtop"><span id="listTitle">İLLER</span><span class="tiny" id="listCount"></span></div><div id="items"></div>
 </aside><div class="mapwrap"><div class="mapPane"><div id="map" aria-label="Yerleşim haritası"></div>
+<button id="zonguldakFocus" class="zonguldak-focus" type="button" title="Zonguldak bölgesini ve tarihî kaza sınırlarını göster">ZONGULDAK KAZALARI · SINIRLAR</button>
 <div class="map-legend" aria-label="Harita işaretleri">
  <span title="Sülale adı henüz kayıtlı olmayan NFS fihrist yerleşimleri"><i class="legend-nfs"></i>NFS / KIRMIZI <b id="nfsCount"></b></span>
  <span title="Sülale adı bulunan yerleşimler; NFS kaydı da varsa yeşil gösterilir"><i class="legend-family"></i>SÜLALE / YEŞİL <b id="familyCount"></b></span>
@@ -636,7 +638,7 @@ async function loadNationalArchive(refresh=false){
  ];
  await Promise.all(nfsCardFiles.map(async function(path){
   try{
-   const response=await fetch(path+'?v=20261202-yeradlari',{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+   const response=await fetch(path+'?v=20261204-zonguldak-harita',{cache:'no-cache',signal:AbortSignal.timeout(15000)});
    if(!response.ok)throw Error('HTTP '+response.status);
    const text=await response.text();
    for(const line of text.split(/\r?\n/)){
