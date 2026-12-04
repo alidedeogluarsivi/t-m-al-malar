@@ -69,8 +69,22 @@
     if (!map || !window.L) return;
     if (button) { button.disabled = true; button.textContent = 'SINIR YÜKLENİYOR…'; }
     try {
-      const areas = await data();
-      if (!areas.length) throw Error('Bu bölgede kaza poligonu bulunamadı');
+      let areas = await data();
+      let sourceYear = '1831–1850';
+      if (!areas.length) {
+        // Yalnız karşılaştırma katmanı: 1899 sınırını 1845 sınırı gibi sunma.
+        const older = await fetch('./historical/kazas_boundaries_1899.geojson?v=20261105');
+        if (!older.ok) throw Error('1899 harita kaynağı bulunamadı');
+        const fc = await older.json();
+        areas = (fc.features || []).filter(f => {
+          const p = f.properties || {};
+          return p.Vilayet === 'Kastamonu' && p.Sanjak === 'Bolu' &&
+            /Eregli \(Karadeniz\)|Bartin/i.test(p.KazaName || '');
+        }).map(f => ({kaza:f.properties.KazaName, geometry:f.geometry,
+                      method:'1899 haritası, 1845 sınırı değildir', nfs:[]}));
+        sourceYear = '1899';
+      }
+      if (!areas.length) throw Error('Bu bölgede kaynaklı kaza sınırı bulunamadı');
       layer = L.geoJSON({
         type: 'FeatureCollection',
         features: areas.map(area => ({
@@ -85,12 +99,12 @@
           const p = feature.properties;
           const names = (p.nfs || []).map(n => 'NFS.d.' + n).join(' · ');
           leafletLayer.bindPopup('<b>' + String(p.kaza).replace(/[&<>]/g, '') +
-            ' KAZASI</b><br>1831–1850 TAHMİNÎ İDARÎ SINIR' +
+            ' KAZASI</b><br>' + sourceYear + ' TARİHÎ KAZA SINIRI' +
             (names ? '<br>' + names : '') +
-            '<br><small>Yerleşim / defter kanıtlarından türetilen çalışma katmanı; kesin kadastro sınırı değildir.</small>');
+            '<br><small>' + (sourceYear === '1899' ? '1899 Huber/Amasyalı HGIS çizimidir; 1845 sınırı değildir.' : 'Yerleşim / defter kanıtlarından türetilen çalışma katmanı; kesin kadastro sınırı değildir.') + '</small>');
         }
       }).addTo(map);
-      if (button) { button.classList.add('active'); button.setAttribute('aria-pressed', 'true'); }
+      if (button) { button.classList.add('active'); button.setAttribute('aria-pressed', 'true'); button.title = sourceYear === '1899' ? '1840 kaza poligonları bulunamadı: 1899 tarihî sınır karşılaştırması gösteriliyor' : '1831–1850 dönemi kaynaklı yaklaşık kaza sınırları'; }
     } catch (err) {
       console.warn('Zonguldak tarihî sınır katmanı yüklenemedi', err);
       if (button) button.title = String(err.message || err);
