@@ -1,0 +1,2415 @@
+{
+  "baslik": "ÇANKIRI MERKEZ 1836–1837 TARİHÎ MAHALLELERİ",
+  "kaynak": "BOA NFS.d.1833",
+  "yil": "1836–1837",
+  "geometri": "ŞEMATİK 11 EŞİT DİLİM; GERÇEK MAHALLE SINIRI DEĞİLDİR",
+  "merkez": [
+    40.602,
+    33.616
+  ],
+  "mahalleler": [
+    {
+      "mahalle": "ÇETİNCE",
+      "sulaleler": [
+        {
+          "ozgun": "Abdurrahmanoğlu",
+          "ad": "ABDURRAHMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Abdullahefendizâde",
+          "ad": "ABDULLAHEFENDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Akbaşlıoğlu",
+          "ad": "AKBAŞLI OĞULLARI"
+        },
+        {
+          "ozgun": "Boynukısaoğlu",
+          "ad": "BOYNUKISA OĞULLARI"
+        },
+        {
+          "ozgun": "Cocioğlu",
+          "ad": "COCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Cebecioğlu",
+          "ad": "CEBECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Osmanoğlu",
+          "ad": "OSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Ömeroğlu",
+          "ad": "ÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Dedeoğlu",
+          "ad": "DEDE OĞULLARI"
+        },
+        {
+          "ozgun": "Deliimamoğlu",
+          "ad": "DELİİMAM OĞULLARI"
+        },
+        {
+          "ozgun": "İstambulluoğlu",
+          "ad": "İSTAMBULLU OĞULLARI"
+        },
+        {
+          "ozgun": "Kabakcıoğlu",
+          "ad": "KABAKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kalaycıoğlu",
+          "ad": "KALAYCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kanbercioğlu",
+          "ad": "KANBERCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Ahmedağaoğlu",
+          "ad": "AHMEDAĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Konyalıoğlu",
+          "ad": "KONYALI OĞULLARI"
+        },
+        {
+          "ozgun": "Küçükosmanoğlu",
+          "ad": "KÜÇÜKOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Osmanefendioğlu",
+          "ad": "OSMANEFENDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Paşamehmedoğlu",
+          "ad": "PAŞAMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Tahiroğlu",
+          "ad": "TAHİR OĞULLARI"
+        },
+        {
+          "ozgun": "Topaloğlu",
+          "ad": "TOPAL OĞULLARI"
+        },
+        {
+          "ozgun": "Tosyalıhadiceoğlu",
+          "ad": "TOSYALIHADİCE OĞULLARI"
+        },
+        {
+          "ozgun": "Yabanlıhamzaoğlu",
+          "ad": "YABANLIHAMZA OĞULLARI"
+        },
+        {
+          "ozgun": "Yeşillioğlu",
+          "ad": "YEŞİLLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Zerkeoğlu",
+          "ad": "ZERKE OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "ŞEYH OSMAN",
+      "sulaleler": [
+        {
+          "ozgun": "Abdizâde",
+          "ad": "ABDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Abdülkadiroğlu",
+          "ad": "ABDÜLKADİR OĞULLARI"
+        },
+        {
+          "ozgun": "Alagözoğlu",
+          "ad": "ALAGÖZ OĞULLARI"
+        },
+        {
+          "ozgun": "Ağaoğlu",
+          "ad": "AĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Arifoğlu",
+          "ad": "ARİF OĞULLARI"
+        },
+        {
+          "ozgun": "Ayvacıoğlu",
+          "ad": "AYVACI OĞULLARI"
+        },
+        {
+          "ozgun": "Bezciahmedoğlu",
+          "ad": "BEZCİAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Bezcihüseyinoğlu",
+          "ad": "BEZCİHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Bozbeyzâde",
+          "ad": "BOZBEY OĞULLARI"
+        },
+        {
+          "ozgun": "Camgözoğlu",
+          "ad": "CAMGÖZ OĞULLARI"
+        },
+        {
+          "ozgun": "Cebecioğlu",
+          "ad": "CEBECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Cedanoğlu",
+          "ad": "CEDAN OĞULLARI"
+        },
+        {
+          "ozgun": "Celeboğlu",
+          "ad": "CELEB OĞULLARI"
+        },
+        {
+          "ozgun": "Çaputcızâde",
+          "ad": "ÇAPUTCI OĞULLARI"
+        },
+        {
+          "ozgun": "Çiniciimamzâde",
+          "ad": "ÇİNİCİİMAM OĞULLARI"
+        },
+        {
+          "ozgun": "Çubukcıoğlu",
+          "ad": "ÇUBUKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Dedeağazade",
+          "ad": "DEDEAĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Demreoğlu",
+          "ad": "DEMRE OĞULLARI"
+        },
+        {
+          "ozgun": "Depegözoğlu",
+          "ad": "DEPEGÖZ OĞULLARI"
+        },
+        {
+          "ozgun": "Dilsizoğlu",
+          "ad": "DİLSİZ OĞULLARI"
+        },
+        {
+          "ozgun": "Domaçoğlu",
+          "ad": "DOMAÇ OĞULLARI"
+        },
+        {
+          "ozgun": "Elmakurusuoğlu",
+          "ad": "ELMAKURUSU OĞULLARI"
+        },
+        {
+          "ozgun": "Emirsüleymanoğlu",
+          "ad": "EMİRSÜLEYMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Eskicisalihoğlu",
+          "ad": "ESKİCİSALİH OĞULLARI"
+        },
+        {
+          "ozgun": "Eyuboğlu",
+          "ad": "EYUB OĞULLARI"
+        },
+        {
+          "ozgun": "Fazlıoğlu",
+          "ad": "FAZLI OĞULLARI"
+        },
+        {
+          "ozgun": "Gergitoğlu",
+          "ad": "GERGİT OĞULLARI"
+        },
+        {
+          "ozgun": "Gökmanoğlu",
+          "ad": "GÖKMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Gölaslıoğlu",
+          "ad": "GÖLASLI OĞULLARI"
+        },
+        {
+          "ozgun": "Göncioğlu",
+          "ad": "GÖNCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Gürcükızınınoğlu",
+          "ad": "GÜRCÜKIZININ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıoğlu",
+          "ad": "HACI OĞULLARI"
+        },
+        {
+          "ozgun": "Hallacoğlu",
+          "ad": "HALLAC OĞULLARI"
+        },
+        {
+          "ozgun": "Hatipoğlu",
+          "ad": "HATİP OĞULLARI"
+        },
+        {
+          "ozgun": "Himmetoğlu",
+          "ad": "HİMMET OĞULLARI"
+        },
+        {
+          "ozgun": "İbrahimoğlununoğlu",
+          "ad": "İBRAHİM OĞULLARI"
+        },
+        {
+          "ozgun": "İmamkızınınoğlu",
+          "ad": "İMAMKIZININ OĞULLARI"
+        },
+        {
+          "ozgun": "Kalaycızade",
+          "ad": "KALAYCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kalcıoğlu",
+          "ad": "KALCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kameloğlu",
+          "ad": "KAMEL OĞULLARI"
+        },
+        {
+          "ozgun": "Kapusızoğlu",
+          "ad": "KAPUSIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Karaalioğlu",
+          "ad": "KARAALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Karakezbanoğlu",
+          "ad": "KARAKEZBAN OĞULLARI"
+        },
+        {
+          "ozgun": "Karamayaoğlu",
+          "ad": "KARAMAYA OĞULLARI"
+        },
+        {
+          "ozgun": "Kaymakcıoğlu",
+          "ad": "KAYMAKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Keloğlanoğlu",
+          "ad": "KEL OĞULLARI"
+        },
+        {
+          "ozgun": "Kepenakoğlu",
+          "ad": "KEPENAK OĞULLARI"
+        },
+        {
+          "ozgun": "Kınıklısüleymanoğlu Kırbeğizade",
+          "ad": "KINIKLISÜLEYMANOĞLU KIRBEĞİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kibrilioğlu",
+          "ad": "KİBRİLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kiremitci Abdullahoğlu",
+          "ad": "KİREMİTCİ ABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Sancakdaroğlu",
+          "ad": "SANCAKDAR OĞULLARI"
+        },
+        {
+          "ozgun": "Kürdalioğlu",
+          "ad": "KÜRDALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kütükoğlu",
+          "ad": "KÜTÜK OĞULLARI"
+        },
+        {
+          "ozgun": "Merikhasanoğlu",
+          "ad": "MERİKHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Mollaahmedoğlu",
+          "ad": "MOLLAAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Mollayusufoğlu",
+          "ad": "MOLLAYUSUF OĞULLARI"
+        },
+        {
+          "ozgun": "Musaoğlu",
+          "ad": "MUSA OĞULLARI"
+        },
+        {
+          "ozgun": "Nalkıranoğlu",
+          "ad": "NALKIRAN OĞULLARI"
+        },
+        {
+          "ozgun": "Naycısalihoğlu",
+          "ad": "NAYCISALİH OĞULLARI"
+        },
+        {
+          "ozgun": "Osmanağaoğlu",
+          "ad": "OSMANAĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Öküzoğlu",
+          "ad": "ÖKÜZ OĞULLARI"
+        },
+        {
+          "ozgun": "Pabuccuahmedoğlu",
+          "ad": "PABUCCUAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Piroğlu",
+          "ad": "PİR OĞULLARI"
+        },
+        {
+          "ozgun": "Sarıağaoğlu",
+          "ad": "SARIAĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Sayis mehmedoğlu",
+          "ad": "SAYİS MEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Serracahmedoğlu",
+          "ad": "SERRACAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Sevocaklıoğlu",
+          "ad": "SEVOCAKLI OĞULLARI"
+        },
+        {
+          "ozgun": "Seyyidosmanoğlu",
+          "ad": "SEYYİDOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Şabanoğlu",
+          "ad": "ŞABAN OĞULLARI"
+        },
+        {
+          "ozgun": "Tahiroğlu",
+          "ad": "TAHİR OĞULLARI"
+        },
+        {
+          "ozgun": "Tanetaneoğlu",
+          "ad": "TANETANE OĞULLARI"
+        },
+        {
+          "ozgun": "Timurcıömeroğlu",
+          "ad": "TİMURCIÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Topcıoğlu",
+          "ad": "TOPCI OĞULLARI"
+        },
+        {
+          "ozgun": "Tulukoğlu",
+          "ad": "TULUK OĞULLARI"
+        },
+        {
+          "ozgun": "Türkmanoğlu",
+          "ad": "TÜRKMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Uncuoğlu",
+          "ad": "UNCU OĞULLARI"
+        },
+        {
+          "ozgun": "Usturacıoğlu",
+          "ad": "USTURACI OĞULLARI"
+        },
+        {
+          "ozgun": "Uzunalioğlu",
+          "ad": "UZUNALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Yağlıoğlu",
+          "ad": "YAĞLI OĞULLARI"
+        },
+        {
+          "ozgun": "Zillioğlu",
+          "ad": "ZİLLİ OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "TAŞMESCİD",
+      "sulaleler": [
+        {
+          "ozgun": "Adalızâde",
+          "ad": "ADALI OĞULLARI"
+        },
+        {
+          "ozgun": "Arabacıoğlu",
+          "ad": "ARABACI OĞULLARI"
+        },
+        {
+          "ozgun": "Belviranlıoğlu",
+          "ad": "BELVİRANLI OĞULLARI"
+        },
+        {
+          "ozgun": "Bozbeğzâde",
+          "ad": "BOZBEĞ OĞULLARI"
+        },
+        {
+          "ozgun": "Burusalıoğlu",
+          "ad": "BURUSALI OĞULLARI"
+        },
+        {
+          "ozgun": "Cebecioğlu",
+          "ad": "CEBECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Celeboğlu",
+          "ad": "CELEB OĞULLARI"
+        },
+        {
+          "ozgun": "Civelekkâtibzâde",
+          "ad": "CİVELEKKÂTİB OĞULLARI"
+        },
+        {
+          "ozgun": "Suretoğlu",
+          "ad": "SURET OĞULLARI"
+        },
+        {
+          "ozgun": "Delihafızoğlu",
+          "ad": "DELİHAFIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Erzurumluoğlu",
+          "ad": "ERZURUMLU OĞULLARI"
+        },
+        {
+          "ozgun": "Gamzelioğlu",
+          "ad": "GAMZELİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıbayramzâde",
+          "ad": "HACIBAYRAM OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıbekiroğlu",
+          "ad": "HACIBEKİR OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıhasanoğlu",
+          "ad": "HACIHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Hafızoğlu",
+          "ad": "HAFIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Irgadkaraalioğlu",
+          "ad": "IRGADKARAALİ OĞULLARI"
+        },
+        {
+          "ozgun": "İmamoğlu",
+          "ad": "İMAM OĞULLARI"
+        },
+        {
+          "ozgun": "İstambulluoğlu",
+          "ad": "İSTAMBULLU OĞULLARI"
+        },
+        {
+          "ozgun": "Kalcıoğlu",
+          "ad": "KALCI OĞULLARI"
+        },
+        {
+          "ozgun": "Külahlıoğlu",
+          "ad": "KÜLAHLI OĞULLARI"
+        },
+        {
+          "ozgun": "Leblebicioğlu",
+          "ad": "LEBLEBİCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Malkoçoğlu",
+          "ad": "MALKOÇ OĞULLARI"
+        },
+        {
+          "ozgun": "Mutaboğlu",
+          "ad": "MUTAB OĞULLARI"
+        },
+        {
+          "ozgun": "Yenlihacıoğlu",
+          "ad": "YENLİHACI OĞULLARI"
+        },
+        {
+          "ozgun": "Zaimzâde",
+          "ad": "ZAİM OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "YOĞURTÇU",
+      "sulaleler": [
+        {
+          "ozgun": "Abidinoğlu",
+          "ad": "ABİDİN OĞULLARI"
+        },
+        {
+          "ozgun": "Abacıoğlu",
+          "ad": "ABACI OĞULLARI"
+        },
+        {
+          "ozgun": "Ankaralıoğlu",
+          "ad": "ANKARALI OĞULLARI"
+        },
+        {
+          "ozgun": "Asdarlıoğlu",
+          "ad": "ASDARLI OĞULLARI"
+        },
+        {
+          "ozgun": "Aşcıoğlu",
+          "ad": "AŞCI OĞULLARI"
+        },
+        {
+          "ozgun": "Cafercioğlu",
+          "ad": "CAFERCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Danabaşoğlu",
+          "ad": "DANABAŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Delihaliloğlu",
+          "ad": "DELİHALİL OĞULLARI"
+        },
+        {
+          "ozgun": "Duharoğlu",
+          "ad": "DUHAR OĞULLARI"
+        },
+        {
+          "ozgun": "Durişoğlu",
+          "ad": "DURİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Etmekciabdullahoğlu",
+          "ad": "ETMEKCİABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıabdullahoğlu",
+          "ad": "HACIABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıdervişoğlu",
+          "ad": "HACIDERVİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Hayvarzâde",
+          "ad": "HAYVAR OĞULLARI"
+        },
+        {
+          "ozgun": "İsaoğlu",
+          "ad": "İSA OĞULLARI"
+        },
+        {
+          "ozgun": "Kapusızzâde",
+          "ad": "KAPUSIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Karataylıhacımustafaoğlu",
+          "ad": "KARATAYLIHACIMUSTAFA OĞULLARI"
+        },
+        {
+          "ozgun": "Katırcıoğlu",
+          "ad": "KATIRCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kaymakcıoğlu",
+          "ad": "KAYMAKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kethudâoğlu",
+          "ad": "KETHUDÂ OĞULLARI"
+        },
+        {
+          "ozgun": "Kıyıkoğlu",
+          "ad": "KIYIK OĞULLARI"
+        },
+        {
+          "ozgun": "Kibrilioğlu",
+          "ad": "KİBRİLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kişoğlanoğlu",
+          "ad": "KİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Kürdoğlu",
+          "ad": "KÜRD OĞULLARI"
+        },
+        {
+          "ozgun": "Pabuccuahmedoğlu",
+          "ad": "PABUCCUAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Pamukzâde",
+          "ad": "PAMUK OĞULLARI"
+        },
+        {
+          "ozgun": "Sabuncızâde",
+          "ad": "SABUNCI OĞULLARI"
+        },
+        {
+          "ozgun": "Salimefendiooğlu",
+          "ad": "SALİMEFENDİO OĞULLARI"
+        },
+        {
+          "ozgun": "Sarafoğlu",
+          "ad": "SARAF OĞULLARI"
+        },
+        {
+          "ozgun": "Sıvaroğlu",
+          "ad": "SIVAR OĞULLARI"
+        },
+        {
+          "ozgun": "Şişlioğlu",
+          "ad": "ŞİŞLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Tahmîsömeroğlu",
+          "ad": "TAHMÎSÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Tahmisoğlu",
+          "ad": "TAHMİS OĞULLARI"
+        },
+        {
+          "ozgun": "Tokmakoğlu",
+          "ad": "TOKMAK OĞULLARI"
+        },
+        {
+          "ozgun": "Topcuzâde",
+          "ad": "TOPCU OĞULLARI"
+        },
+        {
+          "ozgun": "Yunusoğlu",
+          "ad": "YUNUS OĞULLARI"
+        },
+        {
+          "ozgun": "Zencircioğlu",
+          "ad": "ZENCİRCİ OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "YAPAR",
+      "sulaleler": [
+        {
+          "ozgun": "Abdullahoğlu",
+          "ad": "ABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Ankaralıoğlu",
+          "ad": "ANKARALI OĞULLARI"
+        },
+        {
+          "ozgun": "Bekirbeşeoğlu",
+          "ad": "BEKİRBEŞE OĞULLARI"
+        },
+        {
+          "ozgun": "Bekiroğlu",
+          "ad": "BEKİR OĞULLARI"
+        },
+        {
+          "ozgun": "Boğdanoğlu",
+          "ad": "BOĞDAN OĞULLARI"
+        },
+        {
+          "ozgun": "Cabrazoğlu",
+          "ad": "CABRAZ OĞULLARI"
+        },
+        {
+          "ozgun": "Cüceömeroğlu",
+          "ad": "CÜCEÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Çukurviranlıoğlu",
+          "ad": "ÇUKURVİRANLI OĞULLARI"
+        },
+        {
+          "ozgun": "Delialioğlu",
+          "ad": "DELİALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Emanetcioğlu",
+          "ad": "EMANETCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Emirmehmedoğlu",
+          "ad": "EMİRMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Eskicihasanoğlu",
+          "ad": "ESKİCİHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Gökmanoğlu",
+          "ad": "GÖKMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Halidoğlu",
+          "ad": "HALİD OĞULLARI"
+        },
+        {
+          "ozgun": "Hevayioğlu",
+          "ad": "HEVAYİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hıdırlıklıkelhasanoğlu",
+          "ad": "HIDIRLIKLIKELHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Kasdarzâde",
+          "ad": "KASDAR OĞULLARI"
+        },
+        {
+          "ozgun": "Kayacısağıroğlu",
+          "ad": "KAYACISAĞIR OĞULLARI"
+        },
+        {
+          "ozgun": "Kiraccıoğlu",
+          "ad": "KİRACCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kocaabdullahoğlu",
+          "ad": "KOCAABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Körhüseyinoğlu",
+          "ad": "KÖRHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Köseoğlu",
+          "ad": "KÖSE OĞULLARI"
+        },
+        {
+          "ozgun": "Kurununoğlu",
+          "ad": "KURUNUN OĞULLARI"
+        },
+        {
+          "ozgun": "Külcioğlununoğlu",
+          "ad": "KÜLCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kürdoğlu",
+          "ad": "KÜRD OĞULLARI"
+        },
+        {
+          "ozgun": "Mercanoğlu",
+          "ad": "MERCAN OĞULLARI"
+        },
+        {
+          "ozgun": "Milaslızâde",
+          "ad": "MİLASLI OĞULLARI"
+        },
+        {
+          "ozgun": "Sağırınoğlu",
+          "ad": "SAĞIRIN OĞULLARI"
+        },
+        {
+          "ozgun": "Seyyidyahyaoğlu",
+          "ad": "SEYYİDYAHYA OĞULLARI"
+        },
+        {
+          "ozgun": "Sipahioğlu",
+          "ad": "SİPAHİ OĞULLARI"
+        },
+        {
+          "ozgun": "Tahiroğlu",
+          "ad": "TAHİR OĞULLARI"
+        },
+        {
+          "ozgun": "Tarsiyelitopalınoğlu",
+          "ad": "TARSİYELİTOPALIN OĞULLARI"
+        },
+        {
+          "ozgun": "Taslıkoğlu",
+          "ad": "TASLIK OĞULLARI"
+        },
+        {
+          "ozgun": "Tavderoğlu",
+          "ad": "TAVDER OĞULLARI"
+        },
+        {
+          "ozgun": "Tohtalımustafaoğlu",
+          "ad": "TOHTALIMUSTAFA OĞULLARI"
+        },
+        {
+          "ozgun": "Tufanoğlu",
+          "ad": "TUFAN OĞULLARI"
+        },
+        {
+          "ozgun": "Yurkaoğlu",
+          "ad": "YURKA OĞULLARI"
+        },
+        {
+          "ozgun": "Zurakcıkızıoğlu",
+          "ad": "ZURAKCIKIZI OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "ÇUKUR",
+      "sulaleler": [
+        {
+          "ozgun": "Abdallıoğlu",
+          "ad": "ABDALLI OĞULLARI"
+        },
+        {
+          "ozgun": "Abdülceliloğlu",
+          "ad": "ABDÜLCELİL OĞULLARI"
+        },
+        {
+          "ozgun": "Alvalızâde",
+          "ad": "ALVALI OĞULLARI"
+        },
+        {
+          "ozgun": "Antablıoğlu",
+          "ad": "ANTABLI OĞULLARI"
+        },
+        {
+          "ozgun": "Ayıthasanoğlu",
+          "ad": "AYITHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Baysallıhasanoğlu",
+          "ad": "BAYSALLIHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Belviranlıoğlu",
+          "ad": "BELVİRANLI OĞULLARI"
+        },
+        {
+          "ozgun": "Camurdanoğlu",
+          "ad": "CAMURDAN OĞULLARI"
+        },
+        {
+          "ozgun": "Celeboğlu",
+          "ad": "CELEB OĞULLARI"
+        },
+        {
+          "ozgun": "Cendikoğlu",
+          "ad": "CENDİK OĞULLARI"
+        },
+        {
+          "ozgun": "Ciridoğlu",
+          "ad": "CİRİD OĞULLARI"
+        },
+        {
+          "ozgun": "Çalıkoğlu",
+          "ad": "ÇALIK OĞULLARI"
+        },
+        {
+          "ozgun": "Çizmecioğlu",
+          "ad": "ÇİZMECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Çorumluoğlu",
+          "ad": "ÇORUMLU OĞULLARI"
+        },
+        {
+          "ozgun": "Deliismailoğlu",
+          "ad": "DELİİSMAİL OĞULLARI"
+        },
+        {
+          "ozgun": "Deligöz oğlu",
+          "ad": "DELİGÖZ OĞULLARI"
+        },
+        {
+          "ozgun": "Eğecioğlu",
+          "ad": "EĞECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Ekicioğlu",
+          "ad": "EKİCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Eyüpoğlu",
+          "ad": "EYÜP OĞULLARI"
+        },
+        {
+          "ozgun": "Gazazzâde",
+          "ad": "GAZAZ OĞULLARI"
+        },
+        {
+          "ozgun": "Gümrüklüoğlu",
+          "ad": "GÜMRÜKLÜ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıbayramoğlu",
+          "ad": "HACIBAYRAM OĞULLARI"
+        },
+        {
+          "ozgun": "Hacımehmedoğlu",
+          "ad": "HACIMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Hafızağaoğlu",
+          "ad": "HAFIZAĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Halilzâde",
+          "ad": "HALİL OĞULLARI"
+        },
+        {
+          "ozgun": "Hânizâde Hatîbzâde",
+          "ad": "HÂNİZÂDE HATÎB OĞULLARI"
+        },
+        {
+          "ozgun": "Hoşabcıoğlu",
+          "ad": "HOŞABCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kabasakaloğlu",
+          "ad": "KABASAKAL OĞULLARI"
+        },
+        {
+          "ozgun": "Kadızâde",
+          "ad": "KADI OĞULLARI"
+        },
+        {
+          "ozgun": "Karagözoğlu",
+          "ad": "KARAGÖZ OĞULLARI"
+        },
+        {
+          "ozgun": "Katırcı oğlu",
+          "ad": "KATIRCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kaymakcıoğlu",
+          "ad": "KAYMAKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kazakoğlu",
+          "ad": "KAZAK OĞULLARI"
+        },
+        {
+          "ozgun": "Keçecihasanoğlu",
+          "ad": "KEÇECİHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Keklioğlu",
+          "ad": "KEKLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kırıkoğlu",
+          "ad": "KIRIK OĞULLARI"
+        },
+        {
+          "ozgun": "Köroğlu",
+          "ad": "KÖR OĞULLARI"
+        },
+        {
+          "ozgun": "Mahmudoğlu",
+          "ad": "MAHMUD OĞULLARI"
+        },
+        {
+          "ozgun": "Mestcimehmedoğlu",
+          "ad": "MESTCİMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Mevlanaoğlu",
+          "ad": "MEVLANA OĞULLARI"
+        },
+        {
+          "ozgun": "Mollaahmed oğlu",
+          "ad": "MOLLAAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Neyzenoğlu",
+          "ad": "NEYZEN OĞULLARI"
+        },
+        {
+          "ozgun": "Piyadeoğlu",
+          "ad": "PİYADE OĞULLARI"
+        },
+        {
+          "ozgun": "Rıdvanzâde",
+          "ad": "RIDVAN OĞULLARI"
+        },
+        {
+          "ozgun": "Salcıoğlu",
+          "ad": "SALCI OĞULLARI"
+        },
+        {
+          "ozgun": "Sarıkethudazâde",
+          "ad": "SARIKETHUDA OĞULLARI"
+        },
+        {
+          "ozgun": "Topcuoğlu",
+          "ad": "TOPCU OĞULLARI"
+        },
+        {
+          "ozgun": "Tosunhacıoğlu",
+          "ad": "TOSUNHACI OĞULLARI"
+        },
+        {
+          "ozgun": "Uzunhasanoğlu",
+          "ad": "UZUNHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Üçkarışoğlu",
+          "ad": "ÜÇKARIŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Veliyüddinoğlu",
+          "ad": "VELİYÜDDİN OĞULLARI"
+        },
+        {
+          "ozgun": "Yağlıoğlu",
+          "ad": "YAĞLI OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "İMÂRET",
+      "sulaleler": [
+        {
+          "ozgun": "Akmehmedoğlu",
+          "ad": "AKMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Aşcıoğlu",
+          "ad": "AŞCI OĞULLARI"
+        },
+        {
+          "ozgun": "Bağdadoğlu",
+          "ad": "BAĞDAD OĞULLARI"
+        },
+        {
+          "ozgun": "Bekdaşoğlu",
+          "ad": "BEKDAŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Bezrikoğlu",
+          "ad": "BEZRİK OĞULLARI"
+        },
+        {
+          "ozgun": "Boyacıoğlu",
+          "ad": "BOYACI OĞULLARI"
+        },
+        {
+          "ozgun": "Cevahiroğlu",
+          "ad": "CEVAHİR OĞULLARI"
+        },
+        {
+          "ozgun": "Çizmecoğlu",
+          "ad": "ÇİZMEC OĞULLARI"
+        },
+        {
+          "ozgun": "Değirmancıoğlu",
+          "ad": "DEĞİRMANCI OĞULLARI"
+        },
+        {
+          "ozgun": "Durakoğlu",
+          "ad": "DURAK OĞULLARI"
+        },
+        {
+          "ozgun": "Gerdikoğlu",
+          "ad": "GERDİK OĞULLARI"
+        },
+        {
+          "ozgun": "Gevrakcıoğlu",
+          "ad": "GEVRAKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Gölenekahmedoğlu",
+          "ad": "GÖLENEKAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Göyalioğlu",
+          "ad": "GÖYALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıbostanzâde",
+          "ad": "HACIBOSTAN OĞULLARI"
+        },
+        {
+          "ozgun": "HacıMahmudoğlu",
+          "ad": "HACIMAHMUD OĞULLARI"
+        },
+        {
+          "ozgun": "Hamdizâde",
+          "ad": "HAMDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hanyalızâde",
+          "ad": "HANYALI OĞULLARI"
+        },
+        {
+          "ozgun": "Hazinedaroğlu",
+          "ad": "HAZİNEDAR OĞULLARI"
+        },
+        {
+          "ozgun": "Hergelecioğlu",
+          "ad": "HERGELECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hubeoğlu",
+          "ad": "HUBE OĞULLARI"
+        },
+        {
+          "ozgun": "İmaretoğlu",
+          "ad": "İMARET OĞULLARI"
+        },
+        {
+          "ozgun": "Kabakcıoğlu",
+          "ad": "KABAKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kalaycıoğlu",
+          "ad": "KALAYCI OĞULLARI"
+        },
+        {
+          "ozgun": "Kâtibzâde",
+          "ad": "KÂTİB OĞULLARI"
+        },
+        {
+          "ozgun": "Kaviç Ömer oğlu",
+          "ad": "KAVİÇ ÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Kayserilioğlu",
+          "ad": "KAYSERİLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Keçecikasımoğlu",
+          "ad": "KEÇECİKASIM OĞULLARI"
+        },
+        {
+          "ozgun": "Keçecisaroğlu",
+          "ad": "KEÇECİSAR OĞULLARI"
+        },
+        {
+          "ozgun": "Kırımizâde",
+          "ad": "KIRIMİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kızkarındaşoğlu",
+          "ad": "KIZKARINDAŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Kiprilioğlu",
+          "ad": "KİPRİLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kirişcioğlu",
+          "ad": "KİRİŞCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kirmanzâde",
+          "ad": "KİRMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Koçhisarlıoğlu",
+          "ad": "KOÇHİSARLI OĞULLARI"
+        },
+        {
+          "ozgun": "Kullarlımehmedağaoğlu",
+          "ad": "KULLARLIMEHMEDAĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Miftahcıoğlu",
+          "ad": "MİFTAHCI OĞULLARI"
+        },
+        {
+          "ozgun": "Murtazaoğlu",
+          "ad": "MURTAZA OĞULLARI"
+        },
+        {
+          "ozgun": "Muytaboğlu",
+          "ad": "MUYTAB OĞULLARI"
+        },
+        {
+          "ozgun": "Oduncu oğlu",
+          "ad": "ODUNCU OĞULLARI"
+        },
+        {
+          "ozgun": "Sabuncuoğlu",
+          "ad": "SABUNCU OĞULLARI"
+        },
+        {
+          "ozgun": "Sarıahmedoğlu",
+          "ad": "SARIAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Sarıimamzâde",
+          "ad": "SARIİMAM OĞULLARI"
+        },
+        {
+          "ozgun": "Seferlioğlu",
+          "ad": "SEFERLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Seyrekzâde",
+          "ad": "SEYREK OĞULLARI"
+        },
+        {
+          "ozgun": "Solakoğlu",
+          "ad": "SOLAK OĞULLARI"
+        },
+        {
+          "ozgun": "Şelooğlu",
+          "ad": "ŞELO OĞULLARI"
+        },
+        {
+          "ozgun": "Tabanıbüyükoğlu",
+          "ad": "TABANIBÜYÜK OĞULLARI"
+        },
+        {
+          "ozgun": "Tahmisömeroğlu",
+          "ad": "TAHMİSÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Topalhaceoğlu",
+          "ad": "TOPALHACE OĞULLARI"
+        },
+        {
+          "ozgun": "Topcıoğlu",
+          "ad": "TOPCI OĞULLARI"
+        },
+        {
+          "ozgun": "Tosunhâcızâde",
+          "ad": "TOSUNHÂCI OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "DEBBAĞHÂNE",
+      "sulaleler": [
+        {
+          "ozgun": "Abdulkayyımoğlu",
+          "ad": "ABDULKAYYIM OĞULLARI"
+        },
+        {
+          "ozgun": "Abdülazizoğlu",
+          "ad": "ABDÜLAZİZ OĞULLARI"
+        },
+        {
+          "ozgun": "Açıkgözoğlu",
+          "ad": "AÇIKGÖZ OĞULLARI"
+        },
+        {
+          "ozgun": "Akbabaoğlu",
+          "ad": "AKBABA OĞULLARI"
+        },
+        {
+          "ozgun": "Akgüloğlu",
+          "ad": "AKGÜL OĞULLARI"
+        },
+        {
+          "ozgun": "Akviranlıoğlu",
+          "ad": "AKVİRANLI OĞULLARI"
+        },
+        {
+          "ozgun": "Alagözlükaraoğlu",
+          "ad": "ALAGÖZLÜKARA OĞULLARI"
+        },
+        {
+          "ozgun": "Alibabaoğlu",
+          "ad": "ALİBABA OĞULLARI"
+        },
+        {
+          "ozgun": "Alvalıdelimehmed’inoğlu",
+          "ad": "ALVALIDELİMEHMED’İN OĞULLARI"
+        },
+        {
+          "ozgun": "Alvalıtokmakoğlu",
+          "ad": "ALVALITOKMAK OĞULLARI"
+        },
+        {
+          "ozgun": "Aşcıoğlu",
+          "ad": "AŞCI OĞULLARI"
+        },
+        {
+          "ozgun": "Atıcıoğlu",
+          "ad": "ATICI OĞULLARI"
+        },
+        {
+          "ozgun": "Baddaloğlu",
+          "ad": "BADDAL OĞULLARI"
+        },
+        {
+          "ozgun": "Bağbanoğlu",
+          "ad": "BAĞBAN OĞULLARI"
+        },
+        {
+          "ozgun": "Bekdaşoğlu",
+          "ad": "BEKDAŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Bostanzâde",
+          "ad": "BOSTAN OĞULLARI"
+        },
+        {
+          "ozgun": "Boyacıoğlu",
+          "ad": "BOYACI OĞULLARI"
+        },
+        {
+          "ozgun": "Cebrişoğlu",
+          "ad": "CEBRİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Çarıtoğlu",
+          "ad": "ÇARIT OĞULLARI"
+        },
+        {
+          "ozgun": "Çürikoğlu",
+          "ad": "ÇÜRİK OĞULLARI"
+        },
+        {
+          "ozgun": "Dalhançeroğlu",
+          "ad": "DALHANÇER OĞULLARI"
+        },
+        {
+          "ozgun": "Debeklioğlu",
+          "ad": "DEBEKLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Dedeoğlu",
+          "ad": "DEDE OĞULLARI"
+        },
+        {
+          "ozgun": "Dervişoğlu",
+          "ad": "DERVİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Doğanbeğlihalidoğlu",
+          "ad": "DOĞANBEĞLİHALİD OĞULLARI"
+        },
+        {
+          "ozgun": "Duhancıoğlu",
+          "ad": "DUHANCI OĞULLARI"
+        },
+        {
+          "ozgun": "Firdevsoğlu",
+          "ad": "FİRDEVS OĞULLARI"
+        },
+        {
+          "ozgun": "Gökmanoğlu",
+          "ad": "GÖKMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıbostanzâde",
+          "ad": "HACIBOSTAN OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıhaliloğlu",
+          "ad": "HACIHALİL OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıoğlu",
+          "ad": "HACI OĞULLARI"
+        },
+        {
+          "ozgun": "Hafızoğlu",
+          "ad": "HAFIZ OĞULLARI"
+        },
+        {
+          "ozgun": "Handerlioğlu",
+          "ad": "HANDERLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hatibzâde",
+          "ad": "HATİB OĞULLARI"
+        },
+        {
+          "ozgun": "Hıdırlıklıabdullahoğlu",
+          "ad": "HIDIRLIKLIABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "İnandıklıkarahüseyinoğlu",
+          "ad": "İNANDIKLIKARAHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Kalaycıoğlu",
+          "ad": "KALAYCI OĞULLARI"
+        },
+        {
+          "ozgun": "Karaalioğlu",
+          "ad": "KARAALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Karaaraboğlu",
+          "ad": "KARAARAB OĞULLARI"
+        },
+        {
+          "ozgun": "Kasaboğlu",
+          "ad": "KASAB OĞULLARI"
+        },
+        {
+          "ozgun": "Kavukçuömeroğlu",
+          "ad": "KAVUKÇUÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Kavvasoğlu",
+          "ad": "KAVVAS OĞULLARI"
+        },
+        {
+          "ozgun": "Kazakoğlu",
+          "ad": "KAZAK OĞULLARI"
+        },
+        {
+          "ozgun": "Keçioğlu",
+          "ad": "KEÇİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kelmadenoğlu",
+          "ad": "KELMADEN OĞULLARI"
+        },
+        {
+          "ozgun": "Kerevetcihaliloğlu",
+          "ad": "KEREVETCİHALİL OĞULLARI"
+        },
+        {
+          "ozgun": "Keşoğlanoğlu",
+          "ad": "KEŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Köseninoğlu",
+          "ad": "KÖSENİN OĞULLARI"
+        },
+        {
+          "ozgun": "Kürdoğlu",
+          "ad": "KÜRD OĞULLARI"
+        },
+        {
+          "ozgun": "Leğancıoğlu",
+          "ad": "LEĞANCI OĞULLARI"
+        },
+        {
+          "ozgun": "Leylakmusaoğlu",
+          "ad": "LEYLAKMUSA OĞULLARI"
+        },
+        {
+          "ozgun": "Lüleciömeroğlu",
+          "ad": "LÜLECİÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Marazoğlu",
+          "ad": "MARAZ OĞULLARI"
+        },
+        {
+          "ozgun": "Mestcioğlu",
+          "ad": "MESTCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Mısırlıoğlu",
+          "ad": "MISIRLI OĞULLARI"
+        },
+        {
+          "ozgun": "Mustafaoğlu",
+          "ad": "MUSTAFA OĞULLARI"
+        },
+        {
+          "ozgun": "Muytabzâde",
+          "ad": "MUYTAB OĞULLARI"
+        },
+        {
+          "ozgun": "Nalbendoğlu",
+          "ad": "NALBEND OĞULLARI"
+        },
+        {
+          "ozgun": "Natırhüseyinoğlu",
+          "ad": "NATIRHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Oduncuoğlu",
+          "ad": "ODUNCU OĞULLARI"
+        },
+        {
+          "ozgun": "Pabuccuosmanoğlu",
+          "ad": "PABUCCUOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Sarımehmedoğlu",
+          "ad": "SARIMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Sarıberberoğlu",
+          "ad": "SARIBERBER OĞULLARI"
+        },
+        {
+          "ozgun": "Selimoğlu",
+          "ad": "SELİM OĞULLARI"
+        },
+        {
+          "ozgun": "Serracoğlu",
+          "ad": "SERRAC OĞULLARI"
+        },
+        {
+          "ozgun": "Sipahizâde",
+          "ad": "SİPAHİ OĞULLARI"
+        },
+        {
+          "ozgun": "Şabanedeblioğlu",
+          "ad": "ŞABANEDEBLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Tahmisömeroğlu",
+          "ad": "TAHMİSÖMER OĞULLARI"
+        },
+        {
+          "ozgun": "Tektaşkoğlu",
+          "ad": "TEKTAŞK OĞULLARI"
+        },
+        {
+          "ozgun": "Tekyenişînzâde",
+          "ad": "TEKYENİŞÎN OĞULLARI"
+        },
+        {
+          "ozgun": "Tenekeoğlu",
+          "ad": "TENEKE OĞULLARI"
+        },
+        {
+          "ozgun": "Terzimehmedoğlu",
+          "ad": "TERZİMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Timurtaşlıoğlu",
+          "ad": "TİMURTAŞLI OĞULLARI"
+        },
+        {
+          "ozgun": "Titrekzâde",
+          "ad": "TİTREK OĞULLARI"
+        },
+        {
+          "ozgun": "Topçuoğlu",
+          "ad": "TOPÇU OĞULLARI"
+        },
+        {
+          "ozgun": "Uzunoğlu",
+          "ad": "UZUN OĞULLARI"
+        },
+        {
+          "ozgun": "Yağızatlıoğlu",
+          "ad": "YAĞIZATLI OĞULLARI"
+        },
+        {
+          "ozgun": "Yanıkoğlu",
+          "ad": "YANIK OĞULLARI"
+        },
+        {
+          "ozgun": "Yüzbaşızâde",
+          "ad": "YÜZBAŞI OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "KARATAŞ",
+      "sulaleler": [
+        {
+          "ozgun": "Abdioğlu",
+          "ad": "ABDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Abdurrezzakoğlu",
+          "ad": "ABDURREZZAK OĞULLARI"
+        },
+        {
+          "ozgun": "Abzeoğlu",
+          "ad": "ABZE OĞULLARI"
+        },
+        {
+          "ozgun": "Akmehmedoğlu",
+          "ad": "AKMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Bağbanoğlu",
+          "ad": "BAĞBAN OĞULLARI"
+        },
+        {
+          "ozgun": "Baltacıoğlu",
+          "ad": "BALTACI OĞULLARI"
+        },
+        {
+          "ozgun": "Benlarlıdeliosmanoğlu",
+          "ad": "BENLARLIDELİOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Berberoğlu",
+          "ad": "BERBER OĞULLARI"
+        },
+        {
+          "ozgun": "Beverdioğlu",
+          "ad": "BEVERDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Bezaz Ömer Efendizâde",
+          "ad": "BEZAZ ÖMER EFENDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Bezci İsmailoğlu",
+          "ad": "BEZCİ İSMAİL OĞULLARI"
+        },
+        {
+          "ozgun": "Bezcioğlu",
+          "ad": "BEZCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Bodanazoğlu",
+          "ad": "BODANAZ OĞULLARI"
+        },
+        {
+          "ozgun": "Cemaloğlu",
+          "ad": "CEMAL OĞULLARI"
+        },
+        {
+          "ozgun": "Ceybköseoğlu",
+          "ad": "CEYBKÖSE OĞULLARI"
+        },
+        {
+          "ozgun": "Ceybpehlivanoğlu",
+          "ad": "CEYBPEHLİVAN OĞULLARI"
+        },
+        {
+          "ozgun": "Cinoğlu",
+          "ad": "CİN OĞULLARI"
+        },
+        {
+          "ozgun": "Ciridoğlu",
+          "ad": "CİRİD OĞULLARI"
+        },
+        {
+          "ozgun": "Costanoğlu",
+          "ad": "COSTAN OĞULLARI"
+        },
+        {
+          "ozgun": "Çamurdanoğlu",
+          "ad": "ÇAMURDAN OĞULLARI"
+        },
+        {
+          "ozgun": "Çizmecioğlu",
+          "ad": "ÇİZMECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Çobanoğlu",
+          "ad": "ÇOBAN OĞULLARI"
+        },
+        {
+          "ozgun": "Çopuroğlu",
+          "ad": "ÇOPUR OĞULLARI"
+        },
+        {
+          "ozgun": "Çubukcuoğlu",
+          "ad": "ÇUBUKCU OĞULLARI"
+        },
+        {
+          "ozgun": "Davulcuoğlu",
+          "ad": "DAVULCU OĞULLARI"
+        },
+        {
+          "ozgun": "Değirmancıoğlu",
+          "ad": "DEĞİRMANCI OĞULLARI"
+        },
+        {
+          "ozgun": "Deliosmanoğlu",
+          "ad": "DELİOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Dervişahmedoğlu",
+          "ad": "DERVİŞAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Diftikcihasanoğlu",
+          "ad": "DİFTİKCİHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Dülgersalihoğlu",
+          "ad": "DÜLGERSALİH OĞULLARI"
+        },
+        {
+          "ozgun": "Eğecioğlu",
+          "ad": "EĞECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Elvanlarınoğlu",
+          "ad": "ELVANLARIN OĞULLARI"
+        },
+        {
+          "ozgun": "Emiralioğlu",
+          "ad": "EMİRALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıismailoğlu",
+          "ad": "HACIİSMAİL OĞULLARI"
+        },
+        {
+          "ozgun": "Hacımustafaoğlu",
+          "ad": "HACIMUSTAFA OĞULLARI"
+        },
+        {
+          "ozgun": "Hallâcoğlu",
+          "ad": "HALLÂC OĞULLARI"
+        },
+        {
+          "ozgun": "Hasanoğlu",
+          "ad": "HASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Hindilioğlu",
+          "ad": "HİNDİLİ OĞULLARI"
+        },
+        {
+          "ozgun": "İmamoğlu",
+          "ad": "İMAM OĞULLARI"
+        },
+        {
+          "ozgun": "İsaoğlu",
+          "ad": "İSA OĞULLARI"
+        },
+        {
+          "ozgun": "Karışoğlu",
+          "ad": "KARIŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Karpuzcununoğlu",
+          "ad": "KARPUZCUNUN OĞULLARI"
+        },
+        {
+          "ozgun": "Kazıkcıoğlu",
+          "ad": "KAZIKCI OĞULLARI"
+        },
+        {
+          "ozgun": "Keneklioğlu",
+          "ad": "KENEKLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Kethudaoğlu",
+          "ad": "KETHUDA OĞULLARI"
+        },
+        {
+          "ozgun": "Kevakişoğlu",
+          "ad": "KEVAKİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Kirmanoğlu",
+          "ad": "KİRMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Köralioğlu",
+          "ad": "KÖRALİ OĞULLARI"
+        },
+        {
+          "ozgun": "KüçükMehmedoğlu",
+          "ad": "KÜÇÜKMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Kürdoğlu",
+          "ad": "KÜRD OĞULLARI"
+        },
+        {
+          "ozgun": "Kürekoğlu",
+          "ad": "KÜREK OĞULLARI"
+        },
+        {
+          "ozgun": "Mısırlıoğlu",
+          "ad": "MISIRLI OĞULLARI"
+        },
+        {
+          "ozgun": "Mildanoğlu",
+          "ad": "MİLDAN OĞULLARI"
+        },
+        {
+          "ozgun": "Mollaahmedoğlu",
+          "ad": "MOLLAAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Musabeyzâde",
+          "ad": "MUSABEY OĞULLARI"
+        },
+        {
+          "ozgun": "Nalbandhacımustafaoğlu",
+          "ad": "NALBANDHACIMUSTAFA OĞULLARI"
+        },
+        {
+          "ozgun": "Nalbandbaşıoğlu",
+          "ad": "NALBANDBAŞI OĞULLARI"
+        },
+        {
+          "ozgun": "Nalıncıoğlu",
+          "ad": "NALINCI OĞULLARI"
+        },
+        {
+          "ozgun": "Oduncuoğlu",
+          "ad": "ODUNCU OĞULLARI"
+        },
+        {
+          "ozgun": "Osmanbeyoğlu",
+          "ad": "OSMANBEY OĞULLARI"
+        },
+        {
+          "ozgun": "Öksüzalioğlu",
+          "ad": "ÖKSÜZALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Sağırismailoğlu",
+          "ad": "SAĞIRİSMAİL OĞULLARI"
+        },
+        {
+          "ozgun": "Satılmışoğlu",
+          "ad": "SATILMIŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Semercioğlu",
+          "ad": "SEMERCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Serracoğlu",
+          "ad": "SERRAC OĞULLARI"
+        },
+        {
+          "ozgun": "Sertibrahimoğlu",
+          "ad": "SERTİBRAHİM OĞULLARI"
+        },
+        {
+          "ozgun": "Solakzâde",
+          "ad": "SOLAK OĞULLARI"
+        },
+        {
+          "ozgun": "Somuncuoğlu",
+          "ad": "SOMUNCU OĞULLARI"
+        },
+        {
+          "ozgun": "Soytarıoğlu",
+          "ad": "SOYTARI OĞULLARI"
+        },
+        {
+          "ozgun": "Subaşıoğlu",
+          "ad": "SUBAŞI OĞULLARI"
+        },
+        {
+          "ozgun": "Suhteabdullahoğlu",
+          "ad": "SUHTEABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Suhteoğlu",
+          "ad": "SUHTE OĞULLARI"
+        },
+        {
+          "ozgun": "Süleymanoğlu",
+          "ad": "SÜLEYMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Şabcıoğlu",
+          "ad": "ŞABCI OĞULLARI"
+        },
+        {
+          "ozgun": "Tellikızıoğlu",
+          "ad": "TELLİKIZI OĞULLARI"
+        },
+        {
+          "ozgun": "Tenbeloğlu",
+          "ad": "TENBEL OĞULLARI"
+        },
+        {
+          "ozgun": "Topaloğlu",
+          "ad": "TOPAL OĞULLARI"
+        },
+        {
+          "ozgun": "Tozullumustafaoğlu",
+          "ad": "TOZULLUMUSTAFA OĞULLARI"
+        },
+        {
+          "ozgun": "Türkmanoğlu",
+          "ad": "TÜRKMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Uğurlualioğlu",
+          "ad": "UĞURLUALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Uydurupoğlu",
+          "ad": "UYDURUP OĞULLARI"
+        },
+        {
+          "ozgun": "Üçkarışoğlu",
+          "ad": "ÜÇKARIŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Veliyüddinoğlu",
+          "ad": "VELİYÜDDİN OĞULLARI"
+        },
+        {
+          "ozgun": "Yapılıoğlu",
+          "ad": "YAPILI OĞULLARI"
+        },
+        {
+          "ozgun": "Yatahmedoğlu",
+          "ad": "YATAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Yunusoğlu",
+          "ad": "YUNUS OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "KAYSERPEK",
+      "sulaleler": [
+        {
+          "ozgun": "Ağaoğlu",
+          "ad": "AĞA OĞULLARI"
+        },
+        {
+          "ozgun": "Ahmedoğlu",
+          "ad": "AHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Aktaşlıhayranoğlu",
+          "ad": "AKTAŞLIHAYRAN OĞULLARI"
+        },
+        {
+          "ozgun": "Alibeyoğlu",
+          "ad": "ALİBEY OĞULLARI"
+        },
+        {
+          "ozgun": "Baldıroğlu",
+          "ad": "BALDIR OĞULLARI"
+        },
+        {
+          "ozgun": "Bostancıoğlu",
+          "ad": "BOSTANCI OĞULLARI"
+        },
+        {
+          "ozgun": "Bostanoğlu",
+          "ad": "BOSTAN OĞULLARI"
+        },
+        {
+          "ozgun": "Boyacıoğlu",
+          "ad": "BOYACI OĞULLARI"
+        },
+        {
+          "ozgun": "Cebecioğlu",
+          "ad": "CEBECİ OĞULLARI"
+        },
+        {
+          "ozgun": "Cılkacıoğlu",
+          "ad": "CILKACI OĞULLARI"
+        },
+        {
+          "ozgun": "Cuşkaraoğlu",
+          "ad": "CUŞKARA OĞULLARI"
+        },
+        {
+          "ozgun": "Çavuşoğlu",
+          "ad": "ÇAVUŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Çinicioğlu",
+          "ad": "ÇİNİCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Çobanoğlu",
+          "ad": "ÇOBAN OĞULLARI"
+        },
+        {
+          "ozgun": "Çuloğlu",
+          "ad": "ÇUL OĞULLARI"
+        },
+        {
+          "ozgun": "Debbâğmehmedoğlu",
+          "ad": "DEBBÂĞMEHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Debbâğzâde",
+          "ad": "DEBBÂĞ OĞULLARI"
+        },
+        {
+          "ozgun": "Değirmencikeloğlanoğlu",
+          "ad": "DEĞİRMENCİKEL OĞULLARI"
+        },
+        {
+          "ozgun": "Derelizâde",
+          "ad": "DERELİ OĞULLARI"
+        },
+        {
+          "ozgun": "Derziibrahimoğlu",
+          "ad": "DERZİİBRAHİM OĞULLARI"
+        },
+        {
+          "ozgun": "Doğanbeylioğlu",
+          "ad": "DOĞANBEYLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Düğmelisalihoğlu",
+          "ad": "DÜĞMELİSALİH OĞULLARI"
+        },
+        {
+          "ozgun": "Elmalızâde",
+          "ad": "ELMALI OĞULLARI"
+        },
+        {
+          "ozgun": "Emirhasanoğlu",
+          "ad": "EMİRHASAN OĞULLARI"
+        },
+        {
+          "ozgun": "Emirhüseyinoğlu",
+          "ad": "EMİRHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Erceklioğlu",
+          "ad": "ERCEKLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Eroğlu",
+          "ad": "ER OĞULLARI"
+        },
+        {
+          "ozgun": "Eskicidelihüseyinoğlu",
+          "ad": "ESKİCİDELİHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Eskicioğlu",
+          "ad": "ESKİCİ OĞULLARI"
+        },
+        {
+          "ozgun": "Etmekciabdullahoğlu",
+          "ad": "ETMEKCİABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Eyyuboğlu",
+          "ad": "EYYUB OĞULLARI"
+        },
+        {
+          "ozgun": "Firdevszâde",
+          "ad": "FİRDEVS OĞULLARI"
+        },
+        {
+          "ozgun": "Gazazcıoğlu",
+          "ad": "GAZAZCI OĞULLARI"
+        },
+        {
+          "ozgun": "Gedeneliosmanoğlu",
+          "ad": "GEDENELİOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Gökgözoğlu",
+          "ad": "GÖKGÖZ OĞULLARI"
+        },
+        {
+          "ozgun": "Gülşahoğlu",
+          "ad": "GÜLŞAH OĞULLARI"
+        },
+        {
+          "ozgun": "Gümüşgerdanoğlu",
+          "ad": "GÜMÜŞGERDAN OĞULLARI"
+        },
+        {
+          "ozgun": "Gürcanlıoğlu",
+          "ad": "GÜRCANLI OĞULLARI"
+        },
+        {
+          "ozgun": "Hacezâde",
+          "ad": "HACE OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıabdullahoğlu",
+          "ad": "HACIABDULLAH OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıabdülkadiroğlu",
+          "ad": "HACIABDÜLKADİR OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıahmedoğlu",
+          "ad": "HACIAHMED OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıalioğlu",
+          "ad": "HACIALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıcilvezâde",
+          "ad": "HACICİLVE OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıdolıcazâde",
+          "ad": "HACIDOLICA OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıoğlu",
+          "ad": "HACI OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıosmanoğlu",
+          "ad": "HACIOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Hacışeyhzâde",
+          "ad": "HACIŞEYH OĞULLARI"
+        },
+        {
+          "ozgun": "Halıcısalihoğlu",
+          "ad": "HALICISALİH OĞULLARI"
+        },
+        {
+          "ozgun": "Harimoğlu",
+          "ad": "HARİM OĞULLARI"
+        },
+        {
+          "ozgun": "Homarcıoğlu",
+          "ad": "HOMARCI OĞULLARI"
+        },
+        {
+          "ozgun": "Hoşnioğlu",
+          "ad": "HOŞNİ OĞULLARI"
+        },
+        {
+          "ozgun": "Hurioğlu",
+          "ad": "HURİ OĞULLARI"
+        },
+        {
+          "ozgun": "İbişoğlu",
+          "ad": "İBİŞ OĞULLARI"
+        },
+        {
+          "ozgun": "İbrahimoğlu",
+          "ad": "İBRAHİM OĞULLARI"
+        },
+        {
+          "ozgun": "İmamağaoğlu",
+          "ad": "İMAMAĞA OĞULLARI"
+        },
+        {
+          "ozgun": "İmâmoğlu",
+          "ad": "İMÂM OĞULLARI"
+        },
+        {
+          "ozgun": "İnaclıibrahimoğlu",
+          "ad": "İNACLIİBRAHİM OĞULLARI"
+        },
+        {
+          "ozgun": "İnehanoğlu",
+          "ad": "İNEHAN OĞULLARI"
+        },
+        {
+          "ozgun": "İslâmzâde",
+          "ad": "İSLÂM OĞULLARI"
+        },
+        {
+          "ozgun": "Kabacaoğlu",
+          "ad": "KABACA OĞULLARI"
+        },
+        {
+          "ozgun": "Karaalioğlu",
+          "ad": "KARAALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Karaemiroğlu",
+          "ad": "KARAEMİR OĞULLARI"
+        },
+        {
+          "ozgun": "Karabacakoğlu",
+          "ad": "KARABACAK OĞULLARI"
+        },
+        {
+          "ozgun": "Mollaosmanoğlu",
+          "ad": "MOLLAOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Mütevellizâde",
+          "ad": "MÜTEVELLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Niğdelioğlu",
+          "ad": "NİĞDELİ OĞULLARI"
+        },
+        {
+          "ozgun": "Oduncuoğlu",
+          "ad": "ODUNCU OĞULLARI"
+        },
+        {
+          "ozgun": "Pabuccuhüseyinoğlu",
+          "ad": "PABUCCUHÜSEYİN OĞULLARI"
+        },
+        {
+          "ozgun": "Palabıyıkoğlu",
+          "ad": "PALABIYIK OĞULLARI"
+        },
+        {
+          "ozgun": "Partalalioğlu",
+          "ad": "PARTALALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Pekmezoğlu",
+          "ad": "PEKMEZ OĞULLARI"
+        },
+        {
+          "ozgun": "Rahimoğlu",
+          "ad": "RAHİM OĞULLARI"
+        },
+        {
+          "ozgun": "Receboğlu",
+          "ad": "RECEB OĞULLARI"
+        },
+        {
+          "ozgun": "Safalioğlu",
+          "ad": "SAFALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Sarımustafaoğlu",
+          "ad": "SARIMUSTAFA OĞULLARI"
+        },
+        {
+          "ozgun": "Satılmışoğlu",
+          "ad": "SATILMIŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Semuzoğlu",
+          "ad": "SEMUZ OĞULLARI"
+        },
+        {
+          "ozgun": "Sipâhîzade",
+          "ad": "SİPÂHÎ OĞULLARI"
+        },
+        {
+          "ozgun": "Sivaslıoğlu",
+          "ad": "SİVASLI OĞULLARI"
+        },
+        {
+          "ozgun": "Sivrioğlu",
+          "ad": "SİVRİ OĞULLARI"
+        },
+        {
+          "ozgun": "Sucuhaliloğlu",
+          "ad": "SUCUHALİL OĞULLARI"
+        },
+        {
+          "ozgun": "Şabanoğlu",
+          "ad": "ŞABAN OĞULLARI"
+        },
+        {
+          "ozgun": "Şekeroğlu",
+          "ad": "ŞEKER OĞULLARI"
+        },
+        {
+          "ozgun": "Tahiroğlu",
+          "ad": "TAHİR OĞULLARI"
+        },
+        {
+          "ozgun": "Terziibrahimoğlu",
+          "ad": "TERZİİBRAHİM OĞULLARI"
+        },
+        {
+          "ozgun": "Timurcıdelialioğlu",
+          "ad": "TİMURCIDELİALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Timurcuoğlu",
+          "ad": "TİMURCU OĞULLARI"
+        },
+        {
+          "ozgun": "Topaloğlu",
+          "ad": "TOPAL OĞULLARI"
+        },
+        {
+          "ozgun": "Tuhtelioğlu",
+          "ad": "TUHTELİ OĞULLARI"
+        },
+        {
+          "ozgun": "Tüneylioğlu",
+          "ad": "TÜNEYLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Uzunoğlu",
+          "ad": "UZUN OĞULLARI"
+        },
+        {
+          "ozgun": "Üçkarışoğlu",
+          "ad": "ÜÇKARIŞ OĞULLARI"
+        },
+        {
+          "ozgun": "Velibeşeoğlu",
+          "ad": "VELİBEŞE OĞULLARI"
+        },
+        {
+          "ozgun": "Yakupdedeoğlu",
+          "ad": "YAKUPDEDE OĞULLARI"
+        },
+        {
+          "ozgun": "Yedioğlu",
+          "ad": "YEDİ OĞULLARI"
+        },
+        {
+          "ozgun": "Yeniosmanoğlu",
+          "ad": "YENİOSMAN OĞULLARI"
+        },
+        {
+          "ozgun": "Yeşillioğlu",
+          "ad": "YEŞİLLİ OĞULLARI"
+        },
+        {
+          "ozgun": "Yumuşakoğlu",
+          "ad": "YUMUŞAK OĞULLARI"
+        },
+        {
+          "ozgun": "Yurdlukzâde",
+          "ad": "YURDLUK OĞULLARI"
+        },
+        {
+          "ozgun": "Yusufoğlu",
+          "ad": "YUSUF OĞULLARI"
+        },
+        {
+          "ozgun": "Zağrızoğlu",
+          "ad": "ZAĞRIZ OĞULLARI"
+        }
+      ]
+    },
+    {
+      "mahalle": "KAL'A-İ KANGIRI",
+      "sulaleler": [
+        {
+          "ozgun": "Bölükbaşıoğlu",
+          "ad": "BÖLÜKBAŞI OĞULLARI"
+        },
+        {
+          "ozgun": "Delisancakdaroğlu",
+          "ad": "DELİSANCAKDAR OĞULLARI"
+        },
+        {
+          "ozgun": "Derzisalioğlu",
+          "ad": "DERZİSALİ OĞULLARI"
+        },
+        {
+          "ozgun": "Eyseoğlu",
+          "ad": "EYSE OĞULLARI"
+        },
+        {
+          "ozgun": "Hacı Bostanzâde",
+          "ad": "HACI BOSTAN OĞULLARI"
+        },
+        {
+          "ozgun": "Hacıhatiboğlu",
+          "ad": "HACIHATİB OĞULLARI"
+        },
+        {
+          "ozgun": "Kanbiloğlu",
+          "ad": "KANBİL OĞULLARI"
+        },
+        {
+          "ozgun": "Karabatdımoğlu",
+          "ad": "KARABATDIM OĞULLARI"
+        },
+        {
+          "ozgun": "Karirdimoğlu",
+          "ad": "KARİRDİM OĞULLARI"
+        },
+        {
+          "ozgun": "Sarınınoğlu",
+          "ad": "SARININ OĞULLARI"
+        }
+      ]
+    }
+  ]
+}
