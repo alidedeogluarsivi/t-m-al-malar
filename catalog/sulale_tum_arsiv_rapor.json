@@ -350,7 +350,7 @@
   "source_rows": 36143,
   "family_mentions": 84354,
   "export_rows": 72568,
-  "candidate": 21019,
+  "candidate": 16079,
   "source_missing": [],
   "recovered_current_matches": 358,
   "historic_provenance_rows": 35857,
@@ -359,7 +359,7 @@
     "records": 68491,
     "unique_names": 15693,
     "source_rows": 72568,
-    "places": 4096,
+    "places": 3891,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
