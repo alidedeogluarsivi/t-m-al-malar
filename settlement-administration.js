@@ -166,8 +166,19 @@
       refs.length ? refs.map(ref => [province,sanjak,district,[ref]]) : [[province,sanjak,district,[]]]);
     const markerRows = (place.refs || []).map(([number, district]) => ['', '', district, citations('NFS.d.' + number)]);
     const id = !place.historical && identity(place.il, place.ilce, place.name);
+    const isSarayduzuGoynukoren = id === identity('Sinop', 'Saraydüzü', 'Göynükören');
+    if (id === identity('Çorum', 'Kargı', 'Sünlük')) {
+      const note = document.createElement('p');
+      note.textContent = '1845 · NFS.d.1933 ve NFS.d.1934’te Hacıhamza kazasına bağlı Mandıra, bugünkü Sünlük köyünün Mandıra mevkiidir. Harita noktası Sünlük köy merkezini gösterir. Mandıra’nın kesin konumu açık.';
+      section.append(note);
+    }
     function draw(rows, loading = false, failed = false) {
-      const {entries, otherRefs} = summarize(rows);
+      const scopedRows = isSarayduzuGoynukoren
+        ? rows.map(([province, sanjak, district, refs]) =>
+            [province, sanjak, district, refs.filter(ref => citationKey(ref) !== 'nfsd702')])
+          .filter((row, index) => row[3].length || (rows[index][3].length === 0 && districtKey(row[2]) !== 'dortdivan'))
+        : rows;
+      const {entries, otherRefs} = summarize(scopedRows);
       content.replaceChildren();
       if (!entries.length) {
         content.textContent = loading ? 'Yükleniyor…' : failed ? 'Veri yüklenemedi' : 'Tarihî idarî kayıt henüz eşleştirilmedi.';
