@@ -474,13 +474,11 @@ function addDot(p,layer,overview){
   .on('click',()=>selectPlace(p)).addTo(layer);
 }
 function documentLabels(p){
+ // The source line contains only original Ottoman archive NFS identifiers.
+ // Historic kaza names are drawn on their own boundary layer, not appended to citations.
  const refs=metadata(p)?.refs||[];
- const grouped=new Map();
- for(const [number,kaza] of refs){
-  if(!grouped.has(kaza))grouped.set(kaza,[]);
-  grouped.get(kaza).push('NFS.d.'+number);
- }
- return [...grouped].map(([kaza,numbers])=>kaza?numbers.join(', ')+' · '+kaza:numbers.join(', '));
+ return [...new Set(refs.map(([number])=>Number(number)).filter(Number.isFinite))]
+  .sort((a,b)=>a-b).map(number=>'NFS.d.'+number);
 }
 function labelPlace(p,layer){
  const docs=documentLabels(p);
