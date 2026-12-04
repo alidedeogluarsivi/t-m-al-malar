@@ -139,6 +139,16 @@
     section.innerHTML = '<h3>TARİHÎ İDARÎ BAĞLILIK</h3><div aria-live="polite"></div>';
     root.prepend(section);
     const content = section.lastElementChild;
+    if (!place.historical && key(place.il) === 'samsun' &&
+        ['alacam', 'bafra'].includes(key(place.ilce)) && key(place.name) === 'mustecep') {
+      const transfer = document.createElement('p');
+      transfer.textContent = '1953 · Müstecep köyü Alaçam kazasından Bafra kazasının merkez nahiyesine bağlandı. ';
+      const source = document.createElement('a');
+      source.href = 'https://dhgm.meb.gov.tr/tebligler-dergisi/1953/1953_Sayi_737_786_1953_22565.pdf#page=93';
+      source.textContent = '25941 sayılı karar';
+      transfer.append(source);
+      section.append(transfer);
+    }
     const direct = fromRecords(records, place.historical).flatMap(([province,sanjak,district,refs]) =>
       refs.length ? refs.map(ref => [province,sanjak,district,[ref]]) : [[province,sanjak,district,[]]]);
     const markerRows = (place.refs || []).map(([number, district]) => ['', '', district, citations('NFS.d.' + number)]);
