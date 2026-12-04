@@ -1,0 +1,92 @@
+{
+  "kaza": "ŞARKİPARE",
+  "kaynak": [
+    "BOA NFS.d.2443",
+    "BOA NFS.d.2444",
+    "ML.VRD.TMT.d.14621",
+    "ML.VRD.TMT.d.14622",
+    "ML.VRD.TMT.d.14623",
+    "ML.VRD.TMT.d.14624",
+    "ML.VRD.TMT.d.14655"
+  ],
+  "yerlesimler": [
+    {
+      "tarihi": "ÇAYLI",
+      "guncel": "Çaylı",
+      "ilce": "Turhal",
+      "nfs1839": {
+        "sayfa": 4,
+        "hane": 97,
+        "erkek": 197
+      },
+      "nfs1840": {
+        "varak": 4,
+        "hane": 135
+      },
+      "tmt": "14623"
+    },
+    {
+      "tarihi": "CEYME",
+      "guncel": "Çime",
+      "ilce": "Sulusaray",
+      "nfs1839": {
+        "sayfa": 3,
+        "hane": 8,
+        "erkek": 27,
+        "okuma": "HIMA"
+      },
+      "nfs1840": {
+        "varak": 12,
+        "hane": 16
+      },
+      "tmt": "14621"
+    },
+    {
+      "tarihi": "ÇIKRIK",
+      "guncel": "Çıkrık",
+      "ilce": "Yeşilyurt",
+      "nfs1839": {
+        "sayfa": 1,
+        "hane": 15,
+        "erkek": 37
+      },
+      "nfs1840": {
+        "varak": 13,
+        "hane": 21
+      },
+      "tmt": "14655"
+    },
+    {
+      "tarihi": "DEDEALİ",
+      "guncel": "Dedeli",
+      "ilce": "Tokat Merkez",
+      "nfs1839": {
+        "sayfa": 10,
+        "hane": 5,
+        "erkek": 25,
+        "okuma": "DEDELİ"
+      },
+      "nfs1840": {
+        "varak": 15,
+        "hane": 5
+      }
+    },
+    {
+      "tarihi": "ÇÖKELİK KIŞLA",
+      "guncel": "Çökelik Kışla",
+      "ilce": "Tokat Merkez",
+      "nfs1839": {
+        "sayfa": 11,
+        "hane": 8,
+        "erkek": 32,
+        "okuma": "BEDELKISAL (YANLIŞ)"
+      },
+      "nfs1840": {
+        "varak": 17,
+        "hane": 7
+      },
+      "tmt": "14624"
+    }
+  ],
+  "not": "BEDELKISAL ayrı yerleşim değildir. Kullanıcı düzeltmesi: doğru ad ÇÖKELİK KIŞLA. TMT 14622 içindeki yerleşimler henüz ayrıştırılmadı."
+}
