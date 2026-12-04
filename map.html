@@ -1310,6 +1310,17 @@ function renderFinder(){
     family:true,place:result,open:()=>result.historical?window.location.assign('./kaza-nfs-fihristleri.html?'+new URLSearchParams({ara:result.matches[0]||'',karye:result.name,bolge:result.ilce}).toString()):selectPlace(archivePoints.get(key)||result)});
   }
  }
+ // Çankırı merkezdeki 11 tarihî mahalleyi ve sülalelerini aynı ana aramada göster.
+ if(window.Cankiri1833Overlay&&!temettuat){
+  const sought=familyOnly?query.replace(/^sulale\s*:\s*/,''):query;
+  const found=Cankiri1833Overlay.lookup(sought).slice(0,11);
+  for(const row of found){
+   choices.push({name:row.mahalle,info:'ÇANKIRI MERKEZ · 1836–1837 · BOA NFS.d.1833'+
+    (row.matched.length?' · '+row.matched.slice(0,2).join(', '):'')+
+    (row.guncel?' · GÜNCEL: '+row.guncel:''),
+    open:()=>Cankiri1833Overlay.open(row.mahalle)});
+  }
+ }
  // Historical Excel rows without a verified modern location stay searchable here,
  // rather than being falsely plotted at an unrelated same-named village.
  if(!temettuat&&!familyOnly){
@@ -1373,6 +1384,11 @@ $('archiveQuery').oninput=()=>{
 $('archiveFind').onsubmit=async e=>{
  e.preventDefault();
  const submitted=$('archiveQuery').value;
+ // Tam tarihî mahalle veya BOA NFS.d.1833 araması varsa doğrudan 11 dilime git.
+ const local=window.Cankiri1833Overlay?Cankiri1833Overlay.lookup(submitted):[];
+ const exactLocal=local.find(x=>norm(x.mahalle)===norm(submitted))||
+  (/1833/.test(submitted)?local[0]:null);
+ if(exactLocal){closeFinder();Cankiri1833Overlay.open(exactLocal.mahalle);return}
  if(await updateFamilySearch(true)){closeFinder();return}
  if($('archiveQuery').value!==submitted)return;
  const first=renderFinder()?.[0];
