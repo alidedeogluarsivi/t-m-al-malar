@@ -244,7 +244,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 <a href="./dergi.html">HAFTALIK E-DERGİ</a>
 <a href="./haberler.html">BASINDA BİZ</a>
 </nav>
-<iframe class="home-map" id="unifiedHomeMap" src="./map.html?embed=1&amp;20261204-tokat-excel-kartlari-6" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
+<iframe class="home-map" id="unifiedHomeMap" src="./map.html?embed=1&amp;20261204-tokat-excel-kartlari-7" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
 
 <section class="hero">
 <div class="eyebrow">ALİDEDEOĞLU ARŞİVİ · DİJİTAL KÜLLİYAT</div>
@@ -811,7 +811,7 @@ function focusUnifiedHomeMap(record){
   const frame=document.getElementById('unifiedHomeMap');
   const url=new URL('./map.html',location.href);
   url.searchParams.set('embed','1');
-  url.searchParams.set('v','20261204-tokat-excel-kartlari-6');
+  url.searchParams.set('v','20261204-tokat-excel-kartlari-7');
   if(record){
     for(const [key,value] of Object.entries({il:record.il,ilce:record.ilce,koy:record.koy})){
       if(value)url.searchParams.set(key,value);
