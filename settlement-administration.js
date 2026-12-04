@@ -141,6 +141,9 @@
     const content = section.lastElementChild;
     if (!place.historical && key(place.il) === 'samsun' &&
         ['alacam', 'bafra'].includes(key(place.ilce)) && key(place.name) === 'mustecep') {
+      const history = document.createElement('p');
+      history.textContent = 'Müstacap ve Müstecab, bugünkü Müstecep’in tarihî adlarıdır. Alaçam kayıtları NFS.d.979, 990 ve 992; Bafra kaydı NFS.d.972.';
+      section.append(history);
       const transfer = document.createElement('p');
       transfer.textContent = '1953 · Müstecep köyü Alaçam kazasından Bafra kazasının merkez nahiyesine bağlandı. ';
       const source = document.createElement('a');
