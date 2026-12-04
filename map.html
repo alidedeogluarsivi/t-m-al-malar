@@ -965,6 +965,36 @@ function insertArchive(rec,audited=false){
  if(rec.id && dest.some(existing=>existing.id===rec.id))return;
  dest.push(rec);
 }
+// Tokat Excel fihristlerinden yalnız güncel yerleşim adı tekil olarak doğrulananlar kartlara bağlanır.
+let tokatExcelLoaded=false;
+async function loadTokatExcelCards(){
+ if(tokatExcelLoaded)return 0;
+ const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-1');
+ let added=0;
+ for(const item of payload.records||[]){
+  if(!item.g || !item.g.ilce || !item.g.koy)continue;
+  const defter=item.n ? 'BOA NFS.d.'+item.n : '';
+  const entry={
+   id:'tokat-excel-'+[item.s,item.y,item.n,item.p,item.a].join('|'),
+   il:'Tokat',ilce:item.g.ilce,koy:item.g.koy,
+   tarihi_kaza:item.k,tarihi_karye:item.a,
+   eslesme_kesin:true,
+   defterler:[{
+    defter,tur:'NÜFUS',tarihi_kaza:item.k,
+    kayit_adi:item.a,yil:item.y,sayfa:item.p,hane:item.h,erkek:item.e,
+    eslesme_durumu:item.durum,
+    aciklama:defter?'Kaynak: BOA '+defter.replace(/^BOA /,''):'Excel fihristi: arşiv defter numarası ayrıca doğrulanacak'
+   }]
+  };
+  insertArchive(entry,true);added++;
+ }
+ tokatExcelLoaded=true;
+ ++archiveVersion;
+ if(selectedPlace)showDetails(selectedPlace);
+ renderPlaces(true);renderOverview();
+ if(finderOpen)renderFinder();
+ return added;
+}
 async function ingestNDJSON(path,keepLegacy){
  try{
   const response=await fetch(path,{signal:AbortSignal.timeout(18000)});if(!response.ok)throw Error(path+' HTTP '+response.status);
@@ -1357,6 +1387,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   $('province').innerHTML='<option value="">İL SEÇİN</option>'+provinces.map(p=>'<option value="'+esc(p.properties.name)+'">'+esc(p.properties.name)+'</option>').join('');
   for(const row of ArchiveFamilyAudit.archiveRows())insertArchive(row,true);
   resetCountry();
+  void loadTokatExcelCards().catch(error=>console.warn('Tokat Excel yerleşim fihristi yüklenemedi',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
