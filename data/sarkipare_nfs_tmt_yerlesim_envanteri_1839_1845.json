@@ -72,8 +72,8 @@
       }
     },
     {
-      "tarihi": "ÇÖKELİK KIŞLA",
-      "guncel": "Çökelik Kışla",
+      "tarihi": "ÇÖKELİKKIŞLA",
+      "guncel": "Çökelikkışla",
       "ilce": "Tokat Merkez",
       "nfs1839": {
         "sayfa": 11,
@@ -88,5 +88,5 @@
       "tmt": "14624"
     }
   ],
-  "not": "BEDELKISAL ayrı yerleşim değildir. Kullanıcı düzeltmesi: doğru ad ÇÖKELİK KIŞLA. TMT 14622 içindeki yerleşimler henüz ayrıştırılmadı."
+  "not": "BEDELKISAL kullanıcının yanlış yazımıdır; ayrı yerleşim değildir. Doğru ad ÇÖKELİKKIŞLA. TMT 14622 içindeki yerleşimler henüz ayrıştırılmadı."
 }
