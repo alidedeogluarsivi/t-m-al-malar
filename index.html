@@ -170,7 +170,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 :where(a,button,input,select):focus-visible{outline:3px solid #b57926;outline-offset:2px}
 .topBanner{margin-top:18px;border-radius:16px;max-height:390px}
 @media(max-width:520px){.sectionNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sectionNav a{font-size:.78rem;line-height:1.35}.hero h1{font-size:1.65rem}}
-.homeMapWrap{position:relative;margin-bottom:14px}.homeMapWrap .home-map{margin-bottom:0}.homeZonguldakBtn{position:absolute;right:14px;top:57px;z-index:5;max-width:min(330px,60%);padding:11px 15px;background:#fff9e7;color:#142b3b;border:2px solid #142b3b;border-radius:9px;box-shadow:0 3px 12px #0004;font-size:12px;font-weight:900;line-height:1.25;cursor:pointer}.homeZonguldakBtn:focus-visible{outline:3px solid #318cff;outline-offset:2px}@media(max-width:660px){.homeZonguldakBtn{right:8px;top:60px;max-width:55%;padding:9px 8px;font-size:11px}}
+.home-map{margin-bottom:0}.homeZonguldakBtn{position:absolute;right:14px;top:57px;z-index:5;max-width:min(330px,60%);padding:11px 15px;background:#fff9e7;color:#142b3b;border:2px solid #142b3b;border-radius:9px;box-shadow:0 3px 12px #0004;font-size:12px;font-weight:900;line-height:1.25;cursor:pointer}.homeZonguldakBtn:focus-visible{outline:3px solid #318cff;outline-offset:2px}@media(max-width:660px){.homeZonguldakBtn{right:8px;top:60px;max-width:55%;padding:9px 8px;font-size:11px}}
 .home-map{display:block;width:100%;height:clamp(410px,67dvh,690px);border:1px solid var(--line);border-radius:12px;margin:0 0 14px;background:#ebece8}
 .whatsappContact {
   position: fixed;
@@ -244,22 +244,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 <a href="./dergi.html">HAFTALIK E-DERGİ</a>
 <a href="./haberler.html">BASINDA BİZ</a>
 </nav>
-<div class="homeMapWrap">
-  <button id="zonguldakHomeBtn" class="homeZonguldakBtn" type="button" aria-label="Zonguldak tarihî kaza sınırlarını haritada göster">ZONGULDAK · TARİHÎ KAZA SINIRLARI</button>
-  <iframe class="home-map" id="unifiedHomeMap" src="./map.html?embed=1&amp;v=20261204-zonguldak-kart-kaynaklari-5" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
-</div>
-<script>
-(function(){
-  const btn=document.getElementById('zonguldakHomeBtn');
-  const frame=document.getElementById('unifiedHomeMap');
-  if(!btn||!frame)return;
-  btn.addEventListener('click',function(){
-    frame.src='./map.html?embed=1&zonguldak=1&v=20261204-zonguldak-dogrudan-2';
-    btn.textContent='ZONGULDAK KAZALARI · HARİTA AÇIK';
-    btn.setAttribute('aria-pressed','true');
-  });
-})();
-</script>
+<iframe class="home-map" id="unifiedHomeMap" src="./map.html?embed=1&amp;v=20261204-tek-harita-duzen-6" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
 
 <section class="hero">
 <div class="eyebrow">ALİDEDEOĞLU ARŞİVİ · DİJİTAL KÜLLİYAT</div>
@@ -3628,7 +3613,6 @@ bindHistoricalControls();
 </script>
 
 <script src="./historical-1890.js?v=20261127"></script>
-<script src="./zonguldak-kaza-layer.js?v=20261204-1"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
 <script defer src="./catalog-overlay-20261129.js?v=20261201-hafik-audit2"></script>
 <script>
