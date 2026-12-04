@@ -969,6 +969,12 @@ function insertArchive(rec,audited=false){
  if(!rec||!rec.il||!rec.ilce||!rec.koy)return;
  if(!audited)ArchiveFamilyAudit.scrub(rec);
  const k=pointKey(rec.il,rec.ilce,rec.koy);
+ if(k===pointKey('Samsun','Alaçam','Uzunkıraç')){
+  rec={...rec,defterler:(rec.defterler||[]).map(entry=>
+   registerTitle(entry.defter,entry.tur).includes('NFS.d.940')
+    ? {...entry,tarihi_kaza:'Saray (Dikmen)'}
+    : entry)};
+ }
  if(!records.has(k)){
   const rows=[],region=districtKey(rec.il,rec.ilce);
   records.set(k,rows);
