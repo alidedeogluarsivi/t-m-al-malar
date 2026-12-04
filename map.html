@@ -148,6 +148,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script src="./archive-family-search.js?v=20261204-ayvansaray-beyseki"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
 <script src="./archive-period-map.js?v=20261204-nfs-kumeleri"></script>
+<script src="./cankiri-merkez-nfs1833.js?v=20261204-mahalleler"></script>
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261202-atkaracalar"></script>
 <script>
@@ -170,6 +171,7 @@ if(document.body.classList.contains('embedded'))document.body.dataset.layoutVers
 const $=id=>document.getElementById(id), norm=v=>String(v||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ç/g,'c');
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const map=L.map('map',{center:[39.05,35.2],zoom:6,minZoom:5,maxZoom:17,preferCanvas:true,zoomAnimation:false,markerZoomAnimation:false,fadeAnimation:false});
+if(window.Cankiri1833Overlay)Cankiri1833Overlay.install(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 let provinces=[],districts=[],level='country',chosenProvince=null,chosenDistrict=null;
 const periodPane=map.createPane('archivePeriodBoundaries');
