@@ -215,43 +215,11 @@ async function showZonguldakHistoricalKazas(){
 }
 void showZonguldakHistoricalKazas();
 // Zonguldak bölgesi, site ana haritasında kullanılan gerçek Leaflet nesnesine bağlıdır.
-let zonguldakReferenceLayer = null;
 const zonguldakFocus = $('zonguldakFocus');
-if (zonguldakFocus) zonguldakFocus.addEventListener('click', async function(){
+if (zonguldakFocus) zonguldakFocus.addEventListener('click', function(){
   map.fitBounds([[40.72,30.85],[42.18,33.35]],{padding:[16,16]});
-  if (zonguldakReferenceLayer) {
-    map.removeLayer(zonguldakReferenceLayer);
-    zonguldakReferenceLayer = null;
-    zonguldakFocus.textContent = 'ZONGULDAK KAZALARI';
-    return;
-  }
-  zonguldakFocus.disabled = true;
-  zonguldakFocus.textContent = 'KAZA SINIRLARI YÜKLENİYOR';
-  try {
-    const response = await fetch('./historical/kazas_boundaries_1899.geojson?v=20261204-zonguldak');
-    if (!response.ok) throw Error('Kaynak sınır dosyası: '+response.status);
-    const json = await response.json();
-    const selected = (json.features||[]).filter(f=>{
-      const p=f.properties||{};
-      return p.Vilayet==='Kastamonu' && p.Sanjak==='Bolu' &&
-        /Eregli \(Karadeniz\)|Bartin|Hamidiye \(Bolu\)/i.test(p.KazaName||'');
-    });
-    if (!selected.length) throw Error('Bölge kazaları bulunamadı');
-    zonguldakReferenceLayer=L.geoJSON({type:'FeatureCollection',features:selected},{
-      style:{color:'#101820',weight:3,fillColor:'#edb757',fillOpacity:.05,dashArray:'8 4'},
-      onEachFeature:function(feature,shape){
-        const p=feature.properties||{};
-        const name=String(p.KazaName||'Kaza').replace(/[&<>]/g,'');
-        shape.bindPopup('<b>'+name+'</b><div>1899 TARİHLİ KARŞILAŞTIRMA SINIRI</div><small>1831–1850 tarihli kesin kaza sınırı değildir.</small>');
-      }
-    }).addTo(map);
-    $('periodCoverage').textContent='ZONGULDAK: 1899 EREĞLİ / BARTIN / HAMİDİYE KARŞILAŞTIRMA SINIRLARI; 1831–1850 KATMANI AYRIDIR.';
-    zonguldakFocus.textContent='1899 KAZA SINIRLARINI GİZLE';
-  } catch (error) {
-    console.warn('Zonguldak sınır katmanı',error);
-    zonguldakFocus.title=String(error.message||error);
-    zonguldakFocus.textContent='ZONGULDAK KAZALARI';
-  } finally {zonguldakFocus.disabled=false;}
+  void showZonguldakHistoricalKazas();
+  zonguldakFocus.textContent='ZONGULDAK KAZALARINI GÖSTER';
 });
 const boundaryPane=map.createPane('districtBoundaries');
 boundaryPane.style.zIndex='410';
