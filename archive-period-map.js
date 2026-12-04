@@ -120,16 +120,13 @@
             if (!response.ok) throw Error('Kaza sınırları HTTP ' + response.status);
             return response.json();
           })
-      )).then(parts => {
-        const areas = new Map();
-        for (const part of parts) {
-          for (const area of part.areas) areas.set(area.kaza, area);
-        }
+      )).then(async parts => {
         const points = new Map();
         for (const part of parts) {
           for (const point of part.points || []) points.set(JSON.stringify([point.kaza,point.coordinates]),point);
         }
-        return {areas:[...areas.values()],points:[...points.values()]};
+        const clusters = await load('nfs-kaza-kumeleri-20261204');
+        return {areas:clusters.areas,points:[...points.values()]};
       })
         .catch(error => {kazaData = null; throw error;});
     }
