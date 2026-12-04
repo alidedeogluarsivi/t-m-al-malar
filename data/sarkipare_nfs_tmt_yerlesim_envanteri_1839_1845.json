@@ -11,13 +11,14 @@
   ],
   "yerlesimler": [
     {
-      "tarihi": "ÇAYLI",
+      "tarihi": "ÇAYLI(CA)",
       "guncel": "Çaylı",
       "ilce": "Turhal",
       "nfs1839": {
         "sayfa": 4,
         "hane": 97,
-        "erkek": 197
+        "erkek": 197,
+        "okuma": "ÇAYLICA"
       },
       "nfs1840": {
         "varak": 4,
@@ -26,14 +27,14 @@
       "tmt": "14623"
     },
     {
-      "tarihi": "CEYME",
+      "tarihi": "CEYME / HIMA / ÇİME",
       "guncel": "Çime",
       "ilce": "Sulusaray",
       "nfs1839": {
         "sayfa": 3,
         "hane": 8,
         "erkek": 27,
-        "okuma": "HIMA"
+        "okuma": "HIMA (ÇİME / CEYME olarak kabul)"
       },
       "nfs1840": {
         "varak": 12,
@@ -57,7 +58,7 @@
       "tmt": "14655"
     },
     {
-      "tarihi": "DEDEALİ",
+      "tarihi": "DEDEALİ/DEDELİ",
       "guncel": "Dedeli",
       "ilce": "Tokat Merkez",
       "nfs1839": {
