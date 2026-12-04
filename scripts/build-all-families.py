@@ -135,7 +135,7 @@ for rel in paths:
         defter=first_defter(o)
         year=first_year(o)
         hane=first_hane(o)
-        candidate=is_candidate(o,il,ilce,koy) or (bool(tarih_kaza and tarih_karye) and not recovered and not all(location(o)))
+        candidate=(is_candidate(o,il,ilce,koy) and not recovered) or (bool(tarih_kaza and tarih_karye) and not recovered and not all(location(o)))
         source=get(o,["KAYNAK PDF","ARŞİV PDF NO"])
         explicit_candidates=set(txt(x).casefold() for x in o.get("overlayCandidates",[]) if isinstance(x,str))
         for name in names:
