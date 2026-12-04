@@ -90,8 +90,8 @@
       "il": "BOLU",
       "ilce": 16,
       "koy": 115,
-      "confirmed_family_places": 1801,
-      "candidate_family_places": 4
+      "confirmed_family_places": 1802,
+      "candidate_family_places": 3
     },
     "16": {
       "il": "BURSA",
@@ -195,8 +195,8 @@
       "il": "KASTAMONU",
       "ilce": 24,
       "koy": 139,
-      "confirmed_family_places": 1200,
-      "candidate_family_places": 120
+      "confirmed_family_places": 1202,
+      "candidate_family_places": 118
     },
     "38": {
       "il": "KAYSERİ",
@@ -279,8 +279,8 @@
       "il": "RİZE",
       "ilce": 8,
       "koy": 53,
-      "confirmed_family_places": 71,
-      "candidate_family_places": 65
+      "confirmed_family_places": 75,
+      "candidate_family_places": 61
     },
     "55": {
       "il": "SAMSUN",
