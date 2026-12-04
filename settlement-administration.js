@@ -152,6 +152,16 @@
       transfer.append(source);
       section.append(transfer);
     }
+    if (!place.historical && key(place.il) === 'cankiri' &&
+        ['atkaracalar', 'kursunlu'].includes(key(place.ilce)) && key(place.name) === 'susuz') {
+      const transfer = document.createElement('p');
+      transfer.textContent = 'NFS.d.1879, s. 51 · Susuz, tarihî Kurşunlu kazasında kayıtlıdır. 1987’de Kurşunlu’dan yeni kurulan Atkaracalar ilçesine bağlandı. ';
+      const source = document.createElement('a');
+      source.href = 'https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc070/kanuntbmmc070/kanuntbmmc07003392.pdf#page=18';
+      source.textContent = '3392 sayılı Kanun';
+      transfer.append(source);
+      section.append(transfer);
+    }
     const direct = fromRecords(records, place.historical).flatMap(([province,sanjak,district,refs]) =>
       refs.length ? refs.map(ref => [province,sanjak,district,[ref]]) : [[province,sanjak,district,[]]]);
     const markerRows = (place.refs || []).map(([number, district]) => ['', '', district, citations('NFS.d.' + number)]);
