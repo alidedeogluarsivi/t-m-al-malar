@@ -978,9 +978,25 @@ function insertArchive(rec,audited=false){
 }
 // Tokat Excel fihristlerinden yalnız güncel yerleşim adı tekil olarak doğrulananlar kartlara bağlanır.
 let tokatExcelLoaded=false;
+let tokatUnmatchedFihrist=[];
+function showTokatUnmatchedCard(item){
+ selectedPlace=null;
+ $('detailTitle').textContent=item.a;
+ const nfs=Number.isInteger(item.n)?'BOA NFS.d.'+item.n:'NFS DEFTER NO FİHRİSTTE YOK';
+ const details=[
+  ['Tarihî kaza',item.k],['Defter',nfs],['Yıl',item.y],['Sayfa / varak',item.p],
+  ['Hane',item.h],['Erkek',item.e],['Eşleşme durumu','Güncel karşılık ve harita konumu henüz teyit edilmedi']
+ ];
+ $('detailBody').innerHTML='<div class="tiny">TARİHÎ FİHRİST · KONUM TEYİTSİZ · GÜNÜMÜZ KÖYÜNE BAĞLANMADI</div>'+details
+  .filter(([,value])=>value!==null&&value!==undefined&&String(value).length)
+  .map(([label,value])=>'<div class="source"><b>'+esc(label)+'</b><div>'+esc(value)+'</div></div>').join('');
+ setDetailOpen(true);
+}
+
 async function loadTokatExcelCards(){
  if(tokatExcelLoaded)return 0;
- const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-2');
+ const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-4');
+ tokatUnmatchedFihrist=(payload.records||[]).filter(item=>!item.g);
  let added=0;
  for(const item of payload.records||[]){
   if(!item.g || !item.g.ilce || !item.g.koy)continue;
@@ -1288,6 +1304,19 @@ function renderFinder(){
    existing.add(key);
    choices.push({name:result.name,info:result.il+' / '+result.ilce+(result.historical?' · TARİHÎ KAYIT · KONUM TEYİTSİZ':'')+' · '+result.matches.join(', '),
     family:true,place:result,open:()=>result.historical?window.location.assign('./kaza-nfs-fihristleri.html?'+new URLSearchParams({ara:result.matches[0]||'',karye:result.name,bolge:result.ilce}).toString()):selectPlace(archivePoints.get(key)||result)});
+  }
+ }
+ // Historical Excel rows without a verified modern location stay searchable here,
+ // rather than being falsely plotted at an unrelated same-named village.
+ if(!temettuat&&!familyOnly){
+  let addedPending=0;
+  for(const item of tokatUnmatchedFihrist){
+   if(addedPending>=80)break;
+   const nameLabel=norm([item.a,item.k,item.n?'NFS.d.'+item.n:''].join(' '));
+   if(register?String(item.n||'')!==register:!terms.every(t=>nameLabel.includes(t)))continue;
+   choices.push({name:item.a,info:'TARİHÎ '+item.k+' · KONUM TEYİTSİZ'+(item.n?' · NFS.d.'+item.n:''),
+    open:()=>showTokatUnmatchedCard(item)});
+   addedPending++;
   }
  }
  showSearchPoints(choices);
