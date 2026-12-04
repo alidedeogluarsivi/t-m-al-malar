@@ -109,7 +109,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 </style><link rel="stylesheet" href="./settlement-administration.css?v=20261127">
 </head>
 <body>
-<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
+<header><button id="menu" type="button" aria-controls="side" aria-expanded="false">Yer seç</button><a class="map-home-link" href="./index.html">← Ana sayfaya dön</a><a class="map-full-link" href="./map.html" target="_top">Tam harita</a><a class="map-zonguldak-link" href="./map.html?zonguldak=1&amp;v=20261204-zonguldak-dogrudan-1" target="_top">ZONGULDAK KAZALARI</a><a target="_top" href="./tarihi-nfs.html" aria-label="1831–1850 tarihî idare haritasını aç">Dönem fihristi</a><strong>ALİDEDEOĞLU · YERADLARI HARİTASI</strong><form id="archiveFind" role="search">
  <input id="archiveQuery" type="search" autocomplete="off" aria-label="Arşiv haritasında ara" aria-controls="archiveResults" placeholder="Köy, eski ad, ilçe, defter veya sülale">
  <button type="submit" aria-label="Haritada ara">Ara</button>
  <div id="archiveResults" hidden aria-label="Arşiv arama sonuçları"></div>
@@ -1379,6 +1379,11 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   $('province').innerHTML='<option value="">İL SEÇİN</option>'+provinces.map(p=>'<option value="'+esc(p.properties.name)+'">'+esc(p.properties.name)+'</option>').join('');
   for(const row of ArchiveFamilyAudit.archiveRows())insertArchive(row,true);
   resetCountry();
+  // URL ile açılan Zonguldak görünümü, ana sayfa haritasından da erişilebilir.
+  if (new URLSearchParams(location.search).get('zonguldak') === '1') {
+    const focus = document.getElementById('zonguldakFocus');
+    if (focus) focus.click();
+  }
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
