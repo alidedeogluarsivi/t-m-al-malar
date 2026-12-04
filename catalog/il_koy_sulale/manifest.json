@@ -1,12 +1,12 @@
 {
-  "source_count": 252,
-  "province_count": 53,
+  "source_count": 345,
+  "province_count": 55,
   "provinces": {
     "03": {
       "il": "AFYONKARAHİSAR",
       "ilce": 7,
-      "koy": 44,
-      "confirmed_family_places": 1151,
+      "koy": 50,
+      "confirmed_family_places": 1259,
       "candidate_family_places": 0
     },
     "68": {
@@ -19,16 +19,16 @@
     "05": {
       "il": "AMASYA",
       "ilce": 5,
-      "koy": 30,
-      "confirmed_family_places": 473,
+      "koy": 33,
+      "confirmed_family_places": 518,
       "candidate_family_places": 0
     },
     "06": {
       "il": "ANKARA",
-      "ilce": 11,
-      "koy": 89,
+      "ilce": 12,
+      "koy": 98,
       "confirmed_family_places": 723,
-      "candidate_family_places": 0
+      "candidate_family_places": 17
     },
     "07": {
       "il": "ANTALYA",
@@ -40,8 +40,8 @@
     "75": {
       "il": "ARDAHAN",
       "ilce": 5,
-      "koy": 12,
-      "confirmed_family_places": 43,
+      "koy": 22,
+      "confirmed_family_places": 136,
       "candidate_family_places": 9
     },
     "08": {
@@ -68,16 +68,16 @@
     "10": {
       "il": "BALIKESİR",
       "ilce": 6,
-      "koy": 26,
-      "confirmed_family_places": 237,
-      "candidate_family_places": 0
+      "koy": 28,
+      "confirmed_family_places": 260,
+      "candidate_family_places": 23
     },
     "74": {
       "il": "BARTIN",
       "ilce": 4,
-      "koy": 20,
-      "confirmed_family_places": 207,
-      "candidate_family_places": 7
+      "koy": 89,
+      "confirmed_family_places": 208,
+      "candidate_family_places": 775
     },
     "69": {
       "il": "BAYBURT",
@@ -89,22 +89,29 @@
     "14": {
       "il": "BOLU",
       "ilce": 16,
-      "koy": 94,
-      "confirmed_family_places": 1365,
+      "koy": 115,
+      "confirmed_family_places": 1801,
       "candidate_family_places": 3
     },
     "16": {
       "il": "BURSA",
-      "ilce": 5,
-      "koy": 46,
-      "confirmed_family_places": 621,
-      "candidate_family_places": 0
+      "ilce": 7,
+      "koy": 107,
+      "confirmed_family_places": 2044,
+      "candidate_family_places": 28
     },
     "11": {
       "il": "BİLECİK",
-      "ilce": 3,
-      "koy": 5,
+      "ilce": 4,
+      "koy": 6,
       "confirmed_family_places": 32,
+      "candidate_family_places": 53
+    },
+    "13": {
+      "il": "BİTLİS",
+      "ilce": 1,
+      "koy": 4,
+      "confirmed_family_places": 151,
       "candidate_family_places": 0
     },
     "20": {
@@ -124,15 +131,15 @@
     "25": {
       "il": "ERZURUM",
       "ilce": 5,
-      "koy": 77,
+      "koy": 92,
       "confirmed_family_places": 346,
-      "candidate_family_places": 0
+      "candidate_family_places": 78
     },
     "24": {
       "il": "ERZİNCAN",
-      "ilce": 2,
-      "koy": 2,
-      "confirmed_family_places": 10,
+      "ilce": 3,
+      "koy": 37,
+      "confirmed_family_places": 321,
       "candidate_family_places": 1
     },
     "26": {
@@ -144,10 +151,10 @@
     },
     "28": {
       "il": "GİRESUN",
-      "ilce": 5,
-      "koy": 33,
+      "ilce": 6,
+      "koy": 35,
       "confirmed_family_places": 661,
-      "candidate_family_places": 0
+      "candidate_family_places": 20
     },
     "29": {
       "il": "GÜMÜŞHANE",
@@ -182,21 +189,21 @@
       "ilce": 7,
       "koy": 13,
       "confirmed_family_places": 56,
-      "candidate_family_places": 17
+      "candidate_family_places": 9
     },
     "37": {
       "il": "KASTAMONU",
       "ilce": 24,
-      "koy": 141,
-      "confirmed_family_places": 1201,
-      "candidate_family_places": 132
+      "koy": 139,
+      "confirmed_family_places": 1200,
+      "candidate_family_places": 118
     },
     "38": {
       "il": "KAYSERİ",
-      "ilce": 7,
-      "koy": 11,
+      "ilce": 8,
+      "koy": 13,
       "confirmed_family_places": 245,
-      "candidate_family_places": 0
+      "candidate_family_places": 34
     },
     "71": {
       "il": "KIRIKKALE",
@@ -207,10 +214,10 @@
     },
     "40": {
       "il": "KIRŞEHİR",
-      "ilce": 6,
-      "koy": 39,
+      "ilce": 7,
+      "koy": 43,
       "confirmed_family_places": 1194,
-      "candidate_family_places": 20
+      "candidate_family_places": 71
     },
     "41": {
       "il": "KOCAELİ",
@@ -235,9 +242,9 @@
     },
     "44": {
       "il": "MALATYA",
-      "ilce": 2,
-      "koy": 2,
-      "confirmed_family_places": 55,
+      "ilce": 1,
+      "koy": 1,
+      "confirmed_family_places": 24,
       "candidate_family_places": 0
     },
     "45": {
@@ -246,6 +253,13 @@
       "koy": 19,
       "confirmed_family_places": 189,
       "candidate_family_places": 2
+    },
+    "50": {
+      "il": "NEVŞEHİR",
+      "ilce": 2,
+      "koy": 2,
+      "confirmed_family_places": 85,
+      "candidate_family_places": 0
     },
     "51": {
       "il": "NİĞDE",
@@ -257,7 +271,7 @@
     "52": {
       "il": "ORDU",
       "ilce": 13,
-      "koy": 133,
+      "koy": 134,
       "confirmed_family_places": 1278,
       "candidate_family_places": 322
     },
@@ -272,7 +286,7 @@
       "il": "SAMSUN",
       "ilce": 14,
       "koy": 471,
-      "confirmed_family_places": 5880,
+      "confirmed_family_places": 5805,
       "candidate_family_places": 613
     },
     "54": {
@@ -292,15 +306,15 @@
     "58": {
       "il": "SİVAS",
       "ilce": 16,
-      "koy": 77,
-      "confirmed_family_places": 1610,
-      "candidate_family_places": 7
+      "koy": 87,
+      "confirmed_family_places": 1675,
+      "candidate_family_places": 8
     },
     "60": {
       "il": "TOKAT",
       "ilce": 13,
-      "koy": 48,
-      "confirmed_family_places": 346,
+      "koy": 46,
+      "confirmed_family_places": 343,
       "candidate_family_places": 68
     },
     "61": {
@@ -320,9 +334,9 @@
     "66": {
       "il": "YOZGAT",
       "ilce": 15,
-      "koy": 281,
-      "confirmed_family_places": 4119,
-      "candidate_family_places": 1
+      "koy": 344,
+      "confirmed_family_places": 5922,
+      "candidate_family_places": 0
     },
     "67": {
       "il": "ZONGULDAK",
@@ -331,26 +345,26 @@
       "confirmed_family_places": 68,
       "candidate_family_places": 0
     },
+    "18": {
+      "il": "ÇANKIRI",
+      "ilce": 14,
+      "koy": 165,
+      "confirmed_family_places": 2834,
+      "candidate_family_places": 107
+    },
+    "19": {
+      "il": "ÇORUM",
+      "ilce": 13,
+      "koy": 133,
+      "confirmed_family_places": 3281,
+      "candidate_family_places": 34
+    },
     "17": {
       "il": "ÇANAKKALE",
       "ilce": 1,
       "koy": 1,
       "confirmed_family_places": 1,
       "candidate_family_places": 0
-    },
-    "18": {
-      "il": "ÇANKIRI",
-      "ilce": 14,
-      "koy": 145,
-      "confirmed_family_places": 2256,
-      "candidate_family_places": 88
-    },
-    "19": {
-      "il": "ÇORUM",
-      "ilce": 13,
-      "koy": 134,
-      "confirmed_family_places": 3281,
-      "candidate_family_places": 35
     },
     "34": {
       "il": "İSTANBUL",
@@ -374,5 +388,5 @@
       "candidate_family_places": 0
     }
   },
-  "unmapped_province_count": 922
+  "unmapped_province_count": 945
 }
