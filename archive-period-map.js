@@ -177,8 +177,8 @@
         state.labels.clearLayers();
         if(map.getZoom()<9)return;
         const bounds=map.getBounds();
-        if (map.getZoom() >= 11) {
-          const visible = fihristPoints.filter(p => bounds.contains([p.coordinates[1],p.coordinates[0]]));
+        if (map.getZoom() >= 9) {
+          const visible = fihristPoints.filter(p => (map.getZoom() >= 11 || p.kaza === 'ŞARKİPARE') && bounds.contains([p.coordinates[1],p.coordinates[0]]));
           for (const point of visible.slice(0,150)) {
             const [lng,lat] = point.coordinates;
             const detail = document.createElement('div');
