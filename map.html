@@ -856,6 +856,17 @@ function showDetails(p){
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
  let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
+ // The workbook can contain a village count without a confirmed BOA register number.
+ // Display these as workbook-only records, never pretend a missing register code exists.
+ const uncoded=list.filter(row=>String(row.id||'').startsWith('tokat-excel-')).flatMap(row=>
+  (row.defterler||[]).filter(d=>!d.defter).map(d=>({ad:d.kayit_adi,kaza:d.tarihi_kaza,yil:d.yil,sayfa:d.sayfa,hane:d.hane,erkek:d.erkek})));
+ if(uncoded.length){
+  html+='<div class="source"><b>EXCEL FİHRİSTİ · NFS DEFTER NO DOĞRULANACAK</b>'+
+    uncoded.map(d=>'<div style="margin-top:7px"><b>'+esc(d.ad)+'</b> · '+esc(d.kaza)+
+     (d.yil?' · '+esc(d.yil):'')+(d.sayfa?' · s. '+esc(d.sayfa):'')+
+     (Number.isFinite(d.hane)?' · '+esc(d.hane)+' hane':'')+
+     (Number.isFinite(d.erkek)?' · '+esc(d.erkek)+' erkek':'')+'</div>').join('')+'</div>';
+ }
  const movements=[...new Map(list.flatMap(r=>r.goc_kayitlari||[]).map(g=>[JSON.stringify([g.defter,g.kisi,g.baba_adi,g.hedef_yer]),g])).values()];
  if(movements.length)html+='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYITLARI</b>'+movements.map(g=>'<div style="margin-top:8px"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><div>'+esc(g.yas)+' YAŞ · DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+' · '+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+' · '+esc(g.defter)+'</div></div>').join('')+'</div>';
  const nameHistory=new Map();
@@ -969,7 +980,7 @@ function insertArchive(rec,audited=false){
 let tokatExcelLoaded=false;
 async function loadTokatExcelCards(){
  if(tokatExcelLoaded)return 0;
- const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-1');
+ const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-2');
  let added=0;
  for(const item of payload.records||[]){
   if(!item.g || !item.g.ilce || !item.g.koy)continue;
@@ -989,7 +1000,7 @@ async function loadTokatExcelCards(){
   insertArchive(entry,true);added++;
  }
  try {
-  const families=await json('./data/tokat-excel-sulale-kartlari-20261204.json?v=20261204-1');
+  const families=await json('./data/tokat-excel-sulale-kartlari-20261204.json?v=20261204-2');
   for(const entry of families.entries||[]){
    if(!entry.il||!entry.ilce||!entry.koy)continue;
    const names=[...new Set((entry.families||[]).map(x=>String(x.name||'').trim()).filter(Boolean))];
