@@ -44,7 +44,7 @@ def first_defter(o):
         references = dict.fromkeys(txt(d.get("defter")) for d in defs if isinstance(d, dict) and txt(d.get("defter")))
         if references:
             return ", ".join(references)
-    return get(o,["DEFTER NO","DEFTER NUMARASI","defter"])
+    return get(o,["DEFTER NO","DEFTER NUMARASI","defter","fon_defter","fon_defter_no","nfs_defter","tmt_defter","arsiv_defter_no"])
 def first_year(o):
     defs=o.get("defterler")
     if isinstance(defs,list):
@@ -160,6 +160,7 @@ for rel in paths:
                  "DEFTER NO":defter,"DEFTER YILI":year,"HANE NO":hane,
                  "KAYNAK PDF":source,"KAYNAK DOSYA":rel,
                  "TARİHÎ KAZA":tarih_kaza,"TARİHÎ KARYE":tarih_karye,
+                 "TARİHÎ SANCAK":get(o,["tarihi_sancak","TARİHÎ SANCAK","sancak"]),
                  "EŞLEŞME DURUMU":"ADAY — GÜNCEL YERLEŞİM DOĞRULANMADI" if family_candidate else "KAYNAKTAKİ YERLEŞİM"}
             records.append(row)
             file_count+=1
