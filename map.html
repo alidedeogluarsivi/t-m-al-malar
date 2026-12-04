@@ -988,6 +988,16 @@ async function loadTokatExcelCards(){
   };
   insertArchive(entry,true);added++;
  }
+ try {
+  const families=await json('./data/tokat-excel-sulale-kartlari-20261204.json?v=20261204-1');
+  for(const entry of families.entries||[]){
+   if(!entry.il||!entry.ilce||!entry.koy)continue;
+   const names=[...new Set((entry.families||[]).map(x=>String(x.name||'').trim()).filter(Boolean))];
+   if(!names.length)continue;
+   insertArchive({id:'tokat-sulale-'+entry.sheet,il:entry.il,ilce:entry.ilce,koy:entry.koy,
+     tarihi_kaza:entry.sheet, yil:entry.yil,sulaleler:names,defterler:[]},true);
+  }
+ }catch(error){console.warn('Tokat sülale sayfaları:',error)}
  tokatExcelLoaded=true;
  ++archiveVersion;
  if(selectedPlace)showDetails(selectedPlace);
