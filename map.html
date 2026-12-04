@@ -622,6 +622,9 @@ async function loadNationalArchive(refresh=false){
  }
  // Yeni NFS kaynaklarinin dogrulanmis modern yerlerini harita kartlarina bagla.
  const nfsCardFiles=[
+  './catalog/bartin_excel_fihrist_sulale_20261203.ndjson',
+  './catalog/karabuk_nfs_full.ndjson',
+  './catalog/kaza_yerlesim_eslesmeleri_20261127.ndjson',
   './catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson',
   './catalog/zonguldak_carsamba_eslesmeleri_20261204.ndjson',
   './catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson',
@@ -984,7 +987,10 @@ function insertArchive(rec,audited=false){
   if(!districtRecords.has(region))districtRecords.set(region,new Map());
   districtRecords.get(region).set(k,rows);
  }
- records.get(k).push(rec);
+ // Aynı kayıt farklı kataloglardan yeniden geldiğinde kartta tekrarlanmasın.
+ const dest=records.get(k);
+ if(rec.id && dest.some(existing=>existing.id===rec.id))return;
+ dest.push(rec);
 }
 async function ingestNDJSON(path,keepLegacy){
  try{
