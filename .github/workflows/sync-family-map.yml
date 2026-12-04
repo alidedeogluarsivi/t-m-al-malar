@@ -1,0 +1,73 @@
+name: Sync family dictionary settlement cards and unified map
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+      - "archive_*.ndjson"
+      - "scripts/build-all-families.py"
+      - "scripts/build-map-archive-points.py"
+      - "scripts/build-search-index.py"
+      - ".github/workflows/sync-family-map.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: family-map-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Include all archival source catalogs, not generated indexes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('.')
+          target=root/'catalog/sulale_source_manifest.json'
+          data=json.loads(target.read_text(encoding='utf-8'))
+          blocked={'sulale_tum_arsiv.ndjson','sulale_koy_ortak.ndjson','sulale_verified_v2_compact.ndjson'}
+          paths=set(data.get('paths',[]))
+          paths.update(p.as_posix() for p in sorted((root/'catalog').glob('*.ndjson')) if p.name not in blocked and not p.name.startswith('sulale_koy_ortak_parca_'))
+          paths.update(p.as_posix() for p in sorted(root.glob('archive_*.ndjson')))
+          paths={p for p in paths if (root/p).is_file() and Path(p).name not in blocked and not Path(p).name.startswith('sulale_koy_ortak_parca_')}
+          data['paths']=sorted(paths)
+          data['version']='auto-sync-all-archival-catalogs'
+          target.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('Archive source files:',len(paths))
+          PY
+      - name: Rebuild complete family dictionary and village cards
+        run: python scripts/build-all-families.py
+      - name: Rebuild one shared geographic family and NFS index
+        run: python scripts/build-map-archive-points.py
+      - name: Rebuild search lookup
+        run: python scripts/build-search-index.py
+      - name: Publish rebuilt unified data
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/sulale_source_manifest.json catalog/sulale_tum_arsiv.ndjson catalog/sulale_tum_arsiv.ndjson.gz catalog/sulale_tum_arsiv_rapor.json catalog/il_koy_sulale catalog/sulale_koy_ortak.ndjson catalog/settlement-totals.json geo/archive-points.json geo/archive-family-points.json geo/archive-map-index.json.gz recent-search-index.json
+          if git diff --cached --quiet; then
+            echo "Indexes already up to date"
+            exit 0
+          fi
+          git commit -m "Sync all archive families to dictionary village cards and map [skip ci]"
+          for n in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
