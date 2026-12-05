@@ -166,6 +166,11 @@
       refs.length ? refs.map(ref => [province,sanjak,district,[ref]]) : [[province,sanjak,district,[]]]);
     const markerRows = (place.refs || []).map(([number, district]) => ['', '', district, citations('NFS.d.' + number)]);
     const id = !place.historical && identity(place.il, place.ilce, place.name);
+    if (id === identity('Samsun', 'Alaçam', 'Pelitbükü')) {
+      const note = document.createElement('p');
+      note.textContent = 'Pelit Bükü (Pelitbükü) · Bafra kaydı NFS.d.972’de, Alaçam kayıtları NFS.d.979, NFS.d.990 ve NFS.d.992 dizininde yer alır. Kaza aidiyeti bu defterler üzerinden ayrı ayrı izlenmelidir.';
+      section.append(note);
+    }
     const isSarayduzuGoynukoren = id === identity('Sinop', 'Saraydüzü', 'Göynükören');
     if (id === identity('Çorum', 'Kargı', 'Sünlük')) {
       const note = document.createElement('p');
