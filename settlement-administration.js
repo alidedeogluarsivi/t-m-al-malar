@@ -176,6 +176,17 @@
       note.textContent = '1844–1845 · Sinop — Çarşamba nahiyesi — Kabalı divanı — Kabalı köyü. ML.VRD.TMT.d.4694 · 17 Müslüman ve 49 Ermeni vergi hanesi.';
       section.append(note);
     }
+    if (id === identity('Sinop', 'Boyabat', 'Akyürük') ||
+        id === identity('Sinop', 'Boyabat', 'Akyörük')) {
+      const note = document.createElement('p');
+      note.textContent = 'Nefs-i Akyörük · NFS.d.892, v. 25: 121 erkek. ML.VRD.TMT.d.3005: 39 hane. Önceki Akyörük haritasında kaza merkezinin güncel karşılığı Boyabat’ın Akyürük köyüdür.';
+      section.append(note);
+    }
+    if (id === identity('Kastamonu', 'Hanönü', 'Sirke')) {
+      const note = document.createElement('p');
+      note.textContent = 'Sırge Divanı · NFS.d.892, v. 26: 47 erkek. ML.VRD.TMT.d.3006: 27 hane. 1840 tarihli NFS.d.894, s. 76’da Gökçeağaç kazasında 17 hane, 38 erkek olarak kayıtlı.';
+      section.append(note);
+    }
     const isSarayduzuGoynukoren = id === identity('Sinop', 'Saraydüzü', 'Göynükören');
     if (id === identity('Çorum', 'Kargı', 'Sünlük')) {
       const note = document.createElement('p');
