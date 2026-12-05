@@ -171,6 +171,11 @@
       note.textContent = 'Pelit Bükü (Pelitbükü) · Bafra kaydı NFS.d.972’de, Alaçam kayıtları NFS.d.979, NFS.d.990 ve NFS.d.992 dizininde yer alır. Kaza aidiyeti bu defterler üzerinden ayrı ayrı izlenmelidir.';
       section.append(note);
     }
+    if (id === identity('Sinop', 'Merkez', 'Kabalı')) {
+      const note = document.createElement('p');
+      note.textContent = '1844–1845 · Sinop — Çarşamba nahiyesi — Kabalı divanı — Kabalı köyü. ML.VRD.TMT.d.4694 · 17 Müslüman ve 49 Ermeni vergi hanesi.';
+      section.append(note);
+    }
     const isSarayduzuGoynukoren = id === identity('Sinop', 'Saraydüzü', 'Göynükören');
     if (id === identity('Çorum', 'Kargı', 'Sünlük')) {
       const note = document.createElement('p');
