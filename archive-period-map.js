@@ -115,7 +115,7 @@
         'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
       sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json','dazkiri-aky-fihristi.json','sarkipare-kaza-taslak-1839-1845.json','hafik-tonus-nfs-havzasi.json');
       kazaData = Promise.all(sources.map(source =>
-        fetch('./historical/nfs/' + source + '?v=20261205-sinop-duzeltme')
+        fetch('./historical/nfs/' + source + '?v=20261205-kayali')
           .then(response => {
             if (!response.ok) throw Error('Kaza sınırları HTTP ' + response.status);
             return response.json();
