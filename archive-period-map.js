@@ -113,7 +113,7 @@
     if (!kazaData) {
       const sources = Array.from({length:8}, (_, index) =>
         'kaza-koy-havzalari-1831-1850-' + (index + 1) + '.json');
-      sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json','dazkiri-aky-fihristi.json','sarkipare-kaza-taslak-1839-1845.json');
+      sources.push('sinop-kaza-havzalari.json','bati-fihrist-havzalari.json','bolvadin-fihrist-havzasi.json','dazkiri-aky-fihristi.json','sarkipare-kaza-taslak-1839-1845.json','hafik-tonus-nfs-havzasi.json');
       kazaData = Promise.all(sources.map(source =>
         fetch('./historical/nfs/' + source + '?v=20261205-saray-alacam')
           .then(response => {
