@@ -68,6 +68,7 @@
     "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 2775,
     "catalog/besni_1846_nfs2697_ek_lakaplar_04_20261206.ndjson": 6,
     "catalog/besni_1846_nfs2697_erkenek_lakap_20261206.ndjson": 2,
+    "catalog/besni_1846_nfs2697_golbasi_fihrist_20261206.ndjson": 0,
     "catalog/besni_1846_nfs2697_keysun_ek_20261206.ndjson": 7,
     "catalog/besni_1846_nfs2697_keysun_fihrist_20261206.ndjson": 0,
     "catalog/besni_1846_nfs2697_kismi_sulale_20261206.ndjson": 6,
@@ -356,7 +357,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 36191,
+  "source_rows": 36195,
   "family_mentions": 84809,
   "export_rows": 73019,
   "candidate": 16311,
