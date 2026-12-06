@@ -982,6 +982,19 @@ function showDetails(p){
    migrationLeads.map(x=>'<p>'+esc(x.kaynak)+' · '+esc(x.tarihi_hedef)+' · '+esc(x.metin_ikinci_el_okuma)+
     ' · ASIL OSMANLICA GÖRÜNTÜDEN KONTROL GEREKLİ</p>').join('')+'</div>';
  }
+ const sarikeciliHomes=list.flatMap(r=>r.sarikecili_1843_haneler||[]);
+ if(sarikeciliHomes.length){
+  const sarikeciliPages=[...new Set(sarikeciliHomes.map(h=>h.sayfa).filter(Boolean))].join(', ');
+  html+='<div class="source"><b>1843 SARİKEÇİLİ İSKÂNI · HANE REİSLERİ · BOA NFS.d.3271</b>'+
+   '<p>Defter sayfa: '+esc(sarikeciliPages)+
+   ' · '+sarikeciliHomes.length+' hane · '+sarikeciliHomes.reduce((n,h)=>n+Number(h.hane_erkek||0),0)+
+   ' erkek. Bu kişiler köyün 1831 yerleşik sülaleleriyle otomatik eşleştirilmez.</p>'+
+   '<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>'+
+   '<th scope="col">HANE</th><th scope="col">ADI</th><th scope="col">BABA ADI</th><th scope="col">ERKEK</th></tr></thead><tbody>'+
+   sarikeciliHomes.map(h=>'<tr><td>'+esc(h.hane_no)+'</td><td>'+esc(h.adi||'OKUNAMADI')+
+    '</td><td>'+esc(h.baba_adi||'—')+'</td><td>'+esc(h.hane_erkek)+'</td></tr>').join('')+
+   '</tbody></table></div>';
+ }
  const nameHistory=new Map();
  const related=new Map();
  for(const row of list){
