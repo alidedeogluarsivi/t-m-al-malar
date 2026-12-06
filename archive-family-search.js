@@ -11,16 +11,20 @@
       const sources = [
         {il:'Samsun',ilce:'Bafra',url:'./catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson'},
         {il:'Samsun',ilce:'Alaçam',url:'./catalog/alacam_1834_1837_40_tarihi_yerlesim_tekil_sulale_20261202.ndjson'},
-        {il:'Burdur',ilce:'Ağlasun / tarihî konumu belirsiz',url:'./catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson',aglasun:true}
+        {il:'Burdur',ilce:'Ağlasun / tarihî konumu belirsiz',url:'./catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson',aglasun:true},
+        // Karahisar NFS.d.1692: preserve all unlocated mahalle/family pairs in map search, never invent pins.
+        {il:'Afyonkarahisar',ilce:'Merkez',url:'./catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson',unlocated:true},
+        {il:'Afyonkarahisar',ilce:'Merkez',url:'./catalog/afyon_karahisar_nfs1692_diger_mahalle_sulaleleri_a_20261207.ndjson',unlocated:true},
+        {il:'Afyonkarahisar',ilce:'Merkez',url:'./catalog/afyon_karahisar_nfs1692_diger_mahalle_sulaleleri_b_20261207.ndjson',unlocated:true}
       ];
       historicIndex = Promise.allSettled(sources.map(async source => {
         const response = await fetch(source.url, {cache:'no-cache'});
         if (!response.ok) throw Error('Tarihî sülale kaynağı HTTP '+response.status);
         const text = await response.text();
         return text.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
-          .filter(row => source.aglasun ? (row.eslesme_kesin===false && Array.isArray(row.sulaleler)) : (row.tarihi_karye && Array.isArray(row.sulaleler)))
+          .filter(row => source.unlocated ? (row.eslesme_kesin===false && row.tarihi_yerlesim_kaydi===true && Array.isArray(row.sulaleler)) : source.aglasun ? (row.eslesme_kesin===false && Array.isArray(row.sulaleler)) : (row.tarihi_karye && Array.isArray(row.sulaleler)))
           .map(row => ({
-            il:source.il, ilce:source.aglasun ? row.ilce : source.ilce, name:source.aglasun ? row.koy : row.tarihi_karye,
+            il:source.il, ilce:(source.aglasun || source.unlocated) ? (row.ilce || source.ilce) : source.ilce, name:(source.aglasun || source.unlocated) ? row.koy : row.tarihi_karye,
             lat:null, lng:null, historical:true,
             // Ağlasun'da konum bulunmasa bile NFS kaynak kartı aramadan doğrudan açılır.
             archiveRecord:source.aglasun?row:null,
