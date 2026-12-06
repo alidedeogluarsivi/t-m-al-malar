@@ -198,7 +198,7 @@
     "uyari": "Tarihî konum ve soy bağı için kesin eşleştirme sayılmaz."
   },
   "yayin_durumu": "GITHUB YAZILDI VE KOD DENETİMİ YAPILDI; CANLI SİTE GÖRSEL DOĞRULAMASI, 1831 SINIR TOPOLOJİSİ VE ASIL DEFTER YAZIMI KONTROLÜ AÇIK",
-  "onemli_kaynak_duzeltmesi_20261207": "BOA NFS.d.3276 1847 için 850 hane, merkez 276, kırsal 574 sayıları yayımlanmış Tablo 4'te kaynaklanamadı ve envanterden çıkarıldı. 1841 hane 225+645=870 verisi korunur.",
+  "onemli_kaynak_duzeltmesi_20261207": "1847 850 hane ilk kullanılan Ağlasun makalesinde yoktu, fakat ikinci Sarıkeçili araştırmasında BOA NFS.d.3276 s.1/f atfıyla açıkça doğrulandı; 276 merkez + 574 kırsal = 850 haneye ilişkin kayıt ve kaynak ayrımı geri işlendi.",
   "kaynak_sayfa_etiketi_duzeltmesi_20261207": {
     "defter": "BOA NFS.d.3271",
     "kapsam": "1843 Sarıkeçili iskânı Ağlasun altı yerleşim",
@@ -213,5 +213,39 @@
       "97–98"
     ],
     "tarihsel_kayit_sayisi": 6
+  },
+  "ek_denetime_konu_1843_1847": {
+    "kaynak_1843": "BOA NFS.d.3271, s.88-98",
+    "iskanda_hane": 26,
+    "iskanda_erkek": 87,
+    "okunan_hane_reisi": 24,
+    "adi_okunamayan_reis": 2,
+    "yerlesimler": [
+      "MAMAK",
+      "KAYAŞ",
+      "ÇELTİKÇİ",
+      "KARAEVLİ",
+      "ARVALU",
+      "ÇEBİŞ"
+    ],
+    "gosterim": "Hane no / yalnız kaynakta açık hane reisi adı / baba adı / hanede erkek sayısı, kaynak sayfa; 1831 sülalelerine otomatik soy bağı kurulmaz.",
+    "kaynak_1847": "BOA NFS.d.3276, s.1/f",
+    "hane_merkez": 276,
+    "hane_koy_ciftlik": 574,
+    "hane_toplam": 850,
+    "hane_kaynak_ayrimi": "850 hane 1843 Sarıkeçili araştırmasının BOA NFS.d.3276 1/f aktarımında açık; 1831–1847 Ağlasun makalesi Tablo 4 bu hane sayısını vermiyor.",
+    "tahrirde_kaydi_olmayan_yerlesimler_7": [
+      "ÜRKÜTLÜ",
+      "KAYAŞ",
+      "MAMAK",
+      "ÇELTİKÇİ",
+      "KARAEVLİ",
+      "ARVALU",
+      "ÇEBİŞ"
+    ],
+    "tahrirde_kaydi_olmayan_yerlesimlerden_alti_1831_aglasun_kartinda": true,
+    "urkutlu_baska_kaza": "Ürkütlü, 1831 Ağlasun kaza sınırında sayılan 14 köye eklenmez; İncir bölgesi tarihî aidiyeti korunur.",
+    "kayit_turu_uyarisi": "7 yerleşimde her bir '1' kaydı, 1847 genel erkek nüfusu veya hane sayısı olarak toplanmaz.",
+    "asil_osmanlica_goruntu": "BU AŞAMADA SAĞLANMADI; YAYIMLANMIŞ TRANSKRİPSİYONLARLA DOĞRULANDI"
   }
 }
