@@ -55,7 +55,7 @@ def first_hane(o):
     return get(o,["HANE NO","hane_no"])
 def corrupt_place(value):
     x=txt(value).upper().replace(" ","")
-    return x in {"YL","DYL","YDL","YLL","YLI","YIL","Y"} or (len(x)<=3 and x.isalpha() and x not in {"ADA","ÇAM","LÖK","OVA"})
+    return x in {"YL","DYL","YDL","YLL","YLI","YIL","Y"} or (len(x)<=3 and x.isalpha() and x not in {"ADA","ÇAM","LÖK","OVA","TUT"})
 def is_candidate(o, il, ilce, koy):
     # A historical locality without a confirmed modern match must not be
     # promoted to a verified present-day village simply because names exist.
