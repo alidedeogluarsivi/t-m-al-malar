@@ -10,16 +10,17 @@
     if (!historicIndex) {
       const sources = [
         {il:'Samsun',ilce:'Bafra',url:'./catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson'},
-        {il:'Samsun',ilce:'Alaçam',url:'./catalog/alacam_1834_1837_40_tarihi_yerlesim_tekil_sulale_20261202.ndjson'}
+        {il:'Samsun',ilce:'Alaçam',url:'./catalog/alacam_1834_1837_40_tarihi_yerlesim_tekil_sulale_20261202.ndjson'},
+        {il:'Burdur',ilce:'Ağlasun / tarihî konumu belirsiz',url:'./catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson',aglasun:true}
       ];
       historicIndex = Promise.allSettled(sources.map(async source => {
         const response = await fetch(source.url, {cache:'no-cache'});
         if (!response.ok) throw Error('Tarihî sülale kaynağı HTTP '+response.status);
         const text = await response.text();
         return text.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
-          .filter(row => row.tarihi_karye && Array.isArray(row.sulaleler))
+          .filter(row => source.aglasun ? (row.eslesme_kesin===false && Array.isArray(row.sulaleler)) : (row.tarihi_karye && Array.isArray(row.sulaleler)))
           .map(row => ({
-            il:source.il, ilce:source.ilce, name:row.tarihi_karye,
+            il:source.il, ilce:source.aglasun ? row.ilce : source.ilce, name:source.aglasun ? row.koy : row.tarihi_karye,
             lat:null, lng:null, historical:true,
             families:ArchiveFamilyAudit.filterNames(row.sulaleler)
               .map(name=>[name,normalize(name)])
