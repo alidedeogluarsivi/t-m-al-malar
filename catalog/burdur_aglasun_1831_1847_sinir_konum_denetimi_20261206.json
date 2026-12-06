@@ -131,7 +131,9 @@
         30.73012,
         37.58065
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "KOY",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Ağlasun",
@@ -140,7 +142,9 @@
         30.699132,
         37.628636
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "KOY",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Ağlasun",
@@ -149,7 +153,9 @@
         30.512467,
         37.59292
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "KOY",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Ağlasun",
@@ -158,7 +164,10 @@
         30.513437,
         37.670313
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı."
     },
     {
       "ilce": "Ağlasun",
@@ -167,7 +176,9 @@
         30.534177,
         37.64689
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Ağlasun",
@@ -176,7 +187,10 @@
         30.528707,
         37.64727
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı."
     },
     {
       "ilce": "Ağlasun",
@@ -185,7 +199,9 @@
         30.529366,
         37.675291
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Ağlasun",
@@ -194,7 +210,9 @@
         30.535463,
         37.614783
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Ağlasun",
@@ -203,7 +221,10 @@
         30.562072,
         37.652293
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı."
     },
     {
       "ilce": "Burdur",
@@ -212,7 +233,9 @@
         30.380991,
         37.578927
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "KOY",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Burdur",
@@ -221,7 +244,9 @@
         30.421684,
         37.603104
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "KOY",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Burdur",
@@ -230,7 +255,9 @@
         30.439686,
         37.63081
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "KOY",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Çeltikçi",
@@ -239,7 +266,9 @@
         30.427397,
         37.572734
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "KOY",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Çeltikçi",
@@ -248,7 +277,9 @@
         30.479173,
         37.513785
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     },
     {
       "ilce": "Çeltikçi",
@@ -257,7 +288,9 @@
         30.500149,
         37.554673
       ],
-      "icinde": true
+      "icinde": true,
+      "guncel_tur": "MAHALLE",
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
     }
   ],
   "uyarilar": [
@@ -270,5 +303,10 @@
   "kaynak_defterler": [
     "BOA NFS.d.3237",
     "BOA NFS.d.3273"
-  ]
+  ],
+  "tur_bazli_sonuc": {
+    "guncel_koy": 7,
+    "guncel_mahalle": 8,
+    "uyari": "Mahalleler 1831 köy fihristindeki müstakil karyelerle aynı tür değildir; köyleri de otomatik tarihî kaza üyesi saymayın."
+  }
 }
