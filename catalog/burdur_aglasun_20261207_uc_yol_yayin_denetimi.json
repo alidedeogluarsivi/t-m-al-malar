@@ -247,5 +247,16 @@
     "urkutlu_baska_kaza": "Ürkütlü, 1831 Ağlasun kaza sınırında sayılan 14 köye eklenmez; İncir bölgesi tarihî aidiyeti korunur.",
     "kayit_turu_uyarisi": "7 yerleşimde her bir '1' kaydı, 1847 genel erkek nüfusu veya hane sayısı olarak toplanmaz.",
     "asil_osmanlica_goruntu": "BU AŞAMADA SAĞLANMADI; YAYIMLANMIŞ TRANSKRİPSİYONLARLA DOĞRULANDI"
+  },
+  "ayrintili_yerlesim_karti_1843_1847": {
+    "site": "detayli.html",
+    "islem": "1843 Sarıkeçili 26 hane detayları ve 1847 kaydı olmayan aşiret notları ayrı kartlar hâlinde, kaynak BOA NFS.d.3271 / NFS.d.3276",
+    "mukerrer_birlestirme": "Aynı yerleşimde sarikecili_1843_haneler alanı kaynak ID'si ile değil tam satır benzersizliğiyle tekilleştirilerek birleştirilir",
+    "hane_reisi_okunan": 24,
+    "hane_reisi_belirsiz": 2,
+    "hane_sayisi": 26,
+    "erkek": 87,
+    "nufusla_karistirilmaz": true,
+    "sozlukte_yeni_sulale_uretilmez": true
   }
 }
