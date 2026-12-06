@@ -592,6 +592,7 @@ async function loadNationalArchive(refresh=false){
  const nfsCardFiles=[
   './catalog/istanbul_fatih_ayvansaray_balat_nfs34_129_20261204.ndjson',
   './catalog/topuzsaray_alacat_nfs1900_20261206.ndjson',
+  './catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson',
   './catalog/ordu_mesudiye_beyseki_karabela_20261204.ndjson',
   './catalog/bartin_excel_fihrist_sulale_20261203.ndjson',
   './catalog/karabuk_nfs_full.ndjson',
@@ -618,6 +619,8 @@ async function loadNationalArchive(refresh=false){
     if(!line.trim())continue;
     const row=JSON.parse(line);
     if(!row.il||!row.ilce||!row.koy)continue;
+    // Ağlasun: konumu kanıtlanmamış tarihî çiftlik/karyeleri modern köy noktası yapma.
+    if(path.includes('burdur_aglasun_1831_') && row.eslesme_kesin===false)continue;
     // Aday kayitlar kartta gorunur, ama kesinlestirilmis NFS noktasi sayilmaz.
     insertArchive(row);
     // Kaynakta acikca konum tanimliysa, tarihî parsel yerine güncel yerleşim merkezi noktasi ekle.
