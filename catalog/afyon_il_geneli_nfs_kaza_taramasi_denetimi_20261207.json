@@ -110,7 +110,7 @@
       "not": "1840 kayıtları NFS.d.1717, 1837–38 için ayrıca NFS.d.1716 defterine bakılmalı."
     }
   ],
-  "durum": "8 ayrı veri dosyasıyla bu turda 208 yeni fihrist/mahalle kaydı yayımlandı. 1697-afyon ve 1681 Çay sekmelerindeki defter no çelişkileri giderilemedi; araştırma envanterinde açık. Bu çalışma il genelinin eksiksiz son taraması veya tarihî kaza sınırının son çizimi değildir. Canlı tarayıcı testleri yapılmadı.",
+  "durum": "Afyon çalışmasında bu turda 208 nüfus/fihrist kaydı, ayrıca Karahisar NFS.d.1692 sülale tablosunda 45 mahallenin 838 mahalle-sülale okuması dosyalanmıştır (829 kesin okunuş, 9 belirsiz). İlin bütün Osmanlı defterleri bitmiş sayılmaz: Çay 1681/1697 ve Karahisar 1697 künye çelişkileri, diğer kazaların tespit/tarama ve kaza sınırlarının geometri denetimi açıktır. Canlı site tarayıcı test edilmedi.",
   "kamuya_acik_kaynak_kurali": "Yerleşim kartlarında yalnız BOA NFS.d. veya ML.VRD.TMT.d. kodu ve defter numarası gösterilir.",
   "ek_tur": {
     "konu": "KARAHİSAR-I SÂHİB MERKEZ NFS.d.1692 (H.1254 / M.1838–1839)",
@@ -124,17 +124,25 @@
     "research": "catalog/afyon_merkez_cay_1692_1697_1681_defter_kunye_karsilastirma_20261207.json",
     "uyari": "1697-afyon Excel sekmesinin 44 kaydı ve Çay 1681 sekmesinin 3 satırı künye çelişkileri çözülmediği için araştırma notu olarak kaldı; BOA numarası teyit edilmeden siteye NFS kaydı eklenmedi.",
     "sulaleler": {
-      "mahalle": 6,
-      "okunan_sulale_adi": 158,
-      "standartlastirilan_ve_yuklenen": 157,
-      "okumasi_belirsiz": 1,
-      "sulale_dosyasi": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
-      "kurallar": [
-        "OĞLU eki OĞULLARI yapıldı.",
-        "ZADE unvanı belgedeki aslına uygun korundu.",
-        "Cantapcıoğlu(?) teyitsiz aday olarak ayrıldı; kesin sülalelere eklenmedi.",
-        "Hane numarası görülmeyen sülalelere hane numarası atamadım.",
-        "Aynı sülalenin ayrı mahallelerde görünmesi ayrı kaynak ilişkisidir."
+      "mahalle_sulale_tablosu_olan": 45,
+      "icmal_mahalle_sayisi": 46,
+      "mahalle_ve_sulale_eslesmesi_kayit_adedi": 838,
+      "mahalle_bazli_kesin_okunus": 829,
+      "belirsiz_okunus": 9,
+      "ayri_guncel_mahalle_karti": 6,
+      "yer_konumu_belirsiz_tarihi_mahalle": 39,
+      "veri_dosyalari": [
+        "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+        "catalog/afyon_karahisar_nfs1692_diger_mahalle_sulaleleri_a_20261207.ndjson",
+        "catalog/afyon_karahisar_nfs1692_diger_mahalle_sulaleleri_b_20261207.ndjson"
+      ],
+      "kontrol": [
+        "PDF Tablo 7 kaynak metni s.20–25 üzerinden 45 başlık ayrıldı; aile/sülale adı içermeyen 46. icmal başlığına sülale uydurulmadı.",
+        "Kaynak içi tekrarlar aynı mahallede tekilleştirildi. Farklı mahallelerde aynı aile adı geçmesi ayrı kaynak ilişkisi olarak korundu.",
+        "Şüpheli 9 okunuş aday alanına ayrıldı; kesin sülale sayısına alınmadı.",
+        "39 mahalle güncel haritada konumlandırılmadı; Sülale Sözlüğü aramasında tarihî yerleşim uyarısı gösterilir.",
+        "Sülale Sözlüğü, ana arşiv ve kaza fihristleri veri dosyalarına bağlandı; canlı tarayıcı görünümü test edilmedi.",
+        "Tablo 7 aile kayıtlarına hane numarası atanmamıştır."
       ]
     }
   }
