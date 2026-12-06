@@ -1,0 +1,135 @@
+{
+  "defter": "BOA NFS.d.1721",
+  "hicri": "H.1256",
+  "miladi": "1840-1841",
+  "tarihi_idari_birimler": [
+    "KARAHİSAR-I SÂHİB SANCAĞI",
+    "HAN-BARÇIN KAZASI",
+    "SANDIKLI KAZASI"
+  ],
+  "not": "Araştırma envanteri. Kaynak makaledeki 4-5. sayfa tablolarından özetlenmiştir. Köy/mahalle adlarının bir kısmı okunus adayıdır. Coğrafi kesin yerleşim eşleştirmesi ya da haritaya otomatik nokta üretimi için kullanılmamalıdır. Perakende ve çiftlik kayıtları ayrı köy değildir.",
+  "asiretler": [
+    {
+      "ad": "MUSLUCALI",
+      "hane": 366,
+      "erkek": 1077,
+      "yerlesim_adlari": [
+        "DAĞILGAN",
+        "SUVERMEZ",
+        "AĞILCIK",
+        "EĞRİCE / DEMİRCİLİ",
+        "ELHÂN / EVŞİLİ",
+        "ÇARKIN / KAÇARLI",
+        "SOĞUKKUYU / HORAN / DAMLARCILI",
+        "TUDUNLAR",
+        "ÇARKIN / İNCİLİ",
+        "ÇARKIN / ÇİLLİ",
+        "VEYSEL ÇİFTLİĞİ",
+        "VEYS ELOĞLU ÇİFTLİĞİ"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "KARABAĞ",
+      "hane": 788,
+      "erkek": 2548,
+      "yerlesim_adlari": [
+        "KIZILKULAKLI",
+        "CİMEKLİ",
+        "ALİGÂN / DARICI",
+        "DARLIK BADEMLİ",
+        "DAVILKI / TUMURLU",
+        "DAVULGA / ALASAKALLI",
+        "DAVULGA / ZİNİLİ",
+        "ALİKÂN / ZED"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "BOZULUS",
+      "hane": 30,
+      "erkek": 102,
+      "yerlesim_adlari": [
+        "GÖLKARABAĞI / ZER MAHALLESİ"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "DANİŞMENDLÜ",
+      "hane": 59,
+      "erkek": 181,
+      "yerlesim_adlari": [
+        "KIRCAVİRAN / YÖRÜK OSMANOĞLU",
+        "YÖRÜK OSMANOĞLU MAHALLESİ"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "MURCELİ",
+      "hane": 203,
+      "erkek": 652,
+      "yerlesim_adlari": [
+        "DEMİRCİLİ"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "BOYNUYUĞUNLU",
+      "hane": 398,
+      "erkek": 1037,
+      "yerlesim_adlari": [
+        "BEĞ",
+        "FELECEK",
+        "GEDİKEVİ",
+        "KULAKLI"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "PÖRNEK",
+      "hane": 112,
+      "erkek": 327,
+      "yerlesim_adlari": [
+        "FERİKLİ"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "HAMZAHACILARLI",
+      "hane": 82,
+      "erkek": 239,
+      "yerlesim_adlari": [
+        "HAMZAHACILAR"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "SOFULU",
+      "hane": 58,
+      "erkek": 185,
+      "yerlesim_adlari": [
+        "DAVULGA / SOFULU"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "KİNEŞOĞLU",
+      "hane": 33,
+      "erkek": 89,
+      "yerlesim_adlari": [
+        "HAN-BARÇIN CİVARI / PERAKENDE"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    },
+    {
+      "ad": "KARAKEÇİLİ",
+      "hane": 81,
+      "erkek": 260,
+      "yerlesim_adlari": [
+        "SANDIKLI / ÇİLOĞLU MAHALLESİ",
+        "ÇÖMÜOĞLU MAHALLESİ"
+      ],
+      "gunumuz_eslesme_durumu": "TEYİT BEKLİYOR"
+    }
+  ]
+}
