@@ -31,13 +31,17 @@
   "publication_rule": "GÜNCEL YERLEŞİM KESİNLEŞMEDEN KOORDİNAT ATAMA; NFS TMT KAZA AİDİYETİNİ KARIŞTIRMA",
   "existing_geometry_metadata_note": "Mevcut dosyanın conflict=5 alanı yalnız beş ihtilaflı eşleştirme sayısını gösteriyor olabilir. Bu alanın anlamı kod ve kaynaklarla doğrulanmadan beş geometrik sınır çakışması var denilemez.",
   "hane_sayim_denetimi": {
-    "source": "Yayın #78634.pdf, PDF sayfa 6, makale s.98, Tablo 3 ve PDF sayfa 7 metin",
-    "reviewed_villages": 31,
-    "table_row_total": 805,
-    "prose_reported_total": 804,
-    "difference": 1,
-    "status": "KAYNAK İÇİ TUTARSIZLIK; TOPLAM OLGUSU DOĞRULANMADAN DÜZELTİLMEMELİ",
-    "publication_rule": "Köy bazında Tablo 3 hane değerleri gösterilebilir; 804 veya 805'i kesin kaza toplamı diye gösterme; 5 ile çarpılmış nüfus erkek sayısı değildir."
+    "source_table": "Yayın #78634.pdf PDF sayfa 6 / basılı sayfa 98 Tablo 3",
+    "source_prose": "Yayın #78634.pdf PDF sayfa 7 / basılı sayfa 99",
+    "table_village_count": 31,
+    "table_households_summed": 805,
+    "prose_households_stated": 804,
+    "prose_estimated_population_stated": 4025,
+    "arithmetic_check": "805 * 5 = 4025; 804 * 5 = 4020",
+    "occupation_table_total": 797,
+    "occupation_table_distinction": "797 değeri Tablo 4'teki meslek sınıfları toplamıdır; Tablo 3 toplamı değildir.",
+    "status": "TUTARSIZLIK KAYNAKTA; BAZ ALINACAK KÖY HANELERİ TABLO 3'TEKİ 31 SATIRDAN; KESİN ORİJİNAL TMT TEYİDİ AÇIK",
+    "source_display_rule": "Sitede toplam '805 (tablo satırları toplamı)' ve '804 (metinde belirtilen)' olarak ayrıştırılmalı, 797'nin karşılaştırma tablosu olduğu belirtilmeli."
   },
   "mukerrer_kontrol": [
     {
