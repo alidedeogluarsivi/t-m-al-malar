@@ -1,10 +1,10 @@
 {
-  "source_count": 364,
+  "source_count": 366,
   "missing": [],
   "invalid_json": [],
-  "records": 36334,
+  "records": 36380,
   "with_families": 22235,
-  "with_registers": 21547,
+  "with_registers": 21593,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -4277,6 +4277,190 @@
     {
       "path": "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson",
       "line": 24
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 25
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 26
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 27
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 28
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 29
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 31
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 32
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 14
     },
     {
       "path": "catalog/besni_1840_nfs2696_kaynak_duzeltme_20261206.ndjson",
@@ -81745,6 +81929,190 @@
     {
       "path": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
       "line": 94
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 25
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 26
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 27
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 28
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 29
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 31
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
+      "line": 32
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson",
+      "line": 14
     },
     {
       "path": "catalog/besni_1840_nfs2696_kaynak_duzeltme_20261206.ndjson",
