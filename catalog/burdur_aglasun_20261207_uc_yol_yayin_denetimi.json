@@ -58,7 +58,8 @@
     "register_reading_notices": "BOA NFS.d.3237 altı okuma/hane ilişkisi uyarısı ve Yukarı Mahalle eksik kayıt sayfası uyarısı harita kaynak kartlarına eklendi.",
     "cache": "Harita arama JavaScript dosyası sürümü 20261207-aglasun-tarihi olarak yenilendi.",
     "verified": "GitHub kaynak dosyaları incelendi; canlı site tarayıcısında görsel onay ve Osmanlıca asıl görüntülerle tüm sülale doğrulaması yapılmadı.",
-    "historic_search_20261207": "Ağlasun tarihî sülale sonuçları mükerrerliği önlendi; kaynak satırı arama sonucunda taşınıyor ve kart henüz ana harita kayıtları inmese de açılıyor. JavaScript sözdizimi kontrolünden geçti."
+    "historic_search_20261207": "Ağlasun tarihî sülale sonuçları mükerrerliği önlendi; kaynak satırı arama sonucunda taşınıyor ve kart henüz ana harita kayıtları inmese de açılıyor. JavaScript sözdizimi kontrolünden geçti.",
+    "last_review": "Sülemiş/Güvenli/Kartalpınar ve Karaevli/Beşkavak/Kayaaltı tarihî yerleşim ilişkileri kaydedildi. Asıl 1831 nüfus ve 31 konumsuz sülale-yerleşim kaydı yeni köylere çoğaltılmadı."
   },
   "tarihi_karye_karsilik_arastirmasi": {
     "sulemis": {
@@ -70,13 +71,29 @@
       "sulale": 22,
       "nufus_kayitlari": "1831 nüfus ve sülale dökümü tek tarihî Sülemiş kartında kaldı",
       "konum_1831": "KESİN NOKTA TESPİT EDİLMEDİ",
-      "ispat": "1979 DİE Güvenli (A. Sülemiş), 2006 Motif Aşağı Sülemiş/Güvenli, yerel Sülemiş anlatımı Yukarı Sülemiş/Kartalpınar; bu son dönem eşleştirmesi 1831 haneleri ayırmaya yeterli değil"
+      "ispat": "1979 DİE Güvenli (A. Sülemiş), 2006 Motif Aşağı Sülemiş/Güvenli, yerel Sülemiş anlatımı Yukarı Sülemiş/Kartalpınar; bu son dönem eşleştirmesi 1831 haneleri ayırmaya yeterli değil",
+      "durum": "GÜVENLİ VE KARTALPINAR İLE SONRAKİ DÖNEM İDARÎ AD BAĞLANTILARI EKLENDİ; 1831 TEK KARYE 22 SÜLALE BİR KEZ SAYILIR."
     },
     "karaevli": {
-      "bulgu": "1946 Çeltikçi bucağı yerleşim listesinde Karaevli adı bulunuyor, güncel nokta kesinleşmedi.",
+      "bulgu": "Karaevli'nin Beşkavak yakınında bulunmuş ve 1940'lar civarında terk edilmiş tarihî bir yerleşim olduğuna ilişkin yerel araştırma; buradan Kıravkaz/Kıravgaz (bugünkü Kayaaltı) köyüne göç anlatımı.",
       "sulale": 9,
       "konum": "KESİN NOKTA YOK",
-      "durum": "TARİHÎ NFS KARTI VE SÜLALE ARAMASINDA KORUNDU"
+      "iliskili_guncel_koyler": [
+        {
+          "il": "Burdur",
+          "ilce": "Burdur",
+          "koy": "Beşkavak",
+          "iliski": "YAKINLIK; KESİN 1831 KARAEVLİ YERİ DEĞİL"
+        },
+        {
+          "il": "Burdur",
+          "ilce": "Burdur",
+          "koy": "Kayaaltı",
+          "iliski": "YEREL TARİHTE GÖÇ YERİ; KARAEVLİ NÜFUSU KOPYALANMAZ"
+        }
+      ],
+      "durum": "TARİHÎ NFS KARTI VE SÜLALE ARAMASINDA KORUNDU; İKİ İLİŞKİLİ MODERN KÖYE BAĞLANTI EKLENDİ",
+      "kaynak_arsiv": "BOA NFS.d.3237"
     }
   }
 }
