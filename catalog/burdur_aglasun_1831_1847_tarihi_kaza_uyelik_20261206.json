@@ -8,7 +8,7 @@
     "sancak": "HAMİD",
     "kaza": "AĞLASUN"
   },
-  "sinir_durumu": "1831-1847 KAZA ÜYELİĞİ BELİRLENDİ; KOORDİNATI DOĞRULANMAYAN SÜLEMİŞ VE KARAEVLİ NEDENİYLE POLİGON YAYINLANMADI",
+  "sinir_durumu": "1831–1847 tarihî Ağlasun kazasının kaynak haritadan sayısallaştırılmış YAKLAŞIK sınır poligonu GitHub'a eklendi; harita katmanına bağlandı. Kesin geometrik ve canlı yayın doğrulaması yapılmadı.",
   "sinir_kurali": "TEK AĞLASUN KAZASI - KÖYLER İÇİN AYRI KAZA SINIRI ÜRETME",
   "komsular": {
     "dogu": "PAVLU (SÜTÇÜLER)",
@@ -166,5 +166,12 @@
   },
   "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271 için önceki 78 hane/257 erkek toplamı ile ayrıntılı altı köy araştırmasındaki 26 hane/87 erkek aynı kapsamda değildir. SAYILAR TOPLANMAMALI; 78/257’nin kapsadığı sekiz köy ve sayıların dayanağı defter görüntüsünde ayrıca kontrol edilmelidir.",
   "sinir_kaynak_kurali": "1831-1847 AĞLASUN KAZASI 14 KÖY + KAZA MERKEZİ; 1868 SONRASI İNCİR İLE BİRLEŞEN NAHİYE SINIRI AYNI ŞEY DEĞİLDİR.",
-  "yayin_kurali": "Kayıtlar NFS fihristinde tarihî kaza üyeliği ile gösterilir; bilinmeyen köy koordinatları tahmin edilmez ve tarihî kaza sınırı yakın bugünkü ilçelere göre otomatik çizilmez."
+  "yayin_kurali": "Kayıtlar NFS fihristinde tarihî kaza üyeliği ile gösterilir; bilinmeyen köy koordinatları tahmin edilmez ve tarihî kaza sınırı yakın bugünkü ilçelere göre otomatik çizilmez.",
+  "sinir_geometri_dosyasi": "historical/nfs/aglasun-1831-1847-sinir-taslak.json",
+  "sinir_kaynak_arşiv": [
+    "BOA NFS.d.3237",
+    "BOA NFS.d.3273"
+  ],
+  "sinir_geometri_yontemi": "Yüklenen PDF'deki Harita 1 yeşil hattının yaklaşık afine coğrafi eşleme ile sayısallaştırılması; kontrol noktası sapması yaklaşık 2,5 km'ye kadar. NFS kaza katmanında kesik çizgiyle taslak gösterim.",
+  "sinir_kesin_mi": false
 }
