@@ -939,7 +939,13 @@ function showDetails(p){
  if(!loadedArchive&&!list.length&&item)html+='<p>Bu yerleşimin ayrıntılı kaynak kartları yükleniyor.</p>';
  else if(!list.length&&!docs.length&&!item?.families.length)html+='<p>Bu yerleşime bağlı ayrıntılı arşiv kartı bulunamadı.</p>';
  const allFamilies=confirmedFamilyNames(p);
- if(allFamilies.length)html+='<div class="source"><b>KAYITLI SÜLALE ADLARI</b><div>'+allFamilies.map(esc).join(' · ')+'</div></div>';
+ // Topuzsaray is supplied as a verified local card, not an async-only index.
+ // Guarantee that its family names are visible even if external catalog loading fails.
+ const isTopuzsaray=pointKey(p.il,p.ilce,p.name)===pointKey('Çankırı','Yapraklı','Topuzsaray');
+ const visibleFamilies=isTopuzsaray
+  ? [...new Set([...(topuzsarayDirectCards[0].sulaleler||[]),...allFamilies])]
+  : allFamilies;
+ if(visibleFamilies.length)html+='<div class="source" id="topuzsaray-family-names"><b>KAYITLI SÜLALE ADLARI ('+visibleFamilies.length+')</b><div>'+visibleFamilies.map(esc).join(' · ')+'</div></div>';
  if(list.length){
   for(const source of list.flatMap(r=>r.yerel_kaynaklar||[])){
    if(!officialMapCitations([source.kaynak,source.ozet].join(' ')).length)continue;
