@@ -95,5 +95,31 @@
       "durum": "TARİHÎ NFS KARTI VE SÜLALE ARAMASINDA KORUNDU; İKİ İLİŞKİLİ MODERN KÖYE BAĞLANTI EKLENDİ",
       "kaynak_arsiv": "BOA NFS.d.3237"
     }
+  },
+  "karsilikli_yerlesim_karti_baglantilari": {
+    "durum": "GitHub koduna eklendi",
+    "harita_dosyasi": "map.html",
+    "guncel_koylerden_tarihi_nfs_kartina": [
+      {
+        "guncel": "BURDUR / ÇELTİKÇİ / GÜVENLİ",
+        "tarihi": "SÜLEMİŞ"
+      },
+      {
+        "guncel": "BURDUR / BURDUR / KARTALPINAR",
+        "tarihi": "SÜLEMİŞ"
+      },
+      {
+        "guncel": "BURDUR / BURDUR / BEŞKAVAK",
+        "tarihi": "KARAEVLİ"
+      },
+      {
+        "guncel": "BURDUR / BURDUR / KAYAALTI",
+        "tarihi": "KARAEVLİ"
+      }
+    ],
+    "kaynak": "BOA NFS.d.3237",
+    "nufus_sulale_kopyalama": false,
+    "tarihi_nokta_uretilmedi": true,
+    "son_denetim": "Harita içi JavaScript üç betikte sözdizimi kontrolü başarılı; canlı sayfa görüntüsü kontrol edilemedi."
   }
 }
