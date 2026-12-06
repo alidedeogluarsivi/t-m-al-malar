@@ -1,10 +1,10 @@
 {
-  "source_count": 371,
+  "source_count": 372,
   "missing": [],
   "invalid_json": [],
-  "records": 36453,
+  "records": 36454,
   "with_families": 22240,
-  "with_registers": 21667,
+  "with_registers": 21668,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -76621,6 +76621,10 @@
     {
       "path": "catalog/20261201_tire_nfs3059_onizleme_78_fihrist.ndjson",
       "line": 78
+    },
+    {
+      "path": "catalog/afyon_bolvadin_merkez_nfs1676_1838_20261206.ndjson",
+      "line": 1
     },
     {
       "path": "catalog/afyon_emirdag_nfs1721_alti_yerlesim_20261206.ndjson",
