@@ -880,7 +880,13 @@ function registerCards(rows){
    const fields=[
     ['Tarihî kaza',d.tarihi_kaza||row.tarihi_kaza],['Nahiye',d.tarihi_nahiye],['Sancak',d.sancak],['Günümüz köy altı',d.koy_alti||row.mahalle],
     ['Divan',d.divan],['Defterdeki ad',d.kayit_adi||d.tarihi_ad||row.tarihi_karye],
-    ['Yıl',d.yil],[d.varak_turu==='VARAK / FİHRİST NO'?'Varak / fihrist no':'Varak',d.varak],['Sayfa',d.sayfa],['Hane',d.hane],[d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek',d.erkek]
+    ['Yıl',d.yil],[d.varak_turu==='VARAK / FİHRİST NO'?'Varak / fihrist no':'Varak',d.varak],['Sayfa',d.sayfa],
+    ['Sayı kapsamı',d.sayim_turu],['Hane',d.hane],[d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek',d.erkek],
+    ['1–16 yaş',d.yas_1_16],['17–40 yaş',d.yas_17_40],
+    ['Müsinn / alil',d.musinn_alil],['Asker',d.asker],
+    ['Tüvana',d.tuvana],['Sıbyan',d.sibyan],['Müsinn',d.musinn],
+    ['Nizamiye',d.nizamiye],['Redif-i cedid',d.redif_i_cedid],
+    ['Ticaret için dışarıda',d.ticaret_icin_disarida]
    ].filter(([,value])=>value!=null&&String(value).trim());
    const notes=[d.eslesme_durumu,d.aciklama].filter(Boolean);
    const signature=norm(JSON.stringify([title,fields,notes]));
