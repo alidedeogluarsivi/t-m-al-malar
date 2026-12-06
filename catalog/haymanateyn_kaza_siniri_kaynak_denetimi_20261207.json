@@ -25,8 +25,18 @@
     "Güncel muhtarlık veya köy altı eşleşmesini kaynakla doğrula",
     "Eski 24-köy taslağında conflict=5 değerinin anlamını doğrula; gerçek geometrik boşluk/çakışmaları ayrıca topolojik denetle",
     "Çakışma ve boşlukları giderdikten sonra aynı döneme ait tek kaza geometrisi üret",
-    "Harita ve yerleşim kartlarının gerçek görünümünü test et"
+    "Harita ve yerleşim kartlarının gerçek görünümünü test et",
+    "Tablo 3'ün 31 köy hane toplamı (805) ile metindeki toplamı (804) arasındaki bir hanelik farkı orijinal TMT defterleriyle denetle"
   ],
   "publication_rule": "GÜNCEL YERLEŞİM KESİNLEŞMEDEN KOORDİNAT ATAMA; NFS TMT KAZA AİDİYETİNİ KARIŞTIRMA",
-  "existing_geometry_metadata_note": "Mevcut dosyanın conflict=5 alanı yalnız beş ihtilaflı eşleştirme sayısını gösteriyor olabilir. Bu alanın anlamı kod ve kaynaklarla doğrulanmadan beş geometrik sınır çakışması var denilemez."
+  "existing_geometry_metadata_note": "Mevcut dosyanın conflict=5 alanı yalnız beş ihtilaflı eşleştirme sayısını gösteriyor olabilir. Bu alanın anlamı kod ve kaynaklarla doğrulanmadan beş geometrik sınır çakışması var denilemez.",
+  "hane_sayim_denetimi": {
+    "source": "Yayın #78634.pdf, PDF sayfa 6, makale s.98, Tablo 3 ve PDF sayfa 7 metin",
+    "reviewed_villages": 31,
+    "table_row_total": 805,
+    "prose_reported_total": 804,
+    "difference": 1,
+    "status": "KAYNAK İÇİ TUTARSIZLIK; TOPLAM OLGUSU DOĞRULANMADAN DÜZELTİLMEMELİ",
+    "publication_rule": "Köy bazında Tablo 3 hane değerleri gösterilebilir; 804 veya 805'i kesin kaza toplamı diye gösterme; 5 ile çarpılmış nüfus erkek sayısı değildir."
+  }
 }
