@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "scope": "ANKARA / HAYMANATEYN",
+  "status": "KAZA SINIRI DOĞRULAMA BEKLİYOR",
+  "period": "1844-1845 TMT; NFS SINIR TASLAĞI FARKLI KAYNAK",
+  "source_register_catalog": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+  "registers_in_catalog": 42,
+  "source_study": "Yayın #78634.pdf, PDF sayfa 3-4, Tablo 1 ve dipnot 6",
+  "reviewed_settlements_in_study": 31,
+  "unreviewed_settlements_in_study": 11,
+  "existing_geometry_source": "historical/nfs/kaza-nfs-yaklasik-20261201.json",
+  "existing_geometry_metadata": {
+    "kaza": "HAYMANATEYN",
+    "nfs": [
+      1778,
+      1803
+    ],
+    "koy": 24,
+    "conflict": 5
+  },
+  "geometry_status": "NFS KÜME TASLAĞINDA 5 ÇAKIŞMA RAPORLANMIŞ; TMT LİSTESİNDEKİ 42 DEFTERİN 42 AYRI KÖYE KARŞILIK GELDİĞİ VE NOKTA EŞLEŞMESİ HENÜZ DOĞRULANMADI",
+  "next_verification": [
+    "42 defter kaydını tekil köy ve mükerrer nüsha temelinde ayır",
+    "Her tarihî adı dönemindeki Haymanateyn kaza kümelerine bağla",
+    "Güncel muhtarlık veya köy altı eşleşmesini kaynakla doğrula",
+    "Eski 24-köy taslağındaki 5 çakışmayı komşu kazalarla topolojik kontrol et",
+    "Çakışma ve boşlukları giderdikten sonra aynı döneme ait tek kaza geometrisi üret",
+    "Harita ve yerleşim kartlarının gerçek görünümünü test et"
+  ],
+  "publication_rule": "GÜNCEL YERLEŞİM KESİNLEŞMEDEN KOORDİNAT ATAMA; NFS TMT KAZA AİDİYETİNİ KARIŞTIRMA"
+}
