@@ -1,10 +1,10 @@
 {
-  "source_count": 366,
+  "source_count": 367,
   "missing": [],
   "invalid_json": [],
-  "records": 36380,
+  "records": 36383,
   "with_families": 22235,
-  "with_registers": 21593,
+  "with_registers": 21596,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -4277,6 +4277,18 @@
     {
       "path": "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson",
       "line": 24
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson",
+      "line": 3
     },
     {
       "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
@@ -81929,6 +81941,18 @@
     {
       "path": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
       "line": 94
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson",
+      "line": 3
     },
     {
       "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
