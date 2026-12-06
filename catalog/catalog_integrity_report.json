@@ -1,10 +1,10 @@
 {
-  "source_count": 380,
+  "source_count": 381,
   "missing": [],
   "invalid_json": [],
-  "records": 36519,
+  "records": 36521,
   "with_families": 22255,
-  "with_registers": 21733,
+  "with_registers": 21735,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -103361,6 +103361,14 @@
     {
       "path": "catalog/sandikli_1834_nfs1708_57_kalan_fihrist_karsilastirma_20261202.ndjson",
       "line": 57
+    },
+    {
+      "path": "catalog/sandikli_nfs1708_yesilhisar_yazitepe_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/sandikli_nfs1708_yesilhisar_yazitepe_20261206.ndjson",
+      "line": 2
     },
     {
       "path": "catalog/saray_finike_nfs_20261127.ndjson",
