@@ -214,40 +214,41 @@
           "tarihi_karye": "MAMAK",
           "hane": 3,
           "erkek": 9,
-          "varak": "88"
+          "sayfa": "88"
         },
         {
           "tarihi_karye": "KAYAŞ",
           "hane": 5,
           "erkek": 13,
-          "varak": "91-92"
+          "sayfa": "91-92"
         },
         {
           "tarihi_karye": "ÇELTİKÇİ",
           "hane": 3,
           "erkek": 7,
-          "varak": "93"
+          "sayfa": "93"
         },
         {
           "tarihi_karye": "KARAEVLİ",
           "hane": 5,
           "erkek": 21,
-          "varak": "94-95"
+          "sayfa": "94-95"
         },
         {
           "tarihi_karye": "ARVALU",
           "hane": 4,
           "erkek": 15,
-          "varak": "95-96"
+          "sayfa": "95-96"
         },
         {
           "tarihi_karye": "ÇEBİŞ",
           "hane": 6,
           "erkek": 22,
-          "varak": "97-98"
+          "sayfa": "97-98"
         }
       ],
-      "uyari": "26 hane / 87 erkek başka bir kayıtta verilen Ağlasun+İncir 78 hane / 257 erkekle ayrı kapsamlar olarak korunur; birbirinin toplamı olduğu varsayılmaz. Sayılar BOA NFS.d.3271'e atıf yapan yayımlanmış ayrıntılı tabloyla kontrol edildi; asıl defter görüntüsü ayrıca karşılaştırılmalı."
+      "uyari": "Ağlasun'un altı yerleşiminde 26 hane / 87 erkek Sarıkeçili iskânı kaydedilmiştir; yayımlanmış kaynak sayfa 88–98'e atıf yapar. Diğer 78 hane / 257 erkek dökümü ayrı kapsam ve sayfa grubudur. Asıl defter görüntülerinin son kontrolü açıktır.",
+      "kaynak_sayfa_araligi": "BOA NFS.d.3271, s.88–98"
     }
   },
   "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271 için iki ayrı yayımlanmış döküm var: (1) Ağlasun+İncir 9 yerleşim toplamı 78 hane / 257 erkek (s.41–51); (2) Ağlasun'un Mamak, Kayaş, Çeltikçi, Karaevli, Arvalu, Çebiş yerleşimlerindeki Sarıkeçili iskânı 26 hane / 87 erkek (s.88–98). İki tablo farklı sayfa ve kapsamlarla yayımlanmış olduğundan birbirine karıştırılmamalı; kaynaklar Osmanlıca asıl görüntüyle yeniden denetlenmelidir.",
