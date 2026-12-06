@@ -1,0 +1,76 @@
+{
+  "defter": "BOA NFS.d.1708",
+  "tarihi_kaza": "SANDIKLI",
+  "fihrist_kaynagi": "NFS.d.1708 fihrist transkripsiyonu, 1831-1845 Sandıklı Merkez Mahallelerine Ait Nüfus Defterlerinin Transkripsiyon ve Değerlendirmesi, basılı s.16-17 (PDF s.30-31)",
+  "aciklama": "Orijinal Osmanlıca defter görüntüsünden değil, yayımlanmış fihrist transkripsiyonu ve önceki Excel aktarımından çapraz kontrol. Harita geometrisi veya fihristte ayrı yazılı iki yerleşimi birleştirme gerekçesi değildir. Site kaynak etiketi yalnız BOA NFS.d.1708 olmalıdır.",
+  "kontroller": [
+    {
+      "yerlesim": "ODA",
+      "excel_varak": 84,
+      "fihrist_varak": 83,
+      "hane": 29,
+      "erkek": 73,
+      "islem": "Yerleşim kartının başlangıç varağı 83 olarak düzeltildi"
+    },
+    {
+      "yerlesim": "ÖRTÜLÜ",
+      "excel_varak": 137,
+      "fihrist_varak": 136,
+      "hane": 4,
+      "erkek": 20,
+      "islem": "Hocalar Örtülü kartının başlangıç varağı 136 yapıldı"
+    },
+    {
+      "yerlesim": "HOCALAR",
+      "excel_varak": 265,
+      "fihrist_varak": 234,
+      "hane": 60,
+      "erkek": 211,
+      "islem": "Hocalar merkez kartının başlangıç varağı 234 yapıldı"
+    },
+    {
+      "yerlesim": "ALAGÖZ",
+      "excel_varak": 119,
+      "fihrist_varak": 119,
+      "islem": "DODURGA ile aynı varak; ayrı yerleşim korunmalı"
+    },
+    {
+      "yerlesim": "DODURGA",
+      "excel_varak": 119,
+      "fihrist_varak": 119,
+      "islem": "ALAGÖZ ile aynı varak; ayrı yerleşim korunmalı"
+    },
+    {
+      "yerlesim": "UZUNCAAĞAÇ",
+      "excel_varak": 137,
+      "fihrist_varak": 137,
+      "hane": 1,
+      "erkek": 3,
+      "islem": "ÖRTÜLÜ 136; Exceldeki 137 ile yanlış birleştirilmemeli. Güncel köy eşleşmesi belirsiz"
+    },
+    {
+      "yerlesim": "YAĞCILAR",
+      "fihrist_varak": 205,
+      "excel_kaynak_varak": 204,
+      "hane": 4,
+      "erkek": 14,
+      "islem": "Fihristte Daylık ile varak 205 paylaşıyor; ayrı karye başlığı. Excel hane/erkek doğrudan bu başlığa teyitsiz aktarılmamalı"
+    },
+    {
+      "yerlesim": "DAYLIK",
+      "fihrist_varak": 205,
+      "excel_varak": 205,
+      "hane": 29,
+      "erkek": 115,
+      "islem": "Yağcılar ile birleştirme yapılmadı"
+    },
+    {
+      "yerlesim": "KIRKA",
+      "excel_adi": "KIRK",
+      "fihrist_varak": 232,
+      "excel_hane": 32,
+      "excel_erkek": 106,
+      "islem": "Tarihî KIRKA okunuşu doğru; güncel yerleşim eşleştirmesi belirsiz. Modern harita noktası oluşturulmadı"
+    }
+  ]
+}
