@@ -42,7 +42,7 @@
       "ad": "KIRKA",
       "baslangic_varagi": 232,
       "durum": "BOA TD 147/211, SANDIKLI KIRKA KÖYÜ",
-      "islem": "DİĞER KAZALARDAKİ KIRKA KÖYLERİYLE BİRLEŞTİRİLMEDİ; GÜNCEL NOKTA YOK"
+      "islem": "KIRK olarak geçen Excel kaydında 32 hane 106 erkek bulunur; tarihî ad KIRKA olarak düzeltildi, modern yer tespit edilmedi."
     },
     {
       "ad": "BELKAVAK",
@@ -57,12 +57,6 @@
       "islem": "KIZILÖREN GÜLYAZI YERLEŞİM KARTINA BOA NFS.d.1708 VARAK 74 YÜKLENDİ; HANE/ERKEK SAYISI VERİLMEDİ"
     },
     {
-      "ad": "KIZIK",
-      "baslangic_varagi": 76,
-      "durum": "AYRI KARYE",
-      "islem": "Guncel yer belirsiz"
-    },
-    {
       "ad": "ÇOR HİSARI",
       "baslangic_varagi": 240,
       "durum": "BOA TD 438/179, SANDIKLI ÇORHİSAR KÖYÜ",
@@ -71,7 +65,7 @@
     {
       "ad": "KIZIK",
       "baslangic_varagi": 76,
-      "durum": "GÜNCEL SANDIKLI KIZIK KÖYÜ İLE AD EŞLEŞMESİ",
+      "durum": "NFS.d.1708 FİHRİSTİ KARYE-İ KIZIK VARAK 76, GÜNCEL SANDIKLI KIZIK",
       "islem": "KÖY KARTINA NFS.d.1708 VARAK 76 EKLENDİ; SAYI BİLİNMİYOR"
     },
     {
@@ -81,5 +75,6 @@
       "islem": "29 HANE, 115 ERKEK EXCEL AKTARIMINDAN; ASIL DEFTER TEYİDİ GEREKİR"
     }
   ],
-  "ek_arastirma_dosyasi": "catalog/afyon_sandikli_nfs1708_dort_belirsiz_koy_tarihsel_kaynak_20261206.json"
+  "ek_arastirma_dosyasi": "catalog/afyon_sandikli_nfs1708_dort_belirsiz_koy_tarihsel_kaynak_20261206.json",
+  "varak_cakisma_dosyasi": "catalog/afyon_sandikli_nfs1708_fihrist_varak_cakisma_denetimi_20261206.json"
 }
