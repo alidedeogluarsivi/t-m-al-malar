@@ -258,5 +258,31 @@
     "erkek": 87,
     "nufusla_karistirilmaz": true,
     "sozlukte_yeni_sulale_uretilmez": true
+  },
+  "aglasun_550_sulale_uc_katman_kesin_kod_denetimi": {
+    "tarih": "2026-12-07",
+    "kapsam": "AĞLASUN 1831 · BOA NFS.d.3237",
+    "yerlesimler": 15,
+    "sulale_yerlesim_kaydi": 550,
+    "kaynakli_sulale_kayitlari": 550,
+    "ogullari_yazimi_uygunsuz": 0,
+    "aynı_yerlesimde_mukerrer_sulale": 0,
+    "sulale_kayit_adi_uyumsuz": 0,
+    "kaynak_numarasi_eksik": 0,
+    "yerlesim_kartlari": "index.html, detayli.html ve map.html Ağlasun kaynağını yüklüyor; kayıtlarda 550 sülale adı korunuyor.",
+    "sozluk": "sulale-sozlugu.html, ağır genel katalog beklenmeden önce 15 yerleşim/550 sülale kaydını okuyacak şekilde güncellendi.",
+    "ana_harita": "archive-family-search.js doğrudan güncel Ağlasun NDJSON ve 3 resmî yerleşim nokta GeoJSON dosyasını kullanır. Mock fetch ile tüm 550 sülale adına karşılık doğru il/ilçe/köy/kaynak eşleşmesi arandı; başarısız 0.",
+    "harita_noktasina_baglanan_kayit": 519,
+    "konumsuz_tarihî_sulale_kaydi": 31,
+    "konumsuz_tarihi_yerlesimler": [
+      "SÜLEMİŞ (22)",
+      "KARAEVLİ (9)"
+    ],
+    "konumsuz_kayit_sunumu": "Harita genel aile aramasında konumsuz tarihî kaynak kartları; sahte nokta yok.",
+    "duzeltilen_hata": "Ağlasun arama NDJSON satır sonu ayrıştırma ifadesi düzeltildi; eski ulusal harita dizini ne olursa olsun 550 sülale güncel kaynaktan eşlenir.",
+    "onbellek": "map.html'de archive-family-search.js?v=20261207-aglasun-550-full; ana sayfada map.html?embed=1&v=20261207-aglasun-550-full; sözlük Ağlasun kaynak sürümü 20261207-aglasun-550-tam",
+    "test": "Kaynak satırları ve 3 resmî nokta dosyasıyla kontrollü JS yürütme testi: 550/550, bunların 519'u konumlu ve 31'i konumsuz; harita ve sözlük kaynak bağları doğrulandı.",
+    "sinir_uyarisi": "1831 yaklaşık kaza poligonu tarihî kaynak haritasından sayısallaştırma taslağıdır, komşu kazalarla topolojik kesinlik sağlanmadı.",
+    "canli_gorunum": "Canlı https://alidedeogluarsivi.com/map.html ve /sulale-sozlugu.html adreslerine bu oturumda web aracı erişemedi; gerçek ziyaretçi tarayıcı görüntüsü doğrulanmadı."
   }
 }
