@@ -145,12 +145,12 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script>if(!window.L)document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><'+'/script>');</script>
 <script src="./archive-metrics.js?v=20261130-unified-01"></script>
 <script src="./archive-family-audit.js?v=1"></script>
-<script src="./archive-family-search.js?v=20261204-ayvansaray-beyseki"></script>
+<script src="./archive-family-search.js?v=20261206-besni"></script>
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
 <script src="./archive-period-map.js?v=20261205-yakakent-alacam"></script>
 <script src="./cankiri-merkez-nfs1833.js?v=20261204-mahalleler"></script>
 <script src="./settlement-administration.js?v=20261205-kabali"></script>
-<script src="./emlak-harita-kayitlari.js?v=20261202-atkaracalar"></script>
+<script src="./emlak-harita-kayitlari.js?v=20261206-besni"></script>
 <script>
 (function(){
 'use strict';
@@ -473,12 +473,14 @@ function addDot(p,layer,overview){
   .bindTooltip(title,{direction:'top',offset:[0,-4]})
   .on('click',()=>selectPlace(p)).addTo(layer);
 }
+function mapRegisterCode(code){
+ return Number.isInteger(code)?'NFS.d.'+code:code;
+}
 function documentLabels(p){
  // The source line contains only original Ottoman archive NFS identifiers.
  // Historic kaza names are drawn on their own boundary layer, not appended to citations.
  const refs=metadata(p)?.refs||[];
- return [...new Set(refs.map(([number])=>Number(number)).filter(Number.isFinite))]
-  .sort((a,b)=>a-b).map(number=>'NFS.d.'+number);
+ return [...new Set(refs.map(([code])=>mapRegisterCode(code)))];
 }
 function labelPlace(p,layer){
  const docs=documentLabels(p);
@@ -551,7 +553,7 @@ async function loadNationalArchive(refresh=false){
  // Bring existing published sources into cards without waiting for hundreds of
  // legacy catalog requests; only the three historical Zonguldak-region provinces.
  for(const row of published){
-  if(/^(zonguldak|bartin|karabuk)$/.test(norm(row.il||''))&&row.ilce&&row.koy)
+  if((/^(zonguldak|bartin|karabuk)$/.test(norm(row.il||''))||row.id?.startsWith('besni-yayim-'))&&row.ilce&&row.koy)
     insertArchive(row);
  }
  for(const row of published){
@@ -822,8 +824,8 @@ function selectPlace(p){
 }
 function officialMapCitations(value){
  const refs=[];
- const re=/(?:BOA\s*)?(NFS\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*(\d+)/gi;
- let m;while((m=re.exec(String(value||'')))){const ref='BOA '+(/^NFS/i.test(m[1])?'NFS.d.':'ML.VRD.TMT.d.')+m[2];if(!refs.includes(ref))refs.push(ref)}
+ const re=/(?:BOA\s*)?(NFS\s*\.\s*d\s*\.|D\s*\.\s*CRD\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*(\d+)/gi;
+ let m;while((m=re.exec(String(value||'')))){const ref='BOA '+(/^NFS/i.test(m[1])?'NFS.d.':/^D/i.test(m[1])?'D.CRD.d.':'ML.VRD.TMT.d.')+m[2];if(!refs.includes(ref))refs.push(ref)}
  return refs;
 }
 function registerTitle(value,type){
@@ -849,7 +851,7 @@ function registerCards(rows){
    ].filter(([,value])=>value!=null&&String(value).trim());
    const notes=[d.eslesme_durumu,d.aciklama].filter(Boolean);
    const signature=norm(JSON.stringify([title,fields,notes]));
-   if(!cards.has(signature))cards.set(signature,{title,fields,notes,nfs:/\bNFS\.d\./i.test(title)});
+   if(!cards.has(signature))cards.set(signature,{title,fields,notes,nfs:/\b(?:NFS|D\.CRD)\.d\./i.test(title)});
   }
  }
  const detailed=new Set([...cards.values()].filter(card=>card.fields.length||card.notes.length).map(card=>card.title));
@@ -931,8 +933,8 @@ function showDetails(p){
  if(!item&&!list.length&&!loadedArchive)html+='<div class="source">YERLEŞİM ARŞİV KAYITLARI YÜKLENİYOR</div>';
  const matches=familyResults.find(place=>pointKey(place.il,place.ilce,place.name)===pointKey(p.il,p.ilce,p.name));
  if(matches)html+='<div class="source"><b>SÜLALE EŞLEŞMESİ</b><div>'+matches.matches.map(esc).join(' · ')+'</div></div>';
- const summarizedCodes=new Set(cards.filter(card=>card.nfs).flatMap(card=>card.title.match(/NFS\.d\.\d+/g)||[]));
- const remainingCodes=[...new Set((item?.refs||[]).map(([number])=>'NFS.d.'+number))].filter(code=>!summarizedCodes.has(code));
+ const summarizedCodes=new Set(cards.filter(card=>card.nfs).flatMap(card=>card.title.match(/(?:NFS|D\.CRD)\.d\.\d+/g)||[]));
+ const remainingCodes=[...new Set((item?.refs||[]).map(([code])=>mapRegisterCode(code)))].filter(code=>!summarizedCodes.has(code));
  if(remainingCodes.length)html+='<h2 class="archive-section">Nüfus defterleri</h2><div>'+remainingCodes.map(esc).join(' · ')+'</div>';
  for(const [label,items] of [['Nüfus defteri içeriği',cards.filter(c=>c.nfs)],['Diğer arşiv kayıtları',cards.filter(c=>!c.nfs)]]){
   if(!items.length)continue;
@@ -1315,7 +1317,8 @@ function renderFinder(){
  const input=$('archiveQuery'),root=$('archiveResults'),query=norm(input.value).trim().replace(/\s+/g,' ');
  root.replaceChildren();
  if(!finderOpen||query.length<2){root.hidden=true;return []}
- const register=query.match(/^(?:nfs[ .-]*(?:d[ .-]*)?)?0*(\d+)$/)?.[1];
+ const ceride=query.match(/^d[ .-]*crd[ .-]*d[ .-]*0*(\d+)$/)?.[1];
+ const register=ceride?'D.CRD.d.'+ceride:query.match(/^(?:nfs[ .-]*(?:d[ .-]*)?)?0*(\d+)$/)?.[1];
  const familyOnly=/^sulale\s*:/i.test(query);
  const temettuat=query.match(/^(?:(?:ml[ .-]*vrd[ .-]*)?tmt)[ .-]*(?:d[ .-]*)?0*(\d+)$/)?.[1];
  const placeQuery=placeNameKey(query),terms=query.split(' '),choices=[];
@@ -1346,7 +1349,7 @@ function renderFinder(){
    !(terms.every(term=>label.includes(term))||(placeQuery&&placeNameKey(p.name).includes(placeQuery))))continue;
   const historicalName=!register&&historicalNames.find(name=>norm(name).includes(query)&&norm(name)!==norm(p.name));
   choices.push({name:p.name,info:(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+p.ilce+
-   (register?' · NFS.d.'+register:temettuat?' · TMT.d.'+temettuat:historicalName?' · '+historicalName:''),place:p,open:()=>selectPlace(p)});
+   (register?' · '+mapRegisterCode(ceride?register:Number(register)):temettuat?' · TMT.d.'+temettuat:historicalName?' · '+historicalName:''),place:p,open:()=>selectPlace(p)});
  }
  if(!register&&!temettuat){
   const existing=new Set();

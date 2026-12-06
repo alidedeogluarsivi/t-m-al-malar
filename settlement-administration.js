@@ -164,7 +164,7 @@
     }
     const direct = fromRecords(records, place.historical).flatMap(([province,sanjak,district,refs]) =>
       refs.length ? refs.map(ref => [province,sanjak,district,[ref]]) : [[province,sanjak,district,[]]]);
-    const markerRows = (place.refs || []).map(([number, district]) => ['', '', district, citations('NFS.d.' + number)]);
+    const markerRows = (place.refs || []).map(([number, district]) => ['', '', district, citations(Number.isInteger(number) ? 'NFS.d.' + number : number)]);
     const id = !place.historical && identity(place.il, place.ilce, place.name);
     if (id === identity('Samsun', 'Alaçam', 'Pelitbükü')) {
       const note = document.createElement('p');

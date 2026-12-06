@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
 NFS = re.compile(r"\bNFS\s*\.?\s*(?:d\s*\.?)?\s*0*(\d+)\b", re.I)
 TMT = re.compile(r"\bTMT\s*\.?\s*(?:d\s*\.?)?\s*0*(\d+)\b", re.I)
+CERIDE = re.compile(r"\bD\s*\.\s*CRD\s*\.\s*d\s*\.\s*0*(\d+)\b", re.I)
 EMPTY_PLACE = {"", "belirsiz", "bilinmiyor", "belirtilmedi", "belirtilmemis", "nan", "none", "null",
                "yok", "kayityok", "koy", "mahalle", "karye", "yerlesim", "koyleri", "kazasi",
                "icindekiler", "talebe", "isimler", "hastalik", "muhtar", "imam", "toplu", "soyadtespiti", "kopya"}
@@ -129,7 +130,7 @@ def main():
                 and "GÜNCEL YERLEŞİM EŞLEŞMESİ KONTROL EDİLECEK" not in (row.get("durumlar") or ())):
             has_family = any(isinstance(family, str) and key(family) not in EMPTY_PLACE for family in families)
             has_register = any(
-                NFS.search(str(ref or "")) or TMT.search(str(ref or ""))
+                NFS.search(str(ref or "")) or TMT.search(str(ref or "")) or CERIDE.search(str(ref or ""))
                 or (re.fullmatch(r"\d+", str(ref or "")) and re.search(r"\bnfs\b|nufus|\btmt\b|temettuat", normalize(kind)))
                 for ref, _, kind in documents(row)
             )
@@ -137,13 +138,15 @@ def main():
                 settlement_cards.add(identity)
         if args.totals_only:
             return
-        card = entries.setdefault(identity, {"name": name, "point": point, "families": set(), "docs": set(), "kazas": set()})
+        card = entries.setdefault(identity, {"name": name, "point": point, "families": set(), "docs": set(), "ceride": set(), "kazas": set()})
         if point and card["point"] is None:
             card.update(name=name, point=point)
         card["families"].update(name.strip() for name in families if isinstance(name, str) and name.strip())
         for ref, kaza, kind in documents(row):
             if archive_kaza(kaza):
                 card["kazas"].add(archive_kaza(kaza))
+            card["ceride"].update((f"D.CRD.d.{number}", archive_kaza(kaza))
+                                  for number in CERIDE.findall(str(ref or "")))
             numbers = set(NFS.findall(str(ref or "")))
             if not numbers and re.search(r"\bnfs\b|nufus", normalize(kind)) and re.fullmatch(r"\d+", str(ref or "")):
                 numbers.add(str(int(ref)))
@@ -193,9 +196,10 @@ def main():
 
     groups = defaultdict(list)
     family_places = defaultdict(list)
+    ceride_by_place = {}
     missing = nfs_count = family_count = 0
     for (district_id, _), row in sorted(entries.items()):
-        if not row["families"] and not row["docs"]:
+        if not row["families"] and not row["docs"] and not row["ceride"]:
             continue
         if not row["point"]:
             missing += 1
@@ -210,6 +214,7 @@ def main():
             family_places[district_id].append([row["name"], lat, lon, names])
         family_names = names if not refs else []
         other_kazas = sorted({key(name): name for name in sorted(row["kazas"])}.values()) if not refs else []
+        ceride_by_place[district_id, place_key(row["name"])] = sorted(row["ceride"])
         groups[district_id].append([row["name"], lat, lon, int(bool(row["families"])), refs, family_names, other_kazas])
         nfs_count += bool(refs)
         family_count += bool(not refs and row["families"])
@@ -231,7 +236,8 @@ def main():
         "districtLabels": district_labels,
         "districts": {
             district: [
-                [name, lat, lon, refs, family_by_place.get((district, place_key(name)), []), kazas]
+                [name, lat, lon, refs + ceride_by_place.get((district, place_key(name)), []),
+                 family_by_place.get((district, place_key(name)), []), kazas]
                 for name, lat, lon, _, refs, _, kazas in rows
             ] for district, rows in groups.items()
         },
