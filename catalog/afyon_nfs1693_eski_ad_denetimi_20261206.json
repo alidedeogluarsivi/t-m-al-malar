@@ -1,0 +1,30 @@
+{
+  "aciklama": "Afyon NFS 1693 fihrist okuma varyantlari; eski-yeni ad iliskisi dogrulansa da fisrist okunusu kesin degildir. Haritaya kesin nokta olarak otomatik yuklenmemeli.",
+  "kayitlar": [
+    {
+      "defter": "BOA NFS.d.1693",
+      "tarihi_kaza": "Karahisar-ı Sahib",
+      "sira": 3,
+      "sayfa": "4",
+      "fihrist_adi": "EĞRET?",
+      "gunumuz_il": "AFYONKARAHİSAR",
+      "gunumuz_ilce": "MERKEZ",
+      "gunumuz_yerlesim": "ANITKAYA",
+      "okuma_durumu": "FİHRİST GÖRÜNTÜSÜNDEN TEYİT BEKLİYOR",
+      "eski_ad_dogrulama": "https://www.afyon.bel.tr/upload/tr/dosya/icerikyonetimi/822/tas27_28042023113809-4.pdf"
+    },
+    {
+      "defter": "BOA NFS.d.1693",
+      "tarihi_kaza": "Karahisar-ı Sahib",
+      "sira": 32,
+      "sayfa": "53",
+      "fihrist_adi": "FELALI?",
+      "olasi_okunus": "FELELİ",
+      "gunumuz_il": "AFYONKARAHİSAR",
+      "gunumuz_ilce": "ÇOBANLAR",
+      "gunumuz_yerlesim": "KOCAÖZ",
+      "okuma_durumu": "FİHRİST GÖRÜNTÜSÜNDEN TEYİT BEKLİYOR",
+      "eski_ad_dogrulama": "https://www.cobanlar.bel.tr/sayfa/ilcemiz-hakkinda/2"
+    }
+  ]
+}
