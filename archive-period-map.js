@@ -164,6 +164,7 @@
           if(!bounds.contains([center.lat,center.lng])||count>=80)continue;
           const el=document.createElement('span');
           el.textContent=area.display_name||area.kaza;
+          if(String(area.method||'').toLowerCase().includes('taslak')){el.title='Kaynak haritadan sayısallaştırılmış yaklaşık sınır; kesin idarî sınır değildir.';}
           const small=document.createElement('small');
           small.textContent=(area.kind||'KAZA')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
           el.append(small);
