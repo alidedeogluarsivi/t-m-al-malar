@@ -1,0 +1,55 @@
+{
+  "id": "AGLASUN-1831-1847-UC-YOL-YAYIN-KONTROLU",
+  "tarih": "2026-12-07",
+  "tarihi_kaza": "AĞLASUN",
+  "tarihi_idare": "HAMİD SANCAĞI",
+  "kaynak": [
+    "BOA NFS.d.3237",
+    "BOA NFS.d.3244",
+    "BOA NFS.d.3273",
+    "BOA NFS.d.3276"
+  ],
+  "kaynak_dosya": "catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson",
+  "yerlesim_karti": {
+    "site_dosyalari": [
+      "index.html",
+      "detayli.html"
+    ],
+    "kaynak_baglantisi": "MEVCUT",
+    "konumlu_guncel_yerlesim_sayisi": 13,
+    "konumu_kesin_olmayan_iki_tarihi_yerlesim": [
+      "Sülemiş",
+      "Karaevli"
+    ],
+    "not": "Tarihî kayıtlardaki sülaleler yerleşim kartı ve aramada tarihî kayda ait kalır."
+  },
+  "sulale_sozlugu": {
+    "site_dosyasi": "sulale-sozlugu.html",
+    "manifest": "catalog/sulale_source_manifest.json",
+    "kaynak_baglantisi": "EKLENDİ VE DENETLENDİ",
+    "sulale_yerlesim_satiri": 550,
+    "konum_belirsiz_satir": 31,
+    "eslesme_durumu": "KONUM BELİRSİZLER SÖZLÜKTE ADAY / TARİHÎ YERLEŞİM OLARAK KORUNUR",
+    "kaynak_gosterimi": "Yalnız BOA NFS.d. fon/defter numarası"
+  },
+  "harita": {
+    "site_dosyasi": "map.html",
+    "yaklasik_kaza_siniri": "historical/nfs/aglasun-1831-1847-sinir-taslak.json",
+    "konumlu_yerlesim": 13,
+    "konuma_baglanan_sulale_yerlesim_satiri": 519,
+    "konumsuz_tarihi_yerlesim_sayisi": 2,
+    "konumsuz_sulale_yerlesim_satiri": 31,
+    "arama_karti": "Sülemiş ve Karaevli isimleri/sülaleleri NFS kaynak kartına bağlandı; koordinatlı nokta çizilmedi",
+    "sinir_kesinlik": "YAKLAŞIK TASLAK"
+  },
+  "kontrol": {
+    "yerlesim": 15,
+    "sulale_yerlesim": 550,
+    "kaynak_belgesi_olmayani": 0,
+    "yerlesim_ici_mukerrer_sulale_sayisi": 0,
+    "ogullari_bicimine_uymayan": 0,
+    "erkek_1831": 2204,
+    "erkek_1841": 2123
+  },
+  "kesinlik_uyarisi": "GitHub dosya referansları ve veri bütünlüğü denetlendi. Canlı tarayıcıda tüm görünüm doğrudan doğrulanamadı. Asıl Osmanlı nüfus defteri görüntüleri ile tüm sülale yazılışlarının son paleografik kontrolü yapılmadan 'eksiksiz tarihî doğrulama' denemez."
+}
