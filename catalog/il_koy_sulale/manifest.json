@@ -1,6 +1,6 @@
 {
-  "source_count": 375,
-  "province_count": 56,
+  "source_count": 376,
+  "province_count": 57,
   "provinces": {
     "03": {
       "il": "AFYONKARAHİSAR",
@@ -99,6 +99,13 @@
       "koy": 115,
       "confirmed_family_places": 1790,
       "candidate_family_places": 3
+    },
+    "15": {
+      "il": "BURDUR",
+      "ilce": 3,
+      "koy": 15,
+      "confirmed_family_places": 550,
+      "candidate_family_places": 0
     },
     "16": {
       "il": "BURSA",
