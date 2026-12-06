@@ -184,5 +184,13 @@
     "BOA NFS.d.3273"
   ],
   "sinir_geometri_yontemi": "Yüklenen PDF'deki Harita 1 yeşil hattının yaklaşık afine coğrafi eşleme ile sayısallaştırılması; kontrol noktası sapması yaklaşık 2,5 km'ye kadar. NFS kaza katmanında kesik çizgiyle taslak gösterim.",
-  "sinir_kesin_mi": false
+  "sinir_kesin_mi": false,
+  "sinir_konum_denetim_dosyasi": "catalog/burdur_aglasun_1831_1847_sinir_konum_denetimi_20261206.json",
+  "sinir_konum_denetimi": {
+    "kontrol_edilen_guncel_yerlesim": 13,
+    "sinir_icinde": 13,
+    "fihrist_adinda_dogrudan_bulunmayan_modern_konum": 15,
+    "afine_maksimum_hata_metre": 2520,
+    "durum": "YAKLAŞIK - KESİN SINIR TESPİTİ SAYILMAZ"
+  }
 }
