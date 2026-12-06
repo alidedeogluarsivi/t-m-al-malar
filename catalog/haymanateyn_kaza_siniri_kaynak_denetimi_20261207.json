@@ -38,5 +38,41 @@
     "difference": 1,
     "status": "KAYNAK İÇİ TUTARSIZLIK; TOPLAM OLGUSU DOĞRULANMADAN DÜZELTİLMEMELİ",
     "publication_rule": "Köy bazında Tablo 3 hane değerleri gösterilebilir; 804 veya 805'i kesin kaza toplamı diye gösterme; 5 ile çarpılmış nüfus erkek sayısı değildir."
-  }
+  },
+  "mukerrer_kontrol": [
+    {
+      "adlar": [
+        "RUNKUŞ",
+        "RONKUŞ"
+      ],
+      "defterler": [
+        "BOA ML.VRD.TMT.d.1396",
+        "BOA ML.VRD.TMT.d.16100"
+      ],
+      "durum": "AYNI KÖY OLABİLİR; ARŞİV İÇERİĞİYLE DOĞRULANMADAN İKİ AYRI NOKTA YAPMA"
+    },
+    {
+      "adlar": [
+        "KARAHOCA"
+      ],
+      "defterler": [
+        "BOA ML.VRD.TMT.d.736",
+        "736A",
+        "736B"
+      ],
+      "durum": "A/B NÜSHALARINI AYRI KÖY SAYMA"
+    },
+    {
+      "adlar": [
+        "SARUHANLI",
+        "SEFERİ",
+        "SÜLEYMANLI",
+        "TÂCİR",
+        "TOHUMLAR",
+        "VELİ HİMMETLİ"
+      ],
+      "durum": "TABLO 1'DE A/B NÜSHA İŞARETLERİ VAR; AYRI YERLEŞİM DEĞİL, AYNI DEFTER AİLESİ OLARAK DENETLE"
+    }
+  ],
+  "register_count_note": "42 ayrı kayıt künyesi, 42 kesin tekil güncel köy veya 42 kesin harita noktası demek değildir."
 }
