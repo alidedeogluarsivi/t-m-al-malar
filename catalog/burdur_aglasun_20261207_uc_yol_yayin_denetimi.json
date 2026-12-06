@@ -173,17 +173,13 @@
     },
     "uyari": "26/87 ile 78/257 ayrı yayımlanmış tablo ve sayfa gruplarına aittir; aralarında doğrudan birebir kapsama ilişkisi varsayılmaz.",
     "defter_1847": "BOA NFS.d.3276",
-    "hane": {
-      "merkez": 276,
-      "koy_ciftlik": 574,
-      "toplam": 850
-    },
     "erkek": {
       "merkez": 744,
       "koy_ciftlik": 1555,
       "toplam": 2299
     },
-    "kaynak_dogrulama": "Her iki dönemin değerleri nüfus defteri numarasına atıf yapan yayımlanmış dökümlere göre işlenmiş, BOA asıl görüntüleriyle paleografik son karşılaştırma yapılmamıştır."
+    "kaynak_dogrulama": "Her iki dönemin değerleri nüfus defteri numarasına atıf yapan yayımlanmış dökümlere göre işlenmiş, BOA asıl görüntüleriyle paleografik son karşılaştırma yapılmamıştır.",
+    "hane_1847": "DOĞRULANAMADI. 850/276/574 hane sayıları kaldırıldı. Özgün araştırma Tablo 4'te 1847 için yalnız erkek nüfusu (744/1555/2299) var."
   },
   "harita_coğrafya_kontrolu_yeni": {
     "tarihi_sinir": "historical/nfs/aglasun-1831-1847-sinir-taslak.json",
@@ -200,5 +196,6 @@
     "asil_defter_varak_dogrulanmadi": true,
     "uyari": "Tarihî konum ve soy bağı için kesin eşleştirme sayılmaz."
   },
-  "yayin_durumu": "GITHUB YAZILDI VE KOD DENETİMİ YAPILDI; CANLI SİTE GÖRSEL DOĞRULAMASI, 1831 SINIR TOPOLOJİSİ VE ASIL DEFTER YAZIMI KONTROLÜ AÇIK"
+  "yayin_durumu": "GITHUB YAZILDI VE KOD DENETİMİ YAPILDI; CANLI SİTE GÖRSEL DOĞRULAMASI, 1831 SINIR TOPOLOJİSİ VE ASIL DEFTER YAZIMI KONTROLÜ AÇIK",
+  "onemli_kaynak_duzeltmesi_20261207": "BOA NFS.d.3276 1847 için 850 hane, merkez 276, kırsal 574 sayıları yayımlanmış Tablo 4'te kaynaklanamadı ve envanterden çıkarıldı. 1841 hane 225+645=870 verisi korunur."
 }
