@@ -122,6 +122,20 @@
     "kaynak": "BOA NFS.d.1692",
     "source": "catalog/afyon_karahisar_merkez_nfs1692_1838_1839_46_mahalle_20261207.ndjson",
     "research": "catalog/afyon_merkez_cay_1692_1697_1681_defter_kunye_karsilastirma_20261207.json",
-    "uyari": "1697-afyon Excel sekmesinin 44 kaydı ve Çay 1681 sekmesinin 3 satırı künye çelişkileri çözülmediği için araştırma notu olarak kaldı; BOA numarası teyit edilmeden siteye NFS kaydı eklenmedi."
+    "uyari": "1697-afyon Excel sekmesinin 44 kaydı ve Çay 1681 sekmesinin 3 satırı künye çelişkileri çözülmediği için araştırma notu olarak kaldı; BOA numarası teyit edilmeden siteye NFS kaydı eklenmedi.",
+    "sulaleler": {
+      "mahalle": 6,
+      "okunan_sulale_adi": 158,
+      "standartlastirilan_ve_yuklenen": 157,
+      "okumasi_belirsiz": 1,
+      "sulale_dosyasi": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+      "kurallar": [
+        "OĞLU eki OĞULLARI yapıldı.",
+        "ZADE unvanı belgedeki aslına uygun korundu.",
+        "Cantapcıoğlu(?) teyitsiz aday olarak ayrıldı; kesin sülalelere eklenmedi.",
+        "Hane numarası görülmeyen sülalelere hane numarası atamadım.",
+        "Aynı sülalenin ayrı mahallelerde görünmesi ayrı kaynak ilişkisidir."
+      ]
+    }
   }
 }
