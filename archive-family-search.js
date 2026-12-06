@@ -6,6 +6,33 @@
   const normalize = name => fold(String(name ?? '')).replace(/[^a-z0-9]/g,'').replace(/(?:ogullari|ogullary|oglu)$/,'');
   let mapIndex;
   let historicIndex;
+  // Ağlasun'un 15 yerleşimindeki bütün 550 sülale-yerleşim eşleşmesini
+  // ana sıkıştırılmış harita dizini eski kalsa da güncel NFS kaynağından al.
+  const AGLASUN_SOURCE='./catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson?v=20261207-aglasun-550-tam';
+  let aglasunRowsPromise, aglasunPointPromise;
+  function loadAglasunRows(){
+    if(!aglasunRowsPromise)aglasunRowsPromise=fetch(AGLASUN_SOURCE,{cache:'no-cache'})
+      .then(async response=>{
+        if(!response.ok)throw Error('Ağlasun NFS katalog HTTP '+response.status);
+        return (await response.text()).split(/\\r?\\n/).filter(Boolean).map(JSON.parse);
+      }).catch(e=>{aglasunRowsPromise=null;throw e});
+    return aglasunRowsPromise;
+  }
+  function loadAglasunOfficialPoints(){
+    if(!aglasunPointPromise)aglasunPointPromise=Promise.all([
+      ['Ağlasun','./geo/points/TR-D-15-001.geojson'],
+      ['Burdur','./geo/points/TR-D-15-004.geojson'],
+      ['Çeltikçi','./geo/points/TR-D-15-006.geojson']
+    ].map(async ([ilce,url])=>{
+      const response=await fetch(url,{cache:'force-cache'});
+      if(!response.ok)throw Error('Ağlasun nokta kaynağı HTTP '+response.status);
+      const geo=await response.json();
+      return (geo.features||[]).filter(x=>x.geometry?.type==='Point').map(x=>({
+        ilce,name:x.properties?.name,coordinates:x.geometry?.coordinates
+      }));
+    })).then(parts=>parts.flat()).catch(e=>{aglasunPointPromise=null;throw e});
+    return aglasunPointPromise;
+  }
   function loadHistoricIndex() {
     if (!historicIndex) {
       const sources = [
@@ -18,10 +45,12 @@
         {il:'Afyonkarahisar',ilce:'Merkez',url:'./catalog/afyon_karahisar_nfs1692_diger_mahalle_sulaleleri_b_20261207.ndjson',unlocated:true}
       ];
       historicIndex = Promise.allSettled(sources.map(async source => {
-        const response = await fetch(source.url, {cache:'no-cache'});
-        if (!response.ok) throw Error('Tarihî sülale kaynağı HTTP '+response.status);
-        const text = await response.text();
-        return text.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
+        const sourceRows=source.aglasun?await loadAglasunRows():await (async()=>{
+          const response=await fetch(source.url,{cache:'no-cache'});
+          if(!response.ok)throw Error('Tarihî sülale kaynağı HTTP '+response.status);
+          return (await response.text()).split(/\r?\n/).filter(Boolean).map(JSON.parse);
+        })();
+        return sourceRows
           .filter(row => source.unlocated ? (Array.isArray(row.sulaleler) && row.sulaleler.length>0) : source.aglasun ? (row.eslesme_kesin===false && Array.isArray(row.sulaleler)) : (row.tarihi_karye && Array.isArray(row.sulaleler)))
           .map(row => ({
             il:source.il, ilce:(source.aglasun || source.unlocated) ? (row.ilce || source.ilce) : source.ilce, name:(source.aglasun || source.unlocated) ? row.koy : row.tarihi_karye,
@@ -63,8 +92,10 @@
     if(!index) {
       const base=loadMapIndex().catch(error=>{console.warn('Harita dizini okunamadı, tarihî sülale araması korunacak',error);return {districts:{},districtLabels:{},rodos:[]};});
       const additions=(window.EmlakCensus?.loadAdditions()||Promise.resolve([])).catch(error=>{console.warn('Ek kataloglar olmadan sülale harita araması çalışıyor',error);return []});
-      index=Promise.all([base,additions]).then(([data,rows])=>{
-        const placeKey = (il,ilce,name) => [il,ilce,name.replace(/\s+(?:mahallesi|köyü)$/iu,'')].map(fold).join('|');
+      const aglasun=Promise.all([loadAglasunRows(),loadAglasunOfficialPoints()])
+        .catch(error=>{console.warn('Ağlasun 550 sülale araması yedek yükleme:',error);return [[],[]]});
+      index=Promise.all([base,additions,aglasun]).then(([data,rows,[agRows,agPoints]])=>{
+        const placeKey = (il,ilce,name) => [il,fold(ilce)===fold(il)?'merkez':ilce,name.replace(/\s+(?:mahallesi|köyü)$/iu,'')].map(fold).join('|');
         const places=new Map();
         const add=(il,ilce,name,lat,lng,families)=>{
           const id=placeKey(il,ilce,name),existing=places.get(id);
@@ -85,6 +116,15 @@
           if(!il||!ilce||!koy||eslesme_kesin===false||tarihi_yerlesim_kaydi)continue;
           const [lng,lat]=konum||[null,null];
           add(il,ilce,koy,lat,lng,sulaleler||[]);
+        }
+        // Sadece kesin güncel köy eşleşmelerini noktaya bağla.
+        // Sülemiş/Karaevli'nin 31 sülalesi konumsuz tarihî dizinde kalır.
+        for(const row of agRows){
+          if(!row.il||!row.ilce||!row.koy||row.eslesme_kesin===false)continue;
+          const official=agPoints.find(p=>fold(p.ilce)===fold(row.ilce)&&fold(p.name)===fold(row.koy));
+          const coords=Array.isArray(row.konum)&&row.konum.length===2?row.konum:official?.coordinates;
+          const [lng,lat]=coords||[null,null];
+          add(row.il,row.ilce,row.koy,lat,lng,row.sulaleler||[]);
         }
         return [...places.values()].map(place=>({...place,families:[...place.families].map(([key,name])=>[name,key])}));
       }).catch(error=>{index=null;throw error});
