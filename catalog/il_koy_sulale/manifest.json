@@ -1,5 +1,5 @@
 {
-  "source_count": 348,
+  "source_count": 349,
   "province_count": 56,
   "provinces": {
     "03": {
@@ -68,9 +68,9 @@
     "02": {
       "il": "ADIYAMAN",
       "ilce": 1,
-      "koy": 1,
+      "koy": 5,
       "confirmed_family_places": 5,
-      "candidate_family_places": 0
+      "candidate_family_places": 7
     },
     "10": {
       "il": "BALIKESİR",
