@@ -864,7 +864,7 @@ function ensureTopuzsarayPriority(){
   const response=await fetch('./catalog/topuzsaray_alacat_nfs1900_20261206.ndjson?v=20261206-priority',{cache:'no-store',signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw new Error('NFS.d.1900 priority HTTP '+response.status);
   const body=await response.text();
-  for(const line of body.split(/\\r?\\n/)){
+  for(const line of body.split(/\r?\n/)){
    if(!line.trim())continue;
    const entry=JSON.parse(line);
    insertArchive(entry);
