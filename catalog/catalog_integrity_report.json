@@ -1,10 +1,10 @@
 {
-  "source_count": 355,
+  "source_count": 356,
   "missing": [],
   "invalid_json": [],
-  "records": 36195,
+  "records": 36199,
   "with_families": 22235,
-  "with_registers": 21432,
+  "with_registers": 21436,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -81305,6 +81305,22 @@
     {
       "path": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
       "line": 94
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_golbasi_fihrist_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_golbasi_fihrist_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_golbasi_fihrist_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_golbasi_fihrist_20261206.ndjson",
+      "line": 4
     },
     {
       "path": "catalog/besni_1846_nfs2697_keysun_fihrist_20261206.ndjson",
