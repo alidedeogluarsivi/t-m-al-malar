@@ -1,0 +1,227 @@
+{
+  "tarih": "2026-12-07",
+  "kaynak_dosyasi": "afyon.xlsx",
+  "sayfalar": [
+    {
+      "sekme": "1697-afyon",
+      "excel_ust_bilgi": "AFYON (KARAHİSAR) KAZASI 1840 YILI 1697 NUMARALI...",
+      "satir_sayisi": 44,
+      "durum": "EXCEL'DEKİ 1697 KÜNYESİ BAĞIMSIZ DEFTER GÖRÜNTÜSÜYLE TEYİT EDİLMEDİ. 1692 KAYDIYLA ÖZDEŞ KABUL EDİLMEZ; 1840 OKUMALARI İÇİN AYRI NUMARA KONTROLÜ ŞART.",
+      "ham_satirlar": [
+        {
+          "excel_sayfa": 2,
+          "ham_ad": "BÜYÜKCAMİİ"
+        },
+        {
+          "excel_sayfa": 5,
+          "ham_ad": "KABBALICA"
+        },
+        {
+          "excel_sayfa": 8,
+          "ham_ad": "YUKARU PAZAR"
+        },
+        {
+          "excel_sayfa": 9,
+          "ham_ad": "TAC AHMED"
+        },
+        {
+          "excel_sayfa": 13,
+          "ham_ad": "ERDİNC"
+        },
+        {
+          "excel_sayfa": 14,
+          "ham_ad": "HACI İSMAİL"
+        },
+        {
+          "excel_sayfa": 14,
+          "ham_ad": "RADBA SETAN?"
+        },
+        {
+          "excel_sayfa": 16,
+          "ham_ad": "AK MESCİD"
+        },
+        {
+          "excel_sayfa": 19,
+          "ham_ad": "HACI İSHAY?"
+        },
+        {
+          "excel_sayfa": 23,
+          "ham_ad": "KEHAL/GEHAL?"
+        },
+        {
+          "excel_sayfa": 26,
+          "ham_ad": "SİNANPAŞA"
+        },
+        {
+          "excel_sayfa": 27,
+          "ham_ad": "FAKYA BAŞ/FAKI BAŞI"
+        },
+        {
+          "excel_sayfa": 30,
+          "ham_ad": "HALI?"
+        },
+        {
+          "excel_sayfa": 32,
+          "ham_ad": "SARALCI?"
+        },
+        {
+          "excel_sayfa": 33,
+          "ham_ad": "HACI MUSTAFA"
+        },
+        {
+          "excel_sayfa": 35,
+          "ham_ad": "HACI NASUH"
+        },
+        {
+          "excel_sayfa": 38,
+          "ham_ad": "ABDURRAHMAN"
+        },
+        {
+          "excel_sayfa": 40,
+          "ham_ad": "MOLLA MENCAŞİ"
+        },
+        {
+          "excel_sayfa": 42,
+          "ham_ad": "HACI OTAL/AVTAL"
+        },
+        {
+          "excel_sayfa": 44,
+          "ham_ad": "ARAB MESCİDİ"
+        },
+        {
+          "excel_sayfa": 48,
+          "ham_ad": "AKRACAN?"
+        },
+        {
+          "excel_sayfa": 51,
+          "ham_ad": "BURMALI/YORMALI"
+        },
+        {
+          "excel_sayfa": 53,
+          "ham_ad": "HACI NUH"
+        },
+        {
+          "excel_sayfa": 55,
+          "ham_ad": "HACI MAHMUD"
+        },
+        {
+          "excel_sayfa": 59,
+          "ham_ad": "AKSANA/AKSATA?"
+        },
+        {
+          "excel_sayfa": 62,
+          "ham_ad": "NURCU?"
+        },
+        {
+          "excel_sayfa": 64,
+          "ham_ad": "KARAMAN OĞLU"
+        },
+        {
+          "excel_sayfa": 65,
+          "ham_ad": "DASHU RECEB?"
+        },
+        {
+          "excel_sayfa": 66,
+          "ham_ad": "GÜNTAĞMAŞ?"
+        },
+        {
+          "excel_sayfa": 68,
+          "ham_ad": "DİVEDE?"
+        },
+        {
+          "excel_sayfa": 69,
+          "ham_ad": "HACI CAFER"
+        },
+        {
+          "excel_sayfa": 71,
+          "ham_ad": "KAPLANLI"
+        },
+        {
+          "excel_sayfa": 73,
+          "ham_ad": "HACI ALİ OĞLU"
+        },
+        {
+          "excel_sayfa": 75,
+          "ham_ad": "KARAMAN"
+        },
+        {
+          "excel_sayfa": 81,
+          "ham_ad": "ÇAVUŞBAŞ"
+        },
+        {
+          "excel_sayfa": 85,
+          "ham_ad": "ÇAVUŞ OĞLU"
+        },
+        {
+          "excel_sayfa": 88,
+          "ham_ad": "KARA KİTAP"
+        },
+        {
+          "excel_sayfa": 90,
+          "ham_ad": "DOĞANCI"
+        },
+        {
+          "excel_sayfa": 91,
+          "ham_ad": "BEĞER YEK?"
+        },
+        {
+          "excel_sayfa": 94,
+          "ham_ad": "DERAN KALESİ"
+        },
+        {
+          "excel_sayfa": 95,
+          "ham_ad": "SİNAN HALİFE"
+        },
+        {
+          "excel_sayfa": 97,
+          "ham_ad": "NAKLICA?"
+        },
+        {
+          "excel_sayfa": 99,
+          "ham_ad": "CANSIN?"
+        },
+        {
+          "excel_sayfa": 101,
+          "ham_ad": "GÖKÇE"
+        }
+      ]
+    },
+    {
+      "sekme": "1681 ÇAY",
+      "excel_ust_bilgi": "ÇAY KAZASI 1840 YILI 1697 NUMARALI...",
+      "satir_sayisi": 3,
+      "durum": "SEKME ADI 1681, ÜST BİLGİ 1697. Defter kodu çelişkisi çözülmedi; üç mahalle hiçbir NFS numarasına yayımlanmadı.",
+      "ham_satirlar": [
+        {
+          "excel_sayfa": 2,
+          "ham_ad": "CEDİR"
+        },
+        {
+          "excel_sayfa": 7,
+          "ham_ad": "AKTAŞ"
+        },
+        {
+          "excel_sayfa": 14,
+          "ham_ad": "AŞAĞI"
+        }
+      ]
+    }
+  ],
+  "bagimsiz_dogrulama": {
+    "defter": "BOA NFS.d.1692",
+    "hicri": "H.1254",
+    "miladi": "1838-1839",
+    "kaza": "KARAHİSAR-I SÂHİB",
+    "mahalle": 46,
+    "hane": 2754,
+    "erkek": 6216,
+    "site_dosyasi": "catalog/afyon_karahisar_merkez_nfs1692_1838_1839_46_mahalle_20261207.ndjson",
+    "not": "1692 ile 1697 farklı sayım yılları veya farklı kayıtlar olabilir. Veriler birleştirilmedi."
+  },
+  "islem": [
+    "1692 doğrulanan 46 mahalle kaydı sitede aramaya eklendi; modern mahalle eşleşmesi bulunan 6 kayda yerleşim kartı verildi.",
+    "1697 ve ÇAY 1681/1697 künye çelişkileri araştırma dosyasında ham okuma olarak korundu; kaynak numarası uydurulmadı.",
+    "ÇAY ve KARAHİSAR için yeni tarihî kaza sınırı çizilmedi."
+  ],
+  "halka_acik_kaynak_kurali": "Sitede yalnız BOA NFS.d.1692 gösterilecek; tez veya araştırma adı kaynak olarak verilmeyecek."
+}
