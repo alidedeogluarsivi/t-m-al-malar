@@ -4292,10 +4292,6 @@
     },
     {
       "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
-      "line": 1
-    },
-    {
-      "path": "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson",
       "line": 2
     },
     {
@@ -110547,10 +110543,5 @@
       "line": 2
     }
   ],
-  "duplicate_ids": [
-    {
-      "path": "catalog/alacam_full_1834_1837.ndjson",
-      "id": "samsun|alacam|ortaköy"
-    }
-  ]
+  "duplicate_ids": []
 }
