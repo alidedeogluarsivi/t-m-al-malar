@@ -485,7 +485,7 @@ function familySourceManifest(){
  return manifestRequest;
 }
 async function readFamilyFile(path){
- const version=path.includes("burdur_aglasun_1831_")?"20261207-aglasun-1843-6koy":"20261129-rize-karakulak-senkron";
+ const version=path.includes("burdur_aglasun_1831_")?"20261207-aglasun-1843-1847-qa":"20261129-rize-karakulak-senkron";
  const response=await fetch(path+(path.includes("?")?"&":"?")+"v="+version,{signal:AbortSignal.timeout(35000)});
  if(!response.ok)throw Error(path+" HTTP "+response.status);
  return response.text();
