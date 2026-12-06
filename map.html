@@ -855,7 +855,29 @@ function registerCards(rows){
  const detailed=new Set([...cards.values()].filter(card=>card.fields.length||card.notes.length).map(card=>card.title));
  return [...cards.values()].filter(card=>card.fields.length||card.notes.length||!detailed.has(card.title));
 }
+// Topuzsaray and Alaçat archive cards must not wait for the national batch.
+let topuzsarayPriorityRequest=null,topuzsarayPriorityLoaded=false;
+function ensureTopuzsarayPriority(){
+ if(topuzsarayPriorityLoaded)return Promise.resolve();
+ if(topuzsarayPriorityRequest)return topuzsarayPriorityRequest;
+ topuzsarayPriorityRequest=(async()=>{
+  const response=await fetch('./catalog/topuzsaray_alacat_nfs1900_20261206.ndjson?v=20261206-priority',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw new Error('NFS.d.1900 priority HTTP '+response.status);
+  const body=await response.text();
+  for(const line of body.split(/\\r?\\n/)){
+   if(!line.trim())continue;
+   const entry=JSON.parse(line);
+   insertArchive(entry);
+  }
+  topuzsarayPriorityLoaded=true;
+  ++archiveVersion;
+  if(selectedPlace&&(['topuzsaray','alacat'].includes(placeNameKey(selectedPlace.name))))showDetails(selectedPlace);
+  renderPlaces(true);
+ })().catch(error=>{topuzsarayPriorityRequest=null;console.warn('Topuzsaray ilk kart yuklemesi:',error)});
+ return topuzsarayPriorityRequest;
+}
 function showDetails(p){
+ if(norm(p.il)==='cankiri' && ((norm(p.ilce)==='yaprakli'&&placeNameKey(p.name)==='topuzsaray') || (norm(p.ilce)==='merkez'&&placeNameKey(p.name)==='alacat')) && !topuzsarayPriorityLoaded)void ensureTopuzsarayPriority();
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
  let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
