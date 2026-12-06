@@ -12,8 +12,9 @@
       "fihrist_varak": 69,
       "olasi_guncel_ilce": "SANDIKLI",
       "olasi_guncel_yerlesim": "BALLIK",
-      "durum": "OLASI EŞLEŞME - KESİN NOKTA OLUŞTURMA",
-      "aciklama": "Sandıklı'da Ballık köyü tarihî kaynaklarda geçer; BALIK fihrist yazımının Ballık olduğu henüz orijinal görüntüyle kesinleşmedi."
+      "durum": "GÜÇLÜ GÜNCEL KÖY ADAYI – YERLEŞİM KARTINA ŞÜPHELİ EŞLEŞME OLARAK BAĞLANDI",
+      "aciklama": "TD 438/177 Sandıklı Ballık/Kebekilise ve Kaymakamlık güncel Ballık köyünü doğrular. NFS.d.1708 fihristindeki BALIK okunuşunun aslı henüz doğrudan kontrol edilmedi; kesinleştirilmemiş aday.",
+      "tarihi_ad_ek_kaynak": "BOA TD 438/177 (BALLIK/KEBEKİLİSE)"
     },
     {
       "fihrist_adi": "SİNEKLÜ",
