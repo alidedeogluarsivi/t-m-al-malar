@@ -2079,6 +2079,12 @@ function mergeRecords(rows){
   const seen={defterler:new Set(),sulaleler:new Set(),sulale_kayitlari:new Set(),haneler:new Set(),gorevli_notlari:new Set(),taramalar:new Set(),kaynak_pdf:new Set(),yerel_kaynaklar:new Set(),durumlar:new Set(),goc_kayitlari:new Set(),iliskili_yerlesimler:new Set()};
   function pushUnique(field,val){const s=typeof val==='string'?val:JSON.stringify(val);if(!seen[field].has(s)){seen[field].add(s);base[field].push(val)}}
   rows.forEach(function(r){['defterler','sulaleler','sulale_kayitlari','haneler','gorevli_notlari','taramalar','kaynak_pdf','yerel_kaynaklar','durumlar','goc_kayitlari','iliskili_yerlesimler'].forEach(function(field){(r[field]||[]).forEach(function(v){pushUnique(field,v)})});if(!base.il&&r.il)base.il=r.il;if(!base.ilce&&r.ilce)base.ilce=r.ilce;if(!base.koy&&r.koy)base.koy=r.koy});
+  // Keep administrative settlement types and the earliest recorded historic name on merged cards.
+  // Without this, district centres and towns reappear as generic villages after mergeRecords().
+  const typed=rows.find(function(r){return r.yerlesim_turu&&String(r.yerlesim_turu).trim()});
+  if(typed)base.yerlesim_turu=typed.yerlesim_turu;
+  const named=rows.find(function(r){return r.tarihi_karye&&String(r.tarihi_karye).trim()});
+  if(named)base.tarihi_karye=named.tarihi_karye;
   // Preserve uncertainty when multiple historical records share a modern settlement card.
   if(rows.some(function(r){return r.eslesme_kesin===false}))base.eslesme_kesin=false;
   else if(rows.some(function(r){return r.eslesme_kesin===true}))base.eslesme_kesin=true;
