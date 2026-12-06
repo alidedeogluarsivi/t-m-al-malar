@@ -2888,6 +2888,11 @@ async function loadArchiveCore(){
     }
     if(!t.bagli_oldugu_koy&&r.bagli_oldugu_koy)t.bagli_oldugu_koy=r.bagli_oldugu_koy;
     if(!t.yerlesim_turu&&r.yerlesim_turu)t.yerlesim_turu=r.yerlesim_turu;
+    // Keep historic name and match confidence through the primary archive merge.
+    // The later village-card merge cannot recover fields discarded at this stage.
+    if(!t.tarihi_karye&&r.tarihi_karye)t.tarihi_karye=r.tarihi_karye;
+    if(r.eslesme_kesin===false)t.eslesme_kesin=false;
+    else if(t.eslesme_kesin==null&&r.eslesme_kesin===true)t.eslesme_kesin=true;
     pushUnique(t.defterler,r.defterler,function(d){return norm(JSON.stringify([d&&d.defter,d&&d.yil,d&&d.tur,d&&d.varak,d&&d.sayfa,d&&d.tarihi_kaza,d&&d.sancak,d&&d.divan,d&&d.dosya,d&&d.asiret,d&&d.kayit_adi,d&&d.hane,d&&d.erkek]))});
     pushUnique(t.sulaleler,(r.sulaleler||[]).map(standardFamilyName).filter(Boolean),function(x){return searchNorm(typeof x==='object'?JSON.stringify(x):x)});
     pushUnique(t.sulale_kayitlari,r.sulale_kayitlari,function(x){return JSON.stringify(x)});
