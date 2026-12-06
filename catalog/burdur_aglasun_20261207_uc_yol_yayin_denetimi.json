@@ -51,5 +51,12 @@
     "erkek_1831": 2204,
     "erkek_1841": 2123
   },
-  "kesinlik_uyarisi": "GitHub dosya referansları ve veri bütünlüğü denetlendi. Canlı tarayıcıda tüm görünüm doğrudan doğrulanamadı. Asıl Osmanlı nüfus defteri görüntüleri ile tüm sülale yazılışlarının son paleografik kontrolü yapılmadan 'eksiksiz tarihî doğrulama' denemez."
+  "kesinlik_uyarisi": "GitHub dosya referansları ve veri bütünlüğü denetlendi. Canlı tarayıcıda tüm görünüm doğrudan doğrulanamadı. Asıl Osmanlı nüfus defteri görüntüleri ile tüm sülale yazılışlarının son paleografik kontrolü yapılmadan 'eksiksiz tarihî doğrulama' denemez.",
+  "yayin_sonrasi_duzeltmeler": {
+    "historical_clan_search": "archive-family-search.js: Sülemiş ve Karaevli kayıtları 31 sülale-yerleşim satırı olarak, koordinatsız tarihî aile araması dizinine eklendi.",
+    "main_map": "map.html: konumsuz tarihî kayıtlardan NFS yerleşim kartı açılabilir; sahte nokta oluşturulmaz.",
+    "register_reading_notices": "BOA NFS.d.3237 altı okuma/hane ilişkisi uyarısı ve Yukarı Mahalle eksik kayıt sayfası uyarısı harita kaynak kartlarına eklendi.",
+    "cache": "Harita arama JavaScript dosyası sürümü 20261207-aglasun-tarihi olarak yenilendi.",
+    "verified": "GitHub kaynak dosyaları incelendi; canlı site tarayıcısında görsel onay ve Osmanlıca asıl görüntülerle tüm sülale doğrulaması yapılmadı."
+  }
 }
