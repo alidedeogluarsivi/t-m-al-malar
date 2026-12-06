@@ -57,6 +57,7 @@
     "catalog/alacam_full_1834_1837.ndjson": 1044,
     "catalog/amasya_1830_1850_kazalar_guncel_yerlesim_eslesmeleri_20261121.ndjson": 0,
     "catalog/ankara_hasanoglan_tarihi_nfs_20261126.ndjson": 0,
+    "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson": 0,
     "catalog/ankara_nfs_eslesmeleri.ndjson": 0,
     "catalog/arac_havzasi_1840_nfs_1844_1845_tmt_fihristi_20261121.ndjson": 0,
     "catalog/archive_library_verified_20261111.ndjson": 557,
@@ -396,7 +397,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 36741,
+  "source_rows": 36783,
   "family_mentions": 85564,
   "export_rows": 73408,
   "candidate": 16288,
