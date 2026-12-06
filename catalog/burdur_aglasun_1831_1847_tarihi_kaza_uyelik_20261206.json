@@ -170,7 +170,11 @@
         "nizamiye": 61,
         "redif_i_cedid": 2
       },
-      "tasnif_kaynak": "BOA NFS.d.3276, 1847 icmal: kent merkezi 744; köyler/çiftlikler 1555; kaza 2299."
+      "tasnif_kaynak": "BOA NFS.d.3276, 1847 icmal: kent merkezi 744; köyler/çiftlikler 1555; kaza 2299.",
+      "hane": 850,
+      "merkez_hane": 276,
+      "koy_ciftlik_hane": 574,
+      "hane_kapsam_notu": "BOA NFS.d.3276 icmali 4 mahalle, 8 karye, 5 çiftlik: 276 merkez + 574 kırsal = 850 hane; 1831/1841 hane sayılarıyla eşitlenmez."
     },
     "1843_sarikecili_aglasun_incir": {
       "defter": "BOA NFS.d.3271",
@@ -198,9 +202,56 @@
       "mufassal_ayni_yil_erkek": 2204,
       "fark": 2,
       "aciklama": "NFS.d.3273 icmalinde 2141 kişi, askerde 60 ve tahsilde 1 eklenince 2202; NFS.d.3237 mufassal 2204. İki kişi farkı kaynakta da belirtilmiştir; birbirine eşitlenmez."
+    },
+    "1843_sarikecili_alti_koy": {
+      "defter": "BOA NFS.d.3271",
+      "yil": 1843,
+      "kapsam": "AĞLASUN KAZASINDA SARİKEÇİLİ YÖRÜK İSKÂNININ ALTI YERLEŞİMDEKİ AYRI DÖKÜMÜ",
+      "hane": 26,
+      "erkek": 87,
+      "yalniz_iska_edilen_asiret": true,
+      "koyler": [
+        {
+          "tarihi_karye": "MAMAK",
+          "hane": 3,
+          "erkek": 9,
+          "varak": "88"
+        },
+        {
+          "tarihi_karye": "KAYAŞ",
+          "hane": 5,
+          "erkek": 13,
+          "varak": "91-92"
+        },
+        {
+          "tarihi_karye": "ÇELTİKÇİ",
+          "hane": 3,
+          "erkek": 7,
+          "varak": "93"
+        },
+        {
+          "tarihi_karye": "KARAEVLİ",
+          "hane": 5,
+          "erkek": 21,
+          "varak": "94-95"
+        },
+        {
+          "tarihi_karye": "ARVALU",
+          "hane": 4,
+          "erkek": 15,
+          "varak": "95-96"
+        },
+        {
+          "tarihi_karye": "ÇEBİŞ",
+          "hane": 6,
+          "erkek": 22,
+          "varak": "97-98"
+        }
+      ],
+      "uyari": "26 hane / 87 erkek başka bir kayıtta verilen Ağlasun+İncir 78 hane / 257 erkekle ayrı kapsamlar olarak korunur; birbirinin toplamı olduğu varsayılmaz. Sayılar BOA NFS.d.3271'e atıf yapan yayımlanmış ayrıntılı tabloyla kontrol edildi; asıl defter görüntüsü ayrıca karşılaştırılmalı."
     }
   },
-  "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271, s.41-51: Sarıkeçili iskânı Ağlasun ve İncir kazalarında dokuz yerleşime yayılır. Belgedeki 78 hane, 257 erkek ortak toplamdır. Önceden işlenen altı köye dağıtılmış 26 hane / 87 erkek sayılarını bu kaynak doğrulamadığından kaldırdık. Kestel, Keçili, Yüreğil ve Ürkütlü 1831 Ağlasun kazasına yanlış bağlanmamalıdır.",
+  "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271 için iki ayrı yayımlanmış döküm var: (1) Ağlasun+İncir 9 yerleşim toplamı 78 hane / 257 erkek (s.41–51); (2) Ağlasun'un Mamak, Kayaş, Çeltikçi, Karaevli, Arvalu, Çebiş yerleşimlerindeki Sarıkeçili iskânı 26 hane / 87 erkek (s.88–98). İki tablo farklı sayfa ve kapsamlarla yayımlanmış olduğundan birbirine karıştırılmamalı; kaynaklar Osmanlıca asıl görüntüyle yeniden denetlenmelidir.",
   "sinir_kaynak_kurali": "1831-1847 AĞLASUN KAZASI 14 KÖY + KAZA MERKEZİ; 1868 SONRASI İNCİR İLE BİRLEŞEN NAHİYE SINIRI AYNI ŞEY DEĞİLDİR.",
   "yayin_kurali": "Kayıtlar NFS fihristinde tarihî kaza üyeliği ile gösterilir; bilinmeyen köy koordinatları tahmin edilmez ve tarihî kaza sınırı yakın bugünkü ilçelere göre otomatik çizilmez.",
   "sinir_geometri_dosyasi": "historical/nfs/aglasun-1831-1847-sinir-taslak.json",
@@ -321,5 +372,34 @@
     "sulale_yerlesim_kaydi": 22,
     "kayit_duzeni": "22 sülale, 1831 tarihî Sülemiş kartında tek defa gösterilir. Modern iki yerleşimin kartına 1831 erkek ve sülale sayıları aynen kopyalanmaz.",
     "konum_durumu": "TARİHÎ TEK NOKTA KESİNLEŞMEDİ. İLİŞKİLİ MODERN KÖYLERE BAĞLANTI VERİLİR, 1831 NFS NOKTASI ÜRETİLMEZ."
+  },
+  "tarihi_konum_arastirmasi_20261207": {
+    "sulemis": {
+      "yukari_sulemis_toponimi_gazetteer_koordinat": [
+        30.45,
+        37.6
+      ],
+      "toponim_yaklasik": true,
+      "ana_1831_karye": "SÜLEMİŞ",
+      "ana_karye_konumu_kesin": false,
+      "not": "Yukarı Sülemiş adlı sonraki dönem toponimi yaklaşık 37.6000N 30.4500E olarak iki coğrafi dizinde geçer; 1831 tek karye nüfusu için doğru merkez olduğu kanıtlanmaz."
+    },
+    "karaevli": {
+      "karaevli_pinari_saha_koordinat": [
+        30.4006944,
+        37.5796389
+      ],
+      "koordinat_ogesi": "KARAEVLİ PINARI (SU KAYNAĞI) - 2021 COĞRAFYA/BİYOLOJİ LOKALİTE ÖRNEKLEMİ",
+      "kaynakta_ifade": "37°34'46.7 N 30°24'02.5 E",
+      "koy_konumu_kesin": false,
+      "not": "Karaevli adıyla anılan pınar ve göl, köy yerinin batıdaki Beşkavak–Pilav Tepe–Kaplanpınarı dolini sahasında aranmasını destekler; su kaynağı koordinatı otomatik olarak terk edilmiş köy merkezi sayılamaz.",
+      "nfs_1834_goc_atfi": {
+        "defter": "BOA NFS.d.3248",
+        "hedef": "KIRAVKAZ (KAYAALTI)",
+        "kaynakta_gecen": "Bayal oğlu Molla Mehmed, Bayaloğulları ve Sünnetçi ailelerinden Karaevli'den nakil kaydı ikinci el nüfus defteri okumasında raporlanmıştır.",
+        "durum": "OSMANLICA ASIL NFS.d.3248 GÖRÜNTÜSÜNDEN TEYİT BEKLİYOR",
+        "yerlesim_defteri_degil": true
+      }
+    }
   }
 }
