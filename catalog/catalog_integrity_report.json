@@ -1,9 +1,9 @@
 {
-  "source_count": 394,
+  "source_count": 395,
   "missing": [],
   "invalid_json": [],
-  "records": 36739,
-  "with_families": 22255,
+  "records": 36745,
+  "with_families": 22261,
   "with_registers": 21953,
   "missing_location": [
     {
@@ -30363,6 +30363,30 @@
     {
       "path": "catalog/20261129_ana_kart_ek_enventer_5.ndjson",
       "line": 143
+    },
+    {
+      "path": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson",
+      "line": 6
     },
     {
       "path": "catalog/ayazmend_1246_32_sulale_20261128.ndjson",
