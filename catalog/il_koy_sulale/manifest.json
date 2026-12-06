@@ -1,12 +1,12 @@
 {
-  "source_count": 394,
+  "source_count": 395,
   "province_count": 57,
   "provinces": {
     "03": {
       "il": "AFYONKARAHİSAR",
       "ilce": 8,
-      "koy": 51,
-      "confirmed_family_places": 1273,
+      "koy": 52,
+      "confirmed_family_places": 1360,
       "candidate_family_places": 0
     },
     "68": {
