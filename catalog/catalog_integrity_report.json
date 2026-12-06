@@ -1,10 +1,10 @@
 {
-  "source_count": 367,
+  "source_count": 368,
   "missing": [],
   "invalid_json": [],
-  "records": 36383,
-  "with_families": 22235,
-  "with_registers": 21596,
+  "records": 36385,
+  "with_families": 22236,
+  "with_registers": 21598,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -109809,6 +109809,10 @@
     {
       "path": "catalog/toplu_tez_kaza_kaynaklari_20261112.ndjson",
       "line": 94
+    },
+    {
+      "path": "catalog/topuzsaray_alacat_nfs1900_20261206.ndjson",
+      "line": 2
     },
     {
       "path": "catalog/uguz_1891_1845_8koy_fihrist.ndjson",
