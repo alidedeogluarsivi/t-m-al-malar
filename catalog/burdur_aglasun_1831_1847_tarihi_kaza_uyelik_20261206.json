@@ -173,7 +173,11 @@
         "redif_i_cedid": 2
       },
       "tasnif_kaynak": "BOA NFS.d.3276, 1847 icmal: kent merkezi 744; köyler/çiftlikler 1555; kaza 2299.",
-      "hane_bilgisi": "KAYNAKTA YOK: BOA NFS.d.3276'ya atıf yapan 1831-1847 Ağlasun çalışmasının Tablo 4'ü 1847 için hane sayısı vermez; 850/276/574 sayıları teyitsiz olduğundan kaldırıldı."
+      "hane_bilgisi": "BOA NFS.d.3276, 1/f'ye atıf yapan 1843 Sarıkeçili çalışmasında 276 merkez + 574 köy/çiftlik = 850 hane bulunur. İlk 1831–1847 Ağlasun araştırmasının Tablo 4'ü 1847 hane sayısını vermediği için bu veri ikincil kaynaklar arasında ayrı teyitle tutulur.",
+      "hane": 850,
+      "merkez_hane": 276,
+      "koy_ciftlik_hane": 574,
+      "hane_kaynak_defter_sayfa": "BOA NFS.d.3276, 1/f"
     },
     "1843_sarikecili_aglasun_incir": {
       "defter": "BOA NFS.d.3271",
