@@ -1,13 +1,13 @@
 {
-  "source_count": 396,
+  "source_count": 398,
   "province_count": 57,
   "provinces": {
     "03": {
       "il": "AFYONKARAHİSAR",
       "ilce": 8,
-      "koy": 52,
+      "koy": 91,
       "confirmed_family_places": 1360,
-      "candidate_family_places": 0
+      "candidate_family_places": 672
     },
     "68": {
       "il": "AKSARAY",
