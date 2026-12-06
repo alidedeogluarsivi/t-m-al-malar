@@ -35,5 +35,49 @@
   ],
   "site_durumu": "KAYNAK KATALOĞUNDA; KESİN GEOMETRİ VE KAZA-KÖY ÇAPRAZ EŞLEŞMESİ HENÜZ YAPILMADI",
   "kaynak_pdf_dahili": "Yayın #60035.pdf",
-  "referans": "BOA NFS.d.2051, BOA NFS.d.2052, BOA NFS.d.2053"
+  "referans": "BOA NFS.d.2051, BOA NFS.d.2052, BOA NFS.d.2053",
+  "idari_donem_karsilastirmasi": {
+    "1556": {
+      "kazalar": [
+        "BOZOK",
+        "AKDAĞ"
+      ],
+      "detay": "Tahrir sonrası iki kaza ve bunlara bağlı tarihî nahiyeler; BOA TD.d.315"
+    },
+    "1642": {
+      "kazalar": [
+        "SORGUN",
+        "AKDAĞ",
+        "BOĞAZLIYAN",
+        "BOZOK",
+        "SÜLEYMANLI-YI KEBİR",
+        "SÜLEYMANLI-YI SAĞİR",
+        "GEDİK",
+        "ÇUBUK",
+        "EMLAK",
+        "BUDAKÖZÜ"
+      ],
+      "defter": "BOA MAD.d.4874"
+    },
+    "1831": {
+      "kazalar": [
+        "KIZILKOCALI",
+        "SELMANLI",
+        "BUDAKÖZÜ",
+        "AKDAĞ",
+        "KARAHİSAR-I BEHRAMŞAH",
+        "SORGUN",
+        "GEDİK-İ ÇUBUK",
+        "EMLAK",
+        "SÜLEYMANLI",
+        "BOĞAZLIYAN"
+      ],
+      "defterler": [
+        "BOA NFS.d.2051",
+        "BOA NFS.d.2052",
+        "BOA NFS.d.2053"
+      ]
+    }
+  },
+  "boundary_epoch_rule": "1556, 1642 ve 1831 idarî listelerini tek sınır tabakası olarak birleştirme. Eski kaza tasnifinin güncel ilçe sınırına doğrudan karşılık geldiğini varsayma."
 }
