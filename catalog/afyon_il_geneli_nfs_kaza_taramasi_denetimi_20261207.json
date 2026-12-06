@@ -3,9 +3,9 @@
   "il": "AFYONKARAHİSAR",
   "kural": "Her nüfus defteri dönemin tarihî kaza/coğrafyasını temsil eder; güncel ilçe aynı kaza değildir. Güncel noktalar yalnız doğrulanmış yerleşim adlarına bağlanır; tarihî sınırlar fihrist kümeleri kanıtlanmadan çizilmez.",
   "bu_tur": {
-    "yuklenen_fihrist_kaydi": 162,
-    "guncel_eslesme_isaretli": 79,
-    "konumu_belirsiz_arama_kaydi": 83,
+    "yuklenen_fihrist_kaydi": 208,
+    "guncel_eslesme_isaretli": 85,
+    "konumu_belirsiz_arama_kaydi": 123,
     "dosyalar": [
       {
         "kaza": "ŞUHUT",
@@ -55,13 +55,20 @@
         "satir": 59,
         "modern": 15,
         "belirsiz": 44
+      },
+      {
+        "kaza": "KARAHİSAR-I SÂHİB MERKEZ",
+        "defter": "BOA NFS.d.1692",
+        "satir": 46,
+        "modern": 6,
+        "belirsiz": 40
       }
     ],
     "yayin": {
       "ana_arsiv": "index.html / ARCH",
       "kaza_fihristleri": "kaza-nfs-fihristleri.html / sources",
-      "her_iki_sayfaya_baglanan_dosya": 7,
-      "kontrol": "162 satırda kaynak kodu ve modern/historical ayrımı kontrol edildi; aynı il-ilçe-köy-defter anahtarlı yinelenen satır bulunmadı."
+      "her_iki_sayfaya_baglanan_dosya": 8,
+      "kontrol": "Önceki 162 fihrist kaydı ve yeni 46 mahalle kaydı iki yayın listesine bağlandı; Karahisar merkezi 1692 toplamı 2754 hane 6216 erkek olarak teyit edildi."
     },
     "ozel_denetim": [
       "NFS.d.1693 Karahisar ham kaynak fihristinde 62 sıra vardı: sitede önceden mevcut GÖYNÜK kaydı ile iki sayfa-yırtık satırı yeniden yayımlanmadı; 59 yeni satır alındı.",
@@ -103,6 +110,18 @@
       "not": "1840 kayıtları NFS.d.1717, 1837–38 için ayrıca NFS.d.1716 defterine bakılmalı."
     }
   ],
-  "durum": "Bu turun 7 tarihî kaza grubundan 162 yeni kaynak satırı iki site veri listesine bağlandı. Bütün ildeki tarihî kazalar ve tüm Osmanlı nüfus defterlerinin eksiksiz tarandığı iddia edilmez. Afyon merkez 1692/1697, Çay 1681/1697 ve öteki tarihî kazalar asıl defter teyidi gerektirir. Canlı harita/telefon testi yapılmadı.",
-  "kamuya_acik_kaynak_kurali": "Yerleşim kartlarında yalnız BOA NFS.d. veya ML.VRD.TMT.d. kodu ve defter numarası gösterilir."
+  "durum": "8 ayrı veri dosyasıyla bu turda 208 yeni fihrist/mahalle kaydı yayımlandı. 1697-afyon ve 1681 Çay sekmelerindeki defter no çelişkileri giderilemedi; araştırma envanterinde açık. Bu çalışma il genelinin eksiksiz son taraması veya tarihî kaza sınırının son çizimi değildir. Canlı tarayıcı testleri yapılmadı.",
+  "kamuya_acik_kaynak_kurali": "Yerleşim kartlarında yalnız BOA NFS.d. veya ML.VRD.TMT.d. kodu ve defter numarası gösterilir.",
+  "ek_tur": {
+    "konu": "KARAHİSAR-I SÂHİB MERKEZ NFS.d.1692 (H.1254 / M.1838–1839)",
+    "yeniden_yuklenen_mahalle": 46,
+    "guncel_mahalleye_baglanan": 6,
+    "tarihi_mahalle_olarak_korunan": 40,
+    "hane": 2754,
+    "erkek": 6216,
+    "kaynak": "BOA NFS.d.1692",
+    "source": "catalog/afyon_karahisar_merkez_nfs1692_1838_1839_46_mahalle_20261207.ndjson",
+    "research": "catalog/afyon_merkez_cay_1692_1697_1681_defter_kunye_karsilastirma_20261207.json",
+    "uyari": "1697-afyon Excel sekmesinin 44 kaydı ve Çay 1681 sekmesinin 3 satırı künye çelişkileri çözülmediği için araştırma notu olarak kaldı; BOA numarası teyit edilmeden siteye NFS kaydı eklenmedi."
+  }
 }
