@@ -38,13 +38,16 @@
       "aciklama": "NFS.d.1708 fihrist transkripsiyonu PDF s.30, basılı s.16 'Karye-i Mami? 117' yazar. Nihai Osmanlıca okuma bilinmiyor."
     },
     {
-      "fihrist_adi": "OLUKCULAR",
+      "fihrist_adi": "ULUFECİLER",
       "hane": 11,
       "erkek": 20,
       "fihrist_sayfa": 95,
       "fihrist_varak": 114,
-      "durum": "OKUNUŞ VE MODERN YERLEŞİM BELİRSİZ",
-      "aciklama": "Benzer sesli köy adları temelinde kesin eşleştirme yapılmadı."
+      "durum": "TRANSKRİPSİYON VE GÜNCEL AD EŞLEŞTİRİLDİ – YERLEŞİM KARTINA YÜKLENDİ",
+      "aciklama": "NFS.d.1708 fihristinin basılı s.16 / PDF s.30 tablosunda 'Karye-i Ulufeciler 114' yazıyor. Önceki Excel'deki OLUKCULAR yanlış aktarım. Kaymakamlık güncel listesinde Ülfeciler köyü mevcut. Hane 11 erkek 20 Excel özetinden.",
+      "eski_aktarim": "OLUKCULAR",
+      "olasi_guncel_ilce": "SANDIKLI",
+      "olasi_guncel_yerlesim": "ÜLFECİLER"
     }
   ]
 }
