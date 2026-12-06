@@ -66,6 +66,7 @@
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 239,
     "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson": 330,
     "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 2775,
+    "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson": 0,
     "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson": 0,
     "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson": 0,
     "catalog/besni_1840_eksik_koy_arastirma_adaylari_20261206.ndjson": 0,
@@ -367,7 +368,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 36376,
+  "source_rows": 36379,
   "family_mentions": 84809,
   "export_rows": 73019,
   "candidate": 16311,
