@@ -1,5 +1,5 @@
 {
-  "source_count": 353,
+  "source_count": 355,
   "province_count": 56,
   "provinces": {
     "03": {
@@ -249,9 +249,9 @@
     },
     "44": {
       "il": "MALATYA",
-      "ilce": 1,
-      "koy": 1,
-      "confirmed_family_places": 24,
+      "ilce": 2,
+      "koy": 2,
+      "confirmed_family_places": 26,
       "candidate_family_places": 0
     },
     "45": {
