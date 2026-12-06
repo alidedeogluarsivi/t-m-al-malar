@@ -106,7 +106,7 @@
     {
       "tarihi_ad": "Kayaş / Kayış",
       "il": "Burdur",
-      "ilce": "Merkez",
+      "ilce": "Burdur",
       "guncel_koy": "Kayış"
     },
     {
@@ -118,9 +118,9 @@
     {
       "tarihi_ad": "Karaevli",
       "il": "Burdur",
-      "ilce": "Merkez",
-      "guncel_koy": "Karaevli"
+      "ilce": "Burdur",
+      "guncel_koy": null
     }
   ],
-  "not": "Güncel harita geometrilerinden otomatik tampon/konveks kılıf üretilmemeli. Asıl sınır, kaza komşulukları ve fihrist yerleşimleriyle doğrulanmalı; şüpheli kayıtlar yayınlanmış sınır gibi gösterilmemeli."
+  "not": "Güncel harita geometrilerinden otomatik tampon/konveks kılıf üretilmemeli. Asıl sınır, kaza komşulukları ve fihrist yerleşimleriyle doğrulanmalı; şüpheli kayıtlar yayınlanmış sınır gibi gösterilmemeli. SİTE İLÇE ANAHTARI BURDUR MERKEZ İÇİN 'BURDUR' OLARAK KULLANILIR. KARAEVLİ'NİN GÜNCEL AYRI GEOMETRİSİ BULUNMADI."
 }
