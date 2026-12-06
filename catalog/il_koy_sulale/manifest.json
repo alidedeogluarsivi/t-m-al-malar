@@ -41,14 +41,14 @@
       "il": "ARDAHAN",
       "ilce": 5,
       "koy": 22,
-      "confirmed_family_places": 136,
-      "candidate_family_places": 9
+      "confirmed_family_places": 135,
+      "candidate_family_places": 8
     },
     "08": {
       "il": "ARTVİN",
       "ilce": 3,
       "koy": 7,
-      "confirmed_family_places": 69,
+      "confirmed_family_places": 68,
       "candidate_family_places": 0
     },
     "09": {
@@ -83,8 +83,8 @@
       "il": "BARTIN",
       "ilce": 4,
       "koy": 89,
-      "confirmed_family_places": 208,
-      "candidate_family_places": 775
+      "confirmed_family_places": 196,
+      "candidate_family_places": 773
     },
     "69": {
       "il": "BAYBURT",
@@ -97,14 +97,14 @@
       "il": "BOLU",
       "ilce": 16,
       "koy": 115,
-      "confirmed_family_places": 1802,
+      "confirmed_family_places": 1790,
       "candidate_family_places": 3
     },
     "16": {
       "il": "BURSA",
       "ilce": 7,
       "koy": 110,
-      "confirmed_family_places": 2044,
+      "confirmed_family_places": 1672,
       "candidate_family_places": 43
     },
     "11": {
@@ -125,14 +125,14 @@
       "il": "DENİZLİ",
       "ilce": 9,
       "koy": 17,
-      "confirmed_family_places": 538,
+      "confirmed_family_places": 536,
       "candidate_family_places": 8
     },
     "23": {
       "il": "ELAZIĞ",
       "ilce": 3,
       "koy": 3,
-      "confirmed_family_places": 19,
+      "confirmed_family_places": 13,
       "candidate_family_places": 0
     },
     "25": {
@@ -195,28 +195,28 @@
       "il": "KARS",
       "ilce": 7,
       "koy": 13,
-      "confirmed_family_places": 56,
+      "confirmed_family_places": 55,
       "candidate_family_places": 9
     },
     "37": {
       "il": "KASTAMONU",
       "ilce": 24,
       "koy": 139,
-      "confirmed_family_places": 1202,
+      "confirmed_family_places": 1197,
       "candidate_family_places": 118
     },
     "38": {
       "il": "KAYSERİ",
       "ilce": 8,
       "koy": 13,
-      "confirmed_family_places": 245,
+      "confirmed_family_places": 239,
       "candidate_family_places": 34
     },
     "71": {
       "il": "KIRIKKALE",
       "ilce": 4,
       "koy": 6,
-      "confirmed_family_places": 77,
+      "confirmed_family_places": 76,
       "candidate_family_places": 0
     },
     "40": {
@@ -279,7 +279,7 @@
       "il": "ORDU",
       "ilce": 13,
       "koy": 134,
-      "confirmed_family_places": 1278,
+      "confirmed_family_places": 1276,
       "candidate_family_places": 322
     },
     "53": {
@@ -293,8 +293,8 @@
       "il": "SAMSUN",
       "ilce": 14,
       "koy": 476,
-      "confirmed_family_places": 5938,
-      "candidate_family_places": 573
+      "confirmed_family_places": 5927,
+      "candidate_family_places": 521
     },
     "54": {
       "il": "SAKARYA",
@@ -307,21 +307,21 @@
       "il": "SİNOP",
       "ilce": 10,
       "koy": 430,
-      "confirmed_family_places": 6373,
+      "confirmed_family_places": 6305,
       "candidate_family_places": 5
     },
     "58": {
       "il": "SİVAS",
       "ilce": 16,
       "koy": 87,
-      "confirmed_family_places": 1675,
+      "confirmed_family_places": 1674,
       "candidate_family_places": 8
     },
     "60": {
       "il": "TOKAT",
       "ilce": 13,
       "koy": 46,
-      "confirmed_family_places": 343,
+      "confirmed_family_places": 342,
       "candidate_family_places": 68
     },
     "61": {
@@ -336,13 +336,13 @@
       "ilce": 9,
       "koy": 18,
       "confirmed_family_places": 294,
-      "candidate_family_places": 215
+      "candidate_family_places": 176
     },
     "66": {
       "il": "YOZGAT",
       "ilce": 15,
       "koy": 344,
-      "confirmed_family_places": 5922,
+      "confirmed_family_places": 5385,
       "candidate_family_places": 0
     },
     "67": {
@@ -356,14 +356,14 @@
       "il": "ÇANKIRI",
       "ilce": 14,
       "koy": 176,
-      "confirmed_family_places": 3486,
+      "confirmed_family_places": 3484,
       "candidate_family_places": 105
     },
     "19": {
       "il": "ÇORUM",
       "ilce": 13,
       "koy": 134,
-      "confirmed_family_places": 3281,
+      "confirmed_family_places": 3280,
       "candidate_family_places": 49
     },
     "17": {
