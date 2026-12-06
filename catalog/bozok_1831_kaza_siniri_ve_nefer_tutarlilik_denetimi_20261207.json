@@ -79,5 +79,43 @@
       ]
     }
   },
-  "boundary_epoch_rule": "1556, 1642 ve 1831 idarî listelerini tek sınır tabakası olarak birleştirme. Eski kaza tasnifinin güncel ilçe sınırına doğrudan karşılık geldiğini varsayma."
+  "boundary_epoch_rule": "1556, 1642 ve 1831 idarî listelerini tek sınır tabakası olarak birleştirme. Eski kaza tasnifinin güncel ilçe sınırına doğrudan karşılık geldiğini varsayma.",
+  "ek_kaynak_tutarsizliklari": [
+    {
+      "olgu": "Köy nüfus aralıklarına göre köy sayısı",
+      "kaynak_pdf_sayfa": 20,
+      "araliklar": {
+        "1-100": 608,
+        "100-200": 94,
+        "200-300": 26,
+        "300-400": 2,
+        "400-500": 4
+      },
+      "aralik_toplami": 734,
+      "kaynakta_koy_toplami": 733,
+      "fark": 1,
+      "sonuc": "Kaynakta bir köy fazlalığı / aralıkta örtüşme; asıl defter fihristi olmadan düzeltme yapma"
+    },
+    {
+      "olgu": "Yozgat kasabası mahalle başına ortalama nefer",
+      "kaynak_pdf_sayfa": 20,
+      "mahalle_sayisi": 9,
+      "kasaba_nefer": 3364,
+      "hesaplanan_ortalama": 373.77777777777777,
+      "kaynak_metin_ortalama": 210,
+      "sonuc": "Metindeki 210 ortalama sayısı 9 mahalle/3364 neferle uyuşmaz; tahmini nüfus olarak yayma"
+    }
+  ],
+  "yozgat_kasaba": {
+    "tarihi_kaza": "KIZILKOCALI",
+    "tarihi_mahalle_sayisi": 9,
+    "kasaba_nefer_toplami": 3364,
+    "tuzyakasi_nefer": 167,
+    "kaynak_pdf_sayfalari": [
+      19,
+      20
+    ],
+    "kayit_dosyasi": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+    "harita_uyarisi": "Güncel konum eşleşmesi doğrulanmadan tarihî mahalle noktası çizilmez; kasaba nüfusu 733 kırsal köyün erkek sayısına dahil edilmez"
+  }
 }
