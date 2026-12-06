@@ -1357,6 +1357,9 @@ function showSearchPoints(choices){
  return found;
 }
 function showAgHistoricalRecord(row){
+ // Aile arama dizini harita kataloğundan önce açılmış olsa da kaynak kartı dolu olsun.
+ insertArchive(row);
+ aglasunUnlocated.set(row.id||row.koy,row);
  selectedPlace={il:row.il,ilce:row.ilce,name:row.koy};
  $('detailTitle').textContent=row.tarihi_ad||row.koy;
  showDetails(selectedPlace);
@@ -1439,7 +1442,11 @@ function renderFinder(){
  // Konum bulunamayan Sülemiş ve Karaevli'nin NFS ve sülaleleri de ana harita aramasında erişilir.
  if(!temettuat){
   const sought=familyOnly?query.replace(/^sulale\s*:\s*/,''):query;
+  // Genel sülale araması aynı konumsuz kaydı zaten gösteriyorsa ikinci kez listeleme.
+  const alreadyHistoric=new Set(choices.filter(x=>x.place?.historical&&norm(x.place.il)==='burdur')
+   .map(x=>pointKey(x.place.il,x.place.ilce,x.place.name)));
   for(const row of aglasunUnlocated.values()){
+   if(alreadyHistoric.has(pointKey(row.il,row.ilce,row.koy)))continue;
    const corpus=norm([row.tarihi_ad,row.koy,row.tarihi_kaza,...(row.sulaleler||[]),'NFS.d.3237','NFS.d.3244','NFS.d.3273'].join(' '));
    const hit=register?['3237','3244','3273'].includes(String(register))
     :sought.length>1&&sought.split(' ').every(term=>corpus.includes(term));
