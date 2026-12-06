@@ -1,0 +1,68 @@
+{
+  "tarih": "2026-12-07",
+  "kaza": "BOLVADİN",
+  "ana_kaynaklar": [
+    "BOA NFS.d.1675",
+    "BOA NFS.d.1676"
+  ],
+  "not": "Bu dosya araştırma denetimi içindir; yerleşim kartlarında yalnız arşiv defteri kodu gösterilir.",
+  "nfs1675": {
+    "yil": "1831",
+    "hicri": "H.1246 (bazı kaynaklarda H.1247)",
+    "icmal_toplami": {
+      "hane": 1229,
+      "erkek": 4164
+    },
+    "yayin_dosyasi": "catalog/afyon_bolvadin_nfs1675_1831_13_yerlesim_nufus_20261207.ndjson",
+    "celiski": [
+      {
+        "yerlesim": "ŞAZİ",
+        "icmal": {
+          "hane": 185,
+          "erkek": 618
+        },
+        "diger_arastirma": {
+          "hane": "195 (196 olarak da yazılmış)",
+          "erkek": 639
+        },
+        "durum": "Sayılar birleştirilmedi; 1675 orijinal sayfalarından teyit gerekiyor."
+      }
+    ]
+  },
+  "nfs1676": {
+    "yil": "1838",
+    "site_ozet_dosyasi": "catalog/afyon_bolvadin_merkez_nfs1676_1838_20261206.ndjson",
+    "celiskiler": [
+      {
+        "yerlesim": "ŞAZİ",
+        "sitede": {
+          "hane": 166,
+          "erkek": 445
+        },
+        "diger_icmal": {
+          "hane": 166,
+          "erkek": 449
+        },
+        "neden": "Sitedeki eski not dört üzeri çizili mükerrer satırı ayırdığını ifade eder."
+      },
+      {
+        "yerlesim": "YENİCE",
+        "sitede": {
+          "hane": 77,
+          "erkek": 193
+        },
+        "diger_icmal": {
+          "hane": 76,
+          "erkek": 188
+        },
+        "neden": "İki aktarım farklı; asıl defter sayımından teyit gerekir."
+      }
+    ],
+    "islem": "Mevcut 1676 sayıları yerinde bırakıldı; 1831 1675 verileri farklı defter olarak ayrı yayımlandı."
+  },
+  "kayit_kurallari": [
+    "Aynı mahalleye ait farklı tarih ve defter nüfus sayıları toplanmaz.",
+    "Künye tartışması araştırma notunda saklanır; kamuya yalnız BOA defter numarası verilir.",
+    "Hane numarası veya sülale adı kaynakta verilmemişse uydurulmaz."
+  ]
+}
