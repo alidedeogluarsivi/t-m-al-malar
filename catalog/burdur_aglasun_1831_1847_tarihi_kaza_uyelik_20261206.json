@@ -1,0 +1,126 @@
+{
+  "id": "hamid-aglasun-1831-1847",
+  "donem": {
+    "baslangic": 1831,
+    "bitis": 1847
+  },
+  "tarihi_idare": {
+    "sancak": "HAMİD",
+    "kaza": "AĞLASUN"
+  },
+  "sinir_durumu": "UYELIK DOGRULANDI; KARTOGRAFIK POLIGON HENUZ DOGRULANMADI",
+  "sinir_kurali": "TEK AĞLASUN KAZASI - KÖYLER İÇİN AYRI KAZA SINIRI ÜRETME",
+  "komsular": {
+    "dogu": "PAVLU (SÜTÇÜLER)",
+    "guney": "TEKE SANCAĞI - OĞUZHAN (BUCAK)",
+    "bati": [
+      "İNCİR",
+      "KEMER-İ HAMİD"
+    ],
+    "kuzey": [
+      "BURDUR",
+      "ISPARTA",
+      "AĞLASUN DAĞI / AKDAĞ-BELÖREN DAĞI"
+    ]
+  },
+  "defterler": [
+    "BOA NFS.d.3237",
+    "BOA NFS.d.3244",
+    "BOA NFS.d.3271",
+    "BOA NFS.d.3273",
+    "BOA NFS.d.3276"
+  ],
+  "yerlesimler": [
+    {
+      "tarihi_ad": "Ağlasun Merkez",
+      "il": "Burdur",
+      "ilce": "Ağlasun",
+      "guncel_koy": "Ağlasun"
+    },
+    {
+      "tarihi_ad": "Baş",
+      "il": "Burdur",
+      "ilce": "Ağlasun",
+      "guncel_koy": "Yeşilbaşköy"
+    },
+    {
+      "tarihi_ad": "Yazır",
+      "il": "Burdur",
+      "ilce": "Ağlasun",
+      "guncel_koy": "Yazır"
+    },
+    {
+      "tarihi_ad": "Dere",
+      "il": "Burdur",
+      "ilce": "Ağlasun",
+      "guncel_koy": "Dereköy"
+    },
+    {
+      "tarihi_ad": "Hisar",
+      "il": "Burdur",
+      "ilce": "Ağlasun",
+      "guncel_koy": "Hisarköy"
+    },
+    {
+      "tarihi_ad": "Yumrutaş",
+      "il": "Burdur",
+      "ilce": "Ağlasun",
+      "guncel_koy": "Yumrutaş"
+    },
+    {
+      "tarihi_ad": "Mamak",
+      "il": "Burdur",
+      "ilce": "Ağlasun",
+      "guncel_koy": "Mamak"
+    },
+    {
+      "tarihi_ad": "Sülemiş",
+      "il": "Burdur",
+      "ilce": "Çeltikçi",
+      "guncel_koy": null
+    },
+    {
+      "tarihi_ad": "Ovacık",
+      "il": "Burdur",
+      "ilce": "Çeltikçi",
+      "guncel_koy": "Ovacık"
+    },
+    {
+      "tarihi_ad": "Çeltikçi",
+      "il": "Burdur",
+      "ilce": "Çeltikçi",
+      "guncel_koy": "Çeltikçi"
+    },
+    {
+      "tarihi_ad": "Kuz",
+      "il": "Burdur",
+      "ilce": "Çeltikçi",
+      "guncel_koy": "Kuzköy"
+    },
+    {
+      "tarihi_ad": "Çebiş",
+      "il": "Burdur",
+      "ilce": "Çeltikçi",
+      "guncel_koy": "Çebiş"
+    },
+    {
+      "tarihi_ad": "Kayaş / Kayış",
+      "il": "Burdur",
+      "ilce": "Merkez",
+      "guncel_koy": "Kayış"
+    },
+    {
+      "tarihi_ad": "Arvalu",
+      "il": "Burdur",
+      "ilce": "Çeltikçi",
+      "guncel_koy": "Bağsaray"
+    },
+    {
+      "tarihi_ad": "Karaevli",
+      "il": "Burdur",
+      "ilce": "Merkez",
+      "guncel_koy": "Karaevli"
+    }
+  ],
+  "not": "Güncel harita geometrilerinden otomatik tampon/konveks kılıf üretilmemeli. Asıl sınır, kaza komşulukları ve fihrist yerleşimleriyle doğrulanmalı; şüpheli kayıtlar yayınlanmış sınır gibi gösterilmemeli."
+}
