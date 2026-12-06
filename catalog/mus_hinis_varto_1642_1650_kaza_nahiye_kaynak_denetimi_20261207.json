@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-07",
+  "historical_administration": {
+    "eyalet": "ERZURUM",
+    "sancak": "HINIS",
+    "kaza": "HINIS",
+    "nahiye": "VARTO",
+    "independent_varto_kaza_in_1642": false
+  },
+  "sources": [
+    {
+      "year": 1642,
+      "register": "BOA MAD.d.5152",
+      "pages": "877-890",
+      "type": "mufassal avariz",
+      "village_count": 35,
+      "muslim_houses": 243,
+      "nonmuslim_houses": 32,
+      "total_houses": 275
+    },
+    {
+      "year": 1643,
+      "register": "BOA MAD.d.6422",
+      "pages": "57-58",
+      "type": "icmal avariz",
+      "village_count": 35,
+      "total_houses": 333
+    },
+    {
+      "year": 1645,
+      "register": "BOA MAD.d.14739",
+      "pages": "43-44",
+      "type": "avariz",
+      "village_count": 39,
+      "total_houses": null
+    },
+    {
+      "year": 1650,
+      "register": "BOA MAD.d.14933",
+      "pages": "49-50",
+      "type": "icmal avariz",
+      "village_count": 38,
+      "total_houses": null
+    }
+  ],
+  "source_pdf_internal": "Yayın #210831.pdf",
+  "source_table_internal": "Tablo 1 ve Tablo 2",
+  "source_change_notes": [
+    "1642-1643 listesinde bulunan ÜÇBUDAK, 1645 ve 1650 listelerinde bulunmuyor.",
+    "İNAK 1642-1643 ve 1645 kayıtlarında var; 1650 listesinde yok.",
+    "1642-1643 listesinde bulunmayan BEYKOMU, PİRAHMED, HANASIR, HASİDAN, KALEKÖY MA‘A ANER 1645 ve 1650 listelerinde geçiyor.",
+    "KALEKÖY MA‘A ANER birleşik kayıt olarak korunur, ayrı bağımsız yerleşim noktaları türetilmez.",
+    "1645 ve 1650 listeleri köy bazında gerçek hane sayısı vermediğinden kişi, erkek ve hane değeri uydurulmaz."
+  ],
+  "linked_catalogs": [
+    "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+    "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson"
+  ],
+  "boundary": {
+    "status": "DOĞRULANMADI",
+    "unit": "HINIS KAZASI",
+    "subunit": "VARTO NAHİYESİ",
+    "rules": [
+      "1642-1650 verisinden müstakil VARTO kazası sınırı üretme",
+      "HINIS kazasının tarihî sınırını Varto, Hınıs ve Bulanık nahiyelerinin aynı dönemdeki aidiyetine göre çalış",
+      "Güncel MUŞ VARTO ilçe sınırını tarihî kaza sınırı yerine kullanma",
+      "Güncel yerleşim geometrisi doğrulanmadıkça köy noktasını haritaya koyma"
+    ]
+  }
+}
