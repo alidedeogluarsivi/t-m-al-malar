@@ -22,6 +22,8 @@
           .map(row => ({
             il:source.il, ilce:source.aglasun ? row.ilce : source.ilce, name:source.aglasun ? row.koy : row.tarihi_karye,
             lat:null, lng:null, historical:true,
+            // Ağlasun'da konum bulunmasa bile NFS kaynak kartı aramadan doğrudan açılır.
+            archiveRecord:source.aglasun?row:null,
             families:ArchiveFamilyAudit.filterNames(row.sulaleler)
               .map(name=>[name,normalize(name)])
           }));
