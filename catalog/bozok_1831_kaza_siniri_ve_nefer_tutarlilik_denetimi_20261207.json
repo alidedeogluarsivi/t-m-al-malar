@@ -1,0 +1,39 @@
+{
+  "tarih": "2026-12-07",
+  "konu": "BOZOK SANCAĞI 1831 NFS KAZA İCMALİ VE SINIRLARI",
+  "kaza_sayisi": 10,
+  "koy_sayisi": 733,
+  "defter_kaza_dagilimi": {
+    "BOA NFS.d.2051": [
+      "KIZILKOCALI",
+      "SELMANLI",
+      "BUDAKÖZÜ"
+    ],
+    "BOA NFS.d.2052": [
+      "AKDAĞ",
+      "KARAHİSAR-I BEHRAMŞAH",
+      "SORGUN"
+    ],
+    "BOA NFS.d.2053": [
+      "GEDİK-İ ÇUBUK",
+      "EMLAK",
+      "SÜLEYMANLI",
+      "BOĞAZLIYAN"
+    ]
+  },
+  "kaza_bazli_nefer_toplami": 48504,
+  "kaynak_metninde_koyler_icin_nefer_toplami": 48536,
+  "fark": 32,
+  "durum": "KAZA BAZINDAKİ NEFER RAKAMLARI İLE METİN TOPLAMI ARASINDA 32 KİŞİ FARK VAR; ORİJİNAL NFS GÖRÜNTÜSÜNDEN DOĞRULANMADAN KESİN TOPLAM OLARAK KULLANMA",
+  "sinir_kurallari": [
+    "1831 defter fihristindeki köylerin tarihî kazalarına göre kümeleri oluşturulmadan sınır kesinleştirilmez",
+    "1831 Bozok sancağının alanı günümüz Yozgat ili sınırıyla aynı kabul edilmez",
+    "Süleymanlı-yı Kebir ve Süleymanlı-yı Sağir adlı 1642 idarî birimleri 1831 Süleymanlısından ayrı dönem kayıtlarıdır",
+    "Gedik ve Çubuk 1642 dönemi kazaları, 1831'de Gedik-i Çubuk olarak kaydedilmiştir",
+    "Eski kazalar için mevcut harita geometrilerinin kapsama ve örtüşme denetimi yapılmadan gerçek sınır değildir",
+    "Güncel köylere koordinat ataması için adı ve idarî aidiyeti ayrı ayrı teyit et"
+  ],
+  "site_durumu": "KAYNAK KATALOĞUNDA; KESİN GEOMETRİ VE KAZA-KÖY ÇAPRAZ EŞLEŞMESİ HENÜZ YAPILMADI",
+  "kaynak_pdf_dahili": "Yayın #60035.pdf",
+  "referans": "BOA NFS.d.2051, BOA NFS.d.2052, BOA NFS.d.2053"
+}
