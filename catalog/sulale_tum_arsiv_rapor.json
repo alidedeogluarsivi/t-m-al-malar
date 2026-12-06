@@ -24,7 +24,7 @@
     "catalog/20261201_konya_1845_nfs3306_38_asiret_iskan_yeri.ndjson": 0,
     "catalog/20261201_rodos_1840_1841_nfs3802_42_tablo_satiri.ndjson": 23,
     "catalog/20261201_tire_nfs3059_onizleme_78_fihrist.ndjson": 0,
-    "catalog/afyon_cobanlar_goynuk_nfs1693_20261206.ndjson": 0,
+    "catalog/afyon_cobanlar_goynuk_nfs1693_20261206.ndjson": 14,
     "catalog/afyon_hocalar_sandikli_1834_nfs1708_11_cift_sekme_20261202.ndjson": 0,
     "catalog/agcasu_1845_nfs2079_15_hane_44_erkek_20261202.ndjson": 11,
     "catalog/akkus_tuzak_1840_nfs2351_28_hane_sulale_excel_20261202.ndjson": 17,
@@ -372,18 +372,18 @@
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
   "source_rows": 36443,
-  "family_mentions": 84843,
-  "export_rows": 72687,
+  "family_mentions": 84857,
+  "export_rows": 72701,
   "candidate": 16257,
   "source_missing": [],
   "recovered_current_matches": 358,
   "historic_provenance_rows": 36354,
   "family_stats": {
     "version": 1,
-    "records": 68489,
-    "unique_names": 15810,
-    "source_rows": 72687,
-    "places": 3927,
+    "records": 68503,
+    "unique_names": 15816,
+    "source_rows": 72701,
+    "places": 3928,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
