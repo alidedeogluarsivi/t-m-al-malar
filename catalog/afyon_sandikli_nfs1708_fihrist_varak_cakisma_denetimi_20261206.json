@@ -71,6 +71,14 @@
       "excel_hane": 32,
       "excel_erkek": 106,
       "islem": "Tarihî KIRKA okunuşu doğru; güncel yerleşim eşleştirmesi belirsiz. Modern harita noktası oluşturulmadı"
+    },
+    {
+      "yerlesim": "KUYUCAK",
+      "excel_varak": 85,
+      "hane": 8,
+      "erkek": 17,
+      "islem": "Günümüz Sandıklı listesinde birebir KUYUCAK doğrulanamadı. BAŞKUYUCAK ile ilişki teyitsiz. Yanlış yerleşim kartı yayından çıkarıldı; özgün fihrist nüfus kaydı araştırma denetiminde korundu.",
+      "durum": "GÜNCEL YERLEŞİM EŞLEŞMESİ BEKLİYOR"
     }
   ]
 }
