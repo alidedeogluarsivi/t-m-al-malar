@@ -631,6 +631,16 @@ async function loadNationalArchive(refresh=false){
     // Sadece resmi harita dizininde koordinati mevcut yerlerin NFS referansini artir.
     const place=archivePoints.get(pointKey(row.il,row.ilce,row.koy));
     if(!place||row.eslesme_kesin===false)continue;
+    // Aynı doğrulanmış köy noktasına kaynaklı sülaleleri de iliştir.
+    // Konumu belirsiz tarihî karyeler için yeni nokta veya başka köy eşleşmesi oluşturulmaz.
+    const familyNames=ArchiveFamilyAudit.filterNames(row.sulaleler||[]);
+    const familyKeys=new Set((place.families||[]).map(x=>norm(x)));
+    for(const name of familyNames){
+      if(typeof name==='string'&&name.trim()&&!familyKeys.has(norm(name))){
+        (place.families||(place.families=[])).push(name);familyKeys.add(norm(name));
+      }
+    }
+    if((place.families||[]).length)place.family=1;
     const known=new Set((place.refs||[]).map(x=>String(x[0])+'|'+norm(x[1])));
     for(const defter of row.defterler||[]){
      const match=String(defter.defter||'').match(/NFS\.d\.(\d+)/i);
@@ -724,6 +734,16 @@ function reconcileOfficialNfsPoints(points){
    const signature=String(num)+'|'+norm(kaza);
    if(!known.has(signature)){(next.refs||(next.refs=[])).push([num,kaza]);known.add(signature);added=true}
   }
+  // Köyün resmî koordinatı sonradan yüklendiğinde sülale işareti de kaybolmasın.
+  const knownFamilies=new Set((next.families||[]).map(x=>norm(x)));
+  for(const row of rows){
+   if(row.eslesme_kesin===false)continue;
+   for(const name of ArchiveFamilyAudit.filterNames(row.sulaleler||[])){
+    if(typeof name!=='string'||!name.trim()||knownFamilies.has(norm(name)))continue;
+    (next.families||(next.families=[])).push(name);knownFamilies.add(norm(name));added=true;
+   }
+  }
+  if((next.families||[]).length)next.family=1;
   if(added){archivePoints.set(key,next);changed++}
  }
  if(changed){
