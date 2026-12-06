@@ -122,5 +122,32 @@
       "guncel_koy": null
     }
   ],
-  "not": "Güncel harita geometrilerinden otomatik tampon/konveks kılıf üretilmemeli. Asıl sınır, kaza komşulukları ve fihrist yerleşimleriyle doğrulanmalı; şüpheli kayıtlar yayınlanmış sınır gibi gösterilmemeli. SİTE İLÇE ANAHTARI BURDUR MERKEZ İÇİN 'BURDUR' OLARAK KULLANILIR. KARAEVLİ'NİN GÜNCEL AYRI GEOMETRİSİ BULUNMADI."
+  "not": "Güncel harita geometrilerinden otomatik tampon/konveks kılıf üretilmemeli. Asıl sınır, kaza komşulukları ve fihrist yerleşimleriyle doğrulanmalı; şüpheli kayıtlar yayınlanmış sınır gibi gösterilmemeli. SİTE İLÇE ANAHTARI BURDUR MERKEZ İÇİN 'BURDUR' OLARAK KULLANILIR. KARAEVLİ'NİN GÜNCEL AYRI GEOMETRİSİ BULUNMADI.",
+  "nufus_donemleri": {
+    "1831": {
+      "defter": "BOA NFS.d.3237",
+      "erkek": 2204,
+      "yerlesim_sayisi": 15
+    },
+    "1841": {
+      "defter": "BOA NFS.d.3244",
+      "hane": 870,
+      "erkek": 2123
+    },
+    "1847": {
+      "defter": "BOA NFS.d.3276",
+      "erkek": 2299,
+      "merkez_erkek": 744,
+      "koy_ciftlik_erkek": 1555,
+      "yerlesim_niteligi": "4 mahalle, 8 karye, 5 çiftlik; köy bazlı döküm bu icmalde sunulmuyor."
+    },
+    "1843_sarikecili_alti_koy": {
+      "defter": "BOA NFS.d.3271",
+      "hane": 26,
+      "erkek": 87,
+      "uyari": "ALTI KÖYDEKİ İSKÂN GRUBU; KAZA TOPLAM NÜFUSU DEĞİL."
+    }
+  },
+  "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271 için önceki 78 hane/257 erkek toplamı ile ayrıntılı altı köy araştırmasındaki 26 hane/87 erkek aynı kapsamda değildir. SAYILAR TOPLANMAMALI; 78/257’nin kapsadığı sekiz köy ve sayıların dayanağı defter görüntüsünde ayrıca kontrol edilmelidir.",
+  "sinir_kaynak_kurali": "1831-1847 AĞLASUN KAZASI 14 KÖY + KAZA MERKEZİ; 1868 SONRASI İNCİR İLE BİRLEŞEN NAHİYE SINIRI AYNI ŞEY DEĞİLDİR."
 }
