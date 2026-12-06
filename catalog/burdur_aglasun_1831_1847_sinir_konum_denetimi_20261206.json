@@ -133,7 +133,9 @@
       ],
       "icinde": true,
       "guncel_tur": "KOY",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1831 defterinde Yumrutaş tek yerleşim olarak geçer. Güncel Aşağıyumrutaş ayrı 1831 karyesi olarak sayılmamalıdır.",
+      "eslesme_sinifi": "YUMRUTAŞ İLE TARİHSEL İLİŞKİ ARAŞTIRILACAK"
     },
     {
       "ilce": "Ağlasun",
@@ -144,7 +146,9 @@
       ],
       "icinde": true,
       "guncel_tur": "KOY",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1968 listesinde yeni kurulmuş köy olarak geçer; 1831 Ağlasun fihristine bağımsız köy olarak eklenmez.",
+      "eslesme_sinifi": "SONRADAN KURULAN KÖY"
     },
     {
       "ilce": "Ağlasun",
@@ -155,7 +159,9 @@
       ],
       "icinde": true,
       "guncel_tur": "KOY",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1968 listesinde yeni kurulmuş köy olarak geçer; 1831 Ağlasun fihristine bağımsız köy olarak eklenmez.",
+      "eslesme_sinifi": "SONRADAN KURULAN KÖY"
     },
     {
       "ilce": "Ağlasun",
@@ -167,7 +173,9 @@
       "icinde": true,
       "guncel_tur": "MAHALLE",
       "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
-      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı."
+      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı.",
+      "tarihsel_aciklama": "1831 Ağlasun merkezinde mahalle adıdır; müstakil karye değildir.",
+      "eslesme_sinifi": "1831 MERKEZ MAHALLESİ"
     },
     {
       "ilce": "Ağlasun",
@@ -178,7 +186,9 @@
       ],
       "icinde": true,
       "guncel_tur": "MAHALLE",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1968–2018 dönemindeki Ağlasun merkez mahalleleri arasında bulunur; 1831 nüfusundaki üç mahalleye otomatik eklenmez.",
+      "eslesme_sinifi": "SONRAKİ MERKEZ MAHALLESİ"
     },
     {
       "ilce": "Ağlasun",
@@ -190,7 +200,9 @@
       "icinde": true,
       "guncel_tur": "MAHALLE",
       "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
-      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı."
+      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı.",
+      "tarihsel_aciklama": "1831 Ağlasun merkezinde mahalle adıdır; müstakil karye değildir.",
+      "eslesme_sinifi": "1831 MERKEZ MAHALLESİ"
     },
     {
       "ilce": "Ağlasun",
@@ -201,7 +213,9 @@
       ],
       "icinde": true,
       "guncel_tur": "MAHALLE",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1968–2018 dönemindeki Ağlasun merkez mahalleleri arasında bulunur; 1831 nüfusundaki üç mahalleye otomatik eklenmez.",
+      "eslesme_sinifi": "SONRAKİ MERKEZ MAHALLESİ"
     },
     {
       "ilce": "Ağlasun",
@@ -212,7 +226,9 @@
       ],
       "icinde": true,
       "guncel_tur": "MAHALLE",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1968–2018 dönemindeki Ağlasun merkez mahalleleri arasında bulunur; 1831 nüfusundaki üç mahalleye otomatik eklenmez.",
+      "eslesme_sinifi": "SONRAKİ MERKEZ MAHALLESİ"
     },
     {
       "ilce": "Ağlasun",
@@ -224,7 +240,9 @@
       "icinde": true,
       "guncel_tur": "MAHALLE",
       "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
-      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı."
+      "not": "1831 Ağlasun merkez mahalle adlandırmasıyla ilişkili; ayrı karye sayılmamalı.",
+      "tarihsel_aciklama": "1831 Ağlasun merkezinde mahalle adıdır; müstakil karye değildir.",
+      "eslesme_sinifi": "1831 MERKEZ MAHALLESİ"
     },
     {
       "ilce": "Burdur",
@@ -235,7 +253,9 @@
       ],
       "icinde": true,
       "guncel_tur": "KOY",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1928 Belönü nahiyesine daha sonra katılan köyler arasında Beşkavak adı geçer; 1831 Ağlasun kazası üyeliği bu kayıttan çıkarılamaz.",
+      "eslesme_sinifi": "1928 YENİ BAĞLANAN KÖY"
     },
     {
       "ilce": "Burdur",
@@ -246,7 +266,9 @@
       ],
       "icinde": true,
       "guncel_tur": "KOY",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1831 Ağlasun kaza üyeliği ve hangi karyeden ayrıldığı bu kaynakta doğrulanmadı.",
+      "eslesme_sinifi": "BAĞLILIK İNCELENECEK"
     },
     {
       "ilce": "Burdur",
@@ -257,7 +279,9 @@
       ],
       "icinde": true,
       "guncel_tur": "KOY",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1831 Ağlasun kaza üyeliği ve hangi karyeden ayrıldığı bu kaynakta doğrulanmadı.",
+      "eslesme_sinifi": "BAĞLILIK İNCELENECEK"
     },
     {
       "ilce": "Çeltikçi",
@@ -268,7 +292,9 @@
       ],
       "icinde": true,
       "guncel_tur": "KOY",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "1928 listesinde yer alan Tekke köyü ile ad benzerliği vardır; aynı yer olduğu ayrıca doğrulanmalıdır.",
+      "eslesme_sinifi": "AD EŞLEŞMESİ DOĞRULANACAK"
     },
     {
       "ilce": "Çeltikçi",
@@ -279,7 +305,9 @@
       ],
       "icinde": true,
       "guncel_tur": "MAHALLE",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "Günümüz Çeltikçi merkezi mahallesidir; 1831 Çeltikçi karyesinin nüfusu bu mahallelere dağıtılamaz.",
+      "eslesme_sinifi": "GÜNCEL MERKEZ MAHALLESİ"
     },
     {
       "ilce": "Çeltikçi",
@@ -290,7 +318,9 @@
       ],
       "icinde": true,
       "guncel_tur": "MAHALLE",
-      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI"
+      "tarihi_kaza_uyeligi": "1831 FİHRİSTİNDEN BU İSİMLE DOĞRULANMADI",
+      "tarihsel_aciklama": "Günümüz Çeltikçi merkezi mahallesidir; 1831 Çeltikçi karyesinin nüfusu bu mahallelere dağıtılamaz.",
+      "eslesme_sinifi": "GÜNCEL MERKEZ MAHALLESİ"
     }
   ],
   "uyarilar": [
@@ -308,5 +338,6 @@
     "guncel_koy": 7,
     "guncel_mahalle": 8,
     "uyari": "Mahalleler 1831 köy fihristindeki müstakil karyelerle aynı tür değildir; köyleri de otomatik tarihî kaza üyesi saymayın."
-  }
+  },
+  "kaynak_karsilastirma_notu": "1831–1847 Ağlasun kaza listesi ile 1928 Belönü nahiyesi ve 1968–2018 modern Ağlasun listeleri ayrı dönemlerdir. Bu denetimde 1831 NFS.d.3237 kaza fihristine yeni köy eklenmedi."
 }
