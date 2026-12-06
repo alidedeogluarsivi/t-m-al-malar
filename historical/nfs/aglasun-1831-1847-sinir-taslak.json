@@ -215,6 +215,16 @@
           ]
         ]
       ]
+    },
+    "nokta_kontrolu_20261207": {
+      "donem": "1831-1847",
+      "kontrol": "13 konumu eşleşmiş Ağlasun NFS yerleşim/merkez noktasının 13'ü de poligon içerisinde; kaynak araştırma toponimleri Yukarı Sülemiş ve Karaevli Pınarı da poligon içindedir.",
+      "resmi_yerlesim_merkezleri_ve_koyler": 13,
+      "poligon_icinde": 13,
+      "poligon_disinda": 0,
+      "toponim_uyarisi": "YUKARI SÜLEMİŞ ve KARAEVLİ PINARI konumları 1831 tek karye merkezi diye kabul edilmez.",
+      "sinir_uyarisi": "İçerme testi kesin sınır doğruluğu değildir. Komşu PAVLU, İNCİR, KEMER-İ HAMİD ve BURDUR kazalarına ait aynı tarihte belgelenmiş ortak sınır geometrileri bulunmadığından çizgi güncel resmî sınır diye sunulamaz.",
+      "kesinlik": "TASLAK - YAKLAŞIK"
     }
   }
 ]
