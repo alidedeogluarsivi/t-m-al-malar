@@ -148,7 +148,9 @@
     "1841": {
       "defter": "BOA NFS.d.3244",
       "hane": 870,
-      "erkek": 2123
+      "erkek": 2123,
+      "merkez_hane": 225,
+      "koy_ciftlik_hane": 645
     },
     "1847": {
       "defter": "BOA NFS.d.3276",
@@ -171,10 +173,7 @@
         "redif_i_cedid": 2
       },
       "tasnif_kaynak": "BOA NFS.d.3276, 1847 icmal: kent merkezi 744; köyler/çiftlikler 1555; kaza 2299.",
-      "hane": 850,
-      "merkez_hane": 276,
-      "koy_ciftlik_hane": 574,
-      "hane_kapsam_notu": "BOA NFS.d.3276 icmali 4 mahalle, 8 karye, 5 çiftlik: 276 merkez + 574 kırsal = 850 hane; 1831/1841 hane sayılarıyla eşitlenmez."
+      "hane_bilgisi": "KAYNAKTA YOK: BOA NFS.d.3276'ya atıf yapan 1831-1847 Ağlasun çalışmasının Tablo 4'ü 1847 için hane sayısı vermez; 850/276/574 sayıları teyitsiz olduğundan kaldırıldı."
     },
     "1843_sarikecili_aglasun_incir": {
       "defter": "BOA NFS.d.3271",
