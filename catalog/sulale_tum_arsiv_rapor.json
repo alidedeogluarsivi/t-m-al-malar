@@ -344,6 +344,7 @@
     "catalog/simav_cavdir_1840_nfs1629_25_hane_kaynak_20261202.ndjson": 6,
     "catalog/sinop_ayancik_terze_cukur_nfs915_sulaleler_20261113.ndjson": 6,
     "catalog/sinop_boyabat_duragan_sarayduzu_sulaleler.ndjson": 3338,
+    "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson": 0,
     "catalog/sinop_sulale_kaynak_satirlari.ndjson": 4940,
     "catalog/sivas_1831_1844_nfs_819_tarihi_fihrist_20261121.ndjson": 0,
     "catalog/sivas_1831_1844_nfs_tekil_guncel_ad_eslesmeleri_20261121.ndjson": 0,
@@ -400,7 +401,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 36835,
+  "source_rows": 36852,
   "family_mentions": 86236,
   "export_rows": 74080,
   "candidate": 16960,
