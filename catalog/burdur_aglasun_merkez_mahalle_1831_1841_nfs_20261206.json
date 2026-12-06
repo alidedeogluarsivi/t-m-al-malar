@@ -4,22 +4,31 @@
     "BOA NFS.d.3237",
     "BOA NFS.d.3244"
   ],
-  "not": "Ağlasun merkez 1831: 556 erkek; 1841: 564 erkek, 225 hane. Bu dosya ana envanterdeki merkez toplamından ayrı kişi/hane artışı olarak sayılmamalıdır.",
+  "not": "Mahalle düzeyindeki 1831/1841 erkek sayıları ve 1841 haneleri 1831–1847 Ağlasun nüfus tablolarında açıkça yer alır (Tablo 4, basılı s.2501). Merkez toplamına tekrar eklenmemelidir.",
   "mahalleler": [
     {
       "tarihi_1831": "YUKARI MAHALLE",
       "tarihi_1841": "BÂLÂ MAHALLESİ",
-      "aciklama": "Mahalleye özgü erkek/hane sayısı bu envanterde doğrulanamadığı için yazılmadı."
+      "erkek_1831": 196,
+      "erkek_1841": 196,
+      "hane_1841": 75,
+      "kaynak": "BOA NFS.d.3237; BOA NFS.d.3244"
     },
     {
       "tarihi_1831": "HAMAM MAHALLESİ",
       "tarihi_1841": "HAMAM MAHALLESİ",
-      "aciklama": "Mahalleye özgü erkek/hane sayısı bu envanterde doğrulanamadığı için yazılmadı."
+      "erkek_1831": 180,
+      "erkek_1841": 196,
+      "hane_1841": 75,
+      "kaynak": "BOA NFS.d.3237; BOA NFS.d.3244"
     },
     {
       "tarihi_1831": "SAKARCA MAHALLESİ",
       "tarihi_1841": "SAKARCA MAHALLESİ",
-      "aciklama": "Mahalleye özgü erkek/hane sayısı bu envanterde doğrulanamadığı için yazılmadı."
+      "erkek_1831": 180,
+      "erkek_1841": 172,
+      "hane_1841": 75,
+      "kaynak": "BOA NFS.d.3237; BOA NFS.d.3244"
     }
   ],
   "merkez_toplam": {
@@ -29,7 +38,7 @@
   },
   "kaynak_nfs_d_notlari": [
     "3237 NFS kaydının Yukarı Mahalle başlangıcı eksiktir; kişi adları çıkarımında eksik sayfa notu korunmalıdır.",
-    "1831 ve 1841 için merkezin toplam erkek sayıları, 1841 için toplam hane sayısı doğrulanmış olarak korundu. Mahallelere dağılım doğrulanmadan sayı atanmaz."
+    "1831: 196+180+180=556 erkek. 1841: 196+196+172=564 erkek. 1841 hane: 75+75+75=225. BOA NFS.d.3237 ve BOA NFS.d.3244; Tablo 4."
   ],
   "arsiv_karti": false
 }
