@@ -155,7 +155,22 @@
       "erkek": 2299,
       "merkez_erkek": 744,
       "koy_ciftlik_erkek": 1555,
-      "yerlesim_niteligi": "4 mahalle, 8 karye, 5 çiftlik; köy bazlı döküm bu icmalde sunulmuyor."
+      "yerlesim_niteligi": "4 mahalle, 8 karye, 5 çiftlik; köy bazlı döküm bu icmalde sunulmuyor.",
+      "merkez_tasnif": {
+        "tuvana": 318,
+        "sibyan": 251,
+        "musinn": 138,
+        "nizamiye": 35,
+        "ticaret_icin_disarida": 2
+      },
+      "koy_ciftlik_tasnif": {
+        "tuvana": 637,
+        "sibyan": 551,
+        "musinn": 304,
+        "nizamiye": 61,
+        "redif_i_cedid": 2
+      },
+      "tasnif_kaynak": "BOA NFS.d.3276, 1847 icmal: kent merkezi 744; köyler/çiftlikler 1555; kaza 2299."
     },
     "1843_sarikecili_aglasun_incir": {
       "defter": "BOA NFS.d.3271",
