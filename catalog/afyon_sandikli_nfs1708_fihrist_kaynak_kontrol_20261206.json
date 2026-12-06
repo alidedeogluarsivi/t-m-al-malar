@@ -1,0 +1,72 @@
+{
+  "defter": "BOA NFS.d.1708",
+  "tarih": "H.1253 / M.1837",
+  "tarihi_kaza": "SANDIKLI",
+  "kaynak_belge": "1831-1845 Yılları Arası Sandıklı Merkez Mahallelerine Ait Nüfus Defterlerinin Transkripsiyon ve Değerlendirmesi",
+  "kaynak_konum": "PDF s.29-31; basılı s.15-17; NFS.d.1708 fihrist transkripsiyonu",
+  "not": "Site üzerinde halka açık kaynak etiketlerinde yalnız BOA NFS.d.1708 gösterilmeli. Bu kontrol listesi araştırma amaçlıdır. Fihristin basılı transkripsiyonunda soru işareti verilen okunuşlar kesinleştirilmedi. Köy adına benzerlik, koordinat veya idarî kaza sınırları için tek başına yeterli değildir.",
+  "kararlar": [
+    {
+      "ad": "BALLIK",
+      "baslangic_varagi": 69,
+      "durum": "PDF FIHRIST ACIKCA BALLIK, ESKI EXCEL BALIK YANLIS",
+      "gunumuz_yerlesim": "AFYONKARAHİSAR/SANDIKLI/BALLIK",
+      "islem": "Yerlesim karti guncellendi"
+    },
+    {
+      "ad": "ULUFECİLER",
+      "baslangic_varagi": 114,
+      "durum": "PDF FIHRIST ACIKCA ULUFECILER, ESKI EXCEL OLUKCULAR YANLIS",
+      "gunumuz_yerlesim": "AFYONKARAHİSAR/SANDIKLI/ÜLFECİLER",
+      "islem": "11 hane ve 20 erkek bilgisiyle kart eklendi, orijinal hane sayimi kontrol bekler"
+    },
+    {
+      "ad": "MAMİ?",
+      "baslangic_varagi": 117,
+      "durum": "PDF FIHRISTINDE SORU ISARETI VAR",
+      "islem": "Guncel nokta olusturulmadi"
+    },
+    {
+      "ad": "SİNEKLÜ",
+      "baslangic_varagi": 86,
+      "durum": "TARIHI AD KAYITLI, MODERN YER BELIRSIZ",
+      "islem": "Guncel nokta olusturulmadi"
+    },
+    {
+      "ad": "DOLAY?",
+      "baslangic_varagi": 156,
+      "durum": "PDF FIHRISTINDE SORU ISARETI VAR",
+      "islem": "Banaz Yazitepe eslesmesi kesin olmaktan cikarildi"
+    },
+    {
+      "ad": "KIRKA",
+      "baslangic_varagi": 232,
+      "durum": "PDF FIHRIST KIRKA, EXCEL KIRK YANLIS",
+      "islem": "Modern il/ilce icin konum belirlenmedi"
+    },
+    {
+      "ad": "BELKAVAK",
+      "baslangic_varagi": 73,
+      "durum": "AYRI KARYE",
+      "islem": "Guncel yer belirsiz"
+    },
+    {
+      "ad": "KARTI",
+      "baslangic_varagi": 74,
+      "durum": "AYRI KARYE; KARIK ILE BIRLESTIRME",
+      "islem": "Guncel yer teyidi bekliyor"
+    },
+    {
+      "ad": "KIZIK",
+      "baslangic_varagi": 76,
+      "durum": "AYRI KARYE",
+      "islem": "Guncel yer belirsiz"
+    },
+    {
+      "ad": "ÇOR HİSARI",
+      "baslangic_varagi": 240,
+      "durum": "AYRI KARYE",
+      "islem": "Guncel yer belirsiz"
+    }
+  ]
+}
