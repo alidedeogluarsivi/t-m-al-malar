@@ -5,15 +5,15 @@
   "not": "Fihrist metni başka Excel aktarımlarından alınmıştır; asıl Osmanlıca görüntüyle son okuma yapılmadı. Tarihi varlığın tespiti güncel köyle birebir özdeşlik kanıtlamaz. Kaynak gösteriminde yalnız BOA fon ve defter numarası kullanılmalıdır.",
   "kayitlar": [
     {
-      "fihrist_adi": "BALIK",
+      "fihrist_adi": "BALLIK",
       "hane": 76,
       "erkek": 299,
       "fihrist_sayfa": 59,
       "fihrist_varak": 69,
       "olasi_guncel_ilce": "SANDIKLI",
       "olasi_guncel_yerlesim": "BALLIK",
-      "durum": "GÜÇLÜ GÜNCEL KÖY ADAYI – YERLEŞİM KARTINA ŞÜPHELİ EŞLEŞME OLARAK BAĞLANDI",
-      "aciklama": "TD 438/177 Sandıklı Ballık/Kebekilise ve Kaymakamlık güncel Ballık köyünü doğrular. NFS.d.1708 fihristindeki BALIK okunuşunun aslı henüz doğrudan kontrol edilmedi; kesinleştirilmemiş aday.",
+      "durum": "FIHRIST TRANSKRIPSIYONUNDA DOGRU OKUNUS BALLIK",
+      "aciklama": "NFS.d.1708 fihristi transkripsiyonu PDF s.30, basılı s.16 'Karye-i Ballık 69' gösterir. Exceldeki BALIK yazımı düzeltilmiştir. 76 hane/299 erkek sayısı Excel aktarımına dayanır.",
       "tarihi_ad_ek_kaynak": "BOA TD 438/177 (BALLIK/KEBEKİLİSE)"
     },
     {
@@ -28,14 +28,14 @@
       "aciklama": "1530 tarihî yer adları dizininde Sinekli köyü Sandıklı kazası içinde geçer. Modern karşılığı belirlenmedi."
     },
     {
-      "fihrist_adi": "MAMİ",
+      "fihrist_adi": "MAMİ?",
       "hane": 11,
       "erkek": 29,
       "fihrist_sayfa": 99,
       "fihrist_varak": 117,
       "tarihi_ad_ek_kaynak": "BOA TD 438/179",
-      "durum": "TARİHÎ AD DOĞRULANDI - MODERN YERLEŞİM BELİRSİZ",
-      "aciklama": "1530 tarihî yer adları dizininde Mami köyü Sandıklı nahiyesi içinde geçer. Modern karşılığı belirlenmedi."
+      "durum": "TARİHÎ AD KAYITLI; FİHRİST OKUNUŞUNDA SORU İŞARETİ VAR; GÜNCEL YER BELİRSİZ",
+      "aciklama": "NFS.d.1708 fihrist transkripsiyonu PDF s.30, basılı s.16 'Karye-i Mami? 117' yazar. Nihai Osmanlıca okuma bilinmiyor."
     },
     {
       "fihrist_adi": "OLUKCULAR",
