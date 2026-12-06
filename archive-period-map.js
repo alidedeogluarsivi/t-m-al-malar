@@ -67,8 +67,30 @@
   }
 
   const kazaState = new WeakMap();
+  let kazaData;
   function loadKaza() {
-    return load('kaza-koy-havzalari-birlesik');
+    if (!kazaData) {
+      kazaData = Promise.all([
+        load('kaza-koy-havzalari-birlesik'),
+        fetch('./historical/nfs/corum-fihrist-sinirlari.json?v=20261206')
+          .then(response => {
+            if (!response.ok) throw Error('Çorum kaza sınırları: HTTP ' + response.status);
+            return response.json();
+          })
+          .catch(error => {
+            console.warn(error);
+            return [];
+          })
+      ]).then(([data, corrections]) => {
+        const areas = new Map(data.areas.map(area => [area.kaza, area]));
+        for (const area of corrections) areas.set(area.kaza, area);
+        return {...data, areas: [...areas.values()]};
+      }).catch(error => {
+        kazaData = null;
+        throw error;
+      });
+    }
+    return kazaData;
   }
 
   function drawKaza(layer,{pane,kazaNames}={}){
