@@ -72,6 +72,7 @@
     if (!kazaData) {
       kazaData = Promise.all([
         load('kaza-koy-havzalari-birlesik'),
+        fetch('./historical/nfs/aglasun-1831-1847-sinir-taslak.json?v=20261206').then(r=>r.ok?r.json():[]).catch(e=>{console.warn('Ağlasun tarihî sınırı yüklenemedi',e);return[]}),
         fetch('./historical/nfs/corum-fihrist-sinirlari.json?v=20261206')
           .then(response => {
             if (!response.ok) throw Error('Çorum kaza sınırları: HTTP ' + response.status);
@@ -81,9 +82,10 @@
             console.warn(error);
             return [];
           })
-      ]).then(([data, corrections]) => {
+      ]).then(([data, aglasunBoundaries, corrections]) => {
         const areas = new Map(data.areas.map(area => [area.kaza, area]));
         for (const area of corrections) areas.set(area.kaza, area);
+        for (const area of aglasunBoundaries) areas.set(area.kaza, area);
         return {...data, areas: [...areas.values()]};
       }).catch(error => {
         kazaData = null;
