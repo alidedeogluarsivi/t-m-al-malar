@@ -1,10 +1,10 @@
 {
-  "source_count": 399,
+  "source_count": 400,
   "missing": [],
   "invalid_json": [],
-  "records": 36839,
+  "records": 36856,
   "with_families": 22300,
-  "with_registers": 22047,
+  "with_registers": 22064,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -104801,6 +104801,74 @@
     {
       "path": "catalog/simav_cavdir_1840_nfs1629_25_hane_kaynak_20261202.ndjson",
       "line": 1
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson",
+      "line": 17
     },
     {
       "path": "catalog/sivas_1831_1844_nfs_819_tarihi_fihrist_20261121.ndjson",
