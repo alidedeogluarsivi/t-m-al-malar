@@ -614,7 +614,7 @@ async function loadNationalArchive(refresh=false){
  ];
  await Promise.all(nfsCardFiles.map(async function(path){
   try{
-   const version=path.includes('burdur_aglasun_1831_')?'20261207-aglasun-1843-1847-qa':'20261204-zonguldak-harita';
+   const version=path.includes('burdur_aglasun_1831_')?'20261207-aglasun-hane-detay-v2':'20261204-zonguldak-harita';
    const response=await fetch(path+(path.includes('?')?'&':'?')+'v='+version,{cache:'no-cache',signal:AbortSignal.timeout(15000)});
    if(!response.ok)throw Error('HTTP '+response.status);
    const text=await response.text();
