@@ -182,7 +182,7 @@
       note.textContent = 'Nefs-i Akyörük · NFS.d.892, v. 25: 121 erkek. ML.VRD.TMT.d.3005: 39 hane. Önceki Akyörük haritasında kaza merkezinin güncel karşılığı Boyabat’ın Akyürük köyüdür.';
       section.append(note);
     }
-    if (id === identity('Kastamonu', 'Hanönü', 'Sirke')) {
+    if (id === identity('Kastamonu', 'Hanönü', 'Sirkeköy') || id === identity('Kastamonu', 'Hanönü', 'Sirke')) {
       const note = document.createElement('p');
       note.textContent = 'Sırge Divanı · NFS.d.892, v. 26: 47 erkek. ML.VRD.TMT.d.3006: 27 hane. 1840 tarihli NFS.d.894, s. 76’da Gökçeağaç kazasında 17 hane, 38 erkek olarak kayıtlı.';
       section.append(note);
