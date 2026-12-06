@@ -1,5 +1,5 @@
 {
-  "source_count": 379,
+  "source_count": 380,
   "province_count": 57,
   "provinces": {
     "03": {
@@ -104,8 +104,8 @@
       "il": "BURDUR",
       "ilce": 3,
       "koy": 15,
-      "confirmed_family_places": 550,
-      "candidate_family_places": 0
+      "confirmed_family_places": 519,
+      "candidate_family_places": 31
     },
     "16": {
       "il": "BURSA",
