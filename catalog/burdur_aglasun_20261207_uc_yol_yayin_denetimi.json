@@ -57,6 +57,26 @@
     "main_map": "map.html: konumsuz tarihî kayıtlardan NFS yerleşim kartı açılabilir; sahte nokta oluşturulmaz.",
     "register_reading_notices": "BOA NFS.d.3237 altı okuma/hane ilişkisi uyarısı ve Yukarı Mahalle eksik kayıt sayfası uyarısı harita kaynak kartlarına eklendi.",
     "cache": "Harita arama JavaScript dosyası sürümü 20261207-aglasun-tarihi olarak yenilendi.",
-    "verified": "GitHub kaynak dosyaları incelendi; canlı site tarayıcısında görsel onay ve Osmanlıca asıl görüntülerle tüm sülale doğrulaması yapılmadı."
+    "verified": "GitHub kaynak dosyaları incelendi; canlı site tarayıcısında görsel onay ve Osmanlıca asıl görüntülerle tüm sülale doğrulaması yapılmadı.",
+    "historic_search_20261207": "Ağlasun tarihî sülale sonuçları mükerrerliği önlendi; kaynak satırı arama sonucunda taşınıyor ve kart henüz ana harita kayıtları inmese de açılıyor. JavaScript sözdizimi kontrolünden geçti."
+  },
+  "tarihi_karye_karsilik_arastirmasi": {
+    "sulemis": {
+      "bulgu": "1831 tek Sülemiş yerleşim kaydı; sonraki dönemde Aşağı Sülemiş / Güvenli ve Yukarı Sülemiş / Kartalpınar adlarıyla bağlantı bulundu",
+      "guncel_baglanti_eklenen": [
+        "BURDUR / ÇELTİKÇİ / GÜVENLİ",
+        "BURDUR / BURDUR / KARTALPINAR"
+      ],
+      "sulale": 22,
+      "nufus_kayitlari": "1831 nüfus ve sülale dökümü tek tarihî Sülemiş kartında kaldı",
+      "konum_1831": "KESİN NOKTA TESPİT EDİLMEDİ",
+      "ispat": "1979 DİE Güvenli (A. Sülemiş), 2006 Motif Aşağı Sülemiş/Güvenli, yerel Sülemiş anlatımı Yukarı Sülemiş/Kartalpınar; bu son dönem eşleştirmesi 1831 haneleri ayırmaya yeterli değil"
+    },
+    "karaevli": {
+      "bulgu": "1946 Çeltikçi bucağı yerleşim listesinde Karaevli adı bulunuyor, güncel nokta kesinleşmedi.",
+      "sulale": 9,
+      "konum": "KESİN NOKTA YOK",
+      "durum": "TARİHÎ NFS KARTI VE SÜLALE ARAMASINDA KORUNDU"
+    }
   }
 }
