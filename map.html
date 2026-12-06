@@ -939,6 +939,16 @@ function showDetails(p){
  }
  const movements=[...new Map(list.flatMap(r=>r.goc_kayitlari||[]).map(g=>[JSON.stringify([g.defter,g.kisi,g.baba_adi,g.hedef_yer]),g])).values()];
  if(movements.length)html+='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYITLARI</b>'+movements.map(g=>'<div style="margin-top:8px"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><div>'+esc(g.yas)+' YAŞ · DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+' · '+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+' · '+esc(g.defter)+'</div></div>').join('')+'</div>';
+ const nfsReadWarnings=[...new Map(list.flatMap(r=>r.nfs_okuma_uyarilari||[]).map(x=>[String(x.kayit||'')+'|'+String(x.uyari||''),x])).values()];
+ if(nfsReadWarnings.length){
+  html+='<div class="source"><b>BOA NFS.d.3237 · DEFTER OKUMA UYARILARI</b>'+
+   nfsReadWarnings.map(x=>'<p><b>'+esc(x.kayit||'KAYIT')+'</b> · '+esc(x.uyari||'')+'</p>').join('')+'</div>';
+ }
+ const missingRegisterPages=list.map(r=>r.nfs_defter_eksikligi).filter(Boolean);
+ if(missingRegisterPages.length){
+  html+='<div class="source"><b>BOA NFS.d.3237 · EKSİK VARAK UYARISI</b>'+
+   missingRegisterPages.map(x=>'<p>'+esc(x.tarihi_yerlesim||'')+' · '+esc(x.duzenleme_notu||'')+'</p>').join('')+'</div>';
+ }
  const nameHistory=new Map();
  const related=new Map();
  for(const row of list){
