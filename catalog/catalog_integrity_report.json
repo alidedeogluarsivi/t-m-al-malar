@@ -1,10 +1,10 @@
 {
-  "source_count": 400,
+  "source_count": 401,
   "missing": [],
   "invalid_json": [],
-  "records": 36856,
+  "records": 36891,
   "with_families": 22300,
-  "with_registers": 22064,
+  "with_registers": 22099,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -9293,6 +9293,146 @@
     {
       "path": "catalog/korgun_1845_kutuphane_sulaleleri_aktarilan.ndjson",
       "line": 136
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 25
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 26
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 27
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 28
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 29
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 31
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 32
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 33
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 34
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 35
     },
     {
       "path": "catalog/of_1834_nfs1139_1140_sulale_koy_ilce_20261119.ndjson",
@@ -99261,6 +99401,146 @@
     {
       "path": "catalog/merzifon_1846_nfs2243_48_mahalle_karye_20261119.ndjson",
       "line": 48
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 25
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 26
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 27
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 28
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 29
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 31
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 32
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 33
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 34
+    },
+    {
+      "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
+      "line": 35
     },
     {
       "path": "catalog/nfs_yeni_belgeler_kart_20261128.ndjson",
