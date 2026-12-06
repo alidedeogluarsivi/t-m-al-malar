@@ -1,10 +1,10 @@
 {
-  "source_count": 375,
+  "source_count": 376,
   "missing": [],
   "invalid_json": [],
-  "records": 36458,
-  "with_families": 22240,
-  "with_registers": 21672,
+  "records": 36473,
+  "with_families": 22255,
+  "with_registers": 21687,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
