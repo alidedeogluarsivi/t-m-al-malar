@@ -18,14 +18,15 @@
     "koy": 24,
     "conflict": 5
   },
-  "geometry_status": "NFS KÜME TASLAĞINDA 5 ÇAKIŞMA RAPORLANMIŞ; TMT LİSTESİNDEKİ 42 DEFTERİN 42 AYRI KÖYE KARŞILIK GELDİĞİ VE NOKTA EŞLEŞMESİ HENÜZ DOĞRULANMADI",
+  "geometry_status": "NFS küme taslağında conflict=5 metaverisi bulunuyor; bunun geometrik çakışma sayısı olduğu teyit edilmedi. TMT kayıtlarının kesin güncel yerleşim ve sınır eşleşmesi henüz yapılmadı.",
   "next_verification": [
     "42 defter kaydını tekil köy ve mükerrer nüsha temelinde ayır",
     "Her tarihî adı dönemindeki Haymanateyn kaza kümelerine bağla",
     "Güncel muhtarlık veya köy altı eşleşmesini kaynakla doğrula",
-    "Eski 24-köy taslağındaki 5 çakışmayı komşu kazalarla topolojik kontrol et",
+    "Eski 24-köy taslağında conflict=5 değerinin anlamını doğrula; gerçek geometrik boşluk/çakışmaları ayrıca topolojik denetle",
     "Çakışma ve boşlukları giderdikten sonra aynı döneme ait tek kaza geometrisi üret",
     "Harita ve yerleşim kartlarının gerçek görünümünü test et"
   ],
-  "publication_rule": "GÜNCEL YERLEŞİM KESİNLEŞMEDEN KOORDİNAT ATAMA; NFS TMT KAZA AİDİYETİNİ KARIŞTIRMA"
+  "publication_rule": "GÜNCEL YERLEŞİM KESİNLEŞMEDEN KOORDİNAT ATAMA; NFS TMT KAZA AİDİYETİNİ KARIŞTIRMA",
+  "existing_geometry_metadata_note": "Mevcut dosyanın conflict=5 alanı yalnız beş ihtilaflı eşleştirme sayısını gösteriyor olabilir. Bu alanın anlamı kod ve kaynaklarla doğrulanmadan beş geometrik sınır çakışması var denilemez."
 }
