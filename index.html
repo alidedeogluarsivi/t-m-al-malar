@@ -244,7 +244,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 <a href="./dergi.html">HAFTALIK E-DERGİ</a>
 <a href="./haberler.html">BASINDA BİZ</a>
 </nav>
-<iframe class="home-map" id="unifiedHomeMap" src="./map.html?embed=1&amp;20261206-alacat-nfs1900" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
+<iframe class="home-map" id="unifiedHomeMap" src="./map.html?embed=1&amp;20261206-besni" title="Alidedeoğlu Arşivi yerleşim ve sülale haritası"></iframe>
 
 <section class="hero">
 <div class="eyebrow">ALİDEDEOĞLU ARŞİVİ · DİJİTAL KÜLLİYAT</div>
@@ -308,7 +308,7 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 <div id="drawer" class="drawer"><div class="dhead"><button id="close" class="close">×</button><div class="eyebrow">ARŞİV DOSYASI</div><h2 id="vtitle">YERLEŞİM</h2><p id="vloc"></p></div><div id="vbody" class="dbody"></div></div>
 
 <script src="./settlement-administration.js?v=20261127-saray-finike"></script>
-<script src="./emlak-harita-kayitlari.js?v=20261203"></script>
+<script src="./emlak-harita-kayitlari.js?v=20261206-besni"></script>
 <script src="./archive-metrics.js?v=20261130-unified-01"></script>
 <script src="./family-totals.js?v=20261130-unified-01"></script>
 <script defer src="./catalog-totals.js?v=20261130-unified-01"></script>
@@ -2685,10 +2685,10 @@ function isJunkVillageName(s){
 function originalRegisterRefs(value){
   const str=String(value||'');
   const refs=[];
-  const re=/(?:BOA\s*)?(NFS\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*(\d+)/gi;
+  const re=/(?:BOA\s*)?(NFS\s*\.\s*d\s*\.|D\s*\.\s*CRD\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*(\d+)/gi;
   let m;
   while((m=re.exec(str))){
-    const prefix=/^NFS/i.test(m[1])?'NFS.d.':'ML.VRD.TMT.d.';
+    const prefix=/^NFS/i.test(m[1])?'NFS.d.':/^D/i.test(m[1])?'D.CRD.d.':'ML.VRD.TMT.d.';
     const id='BOA '+prefix+m[2];
     if(!refs.includes(id))refs.push(id);
   }
@@ -2707,7 +2707,7 @@ function cleanOfficialDefter(d){
     return [Object.assign({},d,{defter:'KAYTAM NFS.d.'+kaytam[1],tur:d.tur||'NFS / KAYTAM KAYNAĞI'})];
   }
   return refs.map(function(ref){
-    const clean={defter:ref,tur:ref.includes('NFS.d.')?'NFS':'TMT'};
+    const clean={defter:ref,tur:ref.includes('TMT.d.')?'TMT':'NFS'};
     for(const key of ['defter_adi','yil','hicri','varak','varak_turu','sayfa','hane','erkek','erkek_kayit_sira_sayisi','tarihi_kaza','tarihi_nahiye','koy_alti','eyalet','vilayet','tarihi_ad','sancak','divan','asiret','kayit_adi','eslesme_durumu','aciklama']){
       if(d[key]!=null&&d[key]!=='')clean[key]=d[key];
     }
