@@ -1,0 +1,50 @@
+{
+  "defter": "BOA NFS.d.1708",
+  "miladi": "1837",
+  "tarihi_kaza": "SANDIKLI",
+  "tarihi_sancak": "KARAHİSAR-I SAHİB",
+  "kontrol_ilkeleri": [
+    "1837 fihrist adları ile 1530-1556 TD kayıtları tarihsel süreklilik kontrolüdür; birebir güncel konum eşleşmesi değildir.",
+    "Benzer tarihî köy adları farklı kazalarda da bulunabilir; yerleşim ismi yeterli değildir.",
+    "Tarihî kaza SANDIKLI korunmalıdır; 1990 idari liste tek başına 2026 güncel köy statüsü kanıtı değildir.",
+    "Güncel nokta ve tarihî kaza sınırı, teyitsiz adaylarla değiştirilmeyecektir."
+  ],
+  "kayitlar": [
+    {
+      "fihrist_adi": "BELKAVAK",
+      "varak": 73,
+      "tarihi_kaynak": "BOA TD 438/177",
+      "tarihi_kaynak_yer": "Sandıklı nahiyesi/kazası",
+      "bugunku_adaylar": [
+        "AFYONKARAHİSAR / KIZILÖREN / TÜRKBELKAVAK",
+        "AFYONKARAHİSAR / KIZILÖREN / YENİBELKAVAK"
+      ],
+      "olasi_donusum": "Muhacır Belkavak adının 1942'de Yeni Belkavak olarak değiştirilmesi ayrıca kayıtlıdır, ancak NFS'deki BELKAVAK'ın Muhacır Belkavak olduğunu henüz kanıtlamaz.",
+      "sonuc": "AYRIM YAPILAMADI: iki güncel köye de 1837 nüfusunu bağlama"
+    },
+    {
+      "fihrist_adi": "MAMİ?",
+      "varak": 117,
+      "tarihi_kaynak": "BOA TD 438/172, 179",
+      "tarihi_kaynak_yer": "Sandıklı nahiyesi/kazası",
+      "sonuc": "TARİHÎ VARLIK DESTEKLENDİ, OSMANLICA OKUNUŞ VE GÜNCEL YER BELİRSİZ; yeni nokta yok"
+    },
+    {
+      "fihrist_adi": "KIRKA",
+      "varak": 232,
+      "tarihi_kaynak": "BOA TD 147/211",
+      "tarihi_kaynak_yer": "Sandıklı nahiyesi/kazası",
+      "eski_excel_adi": "KIRK",
+      "sonuc": "TARİHÎ KIRKA ADI DOĞRULANDI; homonim KIRKA köyleri başka kazalarda da mevcut; modern konum belirsiz"
+    },
+    {
+      "fihrist_adi": "ÇOR HİSARI",
+      "varak": 240,
+      "tarihi_kaynak": "BOA TD 438/179",
+      "tarihi_kaynak_yer": "Sandıklı nahiyesi/kazası",
+      "sonuc": "TARİHÎ ÇORHİSAR ADI DOĞRULANDI; yakın Koçhisar ve Ahırhisar kayıtlarıyla otomatik birleştirme yapılmayacak"
+    }
+  ],
+  "denetlenen_ilgili_resmi_kanun": "3644 sayılı Kanun, 9 Mayıs 1990; tarihsel idari geçiş kontrolü. Güncel statü için 2025 yerleşim listeleri ayrıca dikkate alındı.",
+  "halka_acik_kaynak_formati": "BOA NFS.d.1708"
+}
