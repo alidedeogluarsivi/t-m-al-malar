@@ -726,9 +726,12 @@ function reconcileOfficialNfsPoints(points){
   if(!nfs.length)continue;
   const old=archivePoints.get(key);
   const next=old||{name:point.name,il:point.il,ilce:point.ilce,refs:[],families:[],family:0,kazas:[]};
-  if(!Number.isFinite(next.lat)||!Number.isFinite(next.lng)){next.lat=point.lat;next.lng=point.lng}
-  const known=new Set((next.refs||[]).map(x=>String(x[0])+'|'+norm(x[1]||'')));
   let added=!old;
+  // Koordinat arşivden sonra gelse dahi harita noktası listesini yeniden oluştur.
+  if(!Number.isFinite(next.lat)||!Number.isFinite(next.lng)){
+    next.lat=point.lat;next.lng=point.lng;added=true;
+  }
+  const known=new Set((next.refs||[]).map(x=>String(x[0])+'|'+norm(x[1]||'')));
   for(const {d,m} of nfs){
    const num=Number(m[1]),kaza=String(d.tarihi_kaza||'');
    const signature=String(num)+'|'+norm(kaza);
