@@ -1,0 +1,398 @@
+{
+  "kaynak": "BOA NFS.d.1708",
+  "tarih": "H.1253 / M.1837",
+  "tarihi_kaza": "SANDIKLI",
+  "denetim": "Sandıklı merkez mahalleleri transkripsiyonu PDF s.29-31, özellikle s.30-31 fihristi ve önceki Excel nüfus özetleri karşılaştırıldı",
+  "kayit_sayisi": 37,
+  "durum": "Bu 37 satır için eski fihrist adı ve başlangıç varağı basılı transkripsiyona göre düzenlendi. Hane ve erkek sayıları önceki Excel aktarımından korundu; özgün defter görüntüsünden yeniden okunmadı. Eski-yeni köy eşleştirmeleri ayrı coğrafi doğrulama gerektirir.",
+  "varak_cakismalari": [
+    {
+      "varak": 119,
+      "yerlesimler": [
+        "ALAGÖZ",
+        "DODURGA"
+      ],
+      "aciklama": "İkisi ayrı fihrist başlığıdır; otomatik birleştirme yok"
+    },
+    {
+      "varak": 136,
+      "yerlesimler": [
+        "YUMRUCA",
+        "ÖRTÜLÜ"
+      ],
+      "aciklama": "İkisi ayrı fihrist başlığıdır; otomatik birleştirme yok"
+    }
+  ],
+  "eslesmeler": [
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "ALAGÖZ",
+      "tarihi_karye": "ALAGÖZ",
+      "baslangic_varagi": 119,
+      "hane_excel": 33,
+      "erkek_excel": 91,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "BEKTEŞ",
+      "tarihi_karye": "BEKTAŞ",
+      "baslangic_varagi": 105,
+      "hane_excel": 86,
+      "erkek_excel": 203,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "DODURGA",
+      "tarihi_karye": "DODURGA",
+      "baslangic_varagi": 119,
+      "hane_excel": 14,
+      "erkek_excel": 40,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "DUTAĞAÇ",
+      "tarihi_karye": "DUT AĞACI",
+      "baslangic_varagi": 103,
+      "hane_excel": 24,
+      "erkek_excel": 82,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "EMİRHİSAR",
+      "tarihi_karye": "EMİR HİSARI",
+      "baslangic_varagi": 120,
+      "hane_excel": 15,
+      "erkek_excel": 51,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "YAYMAN",
+      "tarihi_karye": "YAYMAN",
+      "baslangic_varagi": 123,
+      "hane_excel": 15,
+      "erkek_excel": 33,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "KOZVAN",
+      "tarihi_karye": "KOZVAN",
+      "baslangic_varagi": 124,
+      "hane_excel": 16,
+      "erkek_excel": 41,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "KARASANDIKLI",
+      "tarihi_karye": "KARA SANDIKLI",
+      "baslangic_varagi": 125,
+      "hane_excel": 20,
+      "erkek_excel": 66,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "SUSUZ",
+      "tarihi_karye": "SUSUZ",
+      "baslangic_varagi": 127,
+      "hane_excel": 12,
+      "erkek_excel": 48,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "KIZILCA",
+      "tarihi_karye": "KIZILCA",
+      "baslangic_varagi": 130,
+      "hane_excel": 21,
+      "erkek_excel": 67,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "SALTIK",
+      "tarihi_karye": "SALTIK",
+      "baslangic_varagi": 138,
+      "hane_excel": 31,
+      "erkek_excel": 86,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "SORKUN",
+      "tarihi_karye": "SORKUN",
+      "baslangic_varagi": 141,
+      "hane_excel": 75,
+      "erkek_excel": 252,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "YAVAŞLAR",
+      "tarihi_karye": "YAVAŞLAR",
+      "baslangic_varagi": 147,
+      "hane_excel": 53,
+      "erkek_excel": 138,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "ÇUKURCA",
+      "tarihi_karye": "ÇUKURCA",
+      "baslangic_varagi": 184,
+      "hane_excel": 6,
+      "erkek_excel": 17,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "BAŞAĞAÇ",
+      "tarihi_karye": "BAŞAĞAÇ",
+      "baslangic_varagi": 189,
+      "hane_excel": 43,
+      "erkek_excel": 163,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "ÜRKÜT",
+      "tarihi_karye": "ÜRKÜT",
+      "baslangic_varagi": 194,
+      "hane_excel": 36,
+      "erkek_excel": 112,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "KARADİREK",
+      "tarihi_karye": "KALANDIRAS",
+      "baslangic_varagi": 198,
+      "hane_excel": 61,
+      "erkek_excel": 210,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "ÇİĞİLTEPE",
+      "tarihi_karye": "HACAN",
+      "baslangic_varagi": 209,
+      "hane_excel": 24,
+      "erkek_excel": 64,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "KINIK",
+      "tarihi_karye": "KINIK",
+      "baslangic_varagi": 211,
+      "hane_excel": 8,
+      "erkek_excel": 24,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "MENTEŞ",
+      "tarihi_karye": "MENTEŞ",
+      "baslangic_varagi": 213,
+      "hane_excel": 49,
+      "erkek_excel": 140,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "GÖKÇEALAN",
+      "tarihi_karye": "MİNKİLE",
+      "baslangic_varagi": 219,
+      "hane_excel": 15,
+      "erkek_excel": 45,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "KARKIN",
+      "tarihi_karye": "KARKIN",
+      "baslangic_varagi": 221,
+      "hane_excel": 18,
+      "erkek_excel": 30,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "SELÇİK",
+      "tarihi_karye": "SELCİK",
+      "baslangic_varagi": 223,
+      "hane_excel": 14,
+      "erkek_excel": 51,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "EKİNHİSAR",
+      "tarihi_karye": "EKİN HİSARI",
+      "baslangic_varagi": 227,
+      "hane_excel": 13,
+      "erkek_excel": 48,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "YOLKONAK",
+      "tarihi_karye": "RESİL",
+      "baslangic_varagi": 229,
+      "hane_excel": 29,
+      "erkek_excel": 60,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "ÖRENKAYA",
+      "tarihi_karye": "MACIL",
+      "baslangic_varagi": 92,
+      "hane_excel": 70,
+      "erkek_excel": 181,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "ÇEVREPINAR",
+      "tarihi_karye": "KİRTER",
+      "baslangic_varagi": 150,
+      "hane_excel": 15,
+      "erkek_excel": 46,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "ÇAMBEYLİ",
+      "tarihi_karye": "GÜDÜBEZ",
+      "baslangic_varagi": 180,
+      "hane_excel": 31,
+      "erkek_excel": 149,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "SANDIKLI",
+      "guncel_yerlesim": "YUMRUCA",
+      "tarihi_karye": "YUMRUCA",
+      "baslangic_varagi": 136,
+      "hane_excel": 9,
+      "erkek_excel": 31,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "ÖRTÜLÜ",
+      "tarihi_karye": "ÖRTÜLÜ",
+      "baslangic_varagi": 136,
+      "hane_excel": 4,
+      "erkek_excel": 20,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "AVGANCIK",
+      "tarihi_karye": "AVGANCIK",
+      "baslangic_varagi": 152,
+      "hane_excel": 38,
+      "erkek_excel": 121,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "AKÇADERE",
+      "tarihi_karye": "AKÇA BADIRIK",
+      "baslangic_varagi": 158,
+      "hane_excel": 33,
+      "erkek_excel": 118,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "ÇALCA",
+      "tarihi_karye": "ÇALÇA",
+      "baslangic_varagi": 161,
+      "hane_excel": 29,
+      "erkek_excel": 110,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "DEVLETHAN",
+      "tarihi_karye": "DEVLETHAN",
+      "baslangic_varagi": 169,
+      "hane_excel": 46,
+      "erkek_excel": 157,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "ÇEPNİ",
+      "tarihi_karye": "ÇEPNİ",
+      "baslangic_varagi": 173,
+      "hane_excel": 57,
+      "erkek_excel": 240,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "YAĞCI",
+      "tarihi_karye": "YAĞCILAR",
+      "baslangic_varagi": 205,
+      "hane_excel": 4,
+      "erkek_excel": 14,
+      "defter": "BOA NFS.d.1708"
+    },
+    {
+      "guncel_il": "AFYONKARAHİSAR",
+      "guncel_ilce": "HOCALAR",
+      "guncel_yerlesim": "DAVULGA",
+      "tarihi_karye": "DAVUL",
+      "baslangic_varagi": 111,
+      "hane_excel": 18,
+      "erkek_excel": 48,
+      "defter": "BOA NFS.d.1708"
+    }
+  ]
+}
