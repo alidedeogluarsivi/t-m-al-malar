@@ -14,7 +14,7 @@
     if(!aglasunRowsPromise)aglasunRowsPromise=fetch(AGLASUN_SOURCE,{cache:'no-cache'})
       .then(async response=>{
         if(!response.ok)throw Error('Ağlasun NFS katalog HTTP '+response.status);
-        return (await response.text()).split(/\\r?\\n/).filter(Boolean).map(JSON.parse);
+        return (await response.text()).split(/\r?\n/).filter(Boolean).map(JSON.parse);
       }).catch(e=>{aglasunRowsPromise=null;throw e});
     return aglasunRowsPromise;
   }
