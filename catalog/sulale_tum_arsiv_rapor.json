@@ -297,6 +297,7 @@
     "catalog/mecitozu_nfs_2376_2262_fihrist_kargu_20261119.ndjson": 25,
     "catalog/merzifon_1846_nfs2243_48_mahalle_karye_20261119.ndjson": 0,
     "catalog/merzifon_belvar_alacam_demirci_colakoglu_1845_1851.ndjson": 2,
+    "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson": 0,
     "catalog/nevsehir_acigol_tepekoy_depe_1831_1845_nfs_sulale_20261124.ndjson": 21,
     "catalog/nfs_yeni_belgeler_kart_20261128.ndjson": 705,
     "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson": 121,
@@ -401,7 +402,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 36852,
+  "source_rows": 36887,
   "family_mentions": 86236,
   "export_rows": 74080,
   "candidate": 16960,
