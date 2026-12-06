@@ -1,0 +1,274 @@
+{
+  "id": "aglasun-1831-1847-border-georeference-audit",
+  "kaza": "AĞLASUN",
+  "sinir_dosyasi": "historical/nfs/aglasun-1831-1847-sinir-taslak.json",
+  "durum": "YAKLAŞIK TASLAK - RESMÎ SINIR DEĞİLDİR",
+  "kontrol": "Modern köy geometrisi köşe ortalamalarının taslak poligon içerisinde olup olmadığı",
+  "koordinat_kontrolu": [
+    {
+      "ilce": "Ağlasun",
+      "koy": "Dereköy",
+      "koordinat": [
+        30.618675,
+        37.626366
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Hisarköy",
+      "koordinat": [
+        30.632273,
+        37.584725
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Mamak",
+      "koordinat": [
+        30.582192,
+        37.572777
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Yazır",
+      "koordinat": [
+        30.614573,
+        37.659092
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Yeşilbaşköy",
+      "koordinat": [
+        30.49066,
+        37.665562
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Yumrutaş",
+      "koordinat": [
+        30.684516,
+        37.593131
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Burdur",
+      "koy": "Kartalpınar",
+      "koordinat": [
+        30.446163,
+        37.596818
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Burdur",
+      "koy": "Kayış",
+      "koordinat": [
+        30.342709,
+        37.540907
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Bağsaray",
+      "koordinat": [
+        30.407666,
+        37.505377
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Çebiş",
+      "koordinat": [
+        30.464033,
+        37.488434
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Güvenli",
+      "koordinat": [
+        30.48115,
+        37.585954
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Kuzköy",
+      "koordinat": [
+        30.447112,
+        37.556162
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Ovacık",
+      "koordinat": [
+        30.393647,
+        37.547597
+      ],
+      "icinde": true
+    }
+  ],
+  "sinir_icinde_olup_1831_fihristinde_ayri_adla_yazilmayan_guncel_yerler": [
+    {
+      "ilce": "Ağlasun",
+      "koy": "Aşağıyumrutaş",
+      "koordinat": [
+        30.73012,
+        37.58065
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Çamlıdere",
+      "koordinat": [
+        30.699132,
+        37.628636
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Kiprit",
+      "koordinat": [
+        30.512467,
+        37.59292
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Bala",
+      "koordinat": [
+        30.513437,
+        37.670313
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Çınar",
+      "koordinat": [
+        30.534177,
+        37.64689
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Hamam",
+      "koordinat": [
+        30.528707,
+        37.64727
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Kıraç",
+      "koordinat": [
+        30.529366,
+        37.675291
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Kum",
+      "koordinat": [
+        30.535463,
+        37.614783
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Ağlasun",
+      "koy": "Sakarca",
+      "koordinat": [
+        30.562072,
+        37.652293
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Burdur",
+      "koy": "Beşkavak",
+      "koordinat": [
+        30.380991,
+        37.578927
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Burdur",
+      "koy": "Sarıova",
+      "koordinat": [
+        30.421684,
+        37.603104
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Burdur",
+      "koy": "Taşkapı",
+      "koordinat": [
+        30.439686,
+        37.63081
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Tekkeköy",
+      "koordinat": [
+        30.427397,
+        37.572734
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Cami",
+      "koordinat": [
+        30.479173,
+        37.513785
+      ],
+      "icinde": true
+    },
+    {
+      "ilce": "Çeltikçi",
+      "koy": "Konak",
+      "koordinat": [
+        30.500149,
+        37.554673
+      ],
+      "icinde": true
+    }
+  ],
+  "uyarilar": [
+    "Bir güncel köyün 1831 fihristinde kendi adıyla görünmemesi 1831 Ağlasun kazası dışında kaldığını KANITLAMAZ.",
+    "Bu liste modern köy geometrileri ve sınırdaki sapma için teknik denetimdir, yeni kaza üyelik kararı değildir.",
+    "Poligona Harita 1'den yapılan afine uyarlamada kontrol noktası artık hatası yaklaşık 2.52 km'ye kadar çıkmaktadır.",
+    "Sülemiş ve Karaevli 1831 karyeleri için doğrudan doğrulanmış bağımsız coğrafi geometri yoktur.",
+    "Çeltikçi/Ağlasun kaza merkezlerinin modern merkez yerleşimi köy geometrisi dosyalarında olmadığı için bu denetim hesaplarına dahil edilmedi."
+  ],
+  "kaynak_defterler": [
+    "BOA NFS.d.3237",
+    "BOA NFS.d.3273"
+  ]
+}
