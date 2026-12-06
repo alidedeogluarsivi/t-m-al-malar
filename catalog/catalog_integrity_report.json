@@ -1,10 +1,10 @@
 {
-  "source_count": 370,
+  "source_count": 371,
   "missing": [],
   "invalid_json": [],
-  "records": 36447,
+  "records": 36453,
   "with_families": 22240,
-  "with_registers": 21661,
+  "with_registers": 21667,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -76621,6 +76621,30 @@
     {
       "path": "catalog/20261201_tire_nfs3059_onizleme_78_fihrist.ndjson",
       "line": 78
+    },
+    {
+      "path": "catalog/afyon_emirdag_nfs1721_alti_yerlesim_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/afyon_emirdag_nfs1721_alti_yerlesim_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/afyon_emirdag_nfs1721_alti_yerlesim_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/afyon_emirdag_nfs1721_alti_yerlesim_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/afyon_emirdag_nfs1721_alti_yerlesim_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/afyon_emirdag_nfs1721_alti_yerlesim_20261206.ndjson",
+      "line": 6
     },
     {
       "path": "catalog/afyon_hocalar_sandikli_1834_nfs1708_11_cift_sekme_20261202.ndjson",
