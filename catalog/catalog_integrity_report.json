@@ -2,7 +2,7 @@
   "source_count": 368,
   "missing": [],
   "invalid_json": [],
-  "records": 36385,
+  "records": 36384,
   "with_families": 22236,
   "with_registers": 21598,
   "missing_location": [
@@ -27154,51 +27154,51 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 850
+      "line": 849
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1081
+      "line": 1080
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1242
+      "line": 1241
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1306
+      "line": 1305
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1325
+      "line": 1324
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1328
+      "line": 1327
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1352
+      "line": 1351
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1357
+      "line": 1356
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1376
+      "line": 1375
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1393
+      "line": 1392
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1426
+      "line": 1425
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1435
+      "line": 1434
     },
     {
       "path": "catalog/20261129_ana_kart_ek_enventer_2.ndjson",
@@ -73972,6 +73972,10 @@
     },
     {
       "path": "archive_verified.ndjson",
+      "line": 815
+    },
+    {
+      "path": "archive_verified.ndjson",
       "line": 816
     },
     {
@@ -73984,7 +73988,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 819
+      "line": 820
     },
     {
       "path": "archive_verified.ndjson",
@@ -73992,11 +73996,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 822
+      "line": 823
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 824
+      "line": 825
     },
     {
       "path": "archive_verified.ndjson",
@@ -74048,11 +74052,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 838
+      "line": 844
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 845
+      "line": 857
     },
     {
       "path": "archive_verified.ndjson",
@@ -74064,7 +74068,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 860
+      "line": 861
     },
     {
       "path": "archive_verified.ndjson",
@@ -74100,7 +74104,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 870
+      "line": 872
     },
     {
       "path": "archive_verified.ndjson",
@@ -74112,7 +74116,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 875
+      "line": 876
     },
     {
       "path": "archive_verified.ndjson",
@@ -74180,11 +74184,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 893
+      "line": 894
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 895
+      "line": 899
     },
     {
       "path": "archive_verified.ndjson",
@@ -74204,7 +74208,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 904
+      "line": 905
     },
     {
       "path": "archive_verified.ndjson",
@@ -74248,7 +74252,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 916
+      "line": 917
     },
     {
       "path": "archive_verified.ndjson",
@@ -74316,7 +74320,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 934
+      "line": 935
     },
     {
       "path": "archive_verified.ndjson",
@@ -74332,7 +74336,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 939
+      "line": 940
     },
     {
       "path": "archive_verified.ndjson",
@@ -74348,7 +74352,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 944
+      "line": 945
     },
     {
       "path": "archive_verified.ndjson",
@@ -74372,7 +74376,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 951
+      "line": 952
     },
     {
       "path": "archive_verified.ndjson",
@@ -74388,7 +74392,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 956
+      "line": 958
     },
     {
       "path": "archive_verified.ndjson",
@@ -74412,7 +74416,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 964
+      "line": 965
     },
     {
       "path": "archive_verified.ndjson",
@@ -74420,7 +74424,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 967
+      "line": 968
     },
     {
       "path": "archive_verified.ndjson",
@@ -74440,7 +74444,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 973
+      "line": 974
     },
     {
       "path": "archive_verified.ndjson",
@@ -74456,7 +74460,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 978
+      "line": 979
     },
     {
       "path": "archive_verified.ndjson",
@@ -74468,7 +74472,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 982
+      "line": 988
     },
     {
       "path": "archive_verified.ndjson",
@@ -74476,11 +74480,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 990
+      "line": 991
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 992
+      "line": 993
     },
     {
       "path": "archive_verified.ndjson",
@@ -74512,7 +74516,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1001
+      "line": 1003
     },
     {
       "path": "archive_verified.ndjson",
@@ -74548,7 +74552,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1012
+      "line": 1013
     },
     {
       "path": "archive_verified.ndjson",
@@ -74608,11 +74612,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1028
+      "line": 1029
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1030
+      "line": 1031
     },
     {
       "path": "archive_verified.ndjson",
@@ -74652,7 +74656,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1041
+      "line": 1042
     },
     {
       "path": "archive_verified.ndjson",
@@ -74664,7 +74668,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1045
+      "line": 1046
     },
     {
       "path": "archive_verified.ndjson",
@@ -74688,11 +74692,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1052
+      "line": 1053
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1054
+      "line": 1055
     },
     {
       "path": "archive_verified.ndjson",
@@ -74724,7 +74728,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1063
+      "line": 1064
     },
     {
       "path": "archive_verified.ndjson",
@@ -74744,7 +74748,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1069
+      "line": 1070
     },
     {
       "path": "archive_verified.ndjson",
@@ -74760,23 +74764,23 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1074
+      "line": 1076
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1077
+      "line": 1107
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1108
+      "line": 1113
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1114
+      "line": 1115
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1116
+      "line": 1117
     },
     {
       "path": "archive_verified.ndjson",
@@ -74788,7 +74792,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1120
+      "line": 1121
     },
     {
       "path": "archive_verified.ndjson",
@@ -74800,7 +74804,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1124
+      "line": 1126
     },
     {
       "path": "archive_verified.ndjson",
@@ -74812,11 +74816,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1129
+      "line": 1130
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1131
+      "line": 1132
     },
     {
       "path": "archive_verified.ndjson",
@@ -74824,7 +74828,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1134
+      "line": 1135
     },
     {
       "path": "archive_verified.ndjson",
@@ -74896,7 +74900,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1153
+      "line": 1154
     },
     {
       "path": "archive_verified.ndjson",
@@ -74940,7 +74944,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1165
+      "line": 1166
     },
     {
       "path": "archive_verified.ndjson",
@@ -74956,7 +74960,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1170
+      "line": 1171
     },
     {
       "path": "archive_verified.ndjson",
@@ -74968,7 +74972,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1174
+      "line": 1175
     },
     {
       "path": "archive_verified.ndjson",
@@ -75012,7 +75016,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1186
+      "line": 1187
     },
     {
       "path": "archive_verified.ndjson",
@@ -75028,7 +75032,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1191
+      "line": 1192
     },
     {
       "path": "archive_verified.ndjson",
@@ -75048,7 +75052,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1197
+      "line": 1198
     },
     {
       "path": "archive_verified.ndjson",
@@ -75064,7 +75068,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1202
+      "line": 1204
     },
     {
       "path": "archive_verified.ndjson",
@@ -75080,7 +75084,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1208
+      "line": 1209
     },
     {
       "path": "archive_verified.ndjson",
@@ -75112,7 +75116,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1217
+      "line": 1218
     },
     {
       "path": "archive_verified.ndjson",
@@ -75140,7 +75144,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1225
+      "line": 1226
     },
     {
       "path": "archive_verified.ndjson",
@@ -75160,7 +75164,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1231
+      "line": 1232
     },
     {
       "path": "archive_verified.ndjson",
@@ -75196,7 +75200,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1241
+      "line": 1243
     },
     {
       "path": "archive_verified.ndjson",
@@ -75208,7 +75212,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1246
+      "line": 1247
     },
     {
       "path": "archive_verified.ndjson",
@@ -75224,7 +75228,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1251
+      "line": 1252
     },
     {
       "path": "archive_verified.ndjson",
@@ -75232,11 +75236,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1254
+      "line": 1255
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1256
+      "line": 1257
     },
     {
       "path": "archive_verified.ndjson",
@@ -75248,7 +75252,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1260
+      "line": 1263
     },
     {
       "path": "archive_verified.ndjson",
@@ -75256,7 +75260,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1265
+      "line": 1266
     },
     {
       "path": "archive_verified.ndjson",
@@ -75268,11 +75272,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1269
+      "line": 1270
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1271
+      "line": 1272
     },
     {
       "path": "archive_verified.ndjson",
@@ -75280,7 +75284,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1274
+      "line": 1275
     },
     {
       "path": "archive_verified.ndjson",
@@ -75292,7 +75296,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1278
+      "line": 1280
     },
     {
       "path": "archive_verified.ndjson",
@@ -75304,7 +75308,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1283
+      "line": 1284
     },
     {
       "path": "archive_verified.ndjson",
@@ -75312,7 +75316,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1286
+      "line": 1287
     },
     {
       "path": "archive_verified.ndjson",
@@ -75348,7 +75352,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1296
+      "line": 1297
     },
     {
       "path": "archive_verified.ndjson",
@@ -75360,11 +75364,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1300
+      "line": 1301
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1302
+      "line": 1303
     },
     {
       "path": "archive_verified.ndjson",
@@ -75372,7 +75376,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1305
+      "line": 1307
     },
     {
       "path": "archive_verified.ndjson",
@@ -75392,27 +75396,27 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1312
+      "line": 1316
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1317
+      "line": 1343
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1344
+      "line": 1346
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1347
+      "line": 1357
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1358
+      "line": 1382
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1383
+      "line": 1389
     },
     {
       "path": "archive_verified.ndjson",
@@ -75424,15 +75428,15 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1392
+      "line": 1394
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1395
+      "line": 1398
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1399
+      "line": 1403
     },
     {
       "path": "archive_verified.ndjson",
@@ -75472,7 +75476,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1413
+      "line": 1414
     },
     {
       "path": "archive_verified.ndjson",
@@ -75492,11 +75496,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1419
+      "line": 1420
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1421
+      "line": 1435
     },
     {
       "path": "archive_verified.ndjson",
@@ -75512,7 +75516,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1439
+      "line": 1440
     },
     {
       "path": "archive_verified.ndjson",
@@ -75520,7 +75524,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1442
+      "line": 1448
     },
     {
       "path": "archive_verified.ndjson",
@@ -75552,7 +75556,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1456
+      "line": 1457
     },
     {
       "path": "archive_verified.ndjson",
@@ -75572,7 +75576,7 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1462
+      "line": 1464
     },
     {
       "path": "archive_verified.ndjson",
@@ -75588,11 +75592,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1468
+      "line": 1469
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1470
+      "line": 1471
     },
     {
       "path": "archive_verified.ndjson",
@@ -75600,11 +75604,11 @@
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1473
+      "line": 1478
     },
     {
       "path": "archive_verified.ndjson",
-      "line": 1479
+      "line": 1482
     },
     {
       "path": "archive_verified.ndjson",
@@ -75613,10 +75617,6 @@
     {
       "path": "archive_verified.ndjson",
       "line": 1484
-    },
-    {
-      "path": "archive_verified.ndjson",
-      "line": 1485
     },
     {
       "path": "catalog/20261129_ana_kart_ek_enventer_1.ndjson",
@@ -110548,10 +110548,6 @@
     }
   ],
   "duplicate_ids": [
-    {
-      "path": "archive_verified.ndjson",
-      "id": "manisa|demirci|mahmudlar"
-    },
     {
       "path": "catalog/alacam_full_1834_1837.ndjson",
       "id": "samsun|alacam|ortaköy"
