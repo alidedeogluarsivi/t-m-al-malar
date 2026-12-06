@@ -1,10 +1,10 @@
 {
-  "source_count": 377,
+  "source_count": 378,
   "missing": [],
   "invalid_json": [],
-  "records": 36510,
+  "records": 36515,
   "with_families": 22255,
-  "with_registers": 21724,
+  "with_registers": 21729,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -76709,6 +76709,26 @@
     {
       "path": "catalog/afyon_sandikli_merkez_nfs1709_1845_20261206.ndjson",
       "line": 1
+    },
+    {
+      "path": "catalog/afyon_sandikli_nfs1708_ek_bes_yerlesim_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/afyon_sandikli_nfs1708_ek_bes_yerlesim_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/afyon_sandikli_nfs1708_ek_bes_yerlesim_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/afyon_sandikli_nfs1708_ek_bes_yerlesim_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/afyon_sandikli_nfs1708_ek_bes_yerlesim_20261206.ndjson",
+      "line": 5
     },
     {
       "path": "catalog/afyon_sandikli_nfs1708_guncel_koy_eslesmeleri_20261206.ndjson",
