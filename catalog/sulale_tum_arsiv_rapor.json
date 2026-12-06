@@ -31,6 +31,7 @@
     "catalog/afyon_sandikli_merkez_nfs1707_1710_karsilastirma_20261206.ndjson": 0,
     "catalog/afyon_sandikli_merkez_nfs1708_1837_20261206.ndjson": 0,
     "catalog/afyon_sandikli_merkez_nfs1709_1845_20261206.ndjson": 0,
+    "catalog/afyon_sandikli_nfs1708_ek_bes_yerlesim_20261206.ndjson": 0,
     "catalog/afyon_sandikli_nfs1708_guncel_koy_eslesmeleri_20261206.ndjson": 0,
     "catalog/agcasu_1845_nfs2079_15_hane_44_erkek_20261202.ndjson": 11,
     "catalog/akkus_tuzak_1840_nfs2351_28_hane_sulale_excel_20261202.ndjson": 17,
@@ -378,7 +379,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 36506,
+  "source_rows": 36511,
   "family_mentions": 85407,
   "export_rows": 73251,
   "candidate": 16257,
