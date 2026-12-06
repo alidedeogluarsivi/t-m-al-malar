@@ -1,0 +1,41 @@
+{
+  "tarihi_idare": "HAMİD SANCAĞI - AĞLASUN KAZASI",
+  "kaynak": [
+    "BOA NFS.d.3237",
+    "BOA NFS.d.3244"
+  ],
+  "not": "Bu dosya 15 yerleşimli ana envanterin merkez kaydını açar. Ana envanterdeki Ağlasun merkez nüfus toplamına ikinci kez eklenmemelidir.",
+  "mahalleler": [
+    {
+      "tarihi_1831": "YUKARI MAHALLE",
+      "tarihi_1841": "BÂLÂ MAHALLESİ",
+      "erkek_1831": 196,
+      "erkek_1841": 196,
+      "hane_1841": 75
+    },
+    {
+      "tarihi_1831": "HAMAM MAHALLESİ",
+      "tarihi_1841": "HAMAM MAHALLESİ",
+      "erkek_1831": 180,
+      "erkek_1841": 196,
+      "hane_1841": 75
+    },
+    {
+      "tarihi_1831": "SAKARCA MAHALLESİ",
+      "tarihi_1841": "SAKARCA MAHALLESİ",
+      "erkek_1831": 180,
+      "erkek_1841": 172,
+      "hane_1841": 75
+    }
+  ],
+  "merkez_toplam": {
+    "erkek_1831": 556,
+    "erkek_1841": 564,
+    "hane_1841": 225
+  },
+  "kaynak_nfs_d_notlari": [
+    "3237 NFS kaydının Yukarı Mahalle başlangıcı eksiktir; kişi adları çıkarımında eksik sayfa notu korunmalıdır.",
+    "Mahalle bazındaki erkek sayıları makale Tablo 4'ten aktarılmıştır."
+  ],
+  "arsiv_karti": false
+}
