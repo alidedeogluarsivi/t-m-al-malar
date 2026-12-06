@@ -1,10 +1,10 @@
 {
-  "source_count": 374,
+  "source_count": 375,
   "missing": [],
   "invalid_json": [],
-  "records": 36457,
+  "records": 36458,
   "with_families": 22240,
-  "with_registers": 21671,
+  "with_registers": 21672,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -76704,6 +76704,10 @@
     },
     {
       "path": "catalog/afyon_sandikli_merkez_nfs1708_1837_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/afyon_sandikli_merkez_nfs1709_1845_20261206.ndjson",
       "line": 1
     },
     {
