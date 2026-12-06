@@ -264,5 +264,20 @@
       "Sülemiş",
       "Karaevli"
     ]
+  },
+  "harita_sulale_gorunurluk_denetimi": {
+    "kaynak_defter": "BOA NFS.d.3237",
+    "harita_dosyasi": "map.html",
+    "uygulama": "Resmî geo/points noktaları ile eşleşen yerleşimlerin sülaleleri archivePoints.families listesine ve family=1 yeşil işaretine aktarılıyor.",
+    "dogrulanmis_resmi_noktali_koy_sayisi": 11,
+    "bu_koylerde_sulale_yerlesim_sayisi": 296,
+    "merkez_ve_konumu_kesinlesmeyen_diger_kayit_sayisi": 254,
+    "noktasi_henuz_yok": [
+      "Ağlasun Merkez (124 sülale)",
+      "Çeltikçi Merkez (99 sülale)",
+      "Sülemiş (22 sülale)",
+      "Karaevli (9 sülale)"
+    ],
+    "uyari": "296 ve 254, sülale-yerleşim satırıdır; tekil sülale veya kişi sayısı değildir. Güncel koordinatı olmayan arşiv kartı köy yerine yanlış otomatik taşınmaz. Canlı tarayıcıda görsel kontrol yapılmadı."
   }
 }
