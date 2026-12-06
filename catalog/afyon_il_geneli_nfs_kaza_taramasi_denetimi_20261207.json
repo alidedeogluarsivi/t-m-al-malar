@@ -81,7 +81,7 @@
     "ozel_denetim": [
       "NFS.d.1693 Karahisar ham kaynak fihristinde 62 sıra vardı: sitede önceden mevcut GÖYNÜK kaydı ile iki sayfa-yırtık satırı yeniden yayımlanmadı; 59 yeni satır alındı.",
       "BELDE statüsündeki Sinanpaşa Düzağaç, Kılıçarslan, Serban, Taşoluk, Küçükhüyük, Güney; Şuhut Karaadilli; Sultandağı Dereçine; Bolvadin Özburun ayrıca eşleştirildi.",
-      "Bu 79 eşleşme kesin işaretlidir, ancak hepsinin ana haritada fiilen nokta olarak render edildiği tarayıcı üzerinden doğrulanmadı.",
+      "Dokuz veri dosyasındaki toplam 221 kayıttan 93'ü güncel yerleşimle eşleşmiş olarak işaretlidir; 128'i belirsizdir. Bu bir alan doğrulama bayrağı sayımıdır, haritada 93 noktanın fiilen render edildiğini kanıtlamaz.",
       "Tarihî kaza sınırlarına yeni çizim eklenmedi; yanlış coğrafya türetilmedi."
     ],
     "bolvadin_1831": {
@@ -92,6 +92,18 @@
       "site_kaydi": "catalog/afyon_bolvadin_nfs1675_1831_13_yerlesim_nufus_20261207.ndjson",
       "denetim": "catalog/afyon_bolvadin_nfs1675_1676_nufus_uyusmazlik_denetimi_20261207.json",
       "uyari": "Şazi 1831 hane/erkek ve 1838 Şazi/Yenice kayıtlarında farklı sayım toplamları var; asıl defter ile çözülmeden eski site sayıları değiştirilmedi."
+    },
+    "alan_tutarliligi_kontrolu_20261207": {
+      "incelenen_dosya": 9,
+      "satir": 221,
+      "eslesme_kesin_true": 93,
+      "belirsiz": 128,
+      "kontrol": "İlk defter hane/erkek çiftlerinde erkek<hane ve kesin eşleşme=true iken tarihi_yerlesim_kaydi=true çelişkisi bulunmadı. Bütün 93 yerin canlı harita pini olarak doğrulandığı anlamına gelmez.",
+      "duzeltilen_kart_aciklamalari": [
+        "İSHAKLI BOA NFS.d.3277 — Dereçine eşleşmesine rağmen konumu belirsiz diyen açıklama düzeltildi.",
+        "ŞUHUT BOA NFS.d.1717 — Karaadilli eşleşmesine rağmen belirsiz diyen açıklama düzeltildi."
+      ],
+      "sinir_durumu": "Tarihî kazaların dönemsel poligon geometrileri henüz tarihî fihrist ve köy sınırı kanıtıyla doğrulanmadı; çağdaş ilçe sınırları otomatik tarihî kaza sınırı sayılmayacak."
     }
   },
   "onceki_arsivde_bulunanlar": [
