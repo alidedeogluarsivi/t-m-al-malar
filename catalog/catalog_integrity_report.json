@@ -1,10 +1,10 @@
 {
-  "source_count": 401,
+  "source_count": 402,
   "missing": [],
   "invalid_json": [],
-  "records": 36891,
+  "records": 36896,
   "with_families": 22300,
-  "with_registers": 22099,
+  "with_registers": 22104,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -9293,6 +9293,26 @@
     {
       "path": "catalog/korgun_1845_kutuphane_sulaleleri_aktarilan.ndjson",
       "line": 136
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 5
     },
     {
       "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
@@ -99401,6 +99421,26 @@
     {
       "path": "catalog/merzifon_1846_nfs2243_48_mahalle_karye_20261119.ndjson",
       "line": 48
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/mus_hinis_varto_1645_1650_mad14739_14933_bes_ek_kayit_20261207.ndjson",
+      "line": 5
     },
     {
       "path": "catalog/mus_varto_1642_mad5152_1643_mad6422_35_karye_20261207.ndjson",
