@@ -963,6 +963,19 @@ function showDetails(p){
   html+='<div class="source"><b>BOA NFS.d.3237 · EKSİK VARAK UYARISI</b>'+
    missingRegisterPages.map(x=>'<p>'+esc(x.tarihi_yerlesim||'')+' · '+esc(x.duzenleme_notu||'')+'</p>').join('')+'</div>';
  }
+ // Yer adı için coğrafi ipucu gösterilir, 1831 köy merkezi gibi işaretlenmez.
+ const siteClues=list.map(r=>r.toponim_konum_arastirmasi).filter(Boolean);
+ if(siteClues.length){
+  html+='<div class="source"><b>TARİHÎ KARYENİN KONUM ARAŞTIRMASI · KESİN NOKTA DEĞİL</b>'+
+   siteClues.map(x=>'<p><b>'+esc(x.ad)+'</b> · '+esc(x.konum_turu)+' · '+esc(x.uyari)+'</p>').join('')+
+   '<p>Coğrafi toponim veya pınar kaydı, 1831 nüfus defterindeki yerleşimin kesin merkezi sayılamaz.</p></div>';
+ }
+ const migrationLeads=list.map(r=>r.nfs_1834_kiravkaz_nakil_arastirmasi).filter(Boolean);
+ if(migrationLeads.length){
+  html+='<div class="source"><b>OSMANLI NÜFUS DEFTERİ · NAKİL ARAŞTIRMASI</b>'+
+   migrationLeads.map(x=>'<p>'+esc(x.kaynak)+' · '+esc(x.tarihi_hedef)+' · '+esc(x.metin_ikinci_el_okuma)+
+    ' · ASIL OSMANLICA GÖRÜNTÜDEN KONTROL GEREKLİ</p>').join('')+'</div>';
+ }
  const nameHistory=new Map();
  const related=new Map();
  for(const row of list){
