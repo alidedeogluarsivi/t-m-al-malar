@@ -2500,7 +2500,7 @@ function showRecord(name,r,ilce,il){
   if(!r){
     h='<div class="section"><h3>ARŞİV KAPSAMI</h3><div class="notice"><b>NFS / TMT FİHRİSTİ HENÜZ EŞLEŞTİRİLMEDİ.</b><p>BU YERLEŞİM GÜNCEL YERLEŞİM LİSTESİNDE BULUNUYOR. DEFTER, VARAK, HANE VE ERKEK NÜFUSU BİLGİSİ DOĞRULANMADIKÇA YAYINLANMIYOR. BU, KÖYE AİT TARİHÎ KAYIT BULUNMADIĞI ANLAMINA GELMEZ.</p></div></div>'+(local.length?localSourcesSection(local,'section'):'')
   }else{
-    if(r.eslesme_kesin===false)h+='<div class="notice"><b>YERLEŞİM EŞLEŞMESİ ADAYI</b><p>GÜNCEL KÖY ADI İLE TARİHÎ AD EŞLEŞİYOR; TARİHÎ YER KİMLİĞİ İÇİN EK ARŞİV TEYİDİ GEREKİR.</p></div>';
+    if(r.eslesme_kesin===false)h+='<div class="notice"><b>'+(r.tarihi_yerlesim_kaydi?'TARİHÎ YERLEŞİM · GÜNCEL KONUM BELİRSİZ':'YERLEŞİM EŞLEŞMESİ ADAYI')+'</b><p>'+(r.tarihi_yerlesim_kaydi?'GÜNÜMÜZDEKİ YERLEŞİM KARŞILIĞI BELİRLENMEDİ. BU KAYIT İÇİN HARİTADA KESİN NOKTA OLUŞTURULMADI.':'TARİHÎ KÖY İLE GÜNCEL YERLEŞİM BAĞLANTISI İÇİN EK ARŞİV TEYİDİ GEREKİYOR.')+'</p></div>';
     if((r.durumlar||[]).includes('GÜNCEL YERLEŞİM EŞLEŞMESİ KONTROL EDİLECEK'))h+='<div class="notice"><b>TARİHÎ YERLEŞİM KAYDI</b><br>Kaynakta belirtilen köy veya divan adıyla gösterilir. Güncel köy/mahalle eşleştirmesi kesinleştirilmemiştir.</div>';
     if(norm(r.ilce||'')===norm('RODOS')&&norm(r.guncel_ulke||'')===norm('YUNANİSTAN')){
       h+='<div class="section"><h3>RODOS · TARİHÎ KONUM VE KAYNAK</h3><div class="record"><div class="kv">'
@@ -3300,7 +3300,7 @@ const finderTextCache=new WeakMap();
 function finderBlob(r){
   if(finderTextCache.has(r))return finderTextCache.get(r);
   const historicalNames=new Set((r.sulale_kayitlari||[]).flatMap(function(f){return [f.karye,f.ad]}).filter(Boolean));
-  const value=searchNorm([r.il,r.ilce,r.koy,...historicalNames,JSON.stringify(r.sulaleler||[]),JSON.stringify(r.defterler||[]),JSON.stringify(r.haneler||[]),JSON.stringify(r.gorevli_notlari||[]),JSON.stringify(r.taramalar||[])].join(' '));
+  const value=searchNorm([r.il,r.ilce,r.koy,r.tarihi_karye||'',r.tarihi_kaza||'',...historicalNames,JSON.stringify(r.sulaleler||[]),JSON.stringify(r.defterler||[]),JSON.stringify(r.haneler||[]),JSON.stringify(r.gorevli_notlari||[]),JSON.stringify(r.taramalar||[])].join(' '));
   finderTextCache.set(r,value);
   return value
 }
@@ -3340,6 +3340,7 @@ async function runFinder(){
     if(!nq)return 0;
     let s=0;
     if(searchNorm(r.koy||'').includes(nq))s+=40;
+    if(searchNorm(r.tarihi_karye||'').includes(nq))s+=35;
     if((r.sulaleler||[]).some(function(x){return searchNorm(typeof x==='object'?JSON.stringify(x):x).includes(nq)}))s+=60;
     if((r.defterler||[]).some(function(x){return searchNorm(JSON.stringify(x)).includes(nq)}))s+=25;
     if(searchNorm(r.ilce||'').includes(nq))s+=15;
