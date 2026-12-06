@@ -188,6 +188,16 @@
         "Arvalu"
       ],
       "uyari": "1843 SARİKEÇİLİ AŞİRETİ İSKÂNI; AĞLASUN VE İNCİR KAZALARINDAKİ DOKUZ YERLEŞİMİN BİRLİKTE TOPLAMI. TEK KÖYÜN NÜFUSU DEĞİLDİR."
+    },
+    "1831_icmal": {
+      "defter": "BOA NFS.d.3273",
+      "icmal_tasnif_erkek": 2141,
+      "askerde": 60,
+      "tahsil_i_ilimde": 1,
+      "icmal_asker_tahsil_dahil_toplam": 2202,
+      "mufassal_ayni_yil_erkek": 2204,
+      "fark": 2,
+      "aciklama": "NFS.d.3273 icmalinde 2141 kişi, askerde 60 ve tahsilde 1 eklenince 2202; NFS.d.3237 mufassal 2204. İki kişi farkı kaynakta da belirtilmiştir; birbirine eşitlenmez."
     }
   },
   "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271, s.41-51: Sarıkeçili iskânı Ağlasun ve İncir kazalarında dokuz yerleşime yayılır. Belgedeki 78 hane, 257 erkek ortak toplamdır. Önceden işlenen altı köye dağıtılmış 26 hane / 87 erkek sayılarını bu kaynak doğrulamadığından kaldırdık. Kestel, Keçili, Yüreğil ve Ürkütlü 1831 Ağlasun kazasına yanlış bağlanmamalıdır.",
@@ -229,5 +239,30 @@
       "kullanim": "1830 tarihli Hamid sancağı birleşik fihristinin başlangıç defteri; Ağlasun ayrıntısı BOA NFS.d.3237'nin dijital ilk 15 görüntüsündedir.",
       "uyari": "3234'ün tamamı Ağlasun kazası değildir."
     }
+  },
+  "konum_denetimi_20261206": {
+    "resmi_nokta_kaynagi": [
+      "geo/points/TR-D-15-001.geojson",
+      "geo/points/TR-D-15-004.geojson",
+      "geo/points/TR-D-15-006.geojson"
+    ],
+    "dogrulanan_koy_noktalari": [
+      "Baş / Yeşilbaşköy",
+      "Yazır",
+      "Dere / Dereköy",
+      "Hisar / Hisarköy",
+      "Yumrutaş",
+      "Mamak",
+      "Ovacık",
+      "Kuz / Kuzköy",
+      "Çebiş",
+      "Kayaş / Kayış",
+      "Arvalu / Bağsaray"
+    ],
+    "merkez_nokta_uyarisi": "Ağlasun ve Çeltikçi merkez isimleri köy noktası GeoJSON'larında yok; ilgili merkezlerin arşiv kayıtları otomatik yakındaki köye bağlanmamalıdır.",
+    "konumu_dogrulanmayan": [
+      "Sülemiş",
+      "Karaevli"
+    ]
   }
 }
