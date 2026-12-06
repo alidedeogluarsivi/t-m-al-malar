@@ -2,9 +2,9 @@
   "source_count": 385,
   "missing": [],
   "invalid_json": [],
-  "records": 36527,
+  "records": 36526,
   "with_families": 22255,
-  "with_registers": 21741,
+  "with_registers": 21740,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -76885,10 +76885,6 @@
     {
       "path": "catalog/afyon_sandikli_nfs1708_iki_yerlesim_20261206.ndjson",
       "line": 1
-    },
-    {
-      "path": "catalog/afyon_sandikli_nfs1708_iki_yerlesim_20261206.ndjson",
-      "line": 2
     },
     {
       "path": "catalog/afyon_sandikli_nfs1708_karacaoren_kusura_20261206.ndjson",
