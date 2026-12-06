@@ -157,14 +157,25 @@
       "koy_ciftlik_erkek": 1555,
       "yerlesim_niteligi": "4 mahalle, 8 karye, 5 çiftlik; köy bazlı döküm bu icmalde sunulmuyor."
     },
-    "1843_sarikecili_alti_koy": {
+    "1843_sarikecili_aglasun_incir": {
       "defter": "BOA NFS.d.3271",
-      "hane": 26,
-      "erkek": 87,
-      "uyari": "ALTI KÖYDEKİ İSKÂN GRUBU; KAZA TOPLAM NÜFUSU DEĞİL."
+      "hane": 78,
+      "erkek": 257,
+      "yerlesimler": [
+        "Kestel",
+        "Keçili",
+        "Yüreğil",
+        "Mamak",
+        "Ürkütlü",
+        "Kayaş",
+        "Çeltikçi",
+        "Karaevli",
+        "Arvalu"
+      ],
+      "uyari": "1843 SARİKEÇİLİ AŞİRETİ İSKÂNI; AĞLASUN VE İNCİR KAZALARINDAKİ DOKUZ YERLEŞİMİN BİRLİKTE TOPLAMI. TEK KÖYÜN NÜFUSU DEĞİLDİR."
     }
   },
-  "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271 için önceki 78 hane/257 erkek toplamı ile ayrıntılı altı köy araştırmasındaki 26 hane/87 erkek aynı kapsamda değildir. SAYILAR TOPLANMAMALI; 78/257’nin kapsadığı sekiz köy ve sayıların dayanağı defter görüntüsünde ayrıca kontrol edilmelidir.",
+  "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271, s.41-51: Sarıkeçili iskânı Ağlasun ve İncir kazalarında dokuz yerleşime yayılır. Belgedeki 78 hane, 257 erkek ortak toplamdır. Önceden işlenen altı köye dağıtılmış 26 hane / 87 erkek sayılarını bu kaynak doğrulamadığından kaldırdık. Kestel, Keçili, Yüreğil ve Ürkütlü 1831 Ağlasun kazasına yanlış bağlanmamalıdır.",
   "sinir_kaynak_kurali": "1831-1847 AĞLASUN KAZASI 14 KÖY + KAZA MERKEZİ; 1868 SONRASI İNCİR İLE BİRLEŞEN NAHİYE SINIRI AYNI ŞEY DEĞİLDİR.",
   "yayin_kurali": "Kayıtlar NFS fihristinde tarihî kaza üyeliği ile gösterilir; bilinmeyen köy koordinatları tahmin edilmez ve tarihî kaza sınırı yakın bugünkü ilçelere göre otomatik çizilmez.",
   "sinir_geometri_dosyasi": "historical/nfs/aglasun-1831-1847-sinir-taslak.json",
