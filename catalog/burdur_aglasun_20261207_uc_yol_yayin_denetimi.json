@@ -121,5 +121,84 @@
     "nufus_sulale_kopyalama": false,
     "tarihi_nokta_uretilmedi": true,
     "son_denetim": "Harita içi JavaScript üç betikte sözdizimi kontrolü başarılı; canlı sayfa görüntüsü kontrol edilemedi."
-  }
+  },
+  "yeni_1843_1847_kaynak_kontrolleri": {
+    "defter_1843": "BOA NFS.d.3271",
+    "altı_karye_dokumu": {
+      "hane": 26,
+      "erkek": 87,
+      "yerlesimler": [
+        [
+          "MAMAK",
+          3,
+          9,
+          "88"
+        ],
+        [
+          "KAYAŞ",
+          5,
+          13,
+          "91-92"
+        ],
+        [
+          "ÇELTİKÇİ",
+          3,
+          7,
+          "93"
+        ],
+        [
+          "KARAEVLİ",
+          5,
+          21,
+          "94-95"
+        ],
+        [
+          "ARVALU",
+          4,
+          15,
+          "95-96"
+        ],
+        [
+          "ÇEBİŞ",
+          6,
+          22,
+          "97-98"
+        ]
+      ]
+    },
+    "ayri_genis_dokum": {
+      "kapsam": "AĞLASUN / İNCİR",
+      "hane": 78,
+      "erkek": 257
+    },
+    "uyari": "26/87 ile 78/257 ayrı yayımlanmış tablo ve sayfa gruplarına aittir; aralarında doğrudan birebir kapsama ilişkisi varsayılmaz.",
+    "defter_1847": "BOA NFS.d.3276",
+    "hane": {
+      "merkez": 276,
+      "koy_ciftlik": 574,
+      "toplam": 850
+    },
+    "erkek": {
+      "merkez": 744,
+      "koy_ciftlik": 1555,
+      "toplam": 2299
+    },
+    "kaynak_dogrulama": "Her iki dönemin değerleri nüfus defteri numarasına atıf yapan yayımlanmış dökümlere göre işlenmiş, BOA asıl görüntüleriyle paleografik son karşılaştırma yapılmamıştır."
+  },
+  "harita_coğrafya_kontrolu_yeni": {
+    "tarihi_sinir": "historical/nfs/aglasun-1831-1847-sinir-taslak.json",
+    "konumlu_13_yerlesim": "13/13 mevcut köy/merkez noktası taslak poligonun içinde",
+    "tarihi_toponim_2": "Yukarı Sülemiş yaklaşık 30.4500E/37.6000N ve Karaevli Pınarı 30.4006944E/37.5796389N taslak poligon içinde",
+    "karaevli_pinar_koy_degil": true,
+    "yukari_sulemis_1831_tum_karye_degil": true,
+    "sinir_durumu": "YAKLAŞIK; 1831 KAZA SINIRLARI KOMŞU KAZALARLA RESMÎ KOMŞULUK TOPOLOJİSİ ÜZERİNDEN DOĞRULANMADI",
+    "eski_defter_koordinat_uretilmedi": true
+  },
+  "karaevli_goc_ikinci_el_atif": {
+    "source": "BOA NFS.d.3248",
+    "konu": "KIRAVKAZ'A (KAYAALTI) KARAEVLİ'DEN NAKLEDİLEN BAYAL OĞULLARI VE BAŞKA KİŞİLER",
+    "asil_defter_varak_dogrulanmadi": true,
+    "uyari": "Tarihî konum ve soy bağı için kesin eşleştirme sayılmaz."
+  },
+  "yayin_durumu": "GITHUB YAZILDI VE KOD DENETİMİ YAPILDI; CANLI SİTE GÖRSEL DOĞRULAMASI, 1831 SINIR TOPOLOJİSİ VE ASIL DEFTER YAZIMI KONTROLÜ AÇIK"
 }
