@@ -192,5 +192,27 @@
     "fihrist_adinda_dogrudan_bulunmayan_modern_konum": 15,
     "afine_maksimum_hata_metre": 2520,
     "durum": "YAKLAŞIK - KESİN SINIR TESPİTİ SAYILMAZ"
+  },
+  "defter_kapsam_denetimi": {
+    "BOA NFS.d.3237": {
+      "yil": "1830–1831",
+      "aglasun_dijital_sayfalar": "0001–0015",
+      "basili_sayfalar": "663–691",
+      "kaza_erkek": 2204,
+      "kaynakta_adi_incelenebilen_toplam": 2054,
+      "merkez_erkek": 556,
+      "merkez_adi_incelenebilen": 418,
+      "koyler_erkek": 1648,
+      "koyler_adi_incelenebilen": 1636,
+      "isim_inceleme_eksigi_toplam": 150,
+      "merkez_toplam_ad_farki": 138,
+      "koyler_ad_farki": 12,
+      "yukari_mahalle_ilk_sayfa_eksikligi": "YUKARI MAHALLE toplam 196 kişiden ilk 143 kişinin kayıt sayfaları eksik; mevcut görüntüde son 53 kişi var.",
+      "sayilar_arasi_uyari": "YUKARI MAHALLE 143 KİŞİ SAYFA EKSİĞİ VE MERKEZ İSİM ANALİZİ 138 KİŞİ FARKI AYRI KAYNAK İFADELERİDİR. BİRBİRİNE ZORLA EŞİTLENMEMELİ; İŞLENEN KİŞİ / VUKUAT / İSİM TASNİFİ KAPSAMLARI AYRICA İNCELENMELİ."
+    },
+    "BOA NFS.d.3234": {
+      "kullanim": "1830 tarihli Hamid sancağı birleşik fihristinin başlangıç defteri; Ağlasun ayrıntısı BOA NFS.d.3237'nin dijital ilk 15 görüntüsündedir.",
+      "uyari": "3234'ün tamamı Ağlasun kazası değildir."
+    }
   }
 }
