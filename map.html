@@ -884,6 +884,13 @@ function showDetails(p){
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
  let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
+ // Çankırı Merkez / Alaçat: show the archival link even before other catalog sources load.
+ const isAlacat=pointKey(p.il,p.ilce,p.name)===pointKey('Çankırı','Merkez','Alaçat');
+ if(isAlacat){
+  const params=new URLSearchParams({il:'Çankırı',ilce:'Yapraklı',koy:'Topuzsaray'});
+  if(document.body.classList.contains('embedded'))params.set('embed','1');
+  html+='<div class="source" id="alacat-topuzsaray-archive"><b>OSMANLI NÜFUS DEFTERİ</b><div><strong>BOA NFS.d.1900</strong> · 1845 · TOHT KAZASI</div><p>Topuzsaray’dan ayrılma. Nüfus defteri içeriği için Topuzsaray’a bakınız.</p><div><a href="?'+esc(params.toString())+'">TOPUZSARAY NÜFUS DEFTERİ VE SÜLALELERİNE BAKINIZ</a></div></div>';
+ }
  // The workbook can contain a village count without a confirmed BOA register number.
  // Display these as workbook-only records, never pretend a missing register code exists.
  const uncoded=list.filter(row=>String(row.id||'').startsWith('tokat-excel-')).flatMap(row=>
