@@ -29,8 +29,8 @@
     {
       "ad": "SİNEKLÜ",
       "baslangic_varagi": 86,
-      "durum": "TARIHI AD KAYITLI, MODERN YER BELIRSIZ",
-      "islem": "Guncel nokta olusturulmadi"
+      "durum": "EKİNOVA KÖYÜNÜN ESKİ ADI SİNEKLİ",
+      "islem": "KIZILÖREN EKİNOVA KARTINA 15 HANE, 45 ERKEK VE NFS.d.1708 VARAK 86 EKLENDİ; SAYI İÇİN ASIL DEFTER TEYİDİ BEKLER"
     },
     {
       "ad": "DOLAY?",
@@ -53,8 +53,8 @@
     {
       "ad": "KARTI",
       "baslangic_varagi": 74,
-      "durum": "AYRI KARYE; KARIK ILE BIRLESTIRME",
-      "islem": "Guncel yer teyidi bekliyor"
+      "durum": "GÜLYAZI KÖYÜNÜN ESKİ ADI KARTI; 1990 İDARİ AYRILMA KAYDIYLA DESTEKLENDİ",
+      "islem": "KIZILÖREN GÜLYAZI YERLEŞİM KARTINA BOA NFS.d.1708 VARAK 74 YÜKLENDİ; HANE/ERKEK SAYISI VERİLMEDİ"
     },
     {
       "ad": "KIZIK",
@@ -67,6 +67,18 @@
       "baslangic_varagi": 240,
       "durum": "AYRI KARYE",
       "islem": "Guncel yer belirsiz"
+    },
+    {
+      "ad": "KIZIK",
+      "baslangic_varagi": 76,
+      "durum": "GÜNCEL SANDIKLI KIZIK KÖYÜ İLE AD EŞLEŞMESİ",
+      "islem": "KÖY KARTINA NFS.d.1708 VARAK 76 EKLENDİ; SAYI BİLİNMİYOR"
+    },
+    {
+      "ad": "DAYLIK",
+      "baslangic_varagi": 205,
+      "durum": "GÜNCEL SANDIKLI DAYLIK KÖYÜ İLE EŞLEŞTİ",
+      "islem": "29 HANE, 115 ERKEK EXCEL AKTARIMINDAN; ASIL DEFTER TEYİDİ GEREKİR"
     }
   ]
 }
