@@ -301,5 +301,25 @@
       }
     ],
     "uyari": "Sayılar sülale-yerleşim satırlarıdır, tekil sülale veya kişi sayısı değildir. Güncel merkez noktaları 1831 tarihî konumu veya mahalle sınırı olarak yorumlanamaz; haritada tarayıcı görsel kontrolü henüz tamamlanmadı."
+  },
+  "sulemis_sonraki_donem_eslesme": {
+    "durum": "1831 TEK KARYE; SONRAKİ DÖNEMDE İKİ KÖY İLE İLİŞKİLİ",
+    "tarihi_karye": "SÜLEMİŞ",
+    "asagi_sulemis": {
+      "bugunku_il": "Burdur",
+      "bugunku_ilce": "Çeltikçi",
+      "bugunku_yerlesim": "Güvenli",
+      "kanit": "1979 DİE tablosunda Güvenli (A. Sülemiş)"
+    },
+    "yukari_sulemis": {
+      "bugunku_il": "Burdur",
+      "bugunku_ilce": "Burdur",
+      "bugunku_yerlesim": "Kartalpınar",
+      "kanit": "Yerel tarih anlatımında Yukarı Sülemiş / Kartalpınar"
+    },
+    "kaynak_nfs": "BOA NFS.d.3237",
+    "sulale_yerlesim_kaydi": 22,
+    "kayit_duzeni": "22 sülale, 1831 tarihî Sülemiş kartında tek defa gösterilir. Modern iki yerleşimin kartına 1831 erkek ve sülale sayıları aynen kopyalanmaz.",
+    "konum_durumu": "TARİHÎ TEK NOKTA KESİNLEŞMEDİ. İLİŞKİLİ MODERN KÖYLERE BAĞLANTI VERİLİR, 1831 NFS NOKTASI ÜRETİLMEZ."
   }
 }
