@@ -485,7 +485,7 @@ function familySourceManifest(){
  return manifestRequest;
 }
 async function readFamilyFile(path){
- const version=path.includes("burdur_aglasun_1831_")?"20261207-aglasun-hane-detay-v2":"20261129-rize-karakulak-senkron";
+ const version=path.includes("burdur_aglasun_1831_")?"20261207-aglasun-550-tam":"20261129-rize-karakulak-senkron";
  const response=await fetch(path+(path.includes("?")?"&":"?")+"v="+version,{signal:AbortSignal.timeout(35000)});
  if(!response.ok)throw Error(path+" HTTP "+response.status);
  return response.text();
@@ -583,7 +583,29 @@ const catalogReport=window.ArchiveMetrics.load()
    return report;
  }).catch(error=>{console.warn("Arşiv özeti:",error);byId("familyTotals").textContent="DERLENMİŞ ARŞİV TOPLAMINA ERİŞİLEMEDİ";return null});
 for(const row of ArchiveFamilyAudit.archiveRows())ingest(row,"",true);
-const primaryReady=loadAllFamilySources().catch(e=>{
+// İlk açılışta Ağlasun'un 550 sülale-yerleşim kaydını dev derlemeyi beklemeden sun.
+const aglasunPriorityReady=(async()=>{
+ const path="catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson";
+ const data=await readFamilyFile(path);
+ let entries=0,places=0;
+ for(const line of data.split(/\r?\n/)){
+  if(!line.trim())continue;
+  const record=JSON.parse(line);
+  if(!record.il||!record.ilce||!record.koy)continue;
+  ArchiveFamilyAudit.scrub(record);
+  ingest(record,path);
+  const cardKey=archiveVillageKey(record.il,record.ilce,record.koy);
+  if(!villageArchiveCards.has(cardKey))villageArchiveCards.set(cardKey,record);
+  entries+=(record.sulaleler||[]).length;
+  places++;
+ }
+ all=[...recordMap.values()];
+ byId("progress").textContent="AĞLASUN "+places+" YERLEŞİM · "+entries+
+  " SÜLALE KAYDI HAZIR. DİĞER İLLERİN KATALOĞU OKUNUYOR.";
+ if(searched)render(true);
+ return {places,entries};
+})().catch(error=>{console.warn("Ağlasun öncelikli sözlük kaydı:",error);return {places:0,entries:0}});
+const primaryReady=aglasunPriorityReady.then(()=>loadAllFamilySources()).catch(e=>{
  errors.push("TOPLU SÜLALE KATALOĞU YÜKLENEMEDİ");console.warn(e);return {files:0};
 }).then(meta=>{
  all=[...recordMap.values()];
