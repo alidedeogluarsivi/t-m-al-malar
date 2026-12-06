@@ -1,10 +1,10 @@
 {
-  "source_count": 358,
+  "source_count": 360,
   "missing": [],
   "invalid_json": [],
-  "records": 36216,
+  "records": 36247,
   "with_families": 22235,
-  "with_registers": 21453,
+  "with_registers": 21484,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -4339,6 +4339,74 @@
       "line": 15
     },
     {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 17
+    },
+    {
       "path": "catalog/besni_1846_nfs2697_oyratli_kantara_aday_20261206.ndjson",
       "line": 1
     },
@@ -4349,6 +4417,62 @@
     {
       "path": "catalog/besni_1846_nfs2697_ozan_pehnek_aday_20261206.ndjson",
       "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 14
     },
     {
       "path": "catalog/carsamba_1834_tercume_122_karye_sulale_parca_1_20261119.ndjson",
@@ -81447,6 +81571,74 @@
       "line": 15
     },
     {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_hevidi_fihrist_20261206.ndjson",
+      "line": 17
+    },
+    {
       "path": "catalog/besni_1846_nfs2697_keysun_fihrist_20261206.ndjson",
       "line": 1
     },
@@ -81485,6 +81677,62 @@
     {
       "path": "catalog/besni_1846_nfs2697_subadra_hane_20261206.ndjson",
       "line": 3
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
+      "line": 14
     },
     {
       "path": "catalog/bitlis_1859_nfs21588_mahalle_sulaleleri_20261128.ndjson",
