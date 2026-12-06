@@ -1,5 +1,5 @@
 {
-  "source_count": 367,
+  "source_count": 368,
   "province_count": 56,
   "provinces": {
     "03": {
@@ -355,8 +355,8 @@
     "18": {
       "il": "ÇANKIRI",
       "ilce": 14,
-      "koy": 175,
-      "confirmed_family_places": 3452,
+      "koy": 176,
+      "confirmed_family_places": 3486,
       "candidate_family_places": 105
     },
     "19": {
