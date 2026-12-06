@@ -22,7 +22,7 @@
         if (!response.ok) throw Error('Tarihî sülale kaynağı HTTP '+response.status);
         const text = await response.text();
         return text.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
-          .filter(row => source.unlocated ? (row.eslesme_kesin===false && row.tarihi_yerlesim_kaydi===true && Array.isArray(row.sulaleler)) : source.aglasun ? (row.eslesme_kesin===false && Array.isArray(row.sulaleler)) : (row.tarihi_karye && Array.isArray(row.sulaleler)))
+          .filter(row => source.unlocated ? (Array.isArray(row.sulaleler) && row.sulaleler.length>0) : source.aglasun ? (row.eslesme_kesin===false && Array.isArray(row.sulaleler)) : (row.tarihi_karye && Array.isArray(row.sulaleler)))
           .map(row => ({
             il:source.il, ilce:(source.aglasun || source.unlocated) ? (row.ilce || source.ilce) : source.ilce, name:(source.aglasun || source.unlocated) ? row.koy : row.tarihi_karye,
             lat:null, lng:null, historical:true,
