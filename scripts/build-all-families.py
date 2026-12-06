@@ -43,9 +43,9 @@ def families(o):
     standard=[]
     for name in names:
         value=" ".join(name.upper().split())
-        value=re.sub(r"\\s*OĞLU$", " OĞULLARI", value)
-        value=re.sub(r"\\s*OĞULLAR$", " OĞULLARI", value)
-        value=re.sub(r"\\s*OĞULLARI$", " OĞULLARI", value)
+        value=re.sub(r"\s*OĞLU$", " OĞULLARI", value)
+        value=re.sub(r"\s*OĞULLAR$", " OĞULLARI", value)
+        value=re.sub(r"\s*OĞULLARI$", " OĞULLARI", value)
         if value:standard.append(value)
     return list(dict.fromkeys(standard))
 def first_defter(o):
