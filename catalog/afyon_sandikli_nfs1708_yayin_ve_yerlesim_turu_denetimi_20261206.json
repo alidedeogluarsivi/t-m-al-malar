@@ -1,0 +1,31 @@
+{
+  "defter": "BOA NFS.d.1708",
+  "tarihi_kaza": "SANDIKLI",
+  "tarih": "2026-12-06",
+  "kapsam": "Bu çalışma kapsamında 9 yerleşim dosyasındaki mevcut modern eşleştirmelerin veri yükleme güvenliği denetimi",
+  "sonuc": {
+    "toplam_guncel_aday_satiri": 53,
+    "guncel_eslesme_kesin_isaretli": 52,
+    "guncel_harita_disinda_tutulan_teyitsiz": 1,
+    "modern_yerlesim_listesiyle_ad_eslesen": 49,
+    "ilce_merkezi": 2,
+    "belde": 1,
+    "duzeltilen_kayit": "DOLAY?→YAZITEPE modern haritadan tarihî araştırma havuzuna ayrıldı",
+    "korunan_kayit": "KUYUCAK 8 hane, 17 erkek bilgisi denetim dosyasında mevcut, modern köy kartı yok"
+  },
+  "teknik_kontroller": [
+    "52 kesin işaretli yerleşim yerlesim_anahtari_sabit=true ile tek güncel yerleşime sabitlendi; benzer adlardan ilave köy türetimi önlendi.",
+    "1 teyitsiz DOLAY?→YAZITEPE kaydı tarihi_yerlesim_kaydi=true olarak yüklenir; güncel Yazıtepe noktası olarak kullanılmaz.",
+    "Sandıklı AKHARIM 'BELDE', Kızılören KIZILÖREN ve Hocalar HOCALAR 'İLÇE MERKEZİ' türüyle ayrıldı.",
+    "index.html localityKind fonksiyonuna BELDE eklendi.",
+    "Güncel yerleşim kartlarının birleştirme kodunda eslesme_kesin=false bilgisi korunur.",
+    "Ana site index.html 9 ilgili ndjson yolunu yükler."
+  ],
+  "kalan_sorunlar": [
+    "MAMİ?, KIRKA, BELKAVAK, ÇOR HİSARI fihrist kayıtlarının tekil modern karşılığı teyit edilmedi.",
+    "KIRKA, BELKAVAK ve diğer belirsizler için kesin harita noktası oluşturulmadı.",
+    "Yayımlanmış hane/erkek sayılarının önemli kısmı Excel fihrist aktarımına dayalıdır, orijinal Osmanlıca defter görüntüsüyle ayrıca kontrol gerektirir.",
+    "Canlı GitHub Pages tarayıcı testi ve kaza sınır geometri denetimi yapılmadı."
+  ],
+  "kaynak": "BOA NFS.d.1708"
+}
