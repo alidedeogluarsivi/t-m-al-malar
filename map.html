@@ -937,6 +937,20 @@ function showDetails(p){
      (Number.isFinite(d.hane)?' · '+esc(d.hane)+' hane':'')+
      (Number.isFinite(d.erkek)?' · '+esc(d.erkek)+' erkek':'')+'</div>').join('')+'</div>';
  }
+ // Güncel köy kartlarında tarihî Ağlasun kayıtlarına dönüş bağlantısı.
+ // 1831 hane/erkek/sülale sayıları modern köye aktarılmaz; yalnız kaynak ilişkisi gösterilir.
+ const modernHistoricLinks=[];
+ for(const historic of aglasunUnlocated.values()){
+  for(const related of historic.iliskili_yerlesimler||[]){
+   if(pointKey(related.il,related.ilce,related.koy)!==pointKey(p.il,p.ilce,p.name))continue;
+   modernHistoricLinks.push({id:historic.id||historic.koy,name:historic.tarihi_ad||historic.koy,relation:related.etiket||''});
+  }
+ }
+ if(modernHistoricLinks.length){
+  html+='<div class="source"><b>TARİHÎ AĞLASUN KAZASI · İLİŞKİLİ NFS KARTLARI</b>'+
+   modernHistoricLinks.map(h=>'<div style="margin-top:8px"><button type="button" class="aglasun-related" data-aglasun-id="'+esc(h.id)+'">'+esc(h.name)+' · BOA NFS.d.3237</button><p>'+esc(h.relation)+'</p></div>').join('')+
+   '<p>Bu yerleşime 1831 tarihli sülale veya nüfus toplamı taşınmamıştır.</p></div>';
+ }
  const movements=[...new Map(list.flatMap(r=>r.goc_kayitlari||[]).map(g=>[JSON.stringify([g.defter,g.kisi,g.baba_adi,g.hedef_yer]),g])).values()];
  if(movements.length)html+='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYITLARI</b>'+movements.map(g=>'<div style="margin-top:8px"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><div>'+esc(g.yas)+' YAŞ · DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+' · '+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+' · '+esc(g.defter)+'</div></div>').join('')+'</div>';
  const nfsReadWarnings=[...new Map(list.flatMap(r=>r.nfs_okuma_uyarilari||[]).map(x=>[String(x.kayit||'')+'|'+String(x.uyari||''),x])).values()];
@@ -1043,6 +1057,12 @@ function showDetails(p){
    html='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYDI · 1845</b><p>ÇOLAK OĞULLARI · ALİ BİN HASAN · 20 YAŞ · HESAPLANAN DOĞUM 1831</p><p>AMASYA / MERZİFON / BELVAR (KAYADÜZÜ) → SAMSUN / ALAÇAM / DEMİRCİDERESİ · H.1261 / M.1845 · HİZMETKÂRLIK</p><p>KAYNAK: BOA NFS.d.2245 (1851 TARİHLİ MERZİFON DEFTERİ)</p></div>'+html;
  }
  b.innerHTML=html;
+ b.querySelectorAll('button.aglasun-related[data-aglasun-id]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const historic=aglasunUnlocated.get(button.dataset.aglasunId);
+   if(historic)showAgHistoricalRecord(historic);
+  });
+ });
  const administration=document.createElement('div');
  b.firstElementChild.after(administration);
  SettlementAdministration.append(administration,{il:p.il,ilce:p.ilce,name:p.name,refs:item?.refs},list);
