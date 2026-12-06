@@ -3,9 +3,9 @@
   "il": "AFYONKARAHİSAR",
   "kural": "Her nüfus defteri dönemin tarihî kaza/coğrafyasını temsil eder; güncel ilçe aynı kaza değildir. Güncel noktalar yalnız doğrulanmış yerleşim adlarına bağlanır; tarihî sınırlar fihrist kümeleri kanıtlanmadan çizilmez.",
   "bu_tur": {
-    "yuklenen_fihrist_kaydi": 208,
-    "guncel_eslesme_isaretli": 85,
-    "konumu_belirsiz_arama_kaydi": 123,
+    "yuklenen_fihrist_kaydi": 221,
+    "guncel_eslesme_isaretli": 93,
+    "konumu_belirsiz_arama_kaydi": 128,
     "dosyalar": [
       {
         "kaza": "ŞUHUT",
@@ -62,20 +62,37 @@
         "satir": 46,
         "modern": 6,
         "belirsiz": 40
+      },
+      {
+        "kaza": "BOLVADİN",
+        "defter": "BOA NFS.d.1675",
+        "satir": 13,
+        "modern": 8,
+        "belirsiz": 5
       }
     ],
     "yayin": {
       "ana_arsiv": "index.html / ARCH",
       "kaza_fihristleri": "kaza-nfs-fihristleri.html / sources",
-      "her_iki_sayfaya_baglanan_dosya": 8,
-      "kontrol": "Önceki 162 fihrist kaydı ve yeni 46 mahalle kaydı iki yayın listesine bağlandı; Karahisar merkezi 1692 toplamı 2754 hane 6216 erkek olarak teyit edildi."
+      "her_iki_sayfaya_baglanan_dosya": 9,
+      "kontrol": "Toplam 221 nüfus/fihrist satırı dokuz yeni veri dosyasından; 93 güncel yerleşim işaretli, 128 konumu belirsiz tarihî. Bolvadin NFS1675 1831 icmali 1229 hane ve 4164 erkekle doğrulandı. Karahisar 1692 Tablo 7 sülaleleri üç ek dosyada 45 mahallenin 829 kesin/9 aday okumasıyla saklandı.",
+      "sulale_sozlugu_sayfasi": "sulale-sozlugu.html: Karahisar NFS1692 için üç veri dosyası yüklendi, tarihî mahalle konum uyarısı ve harita-bağlantısı güvenliği eklendi."
     },
     "ozel_denetim": [
       "NFS.d.1693 Karahisar ham kaynak fihristinde 62 sıra vardı: sitede önceden mevcut GÖYNÜK kaydı ile iki sayfa-yırtık satırı yeniden yayımlanmadı; 59 yeni satır alındı.",
       "BELDE statüsündeki Sinanpaşa Düzağaç, Kılıçarslan, Serban, Taşoluk, Küçükhüyük, Güney; Şuhut Karaadilli; Sultandağı Dereçine; Bolvadin Özburun ayrıca eşleştirildi.",
       "Bu 79 eşleşme kesin işaretlidir, ancak hepsinin ana haritada fiilen nokta olarak render edildiği tarayıcı üzerinden doğrulanmadı.",
       "Tarihî kaza sınırlarına yeni çizim eklenmedi; yanlış coğrafya türetilmedi."
-    ]
+    ],
+    "bolvadin_1831": {
+      "defter": "BOA NFS.d.1675",
+      "hane": 1229,
+      "erkek": 4164,
+      "yerlesim": 13,
+      "site_kaydi": "catalog/afyon_bolvadin_nfs1675_1831_13_yerlesim_nufus_20261207.ndjson",
+      "denetim": "catalog/afyon_bolvadin_nfs1675_1676_nufus_uyusmazlik_denetimi_20261207.json",
+      "uyari": "Şazi 1831 hane/erkek ve 1838 Şazi/Yenice kayıtlarında farklı sayım toplamları var; asıl defter ile çözülmeden eski site sayıları değiştirilmedi."
+    }
   },
   "onceki_arsivde_bulunanlar": [
     "SANDIKLI BOA NFS.d.1708",
@@ -110,7 +127,7 @@
       "not": "1840 kayıtları NFS.d.1717, 1837–38 için ayrıca NFS.d.1716 defterine bakılmalı."
     }
   ],
-  "durum": "Afyon çalışmasında bu turda 208 nüfus/fihrist kaydı, ayrıca Karahisar NFS.d.1692 sülale tablosunda 45 mahallenin 838 mahalle-sülale okuması dosyalanmıştır (829 kesin okunuş, 9 belirsiz). İlin bütün Osmanlı defterleri bitmiş sayılmaz: Çay 1681/1697 ve Karahisar 1697 künye çelişkileri, diğer kazaların tespit/tarama ve kaza sınırlarının geometri denetimi açıktır. Canlı site tarayıcı test edilmedi.",
+  "durum": "Toplu Afyon taramasında bu tur 221 nüfus/fihrist satırı ve Karahisar NFS1692 aile tablosunda 45 mahalle için 829 kesin sülale/9 belirsiz okunuş depoda. Bunlar Afyon ilinin bütün tarihî kazalarının eksiksiz bitirildiği anlamına gelmez. Çay 1681/1697, Karahisar 1697, 1675/1676 nüfus farkları, başka kazaların defterleri, tarihî kaza sınır geometrileri ve canlı site testi açık kalır.",
   "kamuya_acik_kaynak_kurali": "Yerleşim kartlarında yalnız BOA NFS.d. veya ML.VRD.TMT.d. kodu ve defter numarası gösterilir.",
   "ek_tur": {
     "konu": "KARAHİSAR-I SÂHİB MERKEZ NFS.d.1692 (H.1254 / M.1838–1839)",
