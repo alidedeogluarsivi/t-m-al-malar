@@ -1,10 +1,10 @@
 {
-  "source_count": 351,
+  "source_count": 353,
   "missing": [],
   "invalid_json": [],
-  "records": 36186,
+  "records": 36191,
   "with_families": 22234,
-  "with_registers": 21423,
+  "with_registers": 21428,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -4277,6 +4277,14 @@
     {
       "path": "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson",
       "line": 24
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_oyratli_kantara_aday_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_oyratli_kantara_aday_20261206.ndjson",
+      "line": 2
     },
     {
       "path": "catalog/carsamba_1834_tercume_122_karye_sulale_parca_1_20261119.ndjson",
@@ -81297,6 +81305,26 @@
     {
       "path": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
       "line": 94
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_oyratli_kantara_aday_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_oyratli_kantara_aday_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_subadra_hane_20261206.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_subadra_hane_20261206.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/besni_1846_nfs2697_subadra_hane_20261206.ndjson",
+      "line": 3
     },
     {
       "path": "catalog/bitlis_1859_nfs21588_mahalle_sulaleleri_20261128.ndjson",
