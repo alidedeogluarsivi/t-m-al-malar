@@ -1428,7 +1428,7 @@ function renderFinder(){
  }
  // Konum bulunamayan Sülemiş ve Karaevli'nin NFS ve sülaleleri de ana harita aramasında erişilir.
  if(!temettuat){
-  const sought=familyOnly?query.replace(/^sulale\\s*:\\s*/,''):query;
+  const sought=familyOnly?query.replace(/^sulale\s*:\s*/,''):query;
   for(const row of aglasunUnlocated.values()){
    const corpus=norm([row.tarihi_ad,row.koy,row.tarihi_kaza,...(row.sulaleler||[]),'NFS.d.3237','NFS.d.3244','NFS.d.3273'].join(' '));
    const hit=register?['3237','3244','3273'].includes(String(register))
