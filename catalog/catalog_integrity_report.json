@@ -1,10 +1,10 @@
 {
-  "source_count": 372,
+  "source_count": 373,
   "missing": [],
   "invalid_json": [],
-  "records": 36454,
+  "records": 36455,
   "with_families": 22240,
-  "with_registers": 21668,
+  "with_registers": 21669,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -76693,6 +76693,10 @@
     {
       "path": "catalog/afyon_hocalar_sandikli_1834_nfs1708_11_cift_sekme_20261202.ndjson",
       "line": 11
+    },
+    {
+      "path": "catalog/afyon_sandikli_merkez_nfs1708_1837_20261206.ndjson",
+      "line": 1
     },
     {
       "path": "catalog/aksaray_gulagac_kizilkaya_nfs3489_3490.ndjson",
