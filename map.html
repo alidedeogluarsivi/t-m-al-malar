@@ -199,6 +199,8 @@ const publishedPlaces=new Map();
 let archivePointList=[],largeArchiveDots=false,nearbyCenter=null,visibleBoundaries=null,boundaryIds='',visiblePointDistricts=new Set();
 let provinceLayer=null,districtLayer=null,districtGeoPromise=null,placeLayer=L.layerGroup().addTo(map),labels=L.layerGroup().addTo(map),regionRing=null;
 let currentPoints=[],attachedPlaces=[],loadedPoints=new Map(),pointRequests=new Map(),records=new Map(),districtRecords=new Map(),loadedArchive=false,archivePromise=null,selectionToken=0,regionTimer=0,viewportToken=0,lastRenderSignature='',archiveVersion=0;const provinceFamilyPromises=new Map();let selectedPlace=null;
+// Tarihî konumu doğrulanmayan Ağlasun karyeleri harita noktası yapılmaz; aramada ayrı karttır.
+const aglasunUnlocated=new Map();
 const status=m=>{$('status').textContent=m};
 function setMobileMenu(open){
  $('side').classList.toggle('open',open);
@@ -621,7 +623,11 @@ async function loadNationalArchive(refresh=false){
     const row=JSON.parse(line);
     if(!row.il||!row.ilce||!row.koy)continue;
     // Ağlasun: konumu kanıtlanmamış tarihî çiftlik/karyeleri modern köy noktası yapma.
-    if(path.includes('burdur_aglasun_1831_') && row.eslesme_kesin===false)continue;
+    if(path.includes('burdur_aglasun_1831_') && row.eslesme_kesin===false){
+      insertArchive(row);
+      aglasunUnlocated.set(row.id||row.koy,row);
+      continue;
+    }
     // Aday kayitlar kartta gorunur, ama kesinlestirilmis NFS noktasi sayilmaz.
     insertArchive(row);
     // Kaynakta acikca konum tanimliysa, tarihî parsel yerine güncel yerleşim merkezi noktasi ekle.
@@ -1340,6 +1346,14 @@ function showSearchPoints(choices){
  $('familyLegend').style.display=found.length?'inline-flex':'none';
  return found;
 }
+function showAgHistoricalRecord(row){
+ selectedPlace={il:row.il,ilce:row.ilce,name:row.koy};
+ $('detailTitle').textContent=row.tarihi_ad||row.koy;
+ showDetails(selectedPlace);
+ const head=$('detailBody').querySelector('.tiny');
+ if(head)head.textContent='TARİHÎ AĞLASUN KAZASI · KONUM TEYİTSİZ · BOA NFS.d.3237 / 3244 / 3273';
+ setDetailOpen(true);
+}
 function renderFinder(){
  const input=$('archiveQuery'),root=$('archiveResults'),query=norm(input.value).trim().replace(/\s+/g,' ');
  root.replaceChildren();
@@ -1385,7 +1399,7 @@ function renderFinder(){
    if(existing.has(key))continue;
    existing.add(key);
    choices.push({name:result.name,info:result.il+' / '+result.ilce+(result.historical?' · TARİHÎ KAYIT · KONUM TEYİTSİZ':'')+' · '+result.matches.join(', '),
-    family:true,place:result,open:()=>result.historical?window.location.assign('./kaza-nfs-fihristleri.html?'+new URLSearchParams({ara:result.matches[0]||'',karye:result.name,bolge:result.ilce}).toString()):selectPlace(archivePoints.get(key)||result)});
+    family:true,place:result,open:()=>result.historical?(norm(result.il)==='burdur'&&[...aglasunUnlocated.values()].some(row=>norm(row.koy)===norm(result.name))?showAgHistoricalRecord([...aglasunUnlocated.values()].find(row=>norm(row.koy)===norm(result.name))):window.location.assign('./kaza-nfs-fihristleri.html?'+new URLSearchParams({ara:result.matches[0]||'',karye:result.name,bolge:result.ilce}).toString())):selectPlace(archivePoints.get(key)||result)});
   }
  }
  // Çankırı merkezdeki 11 tarihî mahalleyi ve sülalelerini aynı ana aramada göster.
@@ -1410,6 +1424,18 @@ function renderFinder(){
    choices.push({name:item.a,info:'TARİHÎ '+item.k+' · KONUM TEYİTSİZ'+(item.n?' · NFS.d.'+item.n:''),
     open:()=>showTokatUnmatchedCard(item)});
    addedPending++;
+  }
+ }
+ // Konum bulunamayan Sülemiş ve Karaevli'nin NFS ve sülaleleri de ana harita aramasında erişilir.
+ if(!temettuat){
+  const sought=familyOnly?query.replace(/^sulale\\s*:\\s*/,''):query;
+  for(const row of aglasunUnlocated.values()){
+   const corpus=norm([row.tarihi_ad,row.koy,row.tarihi_kaza,...(row.sulaleler||[]),'NFS.d.3237','NFS.d.3244','NFS.d.3273'].join(' '));
+   const hit=register?['3237','3244','3273'].includes(String(register))
+    :sought.length>1&&sought.split(' ').every(term=>corpus.includes(term));
+   if(!hit)continue;
+   choices.push({name:row.tarihi_ad||row.koy,info:'BURDUR / '+row.ilce+' · TARİHÎ AĞLASUN · KONUM TEYİTSİZ · BOA NFS.d.3237 · '+(row.sulaleler||[]).length+' SÜLALE',
+    open:()=>showAgHistoricalRecord(row)});
   }
  }
  showSearchPoints(choices);
