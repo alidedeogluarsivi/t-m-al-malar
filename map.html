@@ -982,6 +982,12 @@ function showDetails(p){
    migrationLeads.map(x=>'<p>'+esc(x.kaynak)+' · '+esc(x.tarihi_hedef)+' · '+esc(x.metin_ikinci_el_okuma)+
     ' · ASIL OSMANLICA GÖRÜNTÜDEN KONTROL GEREKLİ</p>').join('')+'</div>';
  }
+ const unregisteredSarikecili=list.map(r=>r.sarikecili_1847_tahrirde_kaydi_olmayan).filter(Boolean);
+ if(unregisteredSarikecili.length){
+  html+='<div class="source"><b>1847 SARIKEÇİLİ · TAHRİRDE KAYDI OLMAYANLAR · BOA NFS.d.3276</b>'+
+   '<p>Defter sayfa 1/f · Bu yerleşimde kaynakta '+esc(unregisteredSarikecili[0].kayit)+' kayıt gösterilmiştir.'+
+   ' Bu sayı köyün erkek nüfusu veya ilave hane sayısı değildir.</p></div>';
+ }
  const sarikeciliHomes=list.flatMap(r=>r.sarikecili_1843_haneler||[]);
  if(sarikeciliHomes.length){
   const sarikeciliPages=[...new Set(sarikeciliHomes.map(h=>h.sayfa).filter(Boolean))].join(', ');
