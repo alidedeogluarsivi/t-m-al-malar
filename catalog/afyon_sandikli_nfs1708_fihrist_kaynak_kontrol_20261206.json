@@ -23,8 +23,8 @@
     {
       "ad": "MAMİ?",
       "baslangic_varagi": 117,
-      "durum": "PDF FIHRISTINDE SORU ISARETI VAR",
-      "islem": "Guncel nokta olusturulmadi"
+      "durum": "BOA TD 438/172,179 İLE TARİHÎ MAMİ ADI DESTEKLENDİ",
+      "islem": "OSMANLICA OKUNUŞTA SORU İŞARETİ KORUNDU; GÜNCEL NOKTA YOK"
     },
     {
       "ad": "SİNEKLÜ",
@@ -41,14 +41,14 @@
     {
       "ad": "KIRKA",
       "baslangic_varagi": 232,
-      "durum": "PDF FIHRIST KIRKA, EXCEL KIRK YANLIS",
-      "islem": "Modern il/ilce icin konum belirlenmedi"
+      "durum": "BOA TD 147/211, SANDIKLI KIRKA KÖYÜ",
+      "islem": "DİĞER KAZALARDAKİ KIRKA KÖYLERİYLE BİRLEŞTİRİLMEDİ; GÜNCEL NOKTA YOK"
     },
     {
       "ad": "BELKAVAK",
       "baslangic_varagi": 73,
-      "durum": "AYRI KARYE",
-      "islem": "Guncel yer belirsiz"
+      "durum": "BOA TD 438/177 İLE TARİHÎ BELKAVAK DOĞRULANDI",
+      "islem": "TÜRKBELKAVAK / YENİBELKAVAK ARASINDA KESİN EŞLEŞME YOK; İKİ KÖYE DE KAYIT YÜKLENMEDİ"
     },
     {
       "ad": "KARTI",
@@ -65,8 +65,8 @@
     {
       "ad": "ÇOR HİSARI",
       "baslangic_varagi": 240,
-      "durum": "AYRI KARYE",
-      "islem": "Guncel yer belirsiz"
+      "durum": "BOA TD 438/179, SANDIKLI ÇORHİSAR KÖYÜ",
+      "islem": "KOÇHİSAR / AHIRHİSARIYLA BİRLEŞTİRİLMEDİ; GÜNCEL NOKTA YOK"
     },
     {
       "ad": "KIZIK",
@@ -80,5 +80,6 @@
       "durum": "GÜNCEL SANDIKLI DAYLIK KÖYÜ İLE EŞLEŞTİ",
       "islem": "29 HANE, 115 ERKEK EXCEL AKTARIMINDAN; ASIL DEFTER TEYİDİ GEREKİR"
     }
-  ]
+  ],
+  "ek_arastirma_dosyasi": "catalog/afyon_sandikli_nfs1708_dort_belirsiz_koy_tarihsel_kaynak_20261206.json"
 }
