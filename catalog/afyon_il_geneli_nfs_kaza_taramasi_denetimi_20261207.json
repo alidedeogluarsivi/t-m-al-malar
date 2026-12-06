@@ -3,44 +3,44 @@
   "il": "AFYONKARAHİSAR",
   "kural": "Her nüfus defteri dönemin tarihî kaza/coğrafyasını temsil eder; güncel ilçe aynı kaza değildir. Güncel noktalar yalnız doğrulanmış yerleşim adlarına bağlanır; tarihî sınırlar fihrist kümeleri kanıtlanmadan çizilmez.",
   "bu_tur": {
-    "yuklenen_fihrist_kaydi": 103,
-    "guncel_eslesme_isaretli": 53,
-    "konumu_belirsiz_arama_kaydi": 50,
+    "yuklenen_fihrist_kaydi": 162,
+    "guncel_eslesme_isaretli": 79,
+    "konumu_belirsiz_arama_kaydi": 83,
     "dosyalar": [
       {
         "kaza": "ŞUHUT",
         "defter": "BOA NFS.d.1717",
         "satir": 36,
-        "modern": 28,
-        "belirsiz": 8
+        "modern": 29,
+        "belirsiz": 7
       },
       {
         "kaza": "SİNCANLI",
         "defter": "BOA NFS.d.1714",
         "satir": 26,
-        "modern": 13,
-        "belirsiz": 13
+        "modern": 20,
+        "belirsiz": 6
       },
       {
         "kaza": "DAZKIRI",
         "defter": "BOA NFS.d.1579",
         "satir": 13,
-        "modern": 4,
-        "belirsiz": 9
+        "modern": 5,
+        "belirsiz": 8
       },
       {
         "kaza": "İSHAKLI",
         "defter": "BOA NFS.d.3277",
         "satir": 17,
-        "modern": 4,
-        "belirsiz": 13
+        "modern": 5,
+        "belirsiz": 12
       },
       {
         "kaza": "BOLVADİN",
         "defter": "BOA NFS.d.1678",
         "satir": 9,
-        "modern": 2,
-        "belirsiz": 7
+        "modern": 3,
+        "belirsiz": 6
       },
       {
         "kaza": "KEÇİBORLU (bugün Başmakçı)",
@@ -48,7 +48,26 @@
         "satir": 2,
         "modern": 2,
         "belirsiz": 0
+      },
+      {
+        "kaza": "KARAHİSAR-I SÂHİB",
+        "defter": "BOA NFS.d.1693",
+        "satir": 59,
+        "modern": 15,
+        "belirsiz": 44
       }
+    ],
+    "yayin": {
+      "ana_arsiv": "index.html / ARCH",
+      "kaza_fihristleri": "kaza-nfs-fihristleri.html / sources",
+      "her_iki_sayfaya_baglanan_dosya": 7,
+      "kontrol": "162 satırda kaynak kodu ve modern/historical ayrımı kontrol edildi; aynı il-ilçe-köy-defter anahtarlı yinelenen satır bulunmadı."
+    },
+    "ozel_denetim": [
+      "NFS.d.1693 Karahisar ham kaynak fihristinde 62 sıra vardı: sitede önceden mevcut GÖYNÜK kaydı ile iki sayfa-yırtık satırı yeniden yayımlanmadı; 59 yeni satır alındı.",
+      "BELDE statüsündeki Sinanpaşa Düzağaç, Kılıçarslan, Serban, Taşoluk, Küçükhüyük, Güney; Şuhut Karaadilli; Sultandağı Dereçine; Bolvadin Özburun ayrıca eşleştirildi.",
+      "Bu 79 eşleşme kesin işaretlidir, ancak hepsinin ana haritada fiilen nokta olarak render edildiği tarayıcı üzerinden doğrulanmadı.",
+      "Tarihî kaza sınırlarına yeni çizim eklenmedi; yanlış coğrafya türetilmedi."
     ]
   },
   "onceki_arsivde_bulunanlar": [
@@ -84,6 +103,6 @@
       "not": "1840 kayıtları NFS.d.1717, 1837–38 için ayrıca NFS.d.1716 defterine bakılmalı."
     }
   ],
-  "durum": "Bu çalışma bütün Afyon tarihî kazalarının ve tüm Osmanlı nüfus defterlerinin eksiksiz tarandığını göstermez. Kaynakta bulunmayan kaza, köy, hane veya sülale uydurulmaz. Canlı harita ve tarihî kaza sınırı görsel test edilmedi.",
+  "durum": "Bu turun 7 tarihî kaza grubundan 162 yeni kaynak satırı iki site veri listesine bağlandı. Bütün ildeki tarihî kazalar ve tüm Osmanlı nüfus defterlerinin eksiksiz tarandığı iddia edilmez. Afyon merkez 1692/1697, Çay 1681/1697 ve öteki tarihî kazalar asıl defter teyidi gerektirir. Canlı harita/telefon testi yapılmadı.",
   "kamuya_acik_kaynak_kurali": "Yerleşim kartlarında yalnız BOA NFS.d. veya ML.VRD.TMT.d. kodu ve defter numarası gösterilir."
 }
