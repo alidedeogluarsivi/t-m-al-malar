@@ -8,7 +8,7 @@
     "sancak": "HAMİD",
     "kaza": "AĞLASUN"
   },
-  "sinir_durumu": "UYELIK DOGRULANDI; KARTOGRAFIK POLIGON HENUZ DOGRULANMADI",
+  "sinir_durumu": "1831-1847 KAZA ÜYELİĞİ BELİRLENDİ; KOORDİNATI DOĞRULANMAYAN SÜLEMİŞ VE KARAEVLİ NEDENİYLE POLİGON YAYINLANMADI",
   "sinir_kurali": "TEK AĞLASUN KAZASI - KÖYLER İÇİN AYRI KAZA SINIRI ÜRETME",
   "komsular": {
     "dogu": "PAVLU (SÜTÇÜLER)",
@@ -77,7 +77,22 @@
       "tarihi_ad": "Sülemiş",
       "il": "Burdur",
       "ilce": "Çeltikçi",
-      "guncel_koy": null
+      "guncel_koy": null,
+      "eslesme_durumu": "1831 tek karye, sonraki dönemde iki ayrı yerleşim; nüfus paylaştırılamaz",
+      "sonraki_karsiliklar": [
+        {
+          "il": "Burdur",
+          "ilce": "Çeltikçi",
+          "koy": "Güvenli",
+          "eski_ad": "Aşağı Sülemiş"
+        },
+        {
+          "il": "Burdur",
+          "ilce": "Burdur",
+          "koy": "Kartalpınar",
+          "eski_ad": "Yukarı Sülemiş"
+        }
+      ]
     },
     {
       "tarihi_ad": "Ovacık",
@@ -119,7 +134,8 @@
       "tarihi_ad": "Karaevli",
       "il": "Burdur",
       "ilce": "Burdur",
-      "guncel_koy": null
+      "guncel_koy": null,
+      "eslesme_durumu": "Tarihî çiftlik; Karaevliler Gölü aynı yerleşim kanıtı değildir"
     }
   ],
   "not": "Güncel harita geometrilerinden otomatik tampon/konveks kılıf üretilmemeli. Asıl sınır, kaza komşulukları ve fihrist yerleşimleriyle doğrulanmalı; şüpheli kayıtlar yayınlanmış sınır gibi gösterilmemeli. SİTE İLÇE ANAHTARI BURDUR MERKEZ İÇİN 'BURDUR' OLARAK KULLANILIR. KARAEVLİ'NİN GÜNCEL AYRI GEOMETRİSİ BULUNMADI.",
@@ -149,5 +165,6 @@
     }
   },
   "sarikecili_kapsam_uyarisi": "BOA NFS.d.3271 için önceki 78 hane/257 erkek toplamı ile ayrıntılı altı köy araştırmasındaki 26 hane/87 erkek aynı kapsamda değildir. SAYILAR TOPLANMAMALI; 78/257’nin kapsadığı sekiz köy ve sayıların dayanağı defter görüntüsünde ayrıca kontrol edilmelidir.",
-  "sinir_kaynak_kurali": "1831-1847 AĞLASUN KAZASI 14 KÖY + KAZA MERKEZİ; 1868 SONRASI İNCİR İLE BİRLEŞEN NAHİYE SINIRI AYNI ŞEY DEĞİLDİR."
+  "sinir_kaynak_kurali": "1831-1847 AĞLASUN KAZASI 14 KÖY + KAZA MERKEZİ; 1868 SONRASI İNCİR İLE BİRLEŞEN NAHİYE SINIRI AYNI ŞEY DEĞİLDİR.",
+  "yayin_kurali": "Kayıtlar NFS fihristinde tarihî kaza üyeliği ile gösterilir; bilinmeyen köy koordinatları tahmin edilmez ve tarihî kaza sınırı yakın bugünkü ilçelere göre otomatik çizilmez."
 }
