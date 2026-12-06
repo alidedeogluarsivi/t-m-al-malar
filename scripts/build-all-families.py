@@ -37,7 +37,17 @@ def families(o):
                 continue
             n=get(h,["sulale","sülale","sulale_adi","sulale_adi_standart"])
             if name_ok(n): names.append(n)
-    return list(dict.fromkeys(names))
+    # Preserve archival nicknames that are not explicit patronymics; do not
+    # invent an OĞULLARI suffix without an original OĞLU/OĞULLAR reading.
+    import re
+    standard=[]
+    for name in names:
+        value=" ".join(name.upper().split())
+        value=re.sub(r"\\s*OĞLU$", " OĞULLARI", value)
+        value=re.sub(r"\\s*OĞULLAR$", " OĞULLARI", value)
+        value=re.sub(r"\\s*OĞULLARI$", " OĞULLARI", value)
+        if value:standard.append(value)
+    return list(dict.fromkeys(standard))
 def first_defter(o):
     defs=o.get("defterler")
     if isinstance(defs,list):
