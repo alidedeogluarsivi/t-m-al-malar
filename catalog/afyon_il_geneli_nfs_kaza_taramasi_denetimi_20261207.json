@@ -1,0 +1,89 @@
+{
+  "tarih": "2026-12-07",
+  "il": "AFYONKARAHİSAR",
+  "kural": "Her nüfus defteri dönemin tarihî kaza/coğrafyasını temsil eder; güncel ilçe aynı kaza değildir. Güncel noktalar yalnız doğrulanmış yerleşim adlarına bağlanır; tarihî sınırlar fihrist kümeleri kanıtlanmadan çizilmez.",
+  "bu_tur": {
+    "yuklenen_fihrist_kaydi": 103,
+    "guncel_eslesme_isaretli": 53,
+    "konumu_belirsiz_arama_kaydi": 50,
+    "dosyalar": [
+      {
+        "kaza": "ŞUHUT",
+        "defter": "BOA NFS.d.1717",
+        "satir": 36,
+        "modern": 28,
+        "belirsiz": 8
+      },
+      {
+        "kaza": "SİNCANLI",
+        "defter": "BOA NFS.d.1714",
+        "satir": 26,
+        "modern": 13,
+        "belirsiz": 13
+      },
+      {
+        "kaza": "DAZKIRI",
+        "defter": "BOA NFS.d.1579",
+        "satir": 13,
+        "modern": 4,
+        "belirsiz": 9
+      },
+      {
+        "kaza": "İSHAKLI",
+        "defter": "BOA NFS.d.3277",
+        "satir": 17,
+        "modern": 4,
+        "belirsiz": 13
+      },
+      {
+        "kaza": "BOLVADİN",
+        "defter": "BOA NFS.d.1678",
+        "satir": 9,
+        "modern": 2,
+        "belirsiz": 7
+      },
+      {
+        "kaza": "KEÇİBORLU (bugün Başmakçı)",
+        "defter": "BOA NFS.d.3263",
+        "satir": 2,
+        "modern": 2,
+        "belirsiz": 0
+      }
+    ]
+  },
+  "onceki_arsivde_bulunanlar": [
+    "SANDIKLI BOA NFS.d.1708",
+    "SANDIKLI BOA NFS.d.1707, 1709, 1710",
+    "EMİRDAĞ BOA NFS.d.1721",
+    "BOLVADİN BOA NFS.d.1676",
+    "ÇOBANLAR / GÖYNÜK BOA NFS.d.1693"
+  ],
+  "diger_defter_taramasi_gerekenler": [
+    {
+      "kaza": "KARAHİSAR-I SÂHİB MERKEZ",
+      "not": "Afyon Excel'in 1697-afyon başlığı NFS 1697/1840 gösteriyor; 'tüm' sekmesinde aynı fihrist dizisi NFS 1692 geçiyor. Ayrıca bağımsız arşiv araştırması NFS.d.1692'yi H.1254/1838–39 olarak tanımlıyor. Aynı fihristin hangi defter olduğunu asıl görüntüden kontrol etmeden yeni mahalle kayıtları yayımlanmadı."
+    },
+    {
+      "kaza": "ÇAY",
+      "not": "1681 ÇAY sekme adıyla 1697 defter no yazan başlık çelişiyor; CEDİR/AKTAŞ/AŞAĞI kayıtları defter bazında teyit edilmeli."
+    },
+    {
+      "kaza": "SİNCANLI",
+      "not": "Excel 'sincanlı' üst başlığı 1714–1715 birleştirir; bağımsız kayıt H.1256/1840–41 Sincanlı defterini 1714 olarak belirler."
+    },
+    {
+      "kaza": "DAZKIRI",
+      "not": "KIZILVİRAN-KIZILÖREN satırında 338 hane / 104 erkek şeklinde tutarsız toplam bulundu; bu iki sayı yayımlanmadı. Dosya 1842/1843 tarih farklılığı da doğrulanmalıdır."
+    },
+    {
+      "kaza": "İSHAKLI",
+      "not": "Excel 1830, arşiv araştırması NFS.d.3277 için H.1246/M.1831 verir. Yüklenen 17 kayıtta tarih 1831'e düzeltildi."
+    },
+    {
+      "kaza": "ŞUHUT",
+      "not": "1840 kayıtları NFS.d.1717, 1837–38 için ayrıca NFS.d.1716 defterine bakılmalı."
+    }
+  ],
+  "durum": "Bu çalışma bütün Afyon tarihî kazalarının ve tüm Osmanlı nüfus defterlerinin eksiksiz tarandığını göstermez. Kaynakta bulunmayan kaza, köy, hane veya sülale uydurulmaz. Canlı harita ve tarihî kaza sınırı görsel test edilmedi.",
+  "kamuya_acik_kaynak_kurali": "Yerleşim kartlarında yalnız BOA NFS.d. veya ML.VRD.TMT.d. kodu ve defter numarası gösterilir."
+}
