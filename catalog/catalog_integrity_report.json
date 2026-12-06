@@ -1,10 +1,10 @@
 {
-  "source_count": 395,
+  "source_count": 396,
   "missing": [],
   "invalid_json": [],
-  "records": 36745,
+  "records": 36787,
   "with_families": 22261,
-  "with_registers": 21953,
+  "with_registers": 21995,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -2825,6 +2825,174 @@
     {
       "path": "catalog/alacam_1835_bes_tarihi_yerlesim_ham_lakap_dizini_20261202.ndjson",
       "line": 5
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 25
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 26
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 27
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 28
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 29
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 31
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 32
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 33
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 34
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 35
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 36
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 37
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 38
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 39
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 40
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 41
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 42
     },
     {
       "path": "catalog/ardanuc_1835_nfs2761_48_excel_ham_fihrist_20261202.ndjson",
@@ -78929,6 +79097,174 @@
     {
       "path": "catalog/ankara_hasanoglan_tarihi_nfs_20261126.ndjson",
       "line": 2
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 25
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 26
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 27
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 28
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 29
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 31
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 32
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 33
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 34
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 35
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 36
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 37
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 38
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 39
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 40
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 41
+    },
+    {
+      "path": "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson",
+      "line": 42
     },
     {
       "path": "catalog/ankara_nfs_eslesmeleri.ndjson",
