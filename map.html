@@ -1277,11 +1277,8 @@ function showPdfOdemisHistorical(r){
    Kaynak kitabın sayfası, Osmanlı nüfus defterinin varakı DEĞİLDİR. */
 let hasankale1835Rows=[];
 async function loadHasankale1835Index(){
- const [j,more]=await Promise.all([
-  json('./catalog/hasankale_pasinler_1835_mlcrd2059_secilmis_koy_mahalle_20261208.json?v=20261208'),
-  json('./catalog/hasankale_pasinler_1835_mlcrd2059_tablo_ek_koyler_20261208.json?v=20261208')
- ]);
- hasankale1835Rows=[...(j.records||[]),...(more.records||[])];
+ const j=await json('./catalog/hasankale_pasinler_1835_mlcrd2059_tam_tablo_koyler_20261208.json?v=20261208-v2');
+ hasankale1835Rows=j.records||[];
  // Kaynakta eşleştirilen 29 modern Pasinler köyü mevcut ana harita kartlarına işlenir.
  try{
   const response=await fetch('./catalog/hasankale_pasinler_1835_mlcrd2059_29_dogrulanmis_guncel_kart_20261208.ndjson?v=20261208',{cache:'no-cache'});
@@ -1841,10 +1838,10 @@ function renderFinder(){
  if(!temettuat&&!familyOnly){
   let count=0;
   for(const r of hasankale1835Rows){
-   if(count>=60)break;
+   if(count>=190)break;
    const corpus=norm(['Erzurum','Pasinler','Hasankale','1835',r.tarihi_yerlesim,r.gunumuz_koy,'ML.CRD.2059'].filter(Boolean).join(' '));
    if(register || !terms.every(t=>corpus.includes(t)))continue;
-   choices.push({name:r.tarihi_yerlesim,info:'HASANKALE · 1835 · BOA ML.CRD.2059 · '+r.erkek+' ERKEK',
+   choices.push({name:r.tarihi_yerlesim,info:'HASANKALE · 1835 · BOA ML.CRD.2059 · '+(r.nufus_grubu||'MÜSLİM')+' · '+r.erkek+' ERKEK',
     open:()=>showHasankale1835Row(r)});
    count++;
   }
