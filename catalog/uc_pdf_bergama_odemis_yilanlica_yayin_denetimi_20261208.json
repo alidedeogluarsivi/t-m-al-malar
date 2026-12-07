@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "description": "ÜÇ PDF çalışma kapsamı / tek ana harita, yerleşim kartı, sülale araması; sadece belgelenen bağlantılar harita konumu alır",
+  "sources": [
+    {
+      "source": "Bergama 1838 nüfus defterleri",
+      "pdf": "eddc15bd-dba6-4f0f-86e9-84e3f9313dd7.pdf",
+      "year": 1838,
+      "defterler": [
+        "NFS.d.1278",
+        "NFS.d.1285",
+        "NFS.d.1289"
+      ],
+      "existing_catalog": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "existing_settlement_cards": 91,
+      "existing_family_placement_tags": 2331,
+      "action": "MÜKERRER OLUŞTURULMADI; MEVCUT YAYIN KORUNDU"
+    },
+    {
+      "source": "Ödemiş nüfus tabloları",
+      "pdf": "8ea6f8d3-eddb-421b-bf9e-c374c5b591ea.pdf",
+      "year_reference": [
+        1831,
+        1835,
+        1841
+      ],
+      "defterler": [
+        "NFS.d.3039",
+        "NFS.d.3041",
+        "NFS.d.3042",
+        "NFS.d.3043",
+        "NFS.d.3044",
+        "NFS.d.3045"
+      ],
+      "existing_1831_catalogs": [
+        "catalog/izmir_odemis_1831_nfs3039_guncel.ndjson",
+        "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson"
+      ],
+      "new_catalog": "catalog/odemis_1835_1841_nfs3041_3042_3045_hane_erkek_20261208.json",
+      "new_census_rows": 80,
+      "new_modern_name_matched_rows": 21,
+      "remaining": "1841 satırlarının 3042–3045 arasındaki kesin defter eşleşmeleri, 1835–1841 bazı mahallelerin güncel karşılıkları ayrıca doğrulanacak"
+    },
+    {
+      "source": "Yılanlıca Kazası nüfus defterleri",
+      "pdf": "YILANLICA_KAZASI_NUFUS_DEFTERLERI_1831_1.pdf",
+      "defterler": [
+        "NFS.d.675",
+        "NFS.d.685",
+        "NFS.d.686",
+        "NFS.d.721"
+      ],
+      "years": [
+        1831,
+        1832,
+        1841
+      ],
+      "new_catalog": "catalog/yilanlica_1831_1841_nfs675_721_divan_soylar_20261208.json",
+      "divan_count": 13,
+      "modern_village_links": 24,
+      "family_name_entries": 416,
+      "new_geo": "historical/nfs/yilanlica_1831_1841_divan_guncel_koy_alanlari.geojson",
+      "modern_village_polygons": 24,
+      "remaining": "277 sayfalık yayındaki tek tek şahıs/hane tabloları siteye tümüyle aktarılmadı; sülalelerin her modern köye hangi haneyle bağlı olduğu kayıt bazında doğrulanmalı"
+    }
+  ],
+  "site_layout": "Ana harita, tek arama, yerleşim kartı; il/ilçe için özel menü oluşturulmadı",
+  "boundaries": "Güncel köy alanı katmanları 1831/1840 tarihî kaza sınırları değildir; haritada açıkça ayrıldı",
+  "live_verification": "GitHub dosyaları ve JS sentaksı doğrulandı; canlı site tarayıcı etkileşimi doğrulanmadı"
+}
