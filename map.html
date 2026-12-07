@@ -1260,7 +1260,7 @@ async function loadHasankale1835Index(){
   const response=await fetch('./catalog/hasankale_pasinler_1835_mlcrd2059_29_dogrulanmis_guncel_kart_20261208.ndjson?v=20261208',{cache:'no-cache'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const txt=await response.text();
-  for(const line of txt.split(/\\r?\\n/)){
+  for(const line of txt.split(/\r?\n/)){
    if(!line.trim())continue;
    const entry=JSON.parse(line);
    if(!entry.il||!entry.ilce||!entry.koy)continue;
