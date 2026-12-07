@@ -1,5 +1,5 @@
 {
-  "source_count": 406,
+  "source_count": 407,
   "province_count": 57,
   "provinces": {
     "03": {
@@ -137,10 +137,10 @@
     },
     "23": {
       "il": "ELAZIĞ",
-      "ilce": 3,
-      "koy": 3,
+      "ilce": 4,
+      "koy": 4,
       "confirmed_family_places": 13,
-      "candidate_family_places": 0
+      "candidate_family_places": 78
     },
     "25": {
       "il": "ERZURUM",
