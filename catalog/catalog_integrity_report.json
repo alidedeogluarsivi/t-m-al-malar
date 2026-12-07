@@ -1,10 +1,10 @@
 {
-  "source_count": 408,
+  "source_count": 409,
   "missing": [],
   "invalid_json": [],
-  "records": 37086,
+  "records": 37104,
   "with_families": 22393,
-  "with_registers": 22294,
+  "with_registers": 22312,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -5077,6 +5077,78 @@
     {
       "path": "catalog/besni_1846_nfs2697_tut_arnic_fihrist_20261206.ndjson",
       "line": 14
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 18
     },
     {
       "path": "catalog/bozok_1831_nfs2051_2052_2053_on_tarihi_kaza_icmal_20261207.ndjson",
@@ -85345,6 +85417,78 @@
     {
       "path": "catalog/boyabat_golaz_sehirviran_1842_nfs857.ndjson",
       "line": 15
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson",
+      "line": 18
     },
     {
       "path": "catalog/bozok_1831_nfs2051_2052_2053_on_tarihi_kaza_icmal_20261207.ndjson",
