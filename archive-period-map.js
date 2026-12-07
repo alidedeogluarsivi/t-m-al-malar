@@ -100,6 +100,7 @@
     if(previous){
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
       if(previous.map&&previous.comparisonRefresh)previous.map.off('zoomend moveend',previous.comparisonRefresh);
+      if(previous.comparisonLabels)layer.removeLayer(previous.comparisonLabels);
       layer.removeLayer(previous.labels);
       layer.removeLayer(previous.outlines);
     }
@@ -111,7 +112,8 @@
       .then(r=>{if(!r.ok)throw Error('1899 sınırı HTTP '+r.status);return r.json()})
       .then(fc=>{
         if(kazaState.get(layer)!==state)return;
-        const comparisonLabels=L.layerGroup().addTo(state.labels);
+        const comparisonLabels=L.layerGroup().addTo(layer);
+        state.comparisonLabels=comparisonLabels;
         const views=[];
         for(const feature of fc.features||[]){
           if(!feature.geometry||!['Polygon','MultiPolygon'].includes(feature.geometry.type))continue;
