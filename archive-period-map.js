@@ -145,7 +145,9 @@
         const refresh=()=>{
           if(kazaState.get(layer)!==state)return;
           const m=layer._map;if(!m)return;
-          const show=m.getZoom()>=8&&m.getBounds().intersects([[40.45,29.35],[41.15,31.95]]);
+          const show=m.getZoom()>=6&&m.getBounds().intersects([[40.45,29.35],[41.15,31.95]]);
+          if(m.getZoom()>=9&&!both.hasLayer(labels))both.addLayer(labels);
+          if(m.getZoom()<9&&both.hasLayer(labels))both.removeLayer(labels);
           if(show&&!layer.hasLayer(both))both.addTo(layer);
           if(!show&&layer.hasLayer(both))layer.removeLayer(both);
         };
