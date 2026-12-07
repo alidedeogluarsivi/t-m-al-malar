@@ -1,10 +1,10 @@
 {
-  "source_count": 404,
+  "source_count": 405,
   "missing": [],
   "invalid_json": [],
-  "records": 36915,
+  "records": 36964,
   "with_families": 22300,
-  "with_registers": 22123,
+  "with_registers": 22172,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -109833,6 +109833,202 @@
     {
       "path": "catalog/sulale_yer_eslesmeleri_20261118.ndjson",
       "line": 14
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 9
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 10
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 11
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 12
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 13
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 14
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 15
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 16
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 17
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 18
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 19
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 20
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 21
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 22
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 23
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 24
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 25
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 26
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 27
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 28
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 29
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 30
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 31
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 32
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 33
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 34
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 35
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 36
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 37
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 38
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 39
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 40
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 41
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 42
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 43
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 44
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 45
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 46
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 47
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 48
+    },
+    {
+      "path": "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson",
+      "line": 49
     },
     {
       "path": "catalog/tamamlanan_excel_fihristleri_20261127.ndjson",
