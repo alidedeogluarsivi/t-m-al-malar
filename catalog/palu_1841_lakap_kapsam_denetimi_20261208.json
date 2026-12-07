@@ -5,12 +5,15 @@
   "kaynak_kitap": "Palu 1841 Nüfus ve Toplum Yapısı, Süleyman Yapıcı",
   "kitap_tam_lakap_listesi_sayfalari": "1068-1071",
   "kitapta_belirtilen_yaklasik_lakap_sayisi": 410,
-  "siteye_aktarilan_ornek_sayisi": 78,
+  "siteye_aktarilan_ornek_sayisi": 79,
   "durum": "KISMİ - TAM LİSTEYE ERİŞİLMEDİ",
   "kisit": "Scribd önizlemesi ve 2018 bildirisi tam 410 lakap listesini içermiyor. Kaynağa erişilmeyen isimler uydurularak aktarılmaz.",
   "kaynak_url": [
     "https://www.scribd.com/document/843552195/PALU-1841-Nufus-Ve-Toplum-Yapisi-Suleyma",
     "https://web.firat.edu.tr/harput/sempozyum/4-1/26.%20Suleyman%20Yapici.pdf"
   ],
-  "eksik_icin_gerekli": "2016 kitabın 1068–1071 numaralı basılı sayfalarının tamamı veya NFS.d.2687'nin aile lakapları bulunan orijinal defter sayfaları"
+  "eksik_icin_gerekli": "2016 kitabın 1068–1071 basılı sayfalarının tamamı, veya Osmanlı Arşivi NFS.d.2687 lakap kayıtlarının tamamı",
+  "kapsam_aciklama": "79 doğrulanabilen örnek lakap kaydı; 7 çift lakap farklı kayıt türünde tutuldu. 410 sayısı yazardaki yaklaşık Palu merkez aile lakabı tespitidir, tam bir kesin sayı değildir.",
+  "kaynak_gerekcesi": "Süleyman Yapıcı'nın 1841 Nüfus Defterlerinde Palu bildirisi s. 244-246; kitap 1068-1071 tam lakap listesi henüz erişilemedi.",
+  "cift_lakap_kaynak_dosyasi": "catalog/palu_1841_nfs2687_cift_lakap_kaynak_denetimi_20261208.json"
 }
