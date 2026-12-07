@@ -376,6 +376,7 @@
     "catalog/sulale_overlay_kontrol.ndjson": 1,
     "catalog/sulale_unresolved_verified_import.ndjson": 59,
     "catalog/sulale_yer_eslesmeleri_20261118.ndjson": 40,
+    "catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson": 0,
     "catalog/tamamlanan_excel_fihristleri_20261127.ndjson": 17,
     "catalog/tarsus_1831_nfs3694_46_yerlesim_20261128.ndjson": 0,
     "catalog/tasabad_1844_1845_tmt_guncel_koy_eslesmeleri_20261121.ndjson": 0,
@@ -405,7 +406,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 36911,
+  "source_rows": 36960,
   "family_mentions": 86236,
   "export_rows": 74080,
   "candidate": 16960,
