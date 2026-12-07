@@ -732,6 +732,33 @@ async function loadNationalArchive(refresh=false){
    archivePoints.set(k,target);
   }
  }catch(error){console.warn('Sürmene 1836 NFS.d.1147 harita kartları yüklenemedi:',error)}
+ // BOYNUİNCELÜ 1834: source-backed settlement/cemaat associations only.
+ // 18 cemaat records belong to the inventory; neither their aggregated
+ // populations nor a speculative single polygon becomes a village or kaza.
+ try {
+  const response=await fetch('./catalog/boynuincelu_1834_makalede_acik_eslesmis_31_yerlesim_20261208.ndjson?v=20261208',{signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const text=await response.text();
+  for(const line of text.split(/\r?\n/)){
+   if(!line.trim())continue;
+   const row=JSON.parse(line);
+   insertArchive(row,true);
+   const key=pointKey(row.il,row.ilce,row.koy);
+   const current=archivePoints.get(key);
+   // Never invent a coordinate and never create a census dot at the
+   // approximate centroid of a tribal/cemaat range.
+   if(!current||!Number.isFinite(current.lat)||!Number.isFinite(current.lng))continue;
+   const num=Number(String(row.defterler?.[0]?.defter||'').match(/NFS\.d\.(\d+)/i)?.[1]);
+   if(!Number.isFinite(num))continue;
+   const refs=current.refs||(current.refs=[]);
+   if(!refs.some(ref=>Number(ref[0])===num&&norm(ref[1])===norm('Küçükdanişmendli')))
+     refs.push([num,'Küçükdanişmendli']);
+   const names=ArchiveFamilyAudit.filterNames(row.sulaleler||[]);
+   const families=current.families||(current.families=[]);
+   for(const name of names)if(!families.some(old=>norm(old)===norm(name)))families.push(name);
+   if(families.length)current.family=1;
+  }
+ }catch(error){console.warn('Boynuincelü 1834 yerleşim/kart bağlantıları:',error)}
  // National archive and individual district geometry can finish in either order.
  for(const geometryPoints of loadedPoints.values())reconcileOfficialNfsPoints(geometryPoints);
  archivePointList=[...archivePoints.values()].filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));
