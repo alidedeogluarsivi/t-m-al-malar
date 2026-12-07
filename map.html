@@ -1135,6 +1135,23 @@ function insertArchive(rec,audited=false){
 }
 /* Kocaeli 1840: ayrı sayfa/il menüsü yerine mevcut tek harita aramasında
    tarihî fihrist; doğrulanmamış güncel konum ASLA oluşturulmaz. */
+let regionalHistoricalKazaMembers=[];
+async function loadRegionalHistoricalKazaMembers(){
+ const d=await json('./catalog/duzce_kocaeli_kaza_uyelik_nfs1832_1840_20261208.json');
+ regionalHistoricalKazaMembers=d.records||[];
+ if(finderOpen)renderFinder();
+ return regionalHistoricalKazaMembers.length;
+}
+function showRegionalHistoricalKazaMember(row){
+ selectedPlace=null;
+ $('detailTitle').textContent=row.tarihi_kaza+' KAZASI';
+ const fields=[['Kaynak ili / çalışma bölgesi',row.region],['BOA defteri',row.defter],
+ ['Yıl',row.miladi_yil],['Fihrist satırı',row.kaynak_satiri],
+ ['Tarihî yer adı sayısı',row.tekil_ad],['Divan başlığı',row.divan_sayisi]];
+ $('detailBody').innerHTML='<div class="tiny">TARİHÎ KAZA ÜYELİĞİ · SINIR GEOMETRİSİ DOĞRULANMADI · KONUM UYDURULMADI</div>'+
+ fields.filter(([,v])=>v!=null).map(([name,value])=>'<div class="source"><b>'+esc(name)+'</b><div>'+esc(value)+'</div></div>').join('');
+ setDetailOpen(true);
+}
 let kocaeliUnlocatedFihrist=[];
 let taskopru1936Administrative=[];
 let taskopruTmtSources=[];
@@ -1567,6 +1584,16 @@ function renderFinder(){
     open:()=>Cankiri1833Overlay.open(row.mahalle)});
   }
  }
+ // Sadece aynı ana aramada tarihî kaza fihristleri; sahte poligon yok.
+ if(!temettuat&&!familyOnly){
+  for(const row of regionalHistoricalKazaMembers){
+   const registerNumber=String(row.defter||'').match(/NFS\\.d\\.(\\d+)/i)?.[1];
+   const corpus=norm([row.region,row.tarihi_kaza,row.defter,row.miladi_yil,'kaza'].join(' '));
+   if(register?registerNumber!==String(register):!terms.every(term=>corpus.includes(term)))continue;
+   choices.push({name:row.tarihi_kaza+' KAZASI',info:row.region+' · '+row.defter+' · '+row.miladi_yil+
+    ' · SINIR TEYİTSİZ',open:()=>showRegionalHistoricalKazaMember(row)});
+  }
+ }
  // Kocaeli NFS.d.606, 623 ve 663 konumsuz tarihî fihristleri ana aramada.
  if(!temettuat&&!familyOnly){
   let count=0;
@@ -1761,6 +1788,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   void loadTokatExcelCards().catch(error=>console.warn('Tokat Excel yerleşim fihristi yüklenemedi',error));
   void loadRegionalNfsCards().catch(error=>console.warn('Sakarya / Düzce NFS fihrist kartları:',error));
   void loadKocaeliHistoricalFihrist().catch(error=>console.warn('Kocaeli 1840 tarihî fihrist araması:',error));
+  void loadRegionalHistoricalKazaMembers().catch(error=>console.warn('Kaza üye envanteri:',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
