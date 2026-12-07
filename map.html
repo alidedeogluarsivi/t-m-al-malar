@@ -1753,7 +1753,7 @@ function renderFinder(){
   let count=0;
   for(const row of palu1841Fihrist){
    if(count>=80)break;
-   const code=String(row.defter||'').match(/NFS\\.d\\.(\\d+)/i)?.[1];
+   const code=String(row.defter||'').match(/NFS\.d\.(\d+)/i)?.[1];
    const corpus=norm(['PALU','1841',row.tarihi_nahiye,row.tarihi_yerlesim,row.kayit_turu,row.defter].join(' '));
    if(register?code!==String(register):!terms.every(term=>corpus.includes(term)))continue;
    choices.push({name:row.tarihi_yerlesim,info:'PALU · '+row.tarihi_nahiye+' · BOA '+row.defter+' · TARİHÎ FİHRİST',
