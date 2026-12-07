@@ -15,6 +15,7 @@ const groupedFihristPaths = new Set([
  'catalog/oncelikli_ceviriyazi_hane_den_20261126.ndjson',
 ]);
 const sources=[
+ {region:'KİLİS / HALEP VİLAYETİ 1904-1908 TARİHÎ NAHİYE-KARYELER',file:'catalog/kilis_1904_1908_dokuz_nahiye_tarihi_karyeler_20261208.ndjson',kind:'kilis-karye'},
 {region:'AFYON / BOLVADİN 1831 — NFS.d.1675',file:'catalog/afyon_bolvadin_nfs1675_1831_13_yerlesim_nufus_20261207.ndjson',kind:'envanter'},
 {region:'AFYON / KARAHİSAR-I SÂHİB 1838–39 SÜLALELERİ',file:'catalog/afyon_karahisar_nfs1692_alti_mahalle_sulaleleri_20261207.ndjson',kind:'envanter'},
 {region:'AFYON / KARAHİSAR-I SÂHİB 1838–39 SÜLALELERİ',file:'catalog/afyon_karahisar_nfs1692_diger_mahalle_sulaleleri_a_20261207.ndjson',kind:'envanter'},
@@ -124,18 +125,18 @@ async function loadSource(source){
   let row;
   try{row=JSON.parse(line)}catch{continue}
   if(source.id&&row.id!==source.id)continue;
-  const documents=source.kind==='envanter'?(row.defterler||[]):[row.defterler?.[0]||{}];
+  const documents=source.kind==='envanter'?(row.defterler||[]):source.kind==='kilis-karye'?[{kayit_adi:row.tarihi_karye,yil:row.yil,defter:row.kaynak_turu,aciklama:'TARİHÎ NAHİYE: '+row.tarihi_nahiye+' · GÜNCEL KÖY KONUMU DOĞRULANMADI · NFS KAYDI DEĞİLDİR'}]:[row.defterler?.[0]||{}];
   for(const item of documents){
    if(source.defter&&item.defter!==source.defter)continue;
    const name=source.kind==='envanter'?(item.kayit_adi||row.koy):(row.tarihi_karye||row.tarihi_ad||row.koy||item.kayit_adi||'');
    if(!name)continue;
    const modern=row.eslesme_kesin===true&&row.il&&row.ilce&&row.koy
      ?[row.il,row.ilce,row.koy,item.koy_alti]:[row.bugunku_il,row.bugunku_ilce,row.bugunku_koy];
-   entries.push({region:source.region,kaza:row.tarihi_kaza||item.tarihi_kaza||item.tarihi_nahiye||'BELİRTİLMEMİŞ',
+   entries.push({region:source.region,kaza:row.tarihi_nahiye||row.tarihi_kaza||item.tarihi_kaza||item.tarihi_nahiye||'BELİRTİLMEMİŞ',
     name,defter:item.defter||row.defter||'',yil:item.yil||row.yil||'',
     varak:item.varak||row.varak||'',varakTuru:item.varak_turu,sayfa:item.sayfa||row.sayfa||'',
     pdfPage:item.kaynak_pdf_sayfa||item.pdf_sayfa||'',editionPage:item.kaynak_yayin_sayfa||'',
-    note:row.eskiyeni_guncel_ad_adayi?'EXCEL ESKİYENİ ADAYI (GÜNCEL KÖY/KONUM TEYİTSİZ): '+row.eskiyeni_guncel_ad_adayi:(row.yerlesim_eslesme_kaynagi?item.aciklama:''),title:item.defter_adi||'',hane:item.hane??row.hane??'',
+    note:source.kind==='kilis-karye'?item.aciklama:(row.eskiyeni_guncel_ad_adayi?'EXCEL ESKİYENİ ADAYI (GÜNCEL KÖY/KONUM TEYİTSİZ): '+row.eskiyeni_guncel_ad_adayi:(row.yerlesim_eslesme_kaynagi?item.aciklama:'')),title:item.defter_adi||'',hane:item.hane??row.hane??'',
     erkek:item.erkek??row.erkek??'',erkekKayit:!!item.erkek_kayit_sira_sayisi,
     pdfRange:item.kaynak_pdf_sayfa_araligi||'',koyDegeri:row.koy||'',modern:modern.filter(Boolean).join(' / '),
     families:source.kind==='envanter'&&Array.isArray(row.sulale_kayitlari)&&row.sulale_kayitlari.length?row.sulale_kayitlari.filter(f=>f.defter===item.defter).map(f=>f.ad):(row.sulaleler||[]),rawLabels:row.ham_hane_lakaplari||[],familyCandidates:row.sulale_lakap_adaylari||[],householdRows:Array.isArray(row.haneler)?row.haneler:[],
