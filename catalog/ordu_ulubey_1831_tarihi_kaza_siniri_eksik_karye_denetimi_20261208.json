@@ -1,0 +1,39 @@
+{
+  "baslik": "ORDU ULUBEY 1831 NFS KAZA SINIRI VE ESLESME DENETIMI",
+  "kaynaklar": [
+    "BOA NFS.d.1047",
+    "BOA NFS.d.1049",
+    "BOA NFS.d.1038",
+    "BOA NFS.d.1048"
+  ],
+  "tarihi_birim": "KAZA-I ULUBEG TABI-I LIVA-I ORDU",
+  "mufassal": {
+    "nfs": 1047,
+    "yerlesim_satiri": 28,
+    "erkek": 2178,
+    "hane": 737
+  },
+  "icmal": {
+    "nfs": 1049,
+    "erkek": 2337,
+    "uyari": "Ayrı icmal kaydıdır; mufassalla toplanmaz."
+  },
+  "reaya": {
+    "nfs": 1038,
+    "yerlesim_satiri": 17,
+    "erkek": 857,
+    "hane": 215
+  },
+  "guncele_baglanan_1831_karye_sayisi": 18,
+  "guncele_eslesmeyen_muslim_kayit_sayisi": 10,
+  "reaya_eslesmesi": "Bu aşamada hiçbir reaya satırı ayrı modern noktaya bağlanmadı.",
+  "sulale_sozluk_adaylari": 298,
+  "sulale_dogrulama": "170 Müslim ve 128 reaya alfabetik lakap, kaza geneli; köy ve hane dağılımı yok.",
+  "tarihi_kaza_siniri": {
+    "durum": "TAM SINIR DOĞRULANMADI; YENİ POLİGON ÇİZİLMEDİ",
+    "neden": "28 tarihî Müslim kayıt ve 17 reaya satırının tamamının güncel köy geometrisi ve komşu kaza aidiyetleri henüz belirlenmedi.",
+    "yol": "Ordu/Gürgentepe/Kabadüz ve komşu tarihî kazalar için dönem üye-karye eşleştirmesi, resmî muhtarlık alanlarının topolojik birleştirilmesi ve ortak sınır düğümleri kontrolü."
+  },
+  "konum_kurali": "Aday karye için nokta ya da kaza poligonu uydurulmaz.",
+  "kaza_uyelik_kurali": "NFS.d.1047 içinde Ulubey olan karye 1831 Ulubey idari kümesinde kalır; modern ilçe sınırı kaynak alınmaz."
+}
