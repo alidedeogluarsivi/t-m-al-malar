@@ -2,7 +2,7 @@
   "name": "TAŞKÖPRÜ 1840 KÖYLERİ / 1936 İDARÎ DAĞILIM KARŞILAŞTIRMASI",
   "source_nfs": "BOA NFS.d.663",
   "reference_url": "https://www.academia.edu/84394523/Cumhuriyet_D%C3%B6nemi_Kocaeli_Vil%C3%A2yeti_M%C3%BClk%C3%AE_Yap%C4%B1lanma_Tarihi_I_1924_1954_",
-  "warning": "1936 idarî karşılaştırma 1840 kaza poligonu değildir. 16 kaynak satırı, 15 özgün ad. Nokta veya sınır uydurulmaz.",
+  "warning": "Bu 1936 idarî karşılaştırma 1840 kaza poligonu değildir; 1840 NFS.d.663 fihristiyle aynı adı taşıyan yerler ayrı eşleşme kanıtı sayılmaz. Tavşancıl merkezi 1936 listesindedir, 1840 NFS kaydı olarak eklenmemiştir.",
   "records": [
     {
       "id": "nfs663-1936-crosswalk-1",
@@ -212,5 +212,50 @@
       "erkek": 66,
       "durum": "1936 TARİHÎ AD KARŞILAŞTIRMASI, GÜNCEL YERLEŞİM DEĞİL"
     }
-  ]
+  ],
+  "administrative_1936": {
+    "record_type": "1936 RESMÎ İDARÎ DAĞILIM, NFS DEFTER KAYDI DEĞİLDİR",
+    "official_reference": "BCA 30.11.1.0 / 107.31.4; Resmî Gazete 12 Eylül 1936",
+    "source_url": "https://www.academia.edu/84394523/Cumhuriyet_D%C3%B6nemi_Kocaeli_Vil%C3%A2yeti_M%C3%BClk%C3%AE_Yap%C4%B1lanma_Tarihi_I_1924_1954_",
+    "groups": [
+      {
+        "unit": "TAVŞANCIL NAHİYESİ",
+        "places": [
+          "TAVŞANCIL (MERKEZ)",
+          "ŞEMSETTİN",
+          "NAİP",
+          "KARAYAKUPLU",
+          "SEVİNDİKLİ",
+          "KUTLUCA",
+          "ALİHOCALAR",
+          "KARAALİ",
+          "KALBURCU",
+          "AŞAĞI HEREKE",
+          "ÇERKEŞLİ",
+          "YUKARI HEREKE"
+        ]
+      },
+      {
+        "unit": "İZMİT MERKEZ KAZASI",
+        "places": [
+          "BELEN",
+          "DERE",
+          "SİPAHİLER",
+          "KAŞIKÇI",
+          "HİMMETLİ",
+          "ÇAVUŞLU",
+          "KARAGÜLLÜ",
+          "OSMANLI",
+          "CUMA"
+        ]
+      },
+      {
+        "unit": "MOLLAFENARİ NAHİYESİ",
+        "places": [
+          "KARGALI",
+          "DURAKLI"
+        ]
+      }
+    ]
+  }
 }
