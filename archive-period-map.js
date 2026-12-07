@@ -99,6 +99,8 @@
     const previous=kazaState.get(layer);
     if(previous){
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
+      if(previous.map&&previous.coverageRefresh)previous.map.off('zoomend moveend',previous.coverageRefresh);
+      if(previous.coverageLayer)layer.removeLayer(previous.coverageLayer);
       if(previous.map&&previous.comparisonRefresh)previous.map.off('zoomend moveend',previous.comparisonRefresh);
       if(previous.comparisonLabels)layer.removeLayer(previous.comparisonLabels);
       if(previous.modern1936Layer)layer.removeLayer(previous.modern1936Layer);
@@ -108,6 +110,50 @@
     }
     const state={token:(previous?.token||0)+1,labels:L.layerGroup().addTo(layer),outlines:L.layerGroup().addTo(layer),map:layer._map,refresh:null};
     kazaState.set(layer,state);
+    // BOA 1840 NFS fihristindeki KAZA ÜYELİĞİ doğrulanan köylerin yalnız
+    // güncel yerleşim geometrileri: gerçek 1840 KAZA SINIRI OLARAK ÇİZİLMEZ.
+    // Tek ana haritada, belirgin kısmi kapsama katmanı.
+    void fetch('./historical/nfs/duzce_kocaeli_1840_nfs_belgeli_koy_alanlari.geojson?v=20261208',{cache:'no-cache'})
+      .then(r=>{if(!r.ok)throw Error('1840 NFS köy alanları HTTP '+r.status);return r.json()})
+      .then(fc=>{
+        if(kazaState.get(layer)!==state)return;
+        const coverage=L.geoJSON(fc,{pane,interactive:false,style:{
+          color:'#bd5b11',weight:2.4,dashArray:'5 3',opacity:1,
+          fill:true,fillColor:'#f5b45d',fillOpacity:.17,smoothFactor:0
+        }});
+        const labels=L.layerGroup();
+        const groups=new Map();
+        for(const feature of fc.features||[]){
+          const k=feature.properties?.tarihi_kaza;
+          if(!k)continue;
+          const center=interiorLabelPoint(feature.geometry.type,feature.geometry.coordinates);
+          if(!center)continue;
+          if(!groups.has(k))groups.set(k,[]);
+          groups.get(k).push(center);
+        }
+        for(const [k,pts] of groups){
+          const lat=pts.reduce((n,p)=>n+p.lat,0)/pts.length;
+          const lng=pts.reduce((n,p)=>n+p.lng,0)/pts.length;
+          const el=document.createElement('span');
+          el.textContent=k+' 1840 · '+pts.length+' KÖY';
+          el.title='NFS defterine göre kaza üyeliği bulunan köy alanları; tam tarihî kaza sınırı değildir';
+          L.tooltip({permanent:true,interactive:false,direction:'center',
+            className:'period-admin-name kaza',offset:[0,0]})
+            .setLatLng([lat,lng]).setContent(el).addTo(labels);
+        }
+        const both=L.layerGroup([coverage,labels]);
+        const refresh=()=>{
+          if(kazaState.get(layer)!==state)return;
+          const m=layer._map;if(!m)return;
+          const show=m.getZoom()>=8&&m.getBounds().intersects([[40.45,29.35],[41.15,31.95]]);
+          if(show&&!layer.hasLayer(both))both.addTo(layer);
+          if(!show&&layer.hasLayer(both))layer.removeLayer(both);
+        };
+        state.coverageLayer=both;state.coverageRefresh=refresh;state.map=layer._map;
+        if(state.map)state.map.on('zoomend moveend',refresh);
+        refresh();
+      }).catch(e=>console.warn('1840 belge destekli kaza köy alanları:',e));
+
     return loadKaza().then(data=>{
       if(kazaState.get(layer)!==state)return 0;
       const selected=kazaNames?new Set(kazaNames.map(v=>String(v||'').trim().toLocaleUpperCase('tr-TR'))):null;
