@@ -1,0 +1,66 @@
+{
+  "tarihi_kaza": "PALU",
+  "yil": 1841,
+  "defter": "BOA NFS.d.2687",
+  "kayit_turu": "ÇİFT LAKAP ÖRNEKLERİ — SÜLALE ADI SAYILMAZ",
+  "kaynak": "Süleyman Yapıcı, 1841 Nüfus Defterlerinde Palu, sayfa 245, 2018",
+  "aciklama": "Bu örnekler kişiye ait çift lakaplardır. Aile soyadı veya bağımsız sülale olarak OĞULLARI biçimine dönüştürülmez; tek ana haritada köye atanmaz.",
+  "records": [
+    {
+      "id": "palu-1841-cift-lakap-1",
+      "tarihi_lakap": "Batman Hacı",
+      "mahallesi": null,
+      "modern_konum": null,
+      "source_register": "NFS.d.2687",
+      "status": "BİLDİRİDE DOĞRULANAN ÇİFT LAKAP ÖRNEĞİ"
+    },
+    {
+      "id": "palu-1841-cift-lakap-2",
+      "tarihi_lakap": "Bendik Molla",
+      "mahallesi": null,
+      "modern_konum": null,
+      "source_register": "NFS.d.2687",
+      "status": "BİLDİRİDE DOĞRULANAN ÇİFT LAKAP ÖRNEĞİ"
+    },
+    {
+      "id": "palu-1841-cift-lakap-3",
+      "tarihi_lakap": "Bizar Çavuş",
+      "mahallesi": null,
+      "modern_konum": null,
+      "source_register": "NFS.d.2687",
+      "status": "BİLDİRİDE DOĞRULANAN ÇİFT LAKAP ÖRNEĞİ"
+    },
+    {
+      "id": "palu-1841-cift-lakap-4",
+      "tarihi_lakap": "Deveci Molla",
+      "mahallesi": null,
+      "modern_konum": null,
+      "source_register": "NFS.d.2687",
+      "status": "BİLDİRİDE DOĞRULANAN ÇİFT LAKAP ÖRNEĞİ"
+    },
+    {
+      "id": "palu-1841-cift-lakap-5",
+      "tarihi_lakap": "Huri Hoca",
+      "mahallesi": null,
+      "modern_konum": null,
+      "source_register": "NFS.d.2687",
+      "status": "BİLDİRİDE DOĞRULANAN ÇİFT LAKAP ÖRNEĞİ"
+    },
+    {
+      "id": "palu-1841-cift-lakap-6",
+      "tarihi_lakap": "Kıssa Saki",
+      "mahallesi": null,
+      "modern_konum": null,
+      "source_register": "NFS.d.2687",
+      "status": "BİLDİRİDE DOĞRULANAN ÇİFT LAKAP ÖRNEĞİ"
+    },
+    {
+      "id": "palu-1841-cift-lakap-7",
+      "tarihi_lakap": "Köse Molla",
+      "mahallesi": null,
+      "modern_konum": null,
+      "source_register": "NFS.d.2687",
+      "status": "BİLDİRİDE DOĞRULANAN ÇİFT LAKAP ÖRNEĞİ"
+    }
+  ]
+}
