@@ -1137,10 +1137,12 @@ function insertArchive(rec,audited=false){
    tarihî fihrist; doğrulanmamış güncel konum ASLA oluşturulmaz. */
 let kocaeliUnlocatedFihrist=[];
 let taskopru1936Administrative=[];
+let taskopruTmtSources=[];
 async function loadKocaeliHistoricalFihrist(){
- const [list,comparison]=await Promise.all([
+ const [list,comparison,tmt]=await Promise.all([
   json('./catalog/kocaeli_1840_nfs606_623_663_tarihi_fihrist_20261207.json'),
-  json('./catalog/kocaeli_taskopru_nfs663_1936_ad_esleme_20261207.json')
+  json('./catalog/kocaeli_taskopru_nfs663_1936_ad_esleme_20261207.json'),
+  json('./catalog/kocaeli_taskopru_tmt_divan_kaynak_eslestirmesi_20261207.json')
  ]);
  const seen=new Set();
  kocaeliUnlocatedFihrist=[];
@@ -1150,6 +1152,7 @@ async function loadKocaeliHistoricalFihrist(){
   seen.add(id);
   kocaeliUnlocatedFihrist.push(entry);
  }
+ taskopruTmtSources=tmt.records||[];
  taskopru1936Administrative=(comparison.administrative_1936?.groups||[]).flatMap(g=>g.places.map(name=>({name,unit:g.unit,year:1936})));
  if(finderOpen)renderFinder();
  return kocaeliUnlocatedFihrist.length;
@@ -1576,6 +1579,18 @@ function renderFinder(){
     ' · '+(row.defter||'')+' · KONUM TEYİTSİZ'+(row.tarihi_divan?' · DİVAN: '+row.tarihi_divan:''),
     open:()=>showKocaeliHistoricalFihrist(row)});
    count++;
+  }
+ }
+ // Taşköprü 19. yüzyıl temettuat divan kaynakları — sadece fon/defter.
+ if(!familyOnly){
+  for(const row of taskopruTmtSources){
+   const corpus=norm([row.tarihi_divan,row.tarihi_kaza,row.defter,'Kocaeli'].join(' '));
+   const match=temettuat?String(row.defter||'').endsWith('.'+temettuat)
+     :!register&&terms.every(term=>corpus.includes(term));
+   if(!match)continue;
+   choices.push({name:row.tarihi_divan+' DİVANI',info:'TARİHÎ TAŞKÖPRÜ · '+row.defter+' · KONUM TEYİTSİZ',
+    open:()=>{selectedPlace=null;$('detailTitle').textContent=row.tarihi_divan+' DİVANI';
+      $('detailBody').innerHTML='<div class="tiny">TAŞKÖPRÜ TARİHÎ DİVANI · KAZA SINIRI DOĞRULANMADI</div><div class="source"><b>BOA Defteri</b><div>'+esc(row.defter)+'</div></div>';setDetailOpen(true);}});
   }
  }
  // 1936 Taşköprü idarî devri: sadece tarihî bağlılık, 1840 NFS kaydı değil.
