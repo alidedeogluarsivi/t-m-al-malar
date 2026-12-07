@@ -13,24 +13,34 @@
     "kaza_toplam_erkek": 10058
   },
   "aktarilan": {
-    "kaynak_satiri": 100,
+    "kaynak_satiri": 166,
     "merkez_mahalle_satiri": 8,
-    "muslim_koy_satiri": 84,
-    "gayrimuslim_koy_satiri": 8,
-    "gunumuz_pasinler_kartina_baglanan_muslim_koy": 29
+    "muslim_koy_satiri": 121,
+    "gayrimuslim_koy_satiri": 37,
+    "gunumuz_pasinler_kartina_baglanan_muslim_koy": 29,
+    "her_iki_nufus_grubu_islenen_kart": 9
   },
   "dosyalar": [
     "catalog/hasankale_pasinler_1835_mlcrd2059_secilmis_koy_mahalle_20261208.json",
     "catalog/hasankale_pasinler_1835_mlcrd2059_tablo_ek_koyler_20261208.json",
-    "catalog/hasankale_pasinler_1835_mlcrd2059_29_dogrulanmis_guncel_kart_20261208.ndjson"
+    "catalog/hasankale_pasinler_1835_mlcrd2059_29_dogrulanmis_guncel_kart_20261208.ndjson",
+    "catalog/hasankale_pasinler_1835_mlcrd2059_tam_tablo_koyler_20261208.json"
   ],
-  "durum": "KISMİ İNDEKS: TAM 127 KÖY TEK TEK OKUNMADI",
+  "durum": "ÜMİT KILIÇ 2010 BASILI 253-257 KÖY NÜFUS TABLOLARININ TÜM SATIRLARI İNDEKSLENDİ; 1835 SINIR VE MODERN KONUM DENETİMİ AYRI",
   "eksik": [
-    "Makalede s.254 ve s.256 nüfus tablosunda yer alıp mevcut web metninden doğrudan çıkarılamayan köylerin tamamı",
-    "Tarihî kaza sınırı 1835 dönemine uygun komşu kaza üyelikleriyle doğrulanmadı",
-    "Makalede hane ve sülale transkripsiyonu bulunmadığından sülale adı eklenmedi",
-    "Gayrimüslim 1835 nüfus bilgileri köylere bağımsız grup olarak kaydedildi; Müslim sayılarıyla karıştırılmadı"
+    "Tüm 127 kırsal yerleşimin modern ilçe/mahallesi kanıtlanmadı; sadece 29'u güncel Pasinler kartına bağlandı",
+    "1835 tarihî Hasankale/Pasin-i Ulyâ kaza sınırı geometrisi mevcut veriyle çizilmedi",
+    "İcmal defteri kişiye ait aile lakabı/hane transkripsiyonu içermiyor; sülale uydurulmadı"
   ],
-  "dogrulama": "GitHub dosyaları, yerleşim kartı yükleyicisi ve HTML JS syntax kontrol edildi; canlı site gerçek tarayıcı testi yapılmadı",
-  "caveat": "Kaynak tablosundaki 127 sayısı, dosyada 127 birebir köy kayıt satırı bulunduğu anlamına gelmez; 100 satırdan sekizi merkez mahallesi, sekizi gayrimüslim köy nüfus satırıdır ve Müslim kayıtlarıyla aynı köyü tekrarlayabilir."
+  "dogrulama": "Github katalogu ve söz konusu harita kaynak bağlantısı doğrulanır; canlı tarayıcıda dağıtım kontrolü yok",
+  "caveat": "Kaynak tablosundaki 127 sayısı, dosyada 127 birebir köy kayıt satırı bulunduğu anlamına gelmez; 100 satırdan sekizi merkez mahallesi, sekizi gayrimüslim köy nüfus satırıdır ve Müslim kayıtlarıyla aynı köyü tekrarlayabilir.",
+  "toplam_sayi_tutarsizliklari": {
+    "kaynakta_muslim_koy_erkek": 6561,
+    "satirlar_toplami_muslim": 6549,
+    "kaynakta_gayrimuslim_koy_erkek": 2578,
+    "satirlar_toplami_gayrimuslim": 2568,
+    "kaynakta_merkez_erkek": 919,
+    "mahalle_satirlari_toplami": 953,
+    "aciklama": "Kaynağın tablolarındaki basılı toplam ile basılı satırların toplama sonucu birbirini tutmuyor; hiçbiri sessizce değiştirilmedi. KALBULAS iki ayrı Müslim satırı olarak korundu."
+  }
 }
