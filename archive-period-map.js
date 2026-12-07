@@ -101,6 +101,8 @@
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
       if(previous.map&&previous.coverageRefresh)previous.map.off('zoomend moveend',previous.coverageRefresh);
       if(previous.coverageLayer)layer.removeLayer(previous.coverageLayer);
+      if(previous.yilanlicaLayer)layer.removeLayer(previous.yilanlicaLayer);
+      if(previous.map&&previous.yilanlicaRefresh)previous.map.off('zoomend moveend',previous.yilanlicaRefresh);
       if(previous.map&&previous.comparisonRefresh)previous.map.off('zoomend moveend',previous.comparisonRefresh);
       if(previous.comparisonLabels)layer.removeLayer(previous.comparisonLabels);
       if(previous.modern1936Layer)layer.removeLayer(previous.modern1936Layer);
@@ -110,6 +112,27 @@
     }
     const state={token:(previous?.token||0)+1,labels:L.layerGroup().addTo(layer),outlines:L.layerGroup().addTo(layer),map:layer._map,refresh:null};
     kazaState.set(layer,state);
+    // Yılanlıca 1831–1841: 13 tarihî divana bağlı 24 GÜNCEL köy alanı.
+    // Sınırları 1831 kazası gibi birleştirme; karşılaştırma katmanı.
+    void fetch('./historical/nfs/yilanlica_1831_1841_divan_guncel_koy_alanlari.geojson?v=20261208',{cache:'no-cache'})
+      .then(r=>{if(!r.ok)throw Error('Yılanlıca köy kapsamı HTTP '+r.status);return r.json()})
+      .then(fc=>{
+        if(kazaState.get(layer)!==state)return;
+        const coverage=L.geoJSON(fc,{pane,interactive:false,style:{
+          color:'#3567b5',weight:2,dashArray:'5 5',opacity:.9,
+          fill:true,fillColor:'#83a8e3',fillOpacity:.09,smoothFactor:0
+        }});
+        const refresh=()=>{
+          if(kazaState.get(layer)!==state)return;
+          const m=layer._map;if(!m)return;
+          const show=m.getZoom()>=9&&m.getBounds().intersects([[41.19,31.8],[41.42,32.18]]);
+          if(show&&!layer.hasLayer(coverage))coverage.addTo(layer);
+          else if(!show&&layer.hasLayer(coverage))layer.removeLayer(coverage);
+        };
+        state.yilanlicaLayer=coverage;state.yilanlicaRefresh=refresh;state.map=layer._map;
+        if(state.map)state.map.on('zoomend moveend',refresh);refresh();
+      }).catch(e=>console.warn('Yılanlıca tarihî divan/köy kapsam alanı:',e));
+
     // BOA 1840 NFS fihristindeki KAZA ÜYELİĞİ doğrulanan köylerin yalnız
     // güncel yerleşim geometrileri: gerçek 1840 KAZA SINIRI OLARAK ÇİZİLMEZ.
     // Tek ana haritada, belirgin kısmi kapsama katmanı.
