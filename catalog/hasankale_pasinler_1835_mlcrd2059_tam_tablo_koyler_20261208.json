@@ -3,7 +3,7 @@
   "year": 1835,
   "kaza": "PASİN-İ ULYÂ / HASANKALE",
   "source_url": "https://dergipark.org.tr/en/download/article-file/33499",
-  "kapsam": "EK 1 VE EK 2 SATIRLARI: 8 merkez mahallesi, 121 Müslim köy, 37 gayrimüslim köy/çiftlik; ortak yerleşim adları çift nüfus grubu olarak saklanır.",
+  "kapsam": "EK 1 VE EK 2: 8 merkez mahallesi, 121 Müslim köy satırı (KALBULAS iki ayrı satır), 37 gayrimüslim köy/çiftlik satırı; modern eşleşme sadece doğrulanmış kayıtlarda.",
   "total_source": {
     "muslim_koy": 6561,
     "gayrimuslim_koy": 2578,
@@ -11,13 +11,16 @@
     "genel_erkek": 10058
   },
   "row_sum": {
-    "muslim_koy": 6495,
+    "muslim_koy": 6549,
     "gayrimuslim_koy": 2568,
     "mahalle": 953
   },
   "ambiguities": [
-    "Kaynakta TİZGİ hem merkez mahallesi hem köy listesinde yer alır; merkez toplamı 919 olduğundan TİZGİ 34 kişi mahalle toplamından hariç görünüyor.",
-    "Gayrimüslim satırları toplamı ile makalenin beyan ettiği 2578 arasındaki fark varsa, kaynak PDF'nin tablo/özet tutarsızlığı ayrıca incelenmeli."
+    "Makale s.247 merkez mahalleleri satırları 953, aynı tablonun belirtilen toplamı 919; aradaki 34, TİZGİ mahallesinin satırı ile aynıdır. Kaynak toplamı değiştirilmedi.",
+    "Makale s.253 KALBULAS (25) ve s.254 KALBULAS (54) iki farklı kaynak satırıdır; aynı köy olduğu iddia edilmez.",
+    "Makale s.253-256 121 Müslim yerleşim satırının yazılı toplamı 6549; kaynak belirtilen toplam 6561 (12 fark).",
+    "Makale s.256-257 37 gayrimüslim yerleşim satırının yazılı toplamı 2568; kaynak belirtilen toplam 2578 (10 fark).",
+    "Güncel coğrafyaya eşlenmeyen kaza köyleri haritada uydurulmuş noktaya yerleştirilmedi."
   ],
   "records": [
     {
@@ -2375,6 +2378,22 @@
       "gunumuz_ilce": null,
       "kaynak_sayfa": 257,
       "sulaleler": []
+    },
+    {
+      "id": "hasankale-1835-254-kalbulas-ayri-satir",
+      "tarihi_kaza": "HASANKALE / PASİNLER",
+      "tarihi_yerlesim": "KALBULAS",
+      "tur": "KARYE",
+      "erkek": 54,
+      "nufus_grubu": "MÜSLİM",
+      "year": 1835,
+      "defter": "ML.CRD.2059",
+      "gunumuz_koy": null,
+      "gunumuz_ilce": null,
+      "kaynak_sayfa": 254,
+      "konum_durumu": "KONUM DOĞRULANMADI; GÜNCEL İLÇE/KÖY AÇIKÇA TEYİT EDİLMEDİ",
+      "sulaleler": [],
+      "source_note": "Makalede s.253 KALBULAS 25 erkek ve s.254 KALBULAS 54 erkek olarak iki ayrı nüfus satırı. Köy aynı mı mükerrer ad mı teyit edilmedi; birleştirilmez."
     }
   ]
 }
