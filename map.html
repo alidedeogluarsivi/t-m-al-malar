@@ -1133,6 +1133,45 @@ function insertArchive(rec,audited=false){
  if(rec.id && dest.some(existing=>existing.id===rec.id))return;
  dest.push(rec);
 }
+/* Kocaeli 1840: ayrı sayfa/il menüsü yerine mevcut tek harita aramasında
+   tarihî fihrist; doğrulanmamış güncel konum ASLA oluşturulmaz. */
+let kocaeliUnlocatedFihrist=[];
+async function loadKocaeliHistoricalFihrist(){
+ const [list,comparison]=await Promise.all([
+  json('./catalog/kocaeli_1840_nfs606_623_663_tarihi_fihrist_20261207.json'),
+  json('./catalog/kocaeli_taskopru_nfs663_1936_ad_esleme_20261207.json')
+ ]);
+ const seen=new Set();
+ kocaeliUnlocatedFihrist=[];
+ for(const entry of [...(list.records||[]),...(comparison.records||[])]){
+  const id=[entry.defter,entry.tarihi_kaza,entry.tarihi_karye,entry.varak].join('|');
+  if(seen.has(id))continue;
+  seen.add(id);
+  kocaeliUnlocatedFihrist.push(entry);
+ }
+ if(finderOpen)renderFinder();
+ return kocaeliUnlocatedFihrist.length;
+}
+function showKocaeliHistoricalFihrist(entry){
+ selectedPlace=null;
+ $('detailTitle').textContent=entry.tarihi_karye||'TARİHÎ KÖY';
+ const fields=[
+  ['Tarihî kaza',entry.tarihi_kaza],
+  ['Tarihî divan',entry.tarihi_divan],
+  ['BOA defteri',entry.defter?'BOA '+entry.defter:null],
+  ['Miladî yıl',entry.yil],
+  ['Varak / sayfa',entry.varak??entry.sayfa],
+  ['Hane',entry.hane],
+  ['Erkek',entry.erkek],
+  ['1936 tarihî adı',entry.ad_1936],
+  ['1936 idarî bağlantısı',entry.idari_bag_1936]
+ ];
+ $('detailBody').innerHTML='<div class="tiny">KONUM DOĞRULANMADI · KAZA SINIRI İLE KARIŞTIRILMAZ · KAYNAK FİHRİSTİ</div>'+fields
+  .filter(([,v])=>v!==null&&v!==undefined&&String(v).trim())
+  .map(([title,value])=>'<div class="source"><b>'+esc(title)+'</b><div>'+esc(value)+'</div></div>').join('');
+ setDetailOpen(true);
+}
+
 // Tokat Excel fihristlerinden yalnız güncel yerleşim adı tekil olarak doğrulananlar kartlara bağlanır.
 let tokatExcelLoaded=false;
 let tokatUnmatchedFihrist=[];
@@ -1523,6 +1562,20 @@ function renderFinder(){
     open:()=>Cankiri1833Overlay.open(row.mahalle)});
   }
  }
+ // Kocaeli NFS.d.606, 623 ve 663 konumsuz tarihî fihristleri ana aramada.
+ if(!temettuat&&!familyOnly){
+  let count=0;
+  for(const row of kocaeliUnlocatedFihrist){
+   if(count>=70)break;
+   const doc=String(row.defter||'').match(/NFS\.d\.(\d+)/i)?.[1]||'';
+   const corpus=norm([row.tarihi_karye,row.tarihi_kaza,row.tarihi_divan,row.ad_1936,row.idari_bag_1936,row.defter,'Kocaeli'].filter(Boolean).join(' '));
+   if(register ? doc!==String(register) : !terms.every(term=>corpus.includes(term)))continue;
+   choices.push({name:row.tarihi_karye,info:'KOCAELİ · TARİHÎ '+row.tarihi_kaza+
+    ' · '+(row.defter||'')+' · KONUM TEYİTSİZ'+(row.tarihi_divan?' · DİVAN: '+row.tarihi_divan:''),
+    open:()=>showKocaeliHistoricalFihrist(row)});
+   count++;
+  }
+ }
  // Historical Excel rows without a verified modern location stay searchable here,
  // rather than being falsely plotted at an unrelated same-named village.
  if(!temettuat&&!familyOnly){
@@ -1677,6 +1730,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   resetCountry();
   void loadTokatExcelCards().catch(error=>console.warn('Tokat Excel yerleşim fihristi yüklenemedi',error));
   void loadRegionalNfsCards().catch(error=>console.warn('Sakarya / Düzce NFS fihrist kartları:',error));
+  void loadKocaeliHistoricalFihrist().catch(error=>console.warn('Kocaeli 1840 tarihî fihrist araması:',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
