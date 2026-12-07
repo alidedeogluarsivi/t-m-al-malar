@@ -101,11 +101,39 @@
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
       if(previous.map&&previous.comparisonRefresh)previous.map.off('zoomend moveend',previous.comparisonRefresh);
       if(previous.comparisonLabels)layer.removeLayer(previous.comparisonLabels);
+      if(previous.modern1936Layer)layer.removeLayer(previous.modern1936Layer);
+      if(previous.map&&previous.modern1936Refresh)previous.map.off('zoomend moveend',previous.modern1936Refresh);
       layer.removeLayer(previous.labels);
       layer.removeLayer(previous.outlines);
     }
     const state={token:(previous?.token||0)+1,labels:L.layerGroup().addTo(layer),outlines:L.layerGroup().addTo(layer),map:layer._map,refresh:null};
     kazaState.set(layer,state);
+    // Taşköprü: gerçek GÜNCEL mahalle geometrileriyle 1936 idarî köy listesi
+    // karşılaştırması. 1840 kaza sınırı değildir. Yakınlaştırmadan çizilmez.
+    void fetch('./historical/nfs/taskopru_1936_koy_guncel_geometri_karsilastirma.geojson?v=20261207')
+      .then(r=>{if(!r.ok)throw Error('Taşköprü 1936 geometri HTTP '+r.status);return r.json()})
+      .then(fc=>{
+        if(kazaState.get(layer)!==state)return;
+        const modern=L.geoJSON(fc,{
+          pane,interactive:false,
+          style:f=>({color:'#a85e15',weight:1.65,dashArray:'3 4',
+            fillColor:'#e7a84d',fillOpacity:.10,opacity:.87,smoothFactor:0})
+        });
+        const refreshModern=()=>{
+          if(kazaState.get(layer)!==state)return;
+          const map=layer._map;if(!map)return;
+          const shouldShow=map.getZoom()>=9&&map.getBounds().intersects([[40.73,29.48],[41.00,29.94]]);
+          if(shouldShow&&!layer.hasLayer(modern))modern.addTo(layer);
+          else if(!shouldShow&&layer.hasLayer(modern))layer.removeLayer(modern);
+        };
+        state.modern1936Layer=modern;
+        state.modern1936Refresh=refreshModern;
+        state.map=layer._map;
+        if(state.map)state.map.on('zoomend moveend',refreshModern);
+        refreshModern();
+      })
+      .catch(e=>console.warn('Taşköprü 1936 köy-geometri karşılaştırması:',e));
+
     // 1899 tarihli İzmit/Bolu sınırları, 1840–1842 NFS kazası sanılmasın.
     // Tek ana haritada yalnız karşılaştırma katmanı; ayrı il menüsü açılmaz.
     void fetch('./historical/nfs/izmit_bolu_1899_kaza_karsilastirma.geojson?v=20261207')
