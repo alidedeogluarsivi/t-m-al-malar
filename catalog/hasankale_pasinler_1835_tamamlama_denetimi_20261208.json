@@ -1,0 +1,36 @@
+{
+  "tarih": "2026-12-08",
+  "bolge": "ERZURUM / PASİNLER (HASANKALE)",
+  "miladi_yil": 1835,
+  "arsiv_kunyesi": "BOA ML.CRD.2059",
+  "arastirma": "Ümit Kılıç, XIX. Yüzyılın İlk Yarısında Pasinler ve Köylerinin Demografik ve İskân Yapısı, 2010",
+  "kapsam_kaynakta": {
+    "kaza_mahallesi": 8,
+    "kaza_koy_sayisi": 127,
+    "merkez_muslim_erkek": 919,
+    "koy_muslim_erkek": 6561,
+    "koy_gayrimuslim_erkek": 2578,
+    "kaza_toplam_erkek": 10058
+  },
+  "aktarilan": {
+    "kaynak_satiri": 100,
+    "merkez_mahalle_satiri": 8,
+    "muslim_koy_satiri": 84,
+    "gayrimuslim_koy_satiri": 8,
+    "gunumuz_pasinler_kartina_baglanan_muslim_koy": 29
+  },
+  "dosyalar": [
+    "catalog/hasankale_pasinler_1835_mlcrd2059_secilmis_koy_mahalle_20261208.json",
+    "catalog/hasankale_pasinler_1835_mlcrd2059_tablo_ek_koyler_20261208.json",
+    "catalog/hasankale_pasinler_1835_mlcrd2059_29_dogrulanmis_guncel_kart_20261208.ndjson"
+  ],
+  "durum": "KISMİ İNDEKS: TAM 127 KÖY TEK TEK OKUNMADI",
+  "eksik": [
+    "Makalede s.254 ve s.256 nüfus tablosunda yer alıp mevcut web metninden doğrudan çıkarılamayan köylerin tamamı",
+    "Tarihî kaza sınırı 1835 dönemine uygun komşu kaza üyelikleriyle doğrulanmadı",
+    "Makalede hane ve sülale transkripsiyonu bulunmadığından sülale adı eklenmedi",
+    "Gayrimüslim 1835 nüfus bilgileri köylere bağımsız grup olarak kaydedildi; Müslim sayılarıyla karıştırılmadı"
+  ],
+  "dogrulama": "GitHub dosyaları, yerleşim kartı yükleyicisi ve HTML JS syntax kontrol edildi; canlı site gerçek tarayıcı testi yapılmadı",
+  "caveat": "Kaynak tablosundaki 127 sayısı, dosyada 127 birebir köy kayıt satırı bulunduğu anlamına gelmez; 100 satırdan sekizi merkez mahallesi, sekizi gayrimüslim köy nüfus satırıdır ve Müslim kayıtlarıyla aynı köyü tekrarlayabilir."
+}
