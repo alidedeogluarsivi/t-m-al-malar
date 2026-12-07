@@ -284,6 +284,8 @@
     "catalog/kaza_sulale_verified_20261111.ndjson": 37,
     "catalog/kaza_yerlesim_eslesmeleri_20261127.ndjson": 0,
     "catalog/kesap_1131_ek1_sulaleler_20261112.ndjson": 206,
+    "catalog/kilis_1904_1908_dokuz_nahiye_tarihi_karyeler_20261208.ndjson": 0,
+    "catalog/kilis_nfs3724_3727_1904_mahalle_nahiye_denetimi_20261208.ndjson": 0,
     "catalog/kirmasti_celtikci_1839_nfs1462_39_hane_82_erkek_20261202.ndjson": 28,
     "catalog/kirsehir_1830_1831_nfs3526_122_tarihi_yerlesim_20261125.ndjson": 0,
     "catalog/kirsehir_1845_tmt798_27koy_6mahalle_20261125.ndjson": 46,
@@ -411,7 +413,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 37131,
+  "source_rows": 37644,
   "family_mentions": 86733,
   "export_rows": 74577,
   "candidate": 17456,
