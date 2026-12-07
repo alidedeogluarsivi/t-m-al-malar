@@ -1,0 +1,67 @@
+{
+  "il": "Kocaeli",
+  "not": "NFS.d.617 için depoda 29 kayıtlı 1841 Gökbüze fihristi bulunur. Diğer defterlerin tam köy fihristleri bu çalışmada elde bulunmadığından köy ataması yapılmadı. Defter numaraları araştırma envanteridir; kayıt yayınlanmış anlamına gelmez.",
+  "nfs_envanteri": [
+    {
+      "defter": "NFS.d.580",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.582",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.583",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.584",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.586",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.589",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.590",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.591",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.592",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.617",
+      "yerlesimler_yayinlandi": true,
+      "kayit_durumu": "29 KAYIT - DEPO FİHRİSTİ"
+    },
+    {
+      "defter": "NFS.d.668",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    },
+    {
+      "defter": "NFS.d.670",
+      "yerlesimler_yayinlandi": false,
+      "kayit_durumu": "FİHRİST İNCELENMELİ"
+    }
+  ],
+  "kaynak": "https://www.kocaeli.bel.tr/files/uploads/documents/1764854550_kocaeliansiklopedisicilt3-son-04122025pdf.pdf"
+}
