@@ -99,6 +99,7 @@
     const previous=kazaState.get(layer);
     if(previous){
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
+      if(previous.map&&previous.comparisonRefresh)previous.map.off('zoomend moveend',previous.comparisonRefresh);
       layer.removeLayer(previous.labels);
       layer.removeLayer(previous.outlines);
     }
@@ -136,14 +137,9 @@
               .setLatLng([item.center.lat,item.center.lng]).setContent(label).addTo(comparisonLabels);
           }
         };
-        const originalRefresh=state.refresh;
-        if(state.map&&originalRefresh)state.map.off('zoomend moveend',originalRefresh);
-        if(state.map&&originalRefresh){
-          state.refresh=()=>{originalRefresh();refresh1899();};
-          state.map.on('zoomend moveend',state.refresh);
-        }else if(layer._map){
-          state.refresh=refresh1899;state.map=layer._map;state.map.on('zoomend moveend',refresh1899);
-        }
+        state.comparisonRefresh=refresh1899;
+        state.map=layer._map;
+        if(state.map)state.map.on('zoomend moveend',refresh1899);
         refresh1899();
       })
       .catch(error=>console.warn('1899 İzmit/Bolu karşılaştırma sınırları:',error));
