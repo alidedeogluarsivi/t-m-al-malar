@@ -104,6 +104,49 @@
     }
     const state={token:(previous?.token||0)+1,labels:L.layerGroup().addTo(layer),outlines:L.layerGroup().addTo(layer),map:layer._map,refresh:null};
     kazaState.set(layer,state);
+    // 1899 tarihli İzmit/Bolu sınırları, 1840–1842 NFS kazası sanılmasın.
+    // Tek ana haritada yalnız karşılaştırma katmanı; ayrı il menüsü açılmaz.
+    void fetch('./historical/nfs/izmit_bolu_1899_kaza_karsilastirma.geojson?v=20261207')
+      .then(r=>{if(!r.ok)throw Error('1899 sınırı HTTP '+r.status);return r.json()})
+      .then(fc=>{
+        if(kazaState.get(layer)!==state)return;
+        const comparisonLabels=L.layerGroup().addTo(state.labels);
+        const views=[];
+        for(const feature of fc.features||[]){
+          if(!feature.geometry||!['Polygon','MultiPolygon'].includes(feature.geometry.type))continue;
+          const line=L.geoJSON(feature,{pane,interactive:false,style:{
+            color:'#554e92',weight:2.7,dashArray:'8 5',opacity:0.9,fill:false,smoothFactor:0
+          }}).addTo(state.outlines);
+          const center=interiorLabelPoint(feature.geometry.type,feature.geometry.coordinates);
+          if(center)views.push({center,name:String(feature.properties?.name||'')});
+        }
+        const refresh1899=()=>{
+          if(kazaState.get(layer)!==state)return;
+          comparisonLabels.clearLayers();
+          const map=layer._map;
+          if(!map||map.getZoom()<9)return;
+          const bounds=map.getBounds();
+          for(const item of views){
+            if(!bounds.contains([item.center.lat,item.center.lng]))continue;
+            const label=document.createElement('span');
+            label.textContent=item.name+' · 1899';
+            label.title='1899 tarihli idarî karşılaştırma sınırı; 1840 NFS kazası değildir';
+            L.tooltip({permanent:true,direction:'center',interactive:false,
+              className:'period-admin-name kaza',offset:[0,0]})
+              .setLatLng([item.center.lat,item.center.lng]).setContent(label).addTo(comparisonLabels);
+          }
+        };
+        const originalRefresh=state.refresh;
+        if(state.map&&originalRefresh)state.map.off('zoomend moveend',originalRefresh);
+        if(state.map&&originalRefresh){
+          state.refresh=()=>{originalRefresh();refresh1899();};
+          state.map.on('zoomend moveend',state.refresh);
+        }else if(layer._map){
+          state.refresh=refresh1899;state.map=layer._map;state.map.on('zoomend moveend',refresh1899);
+        }
+        refresh1899();
+      })
+      .catch(error=>console.warn('1899 İzmit/Bolu karşılaştırma sınırları:',error));
     return loadKaza().then(data=>{
       if(kazaState.get(layer)!==state)return 0;
       const selected=kazaNames?new Set(kazaNames.map(v=>String(v||'').trim().toLocaleUpperCase('tr-TR'))):null;
