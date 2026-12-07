@@ -5,7 +5,7 @@
   "kaynak_kitap": "Palu 1841 Nüfus ve Toplum Yapısı, Süleyman Yapıcı",
   "kitap_tam_lakap_listesi_sayfalari": "1068-1071",
   "kitapta_belirtilen_yaklasik_lakap_sayisi": 410,
-  "siteye_aktarilan_ornek_sayisi": 79,
+  "siteye_aktarilan_ornek_sayisi": 80,
   "durum": "KISMİ - TAM LİSTEYE ERİŞİLMEDİ",
   "kisit": "Scribd önizlemesi ve 2018 bildirisi tam 410 lakap listesini içermiyor. Kaynağa erişilmeyen isimler uydurularak aktarılmaz.",
   "kaynak_url": [
@@ -17,8 +17,11 @@
   "kaynak_gerekcesi": "Süleyman Yapıcı'nın 1841 Nüfus Defterlerinde Palu bildirisi s. 244-246; kitap 1068-1071 tam lakap listesi henüz erişilemedi.",
   "cift_lakap_kaynak_dosyasi": "catalog/palu_1841_nfs2687_cift_lakap_kaynak_denetimi_20261208.json",
   "kaynak_metni_yeniden_karsilastirma": "Süleyman Yapıcı, 1841 Nüfus Defterlerinde Palu, 2018, s.244-245 (Fırat Üniversitesi); 79 örnek, 7 çift lakap; 410 yaklaşık toplam",
-  "kaynak_ornekleri_duzeltilen_okunus_adedi": 14,
+  "kaynak_ornekleri_duzeltilen_okunus_adedi": 0,
   "tam_liste_durumu": "EKSİK: 2016 kitap s.1068-1071 tam lakap listesi hiçbir erişilebilir metin nüshasında okunamadı",
   "uyari": "79 örnek sadece 2018 bildirisinde zikredilen lakaplar; 410 tam liste olduğu iddia edilemez. OĞULLARI biçimi gösterim standardıdır, özgün lakap ayrı alanda tutulur. Mahalle/hane uydurulmadı.",
-  "duzeltme_notu": "14 kaynak kaydının okunuşu düzeltilmiştir; İnoğlu için iki aşamalı düzeltme aynı tek kayıt üzerinde yapıldığı için 15 işlem, 14 kayıt vardır."
+  "duzeltme_notu": "14 kaynak kaydının okunuşu düzeltilmiştir; İnoğlu için iki aşamalı düzeltme aynı tek kayıt üzerinde yapıldığı için 15 işlem, 14 kayıt vardır.",
+  "onceki_duzeltmeler_geri_alindi": 14,
+  "yeni_dogrulanan_lakap": "Caroluoğlu; S. Yapıcı, 1841 Nüfus Defterlerinde Palu, bildiri s.254",
+  "dogrulama_notu": "2018 bildirisinin basılı s.245 ve s.254 metni esas alındı. Önceki 14 düzeltmenin orijinal kaynak yazılışlarıyla örtüşmediği anlaşıldığı için geri alındı. 80 sayı yaklaşık 410 tam liste değildir."
 }
