@@ -23,5 +23,31 @@
   "duzeltme_notu": "14 kaynak kaydının okunuşu düzeltilmiştir; İnoğlu için iki aşamalı düzeltme aynı tek kayıt üzerinde yapıldığı için 15 işlem, 14 kayıt vardır.",
   "onceki_duzeltmeler_geri_alindi": 14,
   "yeni_dogrulanan_lakap": "Caroluoğlu; S. Yapıcı, 1841 Nüfus Defterlerinde Palu, bildiri s.254",
-  "dogrulama_notu": "2018 bildirisinin basılı s.245 ve s.254 metni esas alındı. Önceki 14 düzeltmenin orijinal kaynak yazılışlarıyla örtüşmediği anlaşıldığı için geri alındı. 80 sayı yaklaşık 410 tam liste değildir."
+  "dogrulama_notu": "2018 bildirisinin basılı s.245 ve s.254 metni esas alındı. Önceki 14 düzeltmenin orijinal kaynak yazılışlarıyla örtüşmediği anlaşıldığı için geri alındı. 80 sayı yaklaşık 410 tam liste değildir.",
+  "son_kontrol_tarihi": "2026-12-08",
+  "dogrulanan_erisim_kanallari": [
+    {
+      "ad": "Scribd",
+      "url": "https://www.scribd.com/document/843552195/PALU-1841-Nufus-Ve-Toplum-Yapisi-Suleyma",
+      "durum": "32 sayfa önizleme; 1068-1071 lakap listesi erişilebilir değil"
+    },
+    {
+      "ad": "Academia",
+      "url": "https://www.academia.edu/33724330/PALU_1841_N%C3%BCfus_ve_Toplum_Yap%C4%B1s%C4%B1_S%C3%BCleyman_YAPICI_%C4%B0SBN_978_605_65532_0_2",
+      "durum": "İçindekilerde lakap listesinin sayfa yeri doğrulandı; tam liste çıkarılamadı"
+    },
+    {
+      "ad": "Fırat Üniversitesi",
+      "url": "https://web.firat.edu.tr/harput/sempozyum/4-1/26.%20Suleyman%20Yapici.pdf",
+      "durum": "2018 bildiri s.245 ve s.254 örnek lakaplar mevcut; yaklaşık 410'luk tam liste yok"
+    },
+    {
+      "ad": "Türk Tarih Kurumu Kütüphanesi",
+      "url": "https://kutuphane.ttk.gov.tr/details?id=602324&materialType=KT&query=T%C3%BCrkiye__N%C3%BCfus__Tarih",
+      "durum": "Basılı eser katalogda A.IX/5268; dijital tam lakap sayfaları erişilebilir değil"
+    }
+  ],
+  "kapsam_durumu": "TAM LİSTE ÇIKARILAMADI - 80 kaynakta örnek olarak zikredilen lakap/kişi sıfatı; 410 tam aile sülalesi değildir",
+  "kalan_is": "Basılı eser 1068-1071 sayfalarının metnini inceleyip her adı orijinal imlayla eşleştirme, mükerrerlik kontrolü, mahalle-hane teyidi, ardından sözlük güncellemesi",
+  "yanit_durumu": "Kesin olmayan adlar veya kaynakta görünmeyen yaklaşık 330 lakap uydurulmayacak"
 }
