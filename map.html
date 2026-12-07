@@ -1356,7 +1356,7 @@ async function loadBardas1843Source(){
  insertArchive({
   id:'konya-bardas-1843-belviran-source',
   il:'Konya',ilce:'Güneysınır',koy:'Bardas',
-  tarihi_kaza:'BELVİRAN',tarihi_karye:'BARDAS',
+  tarihi_kaza:'BELVİRAN',tarihi_karye:'BARDAS',alternatif_ad:'ALANÖZÜ',
   arsiv_karti:true,eslesme_kesin:true,
   defterler:[],sulaleler:[]
  },true);
@@ -1699,7 +1699,7 @@ function renderFinder(){
  for(const p of familyOnly?[]:[...archivePointList,...publishedPlaces.values()]){
   const matchingRecords=records.get(pointKey(p.il,p.ilce,p.name))||[];
   const historicalNames=matchingRecords.flatMap(row=>[
-   row.tarihi_karye,row.tarihi_kaza,row.mahalle,
+   row.tarihi_karye,row.tarihi_kaza,row.mahalle,row.alternatif_ad,
    ...(row.defterler||[]).flatMap(d=>[d.tarihi_ad,d.kayit_adi,d.tarihi_kaza,d.tarihi_nahiye,d.divan,d.koy_alti])
   ]).filter(Boolean);
   const label=norm([p.name,p.il,p.ilce,...historicalNames].join(' '));
