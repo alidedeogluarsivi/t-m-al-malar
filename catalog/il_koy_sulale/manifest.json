@@ -1,5 +1,5 @@
 {
-  "source_count": 405,
+  "source_count": 406,
   "province_count": 57,
   "provinces": {
     "03": {
@@ -354,10 +354,10 @@
     },
     "67": {
       "il": "ZONGULDAK",
-      "ilce": 5,
-      "koy": 9,
+      "ilce": 6,
+      "koy": 22,
       "confirmed_family_places": 68,
-      "candidate_family_places": 0
+      "candidate_family_places": 416
     },
     "18": {
       "il": "ÇANKIRI",
