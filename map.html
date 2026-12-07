@@ -711,6 +711,27 @@ async function loadNationalArchive(refresh=false){
   }
   console.info('1834 Terme aileleri resmi koordinatlarda:',linked);
  }catch(error){console.warn('Terme 1834 sülale haritası:',error)}
+ // Sürmene 1836, BOA NFS.d.1147: 49 source cards and 31 grounded map points.
+ // Keep joint census totals on joint cards; never duplicate them over child villages.
+ try {
+  const response=await fetch('./catalog/surmene_1836_nfs1147_harita_kartlari_20261208.ndjson?v=20261208',{signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const text=await response.text();
+  for(const line of text.split(/\r?\n/)){
+   if(!line.trim())continue;
+   const row=JSON.parse(line);
+   insertArchive(row,true);
+   const coords=row.konum;
+   if(!row.eslesme_kesin||!Array.isArray(coords)||coords.length!==2||!coords.every(Number.isFinite))continue;
+   const k=pointKey(row.il,row.ilce,row.koy);
+   const existing=archivePoints.get(k);
+   const target=existing||{name:row.koy,il:row.il,ilce:row.ilce,lat:coords[1],lng:coords[0],families:[],refs:[],kazas:[]};
+   if(!Number.isFinite(target.lat)||!Number.isFinite(target.lng)){target.lat=coords[1];target.lng=coords[0]}
+   const refs=target.refs||(target.refs=[]);
+   if(!refs.some(x=>Number(x[0])===1147&&norm(x[1])===norm('Sürmene')))refs.push([1147,'Sürmene']);
+   archivePoints.set(k,target);
+  }
+ }catch(error){console.warn('Sürmene 1836 NFS.d.1147 harita kartları yüklenemedi:',error)}
  // National archive and individual district geometry can finish in either order.
  for(const geometryPoints of loadedPoints.values())reconcileOfficialNfsPoints(geometryPoints);
  archivePointList=[...archivePoints.values()].filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng));
