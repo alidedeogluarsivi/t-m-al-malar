@@ -1136,6 +1136,7 @@ function insertArchive(rec,audited=false){
 /* Kocaeli 1840: ayrı sayfa/il menüsü yerine mevcut tek harita aramasında
    tarihî fihrist; doğrulanmamış güncel konum ASLA oluşturulmaz. */
 let kocaeliUnlocatedFihrist=[];
+let taskopru1936Administrative=[];
 async function loadKocaeliHistoricalFihrist(){
  const [list,comparison]=await Promise.all([
   json('./catalog/kocaeli_1840_nfs606_623_663_tarihi_fihrist_20261207.json'),
@@ -1149,6 +1150,7 @@ async function loadKocaeliHistoricalFihrist(){
   seen.add(id);
   kocaeliUnlocatedFihrist.push(entry);
  }
+ taskopru1936Administrative=(comparison.administrative_1936?.groups||[]).flatMap(g=>g.places.map(name=>({name,unit:g.unit,year:1936})));
  if(finderOpen)renderFinder();
  return kocaeliUnlocatedFihrist.length;
 }
@@ -1573,6 +1575,19 @@ function renderFinder(){
    choices.push({name:row.tarihi_karye,info:'KOCAELİ · TARİHÎ '+row.tarihi_kaza+
     ' · '+(row.defter||'')+' · KONUM TEYİTSİZ'+(row.tarihi_divan?' · DİVAN: '+row.tarihi_divan:''),
     open:()=>showKocaeliHistoricalFihrist(row)});
+   count++;
+  }
+ }
+ // 1936 Taşköprü idarî devri: sadece tarihî bağlılık, 1840 NFS kaydı değil.
+ if(!temettuat&&!familyOnly&&!register){
+  let count=0;
+  for(const row of taskopru1936Administrative){
+   if(count>=20)break;
+   const corpus=norm([row.name,row.unit,'Taşköprü','Kocaeli','1936'].join(' '));
+   if(!terms.every(term=>corpus.includes(term)))continue;
+   choices.push({name:row.name,info:'1936 · '+row.unit+' · 1840 KAZA SINIRI DEĞİLDİR',
+    open:()=>{selectedPlace=null;$('detailTitle').textContent=row.name;
+      $('detailBody').innerHTML='<div class="tiny">1936 İDARÎ BAĞLILIK — 1840 NFS KAYDI DEĞİL</div><div class="source"><b>1936 idarî birimi</b><div>'+esc(row.unit)+'</div></div><div class="source"><b>Kaynak</b><div>BCA 30.11.1.0 / 107.31.4 · 12 EYLÜL 1936</div></div>';setDetailOpen(true);}});
    count++;
   }
  }
