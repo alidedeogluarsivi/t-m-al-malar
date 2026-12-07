@@ -1236,6 +1236,27 @@ function showPdfOdemisHistorical(r){
 
 /* Kocaeli 1840: ayrı sayfa/il menüsü yerine mevcut tek harita aramasında
    tarihî fihrist; doğrulanmamış güncel konum ASLA oluşturulmaz. */
+/* PALU 1841 NFS.d.2687 / 2688:
+   Kitabın erişilebilir içindekilerindeki tarihî yer adları. Coğrafi konum yok.
+   Kaynak kitabın sayfası, Osmanlı nüfus defterinin varakı DEĞİLDİR. */
+let palu1841Fihrist=[];
+async function loadPalu1841Fihrist(){
+ const payload=await json('./catalog/palu_1841_nfs2687_2688_kitap_fihrist_kismi_20261208.json?v=20261208');
+ palu1841Fihrist=payload.records||[];
+ if(finderOpen)renderFinder();
+ return palu1841Fihrist.length;
+}
+function showPalu1841Fihrist(entry){
+ selectedPlace=null;
+ $('detailTitle').textContent=entry.tarihi_yerlesim+' · PALU';
+ $('detailBody').innerHTML='<div class="tiny">1841 PALU KAZASI · TARİHÎ FİHRİST · KONUM TEYİTSİZ</div>'+
+ '<div class="source"><b>OSMANLI ARŞİVİ</b><div>BOA '+esc(entry.defter)+'</div></div>'+
+ '<div class="source"><b>TARİHÎ NAHİYE</b><div>'+esc(entry.tarihi_nahiye)+'</div></div>'+
+ '<div class="source"><b>YERLEŞİM TÜRÜ</b><div>'+esc(entry.kayit_turu)+'</div></div>'+
+ '<div class="source"><b>KİTAPTAKİ SAYFA</b><div>'+esc(entry.kitap_sayfasi)+' (NFS VARAĞI DEĞİL)</div></div>'+
+ '<div class="tiny">SÜLALE, HANE VE ERKEK SAYILARI BU FİHRİSTTEN DOĞRULANMADI. HARİTA NOKTASI ATANMADI.</div>';
+ setDetailOpen(true);
+}
 let regionalHistoricalKazaMembers=[];
 async function loadRegionalHistoricalKazaMembers(){
  const d=await json('./catalog/duzce_kocaeli_kaza_uyelik_nfs1832_1840_20261208.json');
@@ -1726,6 +1747,21 @@ function renderFinder(){
   }
  }
 
+ // PALU 1841: merkez mahalleleri ve nahiyelerin tarihî köy adları.
+ // Yalnız tek ana haritanın araması; konumsuz fihrist.
+ if(!temettuat&&!familyOnly){
+  let count=0;
+  for(const row of palu1841Fihrist){
+   if(count>=80)break;
+   const code=String(row.defter||'').match(/NFS\\.d\\.(\\d+)/i)?.[1];
+   const corpus=norm(['PALU','1841',row.tarihi_nahiye,row.tarihi_yerlesim,row.kayit_turu,row.defter].join(' '));
+   if(register?code!==String(register):!terms.every(term=>corpus.includes(term)))continue;
+   choices.push({name:row.tarihi_yerlesim,info:'PALU · '+row.tarihi_nahiye+' · BOA '+row.defter+' · TARİHÎ FİHRİST',
+     open:()=>showPalu1841Fihrist(row)});
+   count++;
+  }
+ }
+
  // Kocaeli NFS.d.606, 623 ve 663 konumsuz tarihî fihristleri ana aramada.
  if(!temettuat&&!familyOnly){
   let count=0;
@@ -1922,6 +1958,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   void loadKocaeliHistoricalFihrist().catch(error=>console.warn('Kocaeli 1840 tarihî fihrist araması:',error));
   void loadRegionalHistoricalKazaMembers().catch(error=>console.warn('Kaza üye envanteri:',error));
   void loadThreePdfHistoricalCards().catch(error=>console.warn('Bergama/Ödemiş/Yılanlıca PDF envanterleri:',error));
+  void loadPalu1841Fihrist().catch(error=>console.warn('Palu 1841 NFS fihristi:',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
