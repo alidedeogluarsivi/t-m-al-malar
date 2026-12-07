@@ -1,10 +1,10 @@
 {
-  "source_count": 403,
+  "source_count": 404,
   "missing": [],
   "invalid_json": [],
-  "records": 36906,
+  "records": 36915,
   "with_families": 22300,
-  "with_registers": 22114,
+  "with_registers": 22123,
   "missing_location": [
     {
       "path": "archive_1.ndjson",
@@ -112477,6 +112477,42 @@
     {
       "path": "catalog/van_1836_nfs2794_2796_96_karye_mahalle_20261125.ndjson",
       "line": 96
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 1
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 2
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 3
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 4
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 5
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 6
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 7
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 8
+    },
+    {
+      "path": "catalog/yozgat_1831_nfs2051_dokuz_tarihi_mahalle_20261207.ndjson",
+      "line": 9
     },
     {
       "path": "catalog/zonguldak_carsamba_eslesmeleri_20261204.ndjson",
