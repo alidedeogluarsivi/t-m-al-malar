@@ -132,6 +132,7 @@
     "catalog/boyabat_1840_nfs854_tum_sulale_adlari_bolum3_20261125.ndjson": 195,
     "catalog/boyabat_1840_nfs_852_853_ek_hane_sulale_20261125.ndjson": 0,
     "catalog/boyabat_golaz_sehirviran_1842_nfs857.ndjson": 0,
+    "catalog/boynuincelu_1834_18_cemaat_kaynak_envanteri_20261208.ndjson": 0,
     "catalog/bozok_1831_nfs2051_2052_2053_on_tarihi_kaza_icmal_20261207.ndjson": 0,
     "catalog/bozuyuk_yeniuregir_imamogullari_nfs_1834_1843_20261121.ndjson": 1,
     "catalog/burdur_aglasun_1831_nfs3237_yerlesimler_20261206.ndjson": 550,
@@ -409,7 +410,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 37082,
+  "source_rows": 37100,
   "family_mentions": 86732,
   "export_rows": 74576,
   "candidate": 17456,
