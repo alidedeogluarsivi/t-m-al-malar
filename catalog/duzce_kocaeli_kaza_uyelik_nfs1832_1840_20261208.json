@@ -1,0 +1,165 @@
+{
+  "description": "Source-confirmed register-level historical kaza membership only. NOT a historical boundary geometry. Distinct year/register cases kept separate. Distinct same-named kazas not merged.",
+  "source_files": [
+    "DÜZCE.xlsx",
+    "KOCAELİ.xlsx"
+  ],
+  "records": [
+    {
+      "id": "kaza-uyelik-1",
+      "region": "DÜZCE",
+      "defter": "NFS.d.681",
+      "miladi_yil": 1832,
+      "tarihi_kaza": "YAĞLICA / YIĞILCA",
+      "kaynak_satiri": 15,
+      "tekil_ad": 15,
+      "divan_sayisi": 5,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-2",
+      "region": "DÜZCE",
+      "defter": "NFS.d.681",
+      "miladi_yil": 1832,
+      "tarihi_kaza": "YIĞILCA",
+      "kaynak_satiri": 15,
+      "tekil_ad": 15,
+      "divan_sayisi": 0,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-3",
+      "region": "DÜZCE",
+      "defter": "NFS.d.690",
+      "miladi_yil": 1832,
+      "tarihi_kaza": "AKÇAŞEHİR",
+      "kaynak_satiri": 17,
+      "tekil_ad": 17,
+      "divan_sayisi": 0,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-4",
+      "region": "DÜZCE",
+      "defter": "NFS.d.690",
+      "miladi_yil": 1832,
+      "tarihi_kaza": "ALAPLI",
+      "kaynak_satiri": 13,
+      "tekil_ad": 13,
+      "divan_sayisi": 0,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-5",
+      "region": "DÜZCE",
+      "defter": "NFS.d.690",
+      "miladi_yil": 1832,
+      "tarihi_kaza": "ÜSKÜBÜ",
+      "kaynak_satiri": 7,
+      "tekil_ad": 7,
+      "divan_sayisi": 0,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-6",
+      "region": "DÜZCE",
+      "defter": "NFS.d.691",
+      "miladi_yil": 1832,
+      "tarihi_kaza": "DÜZCE",
+      "kaynak_satiri": 22,
+      "tekil_ad": 22,
+      "divan_sayisi": 0,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-7",
+      "region": "DÜZCE",
+      "defter": "NFS.d.691",
+      "miladi_yil": 1832,
+      "tarihi_kaza": "ÜSKÜBÜ",
+      "kaynak_satiri": 12,
+      "tekil_ad": 12,
+      "divan_sayisi": 0,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-8",
+      "region": "DÜZCE",
+      "defter": "NFS.d.703",
+      "miladi_yil": 1840,
+      "tarihi_kaza": "DÜZCE",
+      "kaynak_satiri": 27,
+      "tekil_ad": 27,
+      "divan_sayisi": 12,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-9",
+      "region": "DÜZCE",
+      "defter": "NFS.d.711",
+      "miladi_yil": 1840,
+      "tarihi_kaza": "GÜMÜŞABAD",
+      "kaynak_satiri": 7,
+      "tekil_ad": 7,
+      "divan_sayisi": 0,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-10",
+      "region": "DÜZCE",
+      "defter": "NFS.d.720",
+      "miladi_yil": 1840,
+      "tarihi_kaza": "ÜSKÜBİ",
+      "kaynak_satiri": 16,
+      "tekil_ad": 16,
+      "divan_sayisi": 9,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-11",
+      "region": "KOCAELİ",
+      "defter": "NFS.d.606",
+      "miladi_yil": 1840,
+      "tarihi_kaza": "AĞAÇLI",
+      "kaynak_satiri": 77,
+      "tekil_ad": 76,
+      "divan_sayisi": 18,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-12",
+      "region": "KOCAELİ",
+      "defter": "NFS.d.623",
+      "miladi_yil": 1840,
+      "tarihi_kaza": "İZMİT",
+      "kaynak_satiri": 89,
+      "tekil_ad": 87,
+      "divan_sayisi": 1,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    },
+    {
+      "id": "kaza-uyelik-13",
+      "region": "KOCAELİ",
+      "defter": "NFS.d.663",
+      "miladi_yil": 1840,
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "kaynak_satiri": 120,
+      "tekil_ad": 115,
+      "divan_sayisi": 23,
+      "boundary_status": "1840 SINIRI HENÜZ DOĞRULANMADI",
+      "polygon": null
+    }
+  ]
+}
