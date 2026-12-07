@@ -1,0 +1,39 @@
+{
+  "tarih": "2026-12-08",
+  "kapsam": "1904-1908 Kilis tarihî nahiye/karyeleri",
+  "kayit_satiri": 469,
+  "ozet_tablo_toplami": 471,
+  "fark_kayitlari": [
+    {
+      "nahiye": "AZAZ-I FELLAH",
+      "makale_ozet_tablo": 63,
+      "metinden_cikarilan_ad": 62,
+      "fark": -1
+    },
+    {
+      "nahiye": "AZAZ-I TÜRKMÂN",
+      "makale_ozet_tablo": 108,
+      "metinden_cikarilan_ad": 107,
+      "fark": -1
+    },
+    {
+      "nahiye": "MUSABEYLİ",
+      "makale_ozet_tablo": 68,
+      "metinden_cikarilan_ad": 67,
+      "fark": -1
+    },
+    {
+      "nahiye": "OKCU İZZEDDİN",
+      "makale_ozet_tablo": 31,
+      "metinden_cikarilan_ad": 32,
+      "fark": 1
+    }
+  ],
+  "notlar": [
+    "Metin ve özet sayılarındaki farklar tahminle tamamlanmadı.",
+    "Aynı köy adı farklı nahiyede bulunabilir: otomatik tekilleştirme yapılmaz.",
+    "Bu liste NFS kişi/sülale tercümesi değil; vilayet salnamelerinden idarî köy listesidir.",
+    "Güncel konum ve ülke eşleşmeleri doğrulanmadan nokta veya tarihî kaza poligonu çizilmez.",
+    "NFS.d.3727 ve 3724 ayrı belgeler olarak tutulur, bu satırlara kaynak gösterilmez."
+  ]
+}
