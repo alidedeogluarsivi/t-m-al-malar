@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#183247;font-family:Arial,Helvetica,sans-serif}main{max-width:1370px;margin:auto;padding:22px}header{background:#16354a;color:#fff;border-radius:17px;padding:24px 28px}h1{font:600 32px Georgia,serif;margin:5px 0 12px}header p{max-width:960px;line-height:1.6;color:#dbe8ed;margin:0}a{color:#155676}.back{color:#fff}.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;background:#fff;border:1px solid #ddd3c3;border-radius:13px;margin:15px 0;padding:15px}label{font-size:11px;font-weight:800;display:block;margin-bottom:5px}input,select{width:100%;border:1px solid #c9bdae;border-radius:8px;padding:11px;font-size:14px;background:#fff}.stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.stats span{background:#fff;border:1px solid #ddd3c3;border-radius:8px;padding:9px 12px;font-size:13px}.note{background:#fff9e9;border-left:4px solid #a67a28;padding:12px 15px;font-size:13px;line-height:1.6;margin:12px 0}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:10px}.entry{background:white;border:1px solid #ded5c8;border-radius:11px;padding:13px;min-width:0}.entry h2{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}.entry p{font-size:12px;margin:5px 0;line-height:1.45}.entry .code{font-weight:900;color:#9a2d2d}.entry small{color:#677783}.bottom{display:flex;justify-content:center;gap:10px;margin:20px}.bottom button{padding:10px 20px;border:1px solid #bcab94;background:#fff;border-radius:8px;cursor:pointer}button:disabled{opacity:.4}@media(max-width:680px){.controls{grid-template-columns:1fr}h1{font-size:25px}main{padding:10px}} 
 </style></head><body><main>
-<header><a class="back" href="./index.html">← ANA SAYFA</a><h1>Kaza Bazında NFS ve TMT Yerleşim Fihristleri</h1><p>Kaynak belgelerden derlenen NFS ve TMT yerleşim satırları, tarihî kaza ve defter numaralarına göre gösterilir. Günümüz köy/ilçe eşleşmesi doğrulanmayan satırlar tarihî adlarıyla korunur; otomatik harita konumu üretilmez.</p></header>
+<header><a class="back" href="./index.html">← ANA SAYFA</a><h1>Kaza Bazında NFS, TMT ve Tahrir Fihristleri</h1><p>Kaynak belgelerden derlenen NFS ve TMT yerleşim satırları, tarihî kaza ve defter numaralarına göre gösterilir. Günümüz köy/ilçe eşleşmesi doğrulanmayan satırlar tarihî adlarıyla korunur; otomatik harita konumu üretilmez.</p></header>
 <div class="note"><strong>İŞARETLEME KURALI:</strong> Bu sayfadaki her satır bir NFS veya TMT fihrist kaydıdır; sülale adının bulunmadığı kayıtlardan aile adı türetilmez. Hane ve erkek sayıları yalnız kaynak dosyada varsa gösterilir. Yıl, varak ve PDF sayfası birbirinin yerine kullanılmaz.</div>
 <section class="controls"><div><label for="q">KÖY / KAZA / DEFTER NO ARA</label><input id="q" placeholder="Örn. 3526, KAMAN, OĞUZ, ŞÜREGEL"></div><div><label for="region">BÖLGE</label><select id="region"><option value="">TÜM BÖLGELER</option></select></div><div><label for="district">TARİHÎ KAZA / NAHİYE</label><select id="district"><option value="">TÜMÜ</option></select></div></section>
 <div class="stats"><span id="total">Kaynak dosyaları yükleniyor…</span><span id="visible">—</span><span id="sources">—</span></div><div id="results" class="results" aria-live="polite"></div><div class="bottom"><button id="more" type="button" hidden>100 KAYIT DAHA GÖSTER</button></div>
@@ -15,6 +15,7 @@ const groupedFihristPaths = new Set([
  'catalog/oncelikli_ceviriyazi_hane_den_20261126.ndjson',
 ]);
 const sources=[
+ {region:'SİVAS LİVASI / 1574 TAHRİR · TKG.KK.TTd.178',file:'catalog/sivas_1574_tkg_ttd178_yayin1_tarihi_kaza_nahiye_fihristi_20261208.ndjson',kind:'tahrir-unit'},
  {region:'ORDU / ULUBEY 1831 NFS.d.1047 MÜSLİM VE 1038 GAYRİMÜSLİM',file:'catalog/ordu_ulubey_1831_nfs1047_1038_tarihi_yerlesim_20261208.ndjson',kind:'envanter'},
  {region:'KİLİS / HALEP VİLAYETİ 1904-1908 TARİHÎ NAHİYE-KARYELER',file:'catalog/kilis_1904_1908_dokuz_nahiye_tarihi_karyeler_20261208.ndjson',kind:'kilis-karye'},
 {region:'AFYON / BOLVADİN 1831 — NFS.d.1675',file:'catalog/afyon_bolvadin_nfs1675_1831_13_yerlesim_nufus_20261207.ndjson',kind:'envanter'},
@@ -126,10 +127,10 @@ async function loadSource(source){
   let row;
   try{row=JSON.parse(line)}catch{continue}
   if(source.id&&row.id!==source.id)continue;
-  const documents=source.kind==='envanter'?(row.defterler||[]):source.kind==='kilis-karye'?[{kayit_adi:row.tarihi_karye,yil:row.yil,defter:row.kaynak_turu,aciklama:'TARİHÎ NAHİYE: '+row.tarihi_nahiye+' · GÜNCEL KÖY KONUMU DOĞRULANMADI · NFS KAYDI DEĞİLDİR'}]:[row.defterler?.[0]||{}];
+  const documents=source.kind==='envanter'?(row.defterler||[]):source.kind==='tahrir-unit'?[{defter:row.kaynak,yil:row.donem_miladi_yil,kayit_adi:row.tarihi_birim,sayfa:row.yayin_baslangic_sayfa,aciklama:row.idari_duzey+' · 1574 TAHRİR İDARÎ BİRİMİ; NFS ERKEK/HANE SAYIMI DEĞİLDİR; HARİTA SINIRI TEYİTSİZ'}]:source.kind==='kilis-karye'?[{kayit_adi:row.tarihi_karye,yil:row.yil,defter:row.kaynak_turu,aciklama:'TARİHÎ NAHİYE: '+row.tarihi_nahiye+' · GÜNCEL KÖY KONUMU DOĞRULANMADI · NFS KAYDI DEĞİLDİR'}]:[row.defterler?.[0]||{}];
   for(const item of documents){
    if(source.defter&&item.defter!==source.defter)continue;
-   const name=source.kind==='envanter'?(item.kayit_adi||row.koy):(row.tarihi_karye||row.tarihi_ad||row.koy||item.kayit_adi||'');
+   const name=source.kind==='envanter'||source.kind==='tahrir-unit'?(item.kayit_adi||row.koy):(row.tarihi_karye||row.tarihi_ad||row.koy||item.kayit_adi||'');
    if(!name)continue;
    const modern=row.eslesme_kesin===true&&row.il&&row.ilce&&row.koy
      ?[row.il,row.ilce,row.koy,item.koy_alti]:[row.bugunku_il,row.bugunku_ilce,row.bugunku_koy];
@@ -137,7 +138,7 @@ async function loadSource(source){
     name,defter:item.defter||row.defter||'',yil:item.yil||row.yil||'',
     varak:item.varak||row.varak||'',varakTuru:item.varak_turu,sayfa:item.sayfa||row.sayfa||'',
     pdfPage:item.kaynak_pdf_sayfa||item.pdf_sayfa||'',editionPage:item.kaynak_yayin_sayfa||'',
-    note:source.kind==='kilis-karye'?item.aciklama:(row.eskiyeni_guncel_ad_adayi?'EXCEL ESKİYENİ ADAYI (GÜNCEL KÖY/KONUM TEYİTSİZ): '+row.eskiyeni_guncel_ad_adayi:(row.yerlesim_eslesme_kaynagi?item.aciklama:'')),title:item.defter_adi||'',hane:item.hane??row.hane??'',
+    note:(source.kind==='kilis-karye'||source.kind==='tahrir-unit')?item.aciklama:(row.eskiyeni_guncel_ad_adayi?'EXCEL ESKİYENİ ADAYI (GÜNCEL KÖY/KONUM TEYİTSİZ): '+row.eskiyeni_guncel_ad_adayi:(row.yerlesim_eslesme_kaynagi?item.aciklama:'')),title:item.defter_adi||'',hane:item.hane??row.hane??'',
     erkek:item.erkek??row.erkek??'',erkekKayit:!!item.erkek_kayit_sira_sayisi,
     pdfRange:item.kaynak_pdf_sayfa_araligi||'',koyDegeri:row.koy||'',modern:modern.filter(Boolean).join(' / '),
     families:source.kind==='envanter'&&Array.isArray(row.sulale_kayitlari)&&row.sulale_kayitlari.length?row.sulale_kayitlari.filter(f=>f.defter===item.defter).map(f=>f.ad):(row.sulaleler||[]),rawLabels:row.ham_hane_lakaplari||[],familyCandidates:row.sulale_lakap_adaylari||[],householdRows:Array.isArray(row.haneler)?row.haneler:[],
