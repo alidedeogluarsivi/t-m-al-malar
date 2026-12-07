@@ -1148,6 +1148,43 @@ function showTokatUnmatchedCard(item){
  setDetailOpen(true);
 }
 
+
+/* Sakarya ve Düzce fihristleri: AYRI İL MENÜSÜ YOK.
+   Mevcut köy kartı ve ortak harita dizinine yalnız eşleşmiş kayıtları ekle. */
+let regionalNfsLoaded=false;
+async function loadRegionalNfsCards(){
+ if(regionalNfsLoaded)return;
+ const [sakarya,duzce]=await Promise.all([
+  json('./catalog/sakarya_1841_1842_nfs_yuksek_guven_yerlesimler_20261207.json'),
+  json('./catalog/duzce_1832_1840_nfs_ilk_eslesmeler_20261207.json')
+ ]);
+ let added=0;
+ for(const r of [...(sakarya.records||[]),...(duzce.records||[])]){
+  if(r.kayit_turu!=='YERLEŞİM'||!r.il||!r.ilce||!r.koy)continue;
+  // Tarihî divanlar ve ihtimalli kayıtlar konuma taşınmaz.
+  const defter=String(r.defter||'').trim();
+  if(!/^NFS\.d\.\d+$/i.test(defter))continue;
+  insertArchive({
+   id:'bolge-fihrist-'+[r.il,r.ilce,r.koy,defter,r.varak??r.sayfa??'',r.tarihi_karye].join('|'),
+   il:r.il,ilce:r.ilce,koy:r.koy,tarihi_kaza:r.tarihi_kaza,
+   tarihi_karye:r.tarihi_karye,arsiv_karti:true,eslesme_kesin:true,
+   defterler:[{tur:'NÜFUS',defter:'BOA '+defter,
+    yil:r.yil,tarihi_kaza:r.tarihi_kaza,divan:r.tarihi_divan||null,
+    kayit_adi:r.tarihi_karye,varak:r.varak??null,sayfa:r.sayfa??null,
+    hane:r.hane??null,erkek:r.erkek??null,
+    eslesme_durumu:'KAYNAK FİHRİSTİNDEN GÜNCEL KÖY EŞLEŞMESİ'}],
+   sulaleler:[]
+  },true);
+  added++;
+ }
+ regionalNfsLoaded=true;
+ ++archiveVersion;
+ renderPlaces(true);renderOverview();
+ if(finderOpen)renderFinder();
+ if(selectedPlace)showDetails(selectedPlace);
+ return added;
+}
+
 async function loadTokatExcelCards(){
  if(tokatExcelLoaded)return 0;
  const payload=await json('./data/tokat-excel-nfs-yerlesim-kartlari-20261204.json?v=20261204-12');
@@ -1637,6 +1674,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   for(const row of ArchiveFamilyAudit.archiveRows())insertArchive(row,true);
   resetCountry();
   void loadTokatExcelCards().catch(error=>console.warn('Tokat Excel yerleşim fihristi yüklenemedi',error));
+  void loadRegionalNfsCards().catch(error=>console.warn('Sakarya / Düzce NFS fihrist kartları:',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
