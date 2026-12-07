@@ -1,0 +1,73 @@
+{
+  "historical_kaza": "KOCAELİ TAŞKÖPRÜ",
+  "period_note": "19. yüzyıl ortası Temettuat, Miladî tek yıl katalog gün ve defter bazında doğrulanana kadar verilmez",
+  "source_type": "ML.VRD.TMT.d.",
+  "source_page": "https://www.kocaeli.bel.tr/files/uploads/documents/1764854416_kocaeliansiklopedisicilt3-son-04122025pdf.pdf",
+  "warning": "Yalnız defter numarası ve tarihî divan bağlantısı. Modern yer, koordinat ve poligon atanmamıştır.",
+  "records": [
+    {
+      "id": "taskopru-tmt-4831",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "KALBURCU",
+      "defter": "ML.VRD.TMT.d.4831",
+      "year": null,
+      "location_verified": false
+    },
+    {
+      "id": "taskopru-tmt-4832",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "HİMMETLİ",
+      "defter": "ML.VRD.TMT.d.4832",
+      "year": null,
+      "location_verified": false
+    },
+    {
+      "id": "taskopru-tmt-4848",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "SEVİNDİKLİ",
+      "defter": "ML.VRD.TMT.d.4848",
+      "year": null,
+      "location_verified": false
+    },
+    {
+      "id": "taskopru-tmt-4858",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "KARAYAKUBLU",
+      "defter": "ML.VRD.TMT.d.4858",
+      "year": null,
+      "location_verified": false
+    },
+    {
+      "id": "taskopru-tmt-4867",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "ÇAVUŞLU",
+      "defter": "ML.VRD.TMT.d.4867",
+      "year": null,
+      "location_verified": false
+    },
+    {
+      "id": "taskopru-tmt-4871",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "UMA",
+      "defter": "ML.VRD.TMT.d.4871",
+      "year": null,
+      "location_verified": false
+    },
+    {
+      "id": "taskopru-tmt-4872",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "NAİB",
+      "defter": "ML.VRD.TMT.d.4872",
+      "year": null,
+      "location_verified": false
+    },
+    {
+      "id": "taskopru-tmt-4874",
+      "tarihi_kaza": "TAŞKÖPRÜ",
+      "tarihi_divan": "NAİB",
+      "defter": "ML.VRD.TMT.d.4874",
+      "year": null,
+      "location_verified": false
+    }
+  ]
+}
