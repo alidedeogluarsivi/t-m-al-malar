@@ -948,6 +948,15 @@ function showDetails(p){
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
  let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
+ // Bardas 1843 kaynak kartı: doğrulanmış çağdaş köy eşleşmesi; NFS kodu veya sülale uydurulmaz.
+ if(bardas1843Source&&pointKey(p.il,p.ilce,p.name)===pointKey('Konya','Güneysınır','Bardas')){
+  html+='<div class="source"><b>1843 NÜFUS DEFTERİ · BARDAS (ALANÖZÜ)</b>'+
+    '<div>TARİHÎ KAZA: BELVİRAN · H.1259 / M.1843 · MÜSLİM NÜFUS</div>'+
+    '<div>DEVLET ARŞİVLERİ NFS DEFTER NO: HENÜZ DOĞRULANMADI</div>'+
+    '<div>HANE / ERKEK / SÜLALELER: KAYNAK SAYFALARI OKUNACAK</div>'+
+    '<div>GÜNCEL YERLEŞİM: KONYA / GÜNEYSINIR / BARDAS (ALANÖZÜ)</div>'+
+    '<small>BU YERLEŞİM ALANI GÜNCEL MAHALLE SINIRIDIR; 1843 KAZA SINIRI DEĞİLDİR.</small></div>';
+ }
  // Çankırı Merkez / Alaçat: show the archival link even before other catalog sources load.
  const isAlacat=pointKey(p.il,p.ilce,p.name)===pointKey('Çankırı','Merkez','Alaçat');
  if(isAlacat){
@@ -1337,6 +1346,25 @@ function showTokatUnmatchedCard(item){
 /* Sakarya ve Düzce fihristleri: AYRI İL MENÜSÜ YOK.
    Mevcut köy kartı ve ortak harita dizinine yalnız eşleşmiş kayıtları ekle. */
 let regionalNfsLoaded=false;
+/* Bardas 1843 — Belviran kazası, bugünkü Bardas (Alanözü).
+ * NFS kodu ve sülaleler açık web metninde verilmediği için boş bırakılır.
+ * Ayrı menü yok: tek ana haritanın Bardas kartına kaydolur. */
+let bardas1843Source=null;
+async function loadBardas1843Source(){
+ const data=await json('./catalog/konya_bardas_alanozu_1843_kaynak_denetimi_20261208.json?v=20261208');
+ bardas1843Source=data;
+ insertArchive({
+  id:'konya-bardas-1843-belviran-source',
+  il:'Konya',ilce:'Güneysınır',koy:'Bardas',
+  tarihi_kaza:'BELVİRAN',tarihi_karye:'BARDAS',
+  arsiv_karti:true,eslesme_kesin:true,
+  defterler:[],sulaleler:[]
+ },true);
+ ++archiveVersion;renderPlaces(true);renderOverview();
+ if(finderOpen)renderFinder();
+ if(selectedPlace)showDetails(selectedPlace);
+ return 1;
+}
 async function loadRegionalNfsCards(){
  if(regionalNfsLoaded)return;
  const [sakarya,duzce]=await Promise.all([
@@ -1959,6 +1987,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   void loadRegionalHistoricalKazaMembers().catch(error=>console.warn('Kaza üye envanteri:',error));
   void loadThreePdfHistoricalCards().catch(error=>console.warn('Bergama/Ödemiş/Yılanlıca PDF envanterleri:',error));
   void loadPalu1841Fihrist().catch(error=>console.warn('Palu 1841 NFS fihristi:',error));
+  void loadBardas1843Source().catch(error=>console.warn('Bardas 1843 NFS kaynağı:',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
