@@ -1096,6 +1096,14 @@ function showDetails(p){
  if((fromBelvar||toDemircideresi)&&!movements.length){
    html='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYDI · 1845</b><p>ÇOLAK OĞULLARI · ALİ BİN HASAN · 20 YAŞ · HESAPLANAN DOĞUM 1831</p><p>AMASYA / MERZİFON / BELVAR (KAYADÜZÜ) → SAMSUN / ALAÇAM / DEMİRCİDERESİ · H.1261 / M.1845 · HİZMETKÂRLIK</p><p>KAYNAK: BOA NFS.d.2245 (1851 TARİHLİ MERZİFON DEFTERİ)</p></div>'+html;
  }
+ // Ödemiş 1841 tablolarında tekil NFS defter numarası belirtilmediği için
+ // doğru hane/erkek sayısı ayrıca gösterilir, uydurma defter no eklenmez.
+ if(norm(p.il)==='izmir'&&norm(p.ilce)==='odemis'){
+  const matched=pdfOdemisSatirlari.filter(r=>r.yil===1841&&r.modern_yerlesim&&pointKey('İzmir','Ödemiş',r.modern_yerlesim)===pointKey(p.il,p.ilce,p.name));
+  if(matched.length)html+='<div class="source"><b>1841 NÜFUS TABLOSU · BOA NFS.d.3042 / 3043 / 3044 / 3045 SERİSİ</b>'+
+   '<div class="tiny">HANGİ SATIRIN HANGİ DEFTERDE OLDUĞU AYRI DOĞRULANACAK</div>'+
+   matched.map(r=>'<div>'+esc(r.tarihi_yerlesim)+' · '+esc(r.hane)+' HANE · '+esc(r.erkek)+' ERKEK</div>').join('')+'</div>';
+ }
  b.innerHTML=html;
  b.querySelectorAll('button.aglasun-related[data-aglasun-id]').forEach(button=>{
   button.addEventListener('click',()=>{
@@ -1133,6 +1141,78 @@ function insertArchive(rec,audited=false){
  if(rec.id && dest.some(existing=>existing.id===rec.id))return;
  dest.push(rec);
 }
+
+/* ÜÇ PDF (Bergama 1838, Ödemiş 1835/1841, Yılanlıca 1831/1832/1841).
+   Bergama 91 kart ve Ödemiş 1831 mevcut birleşik katalogdadır; MÜKERRER EKLENMEZ. */
+let pdfYilanlicaDivanlari=[],pdfOdemisSatirlari=[],pdfAdditionalLoaded=false;
+async function loadThreePdfHistoricalCards(){
+ if(pdfAdditionalLoaded)return 0;
+ const [yilan,odemis]=await Promise.all([
+   json('./catalog/yilanlica_1831_1841_nfs675_721_divan_soylar_20261208.json?v=20261208'),
+   json('./catalog/odemis_1835_1841_nfs3041_3042_3045_hane_erkek_20261208.json?v=20261208')
+ ]);
+ pdfYilanlicaDivanlari=yilan.divanlar||[];
+ pdfOdemisSatirlari=odemis.records||[];
+ let added=0;
+ for(const divan of pdfYilanlicaDivanlari){
+  for(const modern of divan.yerlesim_karsiliklari||[]){
+   if(!modern.il||!modern.ilce||!modern.koy)continue;
+   insertArchive({
+    id:'yilanlica-nfs-divan-'+divan.id+'-'+modern.ilce+'-'+modern.koy,
+    il:modern.il,ilce:modern.ilce,koy:modern.koy,
+    tarihi_kaza:'YILANLICA',tarihi_karye:divan.tarihi_divan,
+    arsiv_karti:true,eslesme_kesin:true,
+    defterler:(divan.yillar||[]).filter(y=>y.defter).map(y=>({
+      tur:'NÜFUS',defter:'BOA '+y.defter,yil:y.yil,
+      tarihi_kaza:'YILANLICA',divan:divan.tarihi_divan,
+      kayit_adi:divan.tarihi_divan,
+      aciklama:'Bu köy tarihî '+divan.tarihi_divan+' divanıyla ilişkilidir. Hane ve erkek sayısı tüm divanın toplamıdır, bu köye aktarılmamıştır.'
+    })),
+    sulaleler:[] // Divan sülaleleri tek tek bağlı köye kesin dağıtılamaz.
+   },true);
+   added++;
+  }
+ }
+ for(const r of pdfOdemisSatirlari){
+  if(!r.modern_ilce||!r.modern_yerlesim||!r.defter)continue;
+  insertArchive({
+   id:r.id,il:'İzmir',ilce:'Ödemiş',koy:r.modern_yerlesim,
+   tarihi_kaza:'ÖDEMİŞ',tarihi_karye:r.tarihi_yerlesim,
+   arsiv_karti:true,eslesme_kesin:true,
+   defterler:[{tur:'NÜFUS',defter:'BOA '+r.defter,yil:r.yil,
+    tarihi_kaza:'ÖDEMİŞ',tarihi_ad:r.tarihi_yerlesim,
+    kayit_adi:r.tarihi_yerlesim,hane:r.hane,erkek:r.erkek,
+    aciklama:'Kaynağın H.1251 tablosundaki 1835 yılı kaydı'}],sulaleler:[]
+  },true);
+  added++;
+ }
+ pdfAdditionalLoaded=true;
+ ++archiveVersion;
+ renderPlaces(true);renderOverview();
+ if(finderOpen)renderFinder();
+ if(selectedPlace)showDetails(selectedPlace);
+ return added;
+}
+function showPdfHistoricalDivan(d){
+ selectedPlace=null;
+ $('detailTitle').textContent=d.tarihi_divan+' · YILANLICA';
+ let html='<div class="tiny">BOLU SANCAĞI · YILANLICA KAZASI · TARİHÎ DİVAN</div>';
+ html+='<div class="source"><b>BOA NÜFUS DEFTERLERİ</b>'+
+ (d.yillar||[]).map(y=>'<div>'+esc(y.yil+' · '+(y.defter?'BOA '+y.defter:'BOA NFS.d.685 / 686 (seri)')+' · '+y.hane+' HANE · '+y.erkek+' ERKEK')+'</div>').join('')+'</div>';
+ html+='<div class="source"><b>GÜNÜMÜZDE İLİŞKİLİ KÖYLER</b><div>'+esc((d.yerlesim_karsiliklari||[]).map(m=>m.ilce+' / '+m.koy).join(' · '))+'</div><small>HANE / ERKEK TOPLAMLARI BU KÖYLERE PAYLAŞTIRILMADI</small></div>';
+ html+='<div class="source"><b>SÜLALE ADLARI · TARİHÎ DİVAN DÜZEYİNDE</b><div>'+esc((d.sulale_adlari||[]).join(' · ')||'Bu divanın sülale tablosu ayrıca kontrol edilecek')+'</div></div>';
+ $('detailBody').innerHTML=html;setDetailOpen(true);
+}
+function showPdfOdemisHistorical(r){
+ selectedPlace=null;$('detailTitle').textContent=r.tarihi_yerlesim+' · ÖDEMİŞ';
+ let ref=r.defter?'BOA '+r.defter:'BOA NFS.d.3042 / 3043 / 3044 / 3045 (seri, satırın defteri ayrıştırılmadı)';
+ $('detailBody').innerHTML='<div class="tiny">TARİHÎ ÖDEMİŞ · '+esc(r.tarihi_birim)+'</div>'+
+ '<div class="source"><b>BOA KAYNAK</b><div>'+esc(ref)+'</div></div>'+
+ '<div class="source"><b>SAYIM</b><div>'+esc(r.yil+' · '+r.hane+' HANE · '+r.erkek+' ERKEK')+'</div></div>'+
+ '<div class="source"><b>GÜNCEL KARŞILIK</b><div>'+esc(r.modern_yerlesim?r.modern_ilce+' / '+r.modern_yerlesim+' (isim karşılaştırması)':'HENÜZ DOĞRULANMADI')+'</div></div>';
+ setDetailOpen(true);
+}
+
 /* Kocaeli 1840: ayrı sayfa/il menüsü yerine mevcut tek harita aramasında
    tarihî fihrist; doğrulanmamış güncel konum ASLA oluşturulmaz. */
 let regionalHistoricalKazaMembers=[];
@@ -1594,6 +1674,37 @@ function renderFinder(){
     ' · SINIR TEYİTSİZ',open:()=>showRegionalHistoricalKazaMember(row)});
   }
  }
+ // Üç PDF'nin tarihî divan ve hane kayıtları; tek ana harita araması.
+ if(!temettuat){
+  const sought=familyOnly?query.replace(/^sulale\\s*:\\s*/,''):query;
+  let counted=0;
+  for(const row of pdfYilanlicaDivanlari){
+   if(counted>=30)break;
+   const corpus=norm([row.tarihi_divan,'Yılanlıca','Zonguldak',
+     ...(row.yerlesim_karsiliklari||[]).map(x=>x.koy),
+     ...(row.sulale_adlari||[]),'NFS.d.675','NFS.d.685','NFS.d.686','NFS.d.721'].join(' '));
+   const matched=register?['675','685','686','721'].includes(String(register)):
+    sought.length>1&&sought.split(' ').every(t=>corpus.includes(t));
+   if(!matched)continue;
+   choices.push({name:row.tarihi_divan+' DİVANI',info:'YILANLICA · BOA NFS.d.675 / 685 / 686 / 721 · '+
+     row.sulale_adlari.length+' SÜLALE ADI · DİVAN TOPLAMI',
+     open:()=>showPdfHistoricalDivan(row)});
+   counted++;
+  }
+  counted=0;
+  for(const r of pdfOdemisSatirlari){
+   if(counted>=80)break;
+   const text=norm([r.tarihi_yerlesim,r.tarihi_birim,'Ödemiş','İzmir',r.yil,r.defter,...(r.defter_serisi||[])].join(' '));
+   const ok=register?(r.defter?.endsWith('.'+register)||(r.defter_serisi||[]).some(x=>x.endsWith('.'+register))):
+     !familyOnly&&terms.every(t=>text.includes(t));
+   if(!ok)continue;
+   choices.push({name:r.tarihi_yerlesim+' ('+r.yil+')',
+    info:'İZMİR · ÖDEMİŞ · '+r.tarihi_birim+' · '+r.hane+' HANE · '+r.erkek+' ERKEK',
+    open:()=>showPdfOdemisHistorical(r)});
+   counted++;
+  }
+ }
+
  // Kocaeli NFS.d.606, 623 ve 663 konumsuz tarihî fihristleri ana aramada.
  if(!temettuat&&!familyOnly){
   let count=0;
@@ -1789,6 +1900,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   void loadRegionalNfsCards().catch(error=>console.warn('Sakarya / Düzce NFS fihrist kartları:',error));
   void loadKocaeliHistoricalFihrist().catch(error=>console.warn('Kocaeli 1840 tarihî fihrist araması:',error));
   void loadRegionalHistoricalKazaMembers().catch(error=>console.warn('Kaza üye envanteri:',error));
+  void loadThreePdfHistoricalCards().catch(error=>console.warn('Bergama/Ödemiş/Yılanlıca PDF envanterleri:',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
