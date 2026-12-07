@@ -1,5 +1,5 @@
 {
-  "source_count": 409,
+  "source_count": 410,
   "province_count": 57,
   "provinces": {
     "03": {
@@ -11,9 +11,9 @@
     },
     "68": {
       "il": "AKSARAY",
-      "ilce": 5,
-      "koy": 6,
-      "confirmed_family_places": 42,
+      "ilce": 6,
+      "koy": 7,
+      "confirmed_family_places": 43,
       "candidate_family_places": 0
     },
     "05": {
