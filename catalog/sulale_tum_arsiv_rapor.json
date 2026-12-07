@@ -314,6 +314,7 @@
     "catalog/oncelikli_kaynak_kontrolu_20261126.ndjson": 16,
     "catalog/ordu_mesudiye_beyseki_karabela_20261204.ndjson": 1,
     "catalog/ordu_ulubey_1831_nfs1047_1038_tarihi_yerlesim_20261208.ndjson": 0,
+    "catalog/ordu_ulubey_1831_nfs1047_kaza_geneli_sulale_20261208.ndjson": 0,
     "catalog/ordu_unye_1834_nfs976_977_1029_karye_sulale_20261201.ndjson": 496,
     "catalog/osmanli-nufus-yerlesimleri-1.ndjson": 1048,
     "catalog/osmanli-nufus-yerlesimleri-2.ndjson": 1306,
@@ -414,7 +415,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 37689,
+  "source_rows": 37817,
   "family_mentions": 86733,
   "export_rows": 74577,
   "candidate": 17456,
