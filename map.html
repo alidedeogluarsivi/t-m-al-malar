@@ -1587,7 +1587,7 @@ function renderFinder(){
  // Sadece aynı ana aramada tarihî kaza fihristleri; sahte poligon yok.
  if(!temettuat&&!familyOnly){
   for(const row of regionalHistoricalKazaMembers){
-   const registerNumber=String(row.defter||'').match(/NFS\\.d\\.(\\d+)/i)?.[1];
+   const registerNumber=String(row.defter||'').match(/NFS\.d\.(\d+)/i)?.[1];
    const corpus=norm([row.region,row.tarihi_kaza,row.defter,row.miladi_yil,'kaza'].join(' '));
    if(register?registerNumber!==String(register):!terms.every(term=>corpus.includes(term)))continue;
    choices.push({name:row.tarihi_kaza+' KAZASI',info:row.region+' · '+row.defter+' · '+row.miladi_yil+
