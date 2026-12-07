@@ -1248,6 +1248,23 @@ function showPdfOdemisHistorical(r){
 /* PALU 1841 NFS.d.2687 / 2688:
    Kitabın erişilebilir içindekilerindeki tarihî yer adları. Coğrafi konum yok.
    Kaynak kitabın sayfası, Osmanlı nüfus defterinin varakı DEĞİLDİR. */
+let hasankale1835Rows=[];
+async function loadHasankale1835Index(){
+ const j=await json('./catalog/hasankale_pasinler_1835_mlcrd2059_secilmis_koy_mahalle_20261208.json?v=20261208');
+ hasankale1835Rows=j.records||[];
+ if(finderOpen)renderFinder();
+}
+function showHasankale1835Row(r){
+ selectedPlace=null;
+ $('detailTitle').textContent=r.tarihi_yerlesim+' · HASANKALE 1835';
+ $('detailBody').innerHTML='<div class="tiny">ERZURUM / TARİHÎ HASANKALE KAZASI · KONUM TEYİTSİZ</div>'+
+ '<div class="source"><b>OSMANLI ARŞİVİ</b><div>BOA ML.CRD.2059</div></div>'+
+ '<div class="source"><b>KAYIT TÜRÜ</b><div>'+esc(r.tur)+'</div></div>'+
+ '<div class="source"><b>ERKEK NÜFUS</b><div>'+esc(r.erkek)+'</div></div>'+
+ (r.gunumuz_koy?'<div class="source"><b>MAKALEDE GÜNCEL AD KARŞILIĞI</b><div>'+esc(r.gunumuz_koy)+' (İLÇE KONUMU TEYİTSİZ)</div></div>':'')+
+ '<div class="tiny">İKİNCİL KAYNAK: ÜMİT KILIÇ, 2010. KİTAP/SAYFA YERİ ARŞİV VARAĞI DEĞİLDİR. SÜLALE KAYDI YOK.</div>';
+ setDetailOpen(true);
+}
 let palu1841Fihrist=[];
 async function loadPalu1841Fihrist(){
  const payload=await json('./catalog/palu_1841_nfs2687_2688_kitap_fihrist_kismi_20261208.json?v=20261208');
@@ -1775,6 +1792,18 @@ function renderFinder(){
   }
  }
 
+ // HASANKALE / PASİNLER 1835: kaynak numaralı tarihî kayıtlar; konum atanmaz.
+ if(!temettuat&&!familyOnly){
+  let count=0;
+  for(const r of hasankale1835Rows){
+   if(count>=60)break;
+   const corpus=norm(['Erzurum','Pasinler','Hasankale','1835',r.tarihi_yerlesim,r.gunumuz_koy,'ML.CRD.2059'].filter(Boolean).join(' '));
+   if(register || !terms.every(t=>corpus.includes(t)))continue;
+   choices.push({name:r.tarihi_yerlesim,info:'HASANKALE · 1835 · BOA ML.CRD.2059 · '+r.erkek+' ERKEK',
+    open:()=>showHasankale1835Row(r)});
+   count++;
+  }
+ }
  // PALU 1841: merkez mahalleleri ve nahiyelerin tarihî köy adları.
  // Yalnız tek ana haritanın araması; konumsuz fihrist.
  if(!temettuat&&!familyOnly){
@@ -1987,6 +2016,7 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   void loadRegionalHistoricalKazaMembers().catch(error=>console.warn('Kaza üye envanteri:',error));
   void loadThreePdfHistoricalCards().catch(error=>console.warn('Bergama/Ödemiş/Yılanlıca PDF envanterleri:',error));
   void loadPalu1841Fihrist().catch(error=>console.warn('Palu 1841 NFS fihristi:',error));
+  void loadHasankale1835Index().catch(error=>console.warn('Hasankale 1835 icmal fihristi:',error));
   void loadBardas1843Source().catch(error=>console.warn('Bardas 1843 NFS kaynağı:',error));
   void loadNationalArchive().then(()=>{
    const params=new URLSearchParams(location.search);
