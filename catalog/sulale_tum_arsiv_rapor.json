@@ -361,6 +361,7 @@
     "catalog/sinop_boyabat_duragan_sarayduzu_sulaleler.ndjson": 3338,
     "catalog/sinop_merkez_1836_nfs827_17_muslim_mahalle_20261207.ndjson": 0,
     "catalog/sinop_sulale_kaynak_satirlari.ndjson": 4940,
+    "catalog/sivas_1574_tkg_ttd178_yayin1_tarihi_kaza_nahiye_fihristi_20261208.ndjson": 0,
     "catalog/sivas_1831_1844_nfs_819_tarihi_fihrist_20261121.ndjson": 0,
     "catalog/sivas_1831_1844_nfs_tekil_guncel_ad_eslesmeleri_20261121.ndjson": 0,
     "catalog/sivas_27_kabul_edilen_koy_sulaleleri_20261121.ndjson": 27,
@@ -419,7 +420,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 38431,
+  "source_rows": 38450,
   "family_mentions": 87031,
   "export_rows": 74875,
   "candidate": 17754,
