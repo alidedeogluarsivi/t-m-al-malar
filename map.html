@@ -1250,8 +1250,11 @@ function showPdfOdemisHistorical(r){
    Kaynak kitabın sayfası, Osmanlı nüfus defterinin varakı DEĞİLDİR. */
 let hasankale1835Rows=[];
 async function loadHasankale1835Index(){
- const j=await json('./catalog/hasankale_pasinler_1835_mlcrd2059_secilmis_koy_mahalle_20261208.json?v=20261208');
- hasankale1835Rows=j.records||[];
+ const [j,more]=await Promise.all([
+  json('./catalog/hasankale_pasinler_1835_mlcrd2059_secilmis_koy_mahalle_20261208.json?v=20261208'),
+  json('./catalog/hasankale_pasinler_1835_mlcrd2059_tablo_ek_koyler_20261208.json?v=20261208')
+ ]);
+ hasankale1835Rows=[...(j.records||[]),...(more.records||[])];
  if(finderOpen)renderFinder();
 }
 function showHasankale1835Row(r){
@@ -1259,7 +1262,7 @@ function showHasankale1835Row(r){
  $('detailTitle').textContent=r.tarihi_yerlesim+' · HASANKALE 1835';
  $('detailBody').innerHTML='<div class="tiny">ERZURUM / TARİHÎ HASANKALE KAZASI · KONUM TEYİTSİZ</div>'+
  '<div class="source"><b>OSMANLI ARŞİVİ</b><div>BOA ML.CRD.2059</div></div>'+
- '<div class="source"><b>KAYIT TÜRÜ</b><div>'+esc(r.tur)+'</div></div>'+
+ '<div class="source"><b>KAYIT TÜRÜ</b><div>'+esc(r.tur)+' · '+esc(r.nufus_grubu||'MÜSLİM')+'</div></div>'+
  '<div class="source"><b>ERKEK NÜFUS</b><div>'+esc(r.erkek)+'</div></div>'+
  (r.gunumuz_koy?'<div class="source"><b>MAKALEDE GÜNCEL AD KARŞILIĞI</b><div>'+esc(r.gunumuz_koy)+' (İLÇE KONUMU TEYİTSİZ)</div></div>':'')+
  '<div class="tiny">İKİNCİL KAYNAK: ÜMİT KILIÇ, 2010. KİTAP/SAYFA YERİ ARŞİV VARAĞI DEĞİLDİR. SÜLALE KAYDI YOK.</div>';
