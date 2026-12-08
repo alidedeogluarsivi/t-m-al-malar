@@ -179,8 +179,12 @@ for rel in paths:
 report["export_rows"]=len(records)
 report["family_stats"]=family_totals(records)
 records.sort(key=lambda r:tuple(str(r.get(k) or "") for k in ["İL","İLÇE","KÖY","SÜLALE ADI (STANDART)","DEFTER NO"]))
-OUT.write_text("".join(json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n" for row in records),encoding="utf-8")
-(ROOT/"catalog/sulale_tum_arsiv.ndjson.gz").write_bytes(gzip.compress(OUT.read_bytes(),compresslevel=9,mtime=0))
+# Keep the compiled dataset as one deterministic compressed copy.
+# Raw NFS/TMT source catalogues remain intact and can rebuild this output.
+with (ROOT / "catalog/sulale_tum_arsiv.ndjson.gz").open("wb") as binary:
+    with gzip.GzipFile(fileobj=binary, mode="wb", filename="", compresslevel=9, mtime=0) as compressed:
+        for row in records:
+            compressed.write((json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n").encode("utf-8"))
 REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps({k:v for k,v in report.items() if k!="files"},ensure_ascii=False))
 
