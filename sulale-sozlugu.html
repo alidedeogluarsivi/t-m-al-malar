@@ -502,7 +502,7 @@ async function getCompiledFamilyFeed(){
    }
   }catch(e){console.warn("Sıkıştırılmış katalog kullanılamadı:",e)}
  }
- return readFamilyFile("catalog/sulale_tum_arsiv.ndjson");
+ throw Error("Sıkıştırılmış katalog desteklenmiyor; kaynak kataloglar ayrı ayrı okunacak.");
 }
 async function ingestFamilyText(text,path){
  const lines=text.split(/\r?\n/);
