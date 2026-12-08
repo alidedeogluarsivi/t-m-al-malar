@@ -34,7 +34,8 @@ for rel in paths:
                 if key in seen:report["duplicate_ids"].append({"path":rel,"id":uid})
                 seen.add(key)
 out=ROOT/"catalog/catalog_integrity_report.json"
-out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+# Compact JSON preserves all audit fields and rows while avoiding repeated whitespace.
+out.write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 print("Audited",report["source_count"],"sources and",report["records"],"records")
 for k in ("missing","invalid_json","missing_location","family_without_register","register_without_family","duplicate_ids"):
     print(k,len(report[k]))
