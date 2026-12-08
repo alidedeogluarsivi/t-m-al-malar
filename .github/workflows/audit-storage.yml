@@ -1,0 +1,30 @@
+name: Non-destructive repository storage audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 7 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-storage.py'
+      - '.github/workflows/audit-storage.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Measure tracked data and detect exact duplicates
+        run: python scripts/audit-storage.py
+      - name: Preserve report as workflow artifact (not in site repository)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storage-audit-report
+          path: catalog/storage_audit_report.json
+          if-no-files-found: warn
+          retention-days: 30
