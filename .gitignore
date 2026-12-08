@@ -1,0 +1,20 @@
+# Alidedeoglu Arsivi - temporary local files only
+# Historical sources, catalogues, original documents, maps and site assets are NOT ignored.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+*.part
+*.download
+*.log
+node_modules/
+.venv/
+venv/
