@@ -21,7 +21,7 @@ for rel in paths:
             if not isinstance(obj,dict):continue
             report["records"]+=1
             fam=obj.get("sulaleler") or obj.get("sulale_kayitlari") or obj.get("sulale") or obj.get("SÜLALE ADI (STANDART)")
-            reg=obj.get("defterler") or obj.get("DEFTER NO") or obj.get("defter")
+            reg=obj.get("defterler") or obj.get("DEFTER NO") or obj.get("defter") or obj.get("fon_defter")
             if fam:report["with_families"]+=1
             if reg:report["with_registers"]+=1
             # Support both lower-case and upper-case catalog schemas.
