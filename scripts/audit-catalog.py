@@ -9,6 +9,8 @@ paths=manifest.get("paths",[])
 report={"source_count":len(paths),"missing":[],"invalid_json":[],"records":0,"with_families":0,"with_registers":0,"missing_location":[],"family_without_register":[],"register_without_family":[],"duplicate_ids":[]}
 report["register_quality"]={"placeholder_number":0,"explicit_boa_number":0,"register_without_number":0,"audit_ledger_rows":0}
 report["location_triage"]={"audit_ledger":0,"district_level_family_index":0,"historical_place_index":0,"other_missing_location":0}
+report["location_quality"]={"placeholder_place_value":0,"unverified_with_place_fields":0,"placeholder_by_source":{}}
+PLACEHOLDER_NAMES={"TESPİT EDİLEMEMİŞ","BELİRLENEMEDİ","BELİRSİZ","BİLİNMİYOR","ARAŞTIRMA BEKLİYOR","KONTROL BEKLİYOR","EŞLEŞME BEKLİYOR","BELİRTİLMEMİŞ","YOK"}
 seen=set()
 for rel in paths:
     p=ROOT/rel
@@ -51,6 +53,14 @@ for rel in paths:
                 next((obj.get(key) for key in keys if obj.get(key)), None)
                 for keys in (("il","İL"),("ilce","İLÇE"),("koy","KÖY"))
             )
+            place_values=[next((obj.get(key) for key in keys if obj.get(key)),None)
+                          for keys in (("il","İL"),("ilce","İLÇE"),("koy","KÖY"))]
+            if any(str(value or "").strip().upper() in PLACEHOLDER_NAMES for value in place_values):
+                report["location_quality"]["placeholder_place_value"]+=1
+                bucket=report["location_quality"]["placeholder_by_source"]
+                bucket[rel]=bucket.get(rel,0)+1
+            if has_place and obj.get("eslesme_kesin") is False:
+                report["location_quality"]["unverified_with_place_fields"]+=1
             if not has_place and (fam or reg):
                 report["missing_location"].append({"path":rel,"line":number})
                 if rel.endswith("_eksik_yerlesim_kayit_bazli_denetim.ndjson"):
