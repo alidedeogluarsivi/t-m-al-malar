@@ -154,8 +154,13 @@ for rel in paths:
             if not isinstance(o,dict) or not existing_modern_match(o):continue
             il,ilce,koy=location(o)
             kaza,karye=historic(o)
-            if not (il and ilce and koy and kaza and karye):continue
-            crosswalk.setdefault((kaza_key(kaza),name_key(karye)),set()).add((il,ilce,koy))
+            if not (il and ilce and koy and karye):continue
+            # The strict kaza+karye crosswalk requires both historic labels.
+            if kaza:
+                crosswalk.setdefault((kaza_key(kaza),name_key(karye)),set()).add((il,ilce,koy))
+            # A verified modern location with exact BOA register and historical
+            # karye remains useful when the source omitted its kaza. Conflicting
+            # kaza identifiers are still filtered during candidate lookup.
             for register in register_keys(o):
                 register_crosswalk.setdefault((register,name_key(karye)),set()).add((il,ilce,koy,kaza_key(kaza)))
 seen={}
@@ -210,7 +215,9 @@ for rel in paths:
             for register in register_keys(o):
                 register_matches.update(register_crosswalk.get((register,name_key(tarih_karye)),set()))
             if tarih_kaza:
-                register_matches={m for m in register_matches if m[3]==kaza_key(tarih_kaza)}
+                # Unknown historical kaza in confirmed row is not proof of a
+                # conflict when the BOA register and karye are identical.
+                register_matches={m for m in register_matches if not m[3] or m[3]==kaza_key(tarih_kaza)}
             modern_matches={(m[0],m[1],m[2]) for m in register_matches}
             if len(modern_matches)==1:
                 mi,md,mv=next(iter(modern_matches))
