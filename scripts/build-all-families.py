@@ -221,6 +221,41 @@ for row in records:
         promoted+=1
         break
 report["promoted_by_verified_family_place"]=promoted
+# A distinct confirmed family can independently establish that the historical
+# source's proposed present-day address is a real, already-linked village.
+# This pass does not assert a kinship relationship; it validates only location.
+# Require the candidate's current province/district/village to be identical,
+# plus agreement of every supplied historical administrative name.
+verified_places={}
+for row in records:
+    if row["EŞLEŞME DURUMU"].startswith("ADAY"):continue
+    il,ilce,koy=(row["İL"],row["İLÇE"],row["KÖY"])
+    if not all([il,ilce,koy]) or corrupt_place(ilce) or corrupt_place(koy):continue
+    key=tuple(name_key(v) for v in (il,ilce,koy))
+    verified_places.setdefault(key,[]).append(row)
+promoted_place=0
+for row in records:
+    if not row["EŞLEŞME DURUMU"].startswith("ADAY"):continue
+    il,ilce,koy=(row["İL"],row["İLÇE"],row["KÖY"])
+    if not all([il,ilce,koy]) or corrupt_place(ilce) or corrupt_place(koy):continue
+    key=tuple(name_key(v) for v in (il,ilce,koy))
+    oldkaza=kaza_key(row["TARİHÎ KAZA"])
+    oldkarye=name_key(row["TARİHÎ KARYE"])
+    # Do not upgrade a record whose locality was only a historic gazetteer
+    # without any modern administrative evidence.
+    for confirmed in verified_places.get(key,[]):
+        ckaza=kaza_key(confirmed["TARİHÎ KAZA"])
+        ckarye=name_key(confirmed["TARİHÎ KARYE"])
+        if oldkaza and not ckaza:continue
+        if oldkarye and not ckarye:continue
+        if oldkaza and oldkaza!=ckaza:continue
+        if oldkarye and oldkarye!=ckarye:continue
+        if not (oldkaza or oldkarye):continue
+        row["EŞLEŞME DURUMU"]="AYNI TARİHÎ YERLEŞİM VE GÜNCEL KÖY BAĞIMSIZ KAYITLA EŞLEŞTİ"
+        report["candidate"]-=1
+        promoted_place+=1
+        break
+report["promoted_by_verified_historical_place"]=promoted_place
 report["export_rows"]=len(records)
 report["family_stats"]=family_totals(records)
 records.sort(key=lambda r:tuple(str(r.get(k) or "") for k in ["İL","İLÇE","KÖY","SÜLALE ADI (STANDART)","DEFTER NO"]))
