@@ -155,6 +155,7 @@ paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
 # unique village/quarter label, and unambiguous administrative context.
 official_provinces={}
 official_places={}
+official_by_name={}
 official_root=ROOT/"official-addresses"
 official_manifest=official_root/"manifest.json"
 if official_manifest.is_file():
@@ -177,6 +178,7 @@ if official_manifest.is_file():
                         break
                 value=(province,district,base,"")
                 official_places.setdefault((province_key,dkey,name_key(base)),set()).add(value)
+                official_by_name.setdefault(name_key(base),set()).add(value)
             for parent,children in (entry.get("baglilar") or {}).items():
                 main=parent
                 for suffix in (" MAHALLESİ"," KÖYÜ"):
@@ -193,8 +195,10 @@ if official_manifest.is_file():
                             break
                     value=(province,district,main,name)
                     official_places.setdefault((province_key,dkey,name_key(base)),set()).add(value)
+                    official_by_name.setdefault(name_key(base),set()).add(value)
 crosswalk={}
 register_crosswalk={}
+kaza_modern_areas={}
 for rel in paths:
     p=ROOT/rel
     if not p.is_file():continue
@@ -209,6 +213,9 @@ for rel in paths:
             # The strict kaza+karye crosswalk requires both historic labels.
             if kaza:
                 crosswalk.setdefault((kaza_key(kaza),name_key(karye)),set()).add((il,ilce,koy))
+                pk=name_key(il)
+                if pk in official_provinces and (pk,name_key(ilce),name_key(koy)) in official_places:
+                    kaza_modern_areas.setdefault(kaza_key(kaza),set()).add((pk,name_key(ilce)))
             # A verified modern location with exact BOA register and historical
             # karye remains useful when the source omitted its kaza. Conflicting
             # kaza identifiers are still filtered during candidate lookup.
@@ -279,7 +286,7 @@ for rel in paths:
         # A conservative whole-country pass over current village/quarter
         # names. Never infer a province or district from the village name.
         official_child=""
-        if not recovered and tarih_karye and register_keys(o):
+        if not recovered and is_candidate(o,il,ilce,koy) and tarih_karye and register_keys(o):
             province_key=name_key(il)
             possible_district=name_key(ilce)
             modern_province=official_provinces.get(province_key)
@@ -297,6 +304,22 @@ for rel in paths:
                     official_child=child_place
                     recovered=True
                     report["official_exact_recovered"]=report.get("official_exact_recovered",0)+len(names)
+        if not recovered and historic_address and tarih_kaza and tarih_karye and register_keys(o):
+            # A historic kaza can cover several CURRENT districts. Compare
+            # only inside areas evidenced by other verified archival cards,
+            # and only when precisely one present-day settlement matches.
+            allowed_areas=kaza_modern_areas.get(kaza_key(tarih_kaza),set())
+            choices={
+                option for option in official_by_name.get(name_key(tarih_karye),set())
+                if (name_key(option[0]),name_key(option[1])) in allowed_areas
+                and (name_key(il) not in official_provinces or name_key(option[0])==name_key(il))
+            }
+            if len(choices)==1:
+                mi,md,mv,child_place=next(iter(choices))
+                il,ilce,koy=mi,md,mv
+                official_child=child_place
+                recovered=True
+                report["official_historic_kaza_recovered"]=report.get("official_historic_kaza_recovered",0)+len(names)
         # A known historic kaza identifies the archival provenance, not a modern district.
         # Keep historical village visible in the dictionary without inventing today's location.
         if not koy and tarih_karye:koy=tarih_karye
