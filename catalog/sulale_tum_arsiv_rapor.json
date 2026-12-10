@@ -429,17 +429,17 @@
   "candidate": 11140,
   "source_missing": [],
   "recovered_current_matches": 8190,
-  "historic_provenance_rows": 67565,
+  "historic_provenance_rows": 68093,
   "official_historic_kaza_recovered": 143,
   "official_exact_recovered": 169,
   "promoted_by_verified_family_place": 595,
   "promoted_by_verified_historical_place": 6,
   "unresolved_reasons": {
-    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5861,
-    "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3912,
+    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5869,
+    "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3904,
     "BOZUK VEYA EKSİK YER ADI": 835,
-    "TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK": 392,
-    "BOA DEFTER NUMARASI EKSİK": 140
+    "BOA DEFTER NUMARASI EKSİK": 397,
+    "TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK": 135
   },
   "unresolved_top_sources": {
     "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 1622,
@@ -468,6 +468,459 @@
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121,
     "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson": 121
   },
+  "unresolved_distinct_localities": 988,
+  "unresolved_top_localities": [
+    {
+      "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
+      "historic_kaza": "ULUBEY",
+      "historic_karye": "",
+      "recorded_il": "ORDU",
+      "recorded_ilce": "ULUBEY",
+      "recorded_koy": "",
+      "family_place_links": 298
+    },
+    {
+      "source": "catalog/karahalli_1834_kutuphane_sulaleleri.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "KARAHALLI MERKEZ",
+      "recorded_il": "UŞAK",
+      "recorded_ilce": "KARAHALLI",
+      "recorded_koy": "KARAHALLI MERKEZ",
+      "family_place_links": 257
+    },
+    {
+      "source": "catalog/eldivan_1845_merkez_215hane_sulaleler_20261202.ndjson",
+      "historic_kaza": "ÇANKIRI / ELDİVAN",
+      "historic_karye": "DUM(E)LU-ELDİVAN MERKEZ",
+      "recorded_il": "",
+      "recorded_ilce": "",
+      "recorded_koy": "DUM(E)LU-ELDİVAN MERKEZ",
+      "family_place_links": 141
+    },
+    {
+      "source": "catalog/usak_1831_1846_kutuphane_guncel_ilce_koy_20261120.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "KARAHALLI KASABASI",
+      "recorded_il": "Uşak",
+      "recorded_ilce": "Karahallı",
+      "recorded_koy": "Karahallı Merkez",
+      "family_place_links": 128
+    },
+    {
+      "source": "catalog/of_1834_nfs1139_1140_sulale_koy_ilce_20261119.ndjson",
+      "historic_kaza": "OF",
+      "historic_karye": "ZEN O / ZENO",
+      "recorded_il": "",
+      "recorded_ilce": "",
+      "recorded_koy": "ZEN O / ZENO",
+      "family_place_links": 121
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "NEVAHİ-İ BERGAMA",
+      "historic_karye": "Kınık Aşağı Mahalle",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ NEVAHİ-İ BERGAMA",
+      "recorded_koy": "Kınık Aşağı Mahalle",
+      "family_place_links": 108
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "NEVAHİ-İ BERGAMA",
+      "historic_karye": "Kınık Yukarı Mahalle",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ NEVAHİ-İ BERGAMA",
+      "recorded_koy": "Kınık Yukarı Mahalle",
+      "family_place_links": 102
+    },
+    {
+      "source": "catalog/palu_1841_nfs2687_lakap_ornekleri_sozluk_20261208.ndjson",
+      "historic_kaza": "PALU",
+      "historic_karye": "PALU MERKEZ (MAHALLE BELİRSİZ)",
+      "recorded_il": "ELAZIĞ",
+      "recorded_ilce": "TARİHÎ PALU",
+      "recorded_koy": "PALU MERKEZ (MAHALLE BELİRSİZ)",
+      "family_place_links": 80
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "ĞorğorĞunit",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "ĞorğorĞunit",
+      "family_place_links": 78
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "MercubaZevzakaKukuda",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "MercubaZevzakaKukuda",
+      "family_place_links": 73
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "NEVAHİ-İ BERGAMA",
+      "historic_karye": "Hatun İli Hacı Musalar",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ NEVAHİ-İ BERGAMA",
+      "recorded_koy": "Hatun İli Hacı Musalar",
+      "family_place_links": 72
+    },
+    {
+      "source": "catalog/of_1834_nfs1139_1140_sulale_koy_ilce_20261119.ndjson",
+      "historic_kaza": "OF",
+      "historic_karye": "ŞUR VE MAHALLÂT",
+      "recorded_il": "",
+      "recorded_ilce": "",
+      "recorded_koy": "ŞUR VE MAHALLÂT",
+      "family_place_links": 72
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "NEVAHİ-İ BERGAMA",
+      "historic_karye": "Yeni Cami Şerif Mahallesi",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ NEVAHİ-İ BERGAMA",
+      "recorded_koy": "Yeni Cami Şerif Mahallesi",
+      "family_place_links": 71
+    },
+    {
+      "source": "archive_2.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "BOLU",
+      "recorded_ilce": "EVRENYE",
+      "recorded_koy": "D Y L",
+      "family_place_links": 69
+    },
+    {
+      "source": "archive_verified.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "Sakarya",
+      "recorded_ilce": "Karapürçek",
+      "recorded_koy": "D Y L",
+      "family_place_links": 68
+    },
+    {
+      "source": "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson",
+      "historic_kaza": "AMASRA",
+      "historic_karye": "Sormagir",
+      "recorded_il": "BARTIN",
+      "recorded_ilce": "AMASRA",
+      "recorded_koy": "Sormagir",
+      "family_place_links": 68
+    },
+    {
+      "source": "catalog/of_1834_nfs1139_1140_sulale_koy_ilce_20261119.ndjson",
+      "historic_kaza": "OF",
+      "historic_karye": "KONDU VE DURHANDEZ VE KAÇAL",
+      "recorded_il": "",
+      "recorded_ilce": "",
+      "recorded_koy": "KONDU VE DURHANDEZ VE KAÇAL",
+      "family_place_links": 68
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "Araklı",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "Araklı",
+      "family_place_links": 67
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "AyvenKizirnos",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "AyvenKizirnos",
+      "family_place_links": 67
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "Hamandoz",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "Hamandoz",
+      "family_place_links": 67
+    },
+    {
+      "source": "catalog/yilanlica_1831_1841_13_divan_416_sulale_sozlugu_20261208.ndjson",
+      "historic_kaza": "YILANLICA",
+      "historic_karye": "KAVALA",
+      "recorded_il": "ZONGULDAK",
+      "recorded_ilce": "TARİHÎ YILANLICA",
+      "recorded_koy": "KAVALA DİVANI",
+      "family_place_links": 66
+    },
+    {
+      "source": "archive_3.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "",
+      "recorded_ilce": "",
+      "recorded_koy": "BENGÜ",
+      "family_place_links": 62
+    },
+    {
+      "source": "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson",
+      "historic_kaza": "Ödemiş",
+      "historic_karye": "Genev",
+      "recorded_il": "İzmir",
+      "recorded_ilce": "TARİHÎ ÖDEMİŞ",
+      "recorded_koy": "Genev",
+      "family_place_links": 62
+    },
+    {
+      "source": "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson",
+      "historic_kaza": "BAFRA",
+      "historic_karye": "MARDAR",
+      "recorded_il": "SAMSUN",
+      "recorded_ilce": "",
+      "recorded_koy": "MARDAR",
+      "family_place_links": 61
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "NEVAHİ-İ BERGAMA",
+      "historic_karye": "Hacı Şabanlar Mahallesi",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ NEVAHİ-İ BERGAMA",
+      "recorded_koy": "Hacı Şabanlar Mahallesi",
+      "family_place_links": 61
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "BERGAMA",
+      "historic_karye": "Solak Halil Mahallesi",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ BERGAMA",
+      "recorded_koy": "Solak Halil Mahallesi",
+      "family_place_links": 60
+    },
+    {
+      "source": "catalog/sabanozu_1895_1845_9yerlesim_hane_sulale_20261118.ndjson",
+      "historic_kaza": "ŞABANÖZÜ",
+      "historic_karye": "ŞABANÖZÜ",
+      "recorded_il": "Çankırı",
+      "recorded_ilce": "Şabanözü",
+      "recorded_koy": "Şabanözü merkez (tarihî kayıt)",
+      "family_place_links": 60
+    },
+    {
+      "source": "archive_4.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "",
+      "recorded_ilce": "Saray",
+      "recorded_koy": "KIZIK",
+      "family_place_links": 57
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "FoşaAymam",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "FoşaAymam",
+      "family_place_links": 56
+    },
+    {
+      "source": "archive_4.ndjson",
+      "historic_kaza": "ZEYTUN",
+      "historic_karye": "",
+      "recorded_il": "",
+      "recorded_ilce": "VEZİRKÖPRÜ",
+      "recorded_koy": "SORUKLU",
+      "family_place_links": 55
+    },
+    {
+      "source": "catalog/20261129_ana_kart_ek_enventer_5.ndjson",
+      "historic_kaza": "SÖĞÜT",
+      "historic_karye": "SÖĞÜT MERKEZ MAHALLELERİ (MAHALLE BELİRSİZ)",
+      "recorded_il": "BİLECİK",
+      "recorded_ilce": "SÖĞÜT",
+      "recorded_koy": "SÖĞÜT MERKEZ",
+      "family_place_links": 53
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "NEVAHİ-İ BERGAMA",
+      "historic_karye": "Baba Kebir",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ NEVAHİ-İ BERGAMA",
+      "recorded_koy": "Baba Kebir",
+      "family_place_links": 51
+    },
+    {
+      "source": "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson",
+      "historic_kaza": "Ödemiş",
+      "historic_karye": "Tekye",
+      "recorded_il": "İzmir",
+      "recorded_ilce": "TARİHÎ ÖDEMİŞ",
+      "recorded_koy": "Tekye",
+      "family_place_links": 50
+    },
+    {
+      "source": "archive_1.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "KARABÜK",
+      "recorded_ilce": "EFLANİ",
+      "recorded_koy": "Y L",
+      "family_place_links": 48
+    },
+    {
+      "source": "archive_2.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "UŞAK",
+      "recorded_ilce": "Karahallı",
+      "recorded_koy": "Karahallı Merkez",
+      "family_place_links": 48
+    },
+    {
+      "source": "archive_verified.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "Karabük",
+      "recorded_ilce": "Eflani",
+      "recorded_koy": "Y L",
+      "family_place_links": 48
+    },
+    {
+      "source": "archive_verified.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "Uşak",
+      "recorded_ilce": "Karahallı",
+      "recorded_koy": "Y L",
+      "family_place_links": 48
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "BERGAMA",
+      "historic_karye": "Hacı İlyas Mahallesi",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ BERGAMA",
+      "recorded_koy": "Hacı İlyas Mahallesi",
+      "family_place_links": 47
+    },
+    {
+      "source": "catalog/yilanlica_1831_1841_13_divan_416_sulale_sozlugu_20261208.ndjson",
+      "historic_kaza": "YILANLICA",
+      "historic_karye": "HAVÂSS-I GÜNEY",
+      "recorded_il": "ZONGULDAK",
+      "recorded_ilce": "TARİHÎ YILANLICA",
+      "recorded_koy": "HAVÂSS-I GÜNEY DİVANI",
+      "family_place_links": 47
+    },
+    {
+      "source": "archive_2.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "",
+      "recorded_ilce": "Belirtilmemiş",
+      "recorded_koy": "Belirtilmemiş",
+      "family_place_links": 46
+    },
+    {
+      "source": "catalog/alacam_1834_1837_40_tarihi_yerlesim_tekil_sulale_20261202.ndjson",
+      "historic_kaza": "ALAÇAM",
+      "historic_karye": "YUKARI MÜLKÜÇ",
+      "recorded_il": "",
+      "recorded_ilce": "",
+      "recorded_koy": "YUKARI MÜLKÜÇ",
+      "family_place_links": 46
+    },
+    {
+      "source": "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson",
+      "historic_kaza": "AMASRA",
+      "historic_karye": "Zindan Yanı",
+      "recorded_il": "BARTIN",
+      "recorded_ilce": "AMASRA",
+      "recorded_koy": "Zindan Yanı",
+      "family_place_links": 45
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "Aşa",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "Aşa",
+      "family_place_links": 45
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "BERGAMA",
+      "historic_karye": "Hacı Bayezid Mahallesi",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ BERGAMA",
+      "recorded_koy": "Hacı Bayezid Mahallesi",
+      "family_place_links": 44
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "BERGAMA",
+      "historic_karye": "Kurşunlu Mahallesi",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ BERGAMA",
+      "recorded_koy": "Kurşunlu Mahallesi",
+      "family_place_links": 43
+    },
+    {
+      "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
+      "historic_kaza": "Sürmene",
+      "historic_karye": "GilimaCimilit",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Sürmene",
+      "recorded_koy": "GilimaCimilit",
+      "family_place_links": 42
+    },
+    {
+      "source": "archive_4.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "",
+      "recorded_ilce": "GARAMETEK KARYESİ AYDOS",
+      "recorded_koy": "GARAMETEK",
+      "family_place_links": 41
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "DAĞARDI",
+      "historic_karye": "Dümrek",
+      "recorded_il": "KÜTAHYA",
+      "recorded_ilce": "TARİHÎ DAĞARDI",
+      "recorded_koy": "Dümrek",
+      "family_place_links": 41
+    },
+    {
+      "source": "catalog/kayit_taramasi_kesap_tarihi.ndjson",
+      "historic_kaza": "Keşap",
+      "historic_karye": "Karabulduk",
+      "recorded_il": "Trabzon",
+      "recorded_ilce": "Keşap",
+      "recorded_koy": "Karabulduk",
+      "family_place_links": 41
+    },
+    {
+      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
+      "historic_kaza": "BERGAMA",
+      "historic_karye": "Zaviye Mahallesi",
+      "recorded_il": "İZMİR",
+      "recorded_ilce": "TARİHÎ BERGAMA",
+      "recorded_koy": "Zaviye Mahallesi",
+      "family_place_links": 40
+    }
+  ],
   "family_stats": {
     "version": 1,
     "records": 69375,
