@@ -83,6 +83,19 @@ import unicodedata
 def name_key(value):
     x=unicodedata.normalize("NFD",txt(value).casefold().replace("ı","i"))
     return "".join(c for c in x if unicodedata.category(c)!="Mn" and c.isalnum())
+# Historical kaza spellings recorded with the same administration name.
+# Apply this ONLY to the kaza part of a kaza+karye pair, never to village
+# names themselves and never to a current province or district.
+_KAZA_SPELLINGS = {
+    "iskilib": "iskilip",
+    "mecidozu": "mecitozu",
+    "mecidozu": "mecitozu",
+    "mecidozu": "mecitozu",
+    "kengiri": "cankiri",
+}
+def kaza_key(value):
+    key=name_key(value)
+    return _KAZA_SPELLINGS.get(key,key)
 def existing_modern_match(o):
     if o.get("eslesme_kesin") is False or o.get("tarihi_yerlesim_kaydi") is True:return False
     status=get(o,["EŞLEŞME DURUMU","yerlesim_eslesme_durumu","eslesme_durumu","DOĞRULAMA"])
@@ -107,7 +120,7 @@ for rel in paths:
             il,ilce,koy=location(o)
             kaza,karye=historic(o)
             if not (il and ilce and koy and kaza and karye):continue
-            crosswalk.setdefault((name_key(kaza),name_key(karye)),set()).add((il,ilce,koy))
+            crosswalk.setdefault((kaza_key(kaza),name_key(karye)),set()).add((il,ilce,koy))
 seen={}
 records=[]
 report={"files":{},"source_rows":0,"family_mentions":0,"export_rows":0,"candidate":0,"source_missing":[],"recovered_current_matches":0,"historic_provenance_rows":0}
@@ -133,7 +146,7 @@ for rel in paths:
             # historical kaza + karye can also settle candidate-only rows.
             # Never replace a contradictory modern address, or infer from a
             # village name without its historical administrative context.
-            matches=crosswalk.get((name_key(tarih_kaza),name_key(tarih_karye)),set())
+            matches=crosswalk.get((kaza_key(tarih_kaza),name_key(tarih_karye)),set())
             if len(matches)==1:
                 mi,md,mv=next(iter(matches))
                 if (not il or name_key(il)==name_key(mi)) and (not ilce or name_key(ilce)==name_key(md)) and (not koy or name_key(koy)==name_key(tarih_karye) or name_key(koy)==name_key(mv)):
