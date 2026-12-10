@@ -1,0 +1,412 @@
+{
+  "purpose": "Source-grounded triage of the archival audit; not a verified village mapping and not a publication manifest.",
+  "source_report": "catalog/catalog_integrity_report.json",
+  "source_count": 422,
+  "records": 38481,
+  "rules": [
+    "Do not assign a village using only kaza-level family lists.",
+    "A missing BOA register number is distinct from a missing spreadsheet/PDF reference.",
+    "Historical index rows lacking present-day il/ilce/koy must remain separate until evidence establishes the modern match.",
+    "Uppercase keys İL/İLÇE/KÖY are present in some sources and require schema-aware audit.",
+    "Do not infer family-to-village mapping from the name of a historical kaza."
+  ],
+  "verified_examples": [
+    {
+      "path": "catalog/sivas_1831_1844_nfs_819_tarihi_fihrist_20261121.ndjson",
+      "classification": "historical_register_index",
+      "reason": "Entries provide historical place and defter/varak, but explicitly mark modern placement as awaiting research."
+    },
+    {
+      "path": "catalog/sinop_sulale_kaynak_satirlari.ndjson",
+      "classification": "spreadsheet_cited_family_rows",
+      "reason": "Entries have historic village, district and spreadsheet row, but BOA register number is not provided in sampled rows."
+    },
+    {
+      "path": "catalog/sulale_01.ndjson",
+      "classification": "uppercase_location_fields",
+      "reason": "Source uses İL, İLÇE, KÖY rather than lowercase; missing-location audit may overcount them."
+    },
+    {
+      "path": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
+      "classification": "district_level_family_list",
+      "reason": "Source explicitly says family-to-village has not been verified and village is blank."
+    }
+  ],
+  "gaps": {
+    "missing_location": {
+      "count": 7565,
+      "top_files": [
+        {
+          "path": "catalog/sivas_1831_1844_nfs_819_tarihi_fihrist_20261121.ndjson",
+          "count": 819
+        },
+        {
+          "path": "catalog/sulale_02.ndjson",
+          "count": 500
+        },
+        {
+          "path": "catalog/sulale_03.ndjson",
+          "count": 500
+        },
+        {
+          "path": "catalog/sulale_04.ndjson",
+          "count": 500
+        },
+        {
+          "path": "catalog/sulale_05.ndjson",
+          "count": 500
+        },
+        {
+          "path": "catalog/sulale_06.ndjson",
+          "count": 500
+        },
+        {
+          "path": "catalog/sulale_01.ndjson",
+          "count": 497
+        },
+        {
+          "path": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
+          "count": 298
+        },
+        {
+          "path": "catalog/karahalli_1834_kutuphane_sulaleleri.ndjson",
+          "count": 257
+        },
+        {
+          "path": "catalog/saz_1956_1845_pdf_sulale_dizini.ndjson",
+          "count": 240
+        },
+        {
+          "path": "catalog/ordu_ulubey_1831_nfs1047_tablo14_okunan_sulale_dizini_20261208.ndjson",
+          "count": 170
+        },
+        {
+          "path": "catalog/hacihamza_1845_pdf_sulale_dizini_ozet.ndjson",
+          "count": 147
+        },
+        {
+          "path": "catalog/korgun_1845_kutuphane_sulaleleri_aktarilan.ndjson",
+          "count": 136
+        },
+        {
+          "path": "catalog/korgun_1845_ildizim_dikenli_sulale_ekleri.ndjson",
+          "count": 135
+        },
+        {
+          "path": "archive_1.ndjson",
+          "count": 134
+        },
+        {
+          "path": "archive_3.ndjson",
+          "count": 134
+        },
+        {
+          "path": "catalog/ordu_ulubey_1831_nfs1038_reaya_128_sulale_kaza_geneli_20261208.ndjson",
+          "count": 128
+        },
+        {
+          "path": "catalog/ordu_ulubey_1831_nfs1047_kaza_geneli_sulale_20261208.ndjson",
+          "count": 128
+        },
+        {
+          "path": "archive_2.ndjson",
+          "count": 122
+        },
+        {
+          "path": "archive_4.ndjson",
+          "count": 120
+        },
+        {
+          "path": "catalog/20261129_ana_kart_ek_enventer_2.ndjson",
+          "count": 112
+        },
+        {
+          "path": "catalog/bafra_1834_nfs972_tarihi_sulale_dizini_a_t_20261120.ndjson",
+          "count": 94
+        },
+        {
+          "path": "catalog/cildir_posof_mirhev_1835_nfs_fihrist_20261202.ndjson",
+          "count": 88
+        },
+        {
+          "path": "catalog/van_1836_nfs2796_18_mahalle_80_sulale_adayi_20261128.ndjson",
+          "count": 80
+        },
+        {
+          "path": "catalog/rize_1835_nfs1143_sulale_sozlugu_adaylari_20261129.ndjson",
+          "count": 76
+        },
+        {
+          "path": "catalog/sandikli_1834_74_ham_excel_fihrist_1692_1708_denetim_20261202.ndjson",
+          "count": 74
+        },
+        {
+          "path": "catalog/cebelikozan_1851_nfs3712_3715_71_fihrist_20261202.ndjson",
+          "count": 71
+        },
+        {
+          "path": "catalog/sulale_unresolved_verified_import.ndjson",
+          "count": 65
+        },
+        {
+          "path": "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson",
+          "count": 61
+        },
+        {
+          "path": "catalog/sandikli_1834_nfs1708_57_kalan_fihrist_karsilastirma_20261202.ndjson",
+          "count": 57
+        }
+      ]
+    },
+    "family_without_register": {
+      "count": 10771,
+      "top_files": [
+        {
+          "path": "catalog/sinop_sulale_kaynak_satirlari.ndjson",
+          "count": 5356
+        },
+        {
+          "path": "catalog/sulale_03.ndjson",
+          "count": 490
+        },
+        {
+          "path": "catalog/sulale_06.ndjson",
+          "count": 488
+        },
+        {
+          "path": "catalog/sulale_01.ndjson",
+          "count": 487
+        },
+        {
+          "path": "catalog/sulale_02.ndjson",
+          "count": 487
+        },
+        {
+          "path": "catalog/sulale_04.ndjson",
+          "count": 485
+        },
+        {
+          "path": "catalog/sulale_05.ndjson",
+          "count": 482
+        },
+        {
+          "path": "catalog/20261129_ana_kart_ek_enventer_4.ndjson",
+          "count": 412
+        },
+        {
+          "path": "catalog/karahalli_1834_kutuphane_sulaleleri.ndjson",
+          "count": 257
+        },
+        {
+          "path": "catalog/20261129_ana_kart_ek_enventer_3.ndjson",
+          "count": 193
+        },
+        {
+          "path": "catalog/korgun_1845_ildizim_dikenli_sulale_ekleri.ndjson",
+          "count": 135
+        },
+        {
+          "path": "catalog/hacihamza_1845_pdf_sulale_dizini_ozet.ndjson",
+          "count": 126
+        },
+        {
+          "path": "catalog/20261129_ana_kart_ek_enventer_2.ndjson",
+          "count": 112
+        },
+        {
+          "path": "catalog/inegol_nfs1444_5_koy_devam_lakap_20261129.ndjson",
+          "count": 83
+        },
+        {
+          "path": "catalog/inegol_nfs1444_maden_deydinler_bedre_82_lakap_20261129.ndjson",
+          "count": 82
+        },
+        {
+          "path": "catalog/inegol_nfs1444_6_koy_80_lakap_20261129.ndjson",
+          "count": 80
+        },
+        {
+          "path": "catalog/van_1836_nfs2796_18_mahalle_80_sulale_adayi_20261128.ndjson",
+          "count": 80
+        },
+        {
+          "path": "catalog/20261129_ana_kart_ek_enventer_5.ndjson",
+          "count": 77
+        },
+        {
+          "path": "catalog/inegol_nfs1444_8_koy_sulale_lakap_20261129.ndjson",
+          "count": 77
+        },
+        {
+          "path": "catalog/inegol_nfs1444_5_koy_65_lakap_20261129.ndjson",
+          "count": 66
+        },
+        {
+          "path": "catalog/derinkuyu_melekobi_1831_nfs3555_105_lakap_20261129.ndjson",
+          "count": 64
+        },
+        {
+          "path": "catalog/inegol_nfs1444_alayna_gelene_genci_sule_kirles_kiran_kizik_20261129.ndjson",
+          "count": 55
+        },
+        {
+          "path": "catalog/sogut_1831_1839_55_aile_adi_kontrol_20261129.ndjson",
+          "count": 53
+        },
+        {
+          "path": "archive_verified.ndjson",
+          "count": 52
+        },
+        {
+          "path": "catalog/inegol_nfs1444_3_koy_52_lakap_20261129.ndjson",
+          "count": 52
+        },
+        {
+          "path": "catalog/boyabat_1840_nfs854_ilk_hane_sulaleleri_20261125.ndjson",
+          "count": 46
+        },
+        {
+          "path": "catalog/inegol_nfs1444_kadimi_akhisar_doma_46_lakap_20261129.ndjson",
+          "count": 46
+        },
+        {
+          "path": "catalog/boyabat_1840_nfs853_ilk_hane_sulaleleri_20261125.ndjson",
+          "count": 39
+        },
+        {
+          "path": "catalog/boyabat_1840_nfs852_ilk_hane_sulaleleri_20261125.ndjson",
+          "count": 36
+        },
+        {
+          "path": "catalog/ayazmend_1246_32_sulale_20261128.ndjson",
+          "count": 32
+        }
+      ]
+    },
+    "register_without_family": {
+      "count": 11213,
+      "top_files": [
+        {
+          "path": "catalog/sivas_1831_1844_nfs_819_tarihi_fihrist_20261121.ndjson",
+          "count": 819
+        },
+        {
+          "path": "archive_verified.ndjson",
+          "count": 773
+        },
+        {
+          "path": "catalog/excel_arsiv_son_kontrol_20261127.ndjson",
+          "count": 621
+        },
+        {
+          "path": "catalog/kastamonu_tarihi_fihrist_20261127_1.ndjson",
+          "count": 481
+        },
+        {
+          "path": "catalog/kastamonu_tarihi_fihrist_20261127_2.ndjson",
+          "count": 480
+        },
+        {
+          "path": "catalog/ankara_nfs_eslesmeleri.ndjson",
+          "count": 410
+        },
+        {
+          "path": "catalog/nfs_yeni_belgeler_kart_20261128.ndjson",
+          "count": 369
+        },
+        {
+          "path": "catalog/amasya_1830_1850_kazalar_guncel_yerlesim_eslesmeleri_20261121.ndjson",
+          "count": 273
+        },
+        {
+          "path": "catalog/kaza_yerlesim_eslesmeleri_20261127.ndjson",
+          "count": 269
+        },
+        {
+          "path": "catalog/kayseri_kayse_xlsx_13_fihrist_20261119.ndjson",
+          "count": 257
+        },
+        {
+          "path": "catalog/arac_havzasi_1840_nfs_1844_1845_tmt_fihristi_20261121.ndjson",
+          "count": 231
+        },
+        {
+          "path": "catalog/bartin_excel_fihrist_sulale_20261203.ndjson",
+          "count": 225
+        },
+        {
+          "path": "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson",
+          "count": 215
+        },
+        {
+          "path": "catalog/taskopru_havzasi_nfs_tmt_sulaleler_20261121.ndjson",
+          "count": 215
+        },
+        {
+          "path": "catalog/tamamlanan_excel_fihristleri_20261127.ndjson",
+          "count": 186
+        },
+        {
+          "path": "catalog/ordu_ulubey_1831_nfs1047_tablo14_okunan_sulale_dizini_20261208.ndjson",
+          "count": 170
+        },
+        {
+          "path": "catalog/karabuk_nfs_full.ndjson",
+          "count": 159
+        },
+        {
+          "path": "archive_3.ndjson",
+          "count": 158
+        },
+        {
+          "path": "catalog/osmanli-nufus-yerlesimleri-5.ndjson",
+          "count": 153
+        },
+        {
+          "path": "catalog/sivas_1831_1844_nfs_tekil_guncel_ad_eslesmeleri_20261121.ndjson",
+          "count": 147
+        },
+        {
+          "path": "archive_1.ndjson",
+          "count": 136
+        },
+        {
+          "path": "catalog/carsamba_arim_okse_ayvacik_nfs_1834.ndjson",
+          "count": 131
+        },
+        {
+          "path": "archive_4.ndjson",
+          "count": 130
+        },
+        {
+          "path": "archive_2.ndjson",
+          "count": 128
+        },
+        {
+          "path": "catalog/ordu_ulubey_1831_nfs1038_reaya_128_sulale_kaza_geneli_20261208.ndjson",
+          "count": 128
+        },
+        {
+          "path": "catalog/ordu_ulubey_1831_nfs1047_kaza_geneli_sulale_20261208.ndjson",
+          "count": 128
+        },
+        {
+          "path": "catalog/boyabat_1840_nfs852_853_854_kaza_koyleri_20261125.ndjson",
+          "count": 125
+        },
+        {
+          "path": "catalog/kirsehir_1830_1831_nfs3526_122_tarihi_yerlesim_20261125.ndjson",
+          "count": 122
+        },
+        {
+          "path": "catalog/corum_1924_1917_full.ndjson",
+          "count": 117
+        },
+        {
+          "path": "catalog/eksik_yerlesim_ekleri_20261127.ndjson",
+          "count": 107
+        }
+      ]
+    }
+  }
+}
