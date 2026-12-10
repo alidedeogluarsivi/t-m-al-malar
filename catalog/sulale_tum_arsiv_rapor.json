@@ -426,9 +426,9 @@
   "source_rows": 38477,
   "family_mentions": 87034,
   "export_rows": 74878,
-  "candidate": 17754,
+  "candidate": 17114,
   "source_missing": [],
-  "recovered_current_matches": 358,
+  "recovered_current_matches": 1092,
   "historic_provenance_rows": 38528,
   "family_stats": {
     "version": 1,

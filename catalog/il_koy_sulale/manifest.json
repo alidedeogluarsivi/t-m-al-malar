@@ -69,8 +69,8 @@
       "il": "ADIYAMAN",
       "ilce": 2,
       "koy": 10,
-      "confirmed_family_places": 6,
-      "candidate_family_places": 23
+      "confirmed_family_places": 20,
+      "candidate_family_places": 9
     },
     "10": {
       "il": "BALIKESİR",
@@ -82,9 +82,9 @@
     "74": {
       "il": "BARTIN",
       "ilce": 4,
-      "koy": 89,
-      "confirmed_family_places": 196,
-      "candidate_family_places": 773
+      "koy": 90,
+      "confirmed_family_places": 243,
+      "candidate_family_places": 738
     },
     "69": {
       "il": "BAYBURT",
@@ -153,8 +153,8 @@
       "il": "ERZİNCAN",
       "ilce": 3,
       "koy": 37,
-      "confirmed_family_places": 321,
-      "candidate_family_places": 1
+      "confirmed_family_places": 322,
+      "candidate_family_places": 0
     },
     "26": {
       "il": "ESKİŞEHİR",
@@ -293,8 +293,8 @@
       "il": "RİZE",
       "ilce": 8,
       "koy": 53,
-      "confirmed_family_places": 75,
-      "candidate_family_places": 61
+      "confirmed_family_places": 136,
+      "candidate_family_places": 0
     },
     "55": {
       "il": "SAMSUN",
@@ -335,8 +335,8 @@
       "il": "TRABZON",
       "ilce": 9,
       "koy": 95,
-      "confirmed_family_places": 1214,
-      "candidate_family_places": 1553
+      "confirmed_family_places": 1256,
+      "candidate_family_places": 1511
     },
     "64": {
       "il": "UŞAK",
