@@ -149,6 +149,50 @@ def register_keys(o):
                 keys.add((fund,number))
     return keys
 paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
+# Read the checked-in 2026 present-day muhtarlik hierarchy. It is a
+# geographic index, NOT proof that every same-name historic village survived.
+# Require an explicitly known present-day province and district, an exact
+# unique village/quarter label, and unambiguous administrative context.
+official_provinces={}
+official_places={}
+official_root=ROOT/"official-addresses"
+official_manifest=official_root/"manifest.json"
+if official_manifest.is_file():
+    province_names=json.loads(official_manifest.read_text(encoding="utf-8")).get("provinces",{})
+    for plate,province in province_names.items():
+        p=official_root/(str(plate)+".json")
+        if not p.is_file():continue
+        try: provincial=json.loads(p.read_text(encoding="utf-8"))
+        except (OSError,ValueError):continue
+        province_key=name_key(province)
+        districts=provincial.get("districts",{})
+        official_provinces[province_key]=province
+        for district,entry in districts.items():
+            dkey=name_key(district)
+            for label in (entry.get("muhtarliklar") or {}):
+                base=label
+                for suffix in (" MAHALLESİ"," KÖYÜ"):
+                    if base.upper().endswith(suffix):
+                        base=base[:-len(suffix)]
+                        break
+                value=(province,district,base,"")
+                official_places.setdefault((province_key,dkey,name_key(base)),set()).add(value)
+            for parent,children in (entry.get("baglilar") or {}).items():
+                main=parent
+                for suffix in (" MAHALLESİ"," KÖYÜ"):
+                    if main.upper().endswith(suffix):
+                        main=main[:-len(suffix)]
+                        break
+                for child in children:
+                    name=child if isinstance(child,str) else get(child,["name"]) if isinstance(child,dict) else ""
+                    if not name:continue
+                    base=name
+                    for suffix in (" MEVKİİ"," MAHALLESİ"," MEZRASI"," YAYLASI"," OBASI"," KÖYÜ"):
+                        if base.upper().endswith(suffix):
+                            base=base[:-len(suffix)]
+                            break
+                    value=(province,district,main,name)
+                    official_places.setdefault((province_key,dkey,name_key(base)),set()).add(value)
 crosswalk={}
 register_crosswalk={}
 for rel in paths:
@@ -232,11 +276,32 @@ for rel in paths:
                     if historic_address or (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
                         il,ilce,koy=mi,md,mv
                         recovered=True
+        # A conservative whole-country pass over current village/quarter
+        # names. Never infer a province or district from the village name.
+        official_child=""
+        if not recovered and tarih_karye and register_keys(o):
+            province_key=name_key(il)
+            possible_district=name_key(ilce)
+            modern_province=official_provinces.get(province_key)
+            # Historical-only district labels cannot be treated as current.
+            if modern_province and not historic_address:
+                options=official_places.get((province_key,possible_district,name_key(tarih_karye)),set())
+                # A family may have the old KÖY label but a modern village
+                # name should only be assumed if it is explicitly identical.
+                if len(options)==1 and (
+                    not koy or name_key(koy)==name_key(tarih_karye)
+                    or any(name_key(koy)==name_key(x) for x in [next(iter(options))[2],next(iter(options))[3]])
+                ):
+                    mi,md,mv,child_place=next(iter(options))
+                    il,ilce,koy=mi,md,mv
+                    official_child=child_place
+                    recovered=True
+                    report["official_exact_recovered"]=report.get("official_exact_recovered",0)+len(names)
         # A known historic kaza identifies the archival provenance, not a modern district.
         # Keep historical village visible in the dictionary without inventing today's location.
         if not koy and tarih_karye:koy=tarih_karye
         if not il and name_key(tarih_kaza)=="bafra":il="SAMSUN"
-        child=get(o,["KÖY ALTI YERLEŞİMİ","KÖY ALTI","BAĞLI MAHALLE","koy_alti_yerlesimi","koy_alti","bagli_mahalle","mezra","ciftlik"])
+        child=get(o,["KÖY ALTI YERLEŞİMİ","KÖY ALTI","BAĞLI MAHALLE","koy_alti_yerlesimi","koy_alti","bagli_mahalle","mezra","ciftlik"]) or official_child
         sokak=get(o,["SOKAK","SOKAK ADI","sokak_adi","sokak"])
         cadde=get(o,["CADDE","CADDE ADI","cadde_adi","cadde"])
         defter=first_defter(o)
