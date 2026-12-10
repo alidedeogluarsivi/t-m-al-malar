@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 manifest=json.loads((ROOT/"catalog/sulale_source_manifest.json").read_text(encoding="utf-8"))
 paths=manifest.get("paths",[])
 report={"source_count":len(paths),"missing":[],"invalid_json":[],"records":0,"with_families":0,"with_registers":0,"missing_location":[],"family_without_register":[],"register_without_family":[],"duplicate_ids":[]}
+report["register_quality"]={"placeholder_number":0,"explicit_boa_number":0,"register_without_number":0,"audit_ledger_rows":0}
 seen=set()
 for rel in paths:
     p=ROOT/rel
@@ -24,6 +25,25 @@ for rel in paths:
             reg=obj.get("defterler") or obj.get("DEFTER NO") or obj.get("defter") or obj.get("fon_defter")
             if fam:report["with_families"]+=1
             if reg:report["with_registers"]+=1
+            # Separate an actual archive register number from a placeholder.
+            # This classification does not change the legacy counters.
+            register_text = " ".join(
+                str(x) for x in (obj.get("fon_defter"),obj.get("DEFTER NO"),obj.get("defter"))
+                if x is not None
+            )
+            if isinstance(obj.get("defterler"),list):
+                register_text += " " + " ".join(
+                    str(x.get("defter","")) for x in obj["defterler"]
+                    if isinstance(x,dict)
+                )
+            if "KÜNYE NUMARASI" in register_text.upper() or "TEYİT" in register_text.upper():
+                report["register_quality"]["placeholder_number"]+=1
+            elif reg and __import__("re").search(r"(?:NFS|TMT|ML\\.VRD\\.TMT|EV)\\.?(?:d\\.)?\\s*\\d+",register_text,__import__("re").IGNORECASE):
+                report["register_quality"]["explicit_boa_number"]+=1
+            elif reg:
+                report["register_quality"]["register_without_number"]+=1
+            if rel.endswith("_eksik_yerlesim_kayit_bazli_denetim.ndjson"):
+                report["register_quality"]["audit_ledger_rows"]+=1
             # Support both lower-case and upper-case catalog schemas.
             # Do not infer a present-day settlement from a historical kaza.
             has_place = all(
