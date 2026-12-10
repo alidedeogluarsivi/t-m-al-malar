@@ -59,6 +59,24 @@ for rel in paths:
                 key=(rel,str(uid))
                 if key in seen:report["duplicate_ids"].append({"path":rel,"id":uid})
                 seen.add(key)
+# Separate derivative audit-ledger rows from source catalog gaps, without
+# dropping them from the legacy all-record counters.
+ledger_suffix="_eksik_yerlesim_kayit_bazli_denetim.ndjson"
+report["gap_breakdown"]={
+    "missing_location_all":len(report["missing_location"]),
+    "missing_location_audit_ledger":sum(
+        item["path"].endswith(ledger_suffix) for item in report["missing_location"]
+    ),
+    "missing_location_excluding_audit_ledger":sum(
+        not item["path"].endswith(ledger_suffix) for item in report["missing_location"]
+    ),
+    "family_without_register_excluding_audit_ledger":sum(
+        not item["path"].endswith(ledger_suffix) for item in report["family_without_register"]
+    ),
+    "register_without_family_excluding_audit_ledger":sum(
+        not item["path"].endswith(ledger_suffix) for item in report["register_without_family"]
+    )
+}
 out=ROOT/"catalog/catalog_integrity_report.json"
 # Compact JSON preserves all audit fields and rows while avoiding repeated whitespace.
 out.write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
