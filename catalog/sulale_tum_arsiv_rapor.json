@@ -426,25 +426,25 @@
   "source_rows": 38477,
   "family_mentions": 87046,
   "export_rows": 74229,
-  "candidate": 10272,
+  "candidate": 10282,
   "source_missing": [],
-  "recovered_current_matches": 7749,
+  "recovered_current_matches": 7686,
   "historic_provenance_rows": 68106,
-  "official_historic_kaza_recovered": 143,
   "official_exact_recovered": 196,
+  "official_historic_kaza_recovered": 80,
   "promoted_by_verified_family_place": 595,
   "promoted_by_verified_historical_place": 6,
   "unresolved_reasons": {
-    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5105,
+    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5122,
     "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3828,
-    "BOZUK VEYA EKSİK YER ADI": 807,
+    "BOZUK VEYA EKSİK YER ADI": 800,
     "BOA DEFTER NUMARASI EKSİK": 397,
     "TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK": 135
   },
   "unresolved_top_sources": {
     "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 830,
     "catalog/kayit_taramasi_surmene_tarihi.ndjson": 810,
-    "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson": 556,
+    "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson": 566,
     "catalog/kayit_taramasi_akdag_tarihi.ndjson": 498,
     "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson": 471,
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 467,
@@ -468,7 +468,7 @@
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121,
     "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson": 121
   },
-  "unresolved_distinct_localities": 956,
+  "unresolved_distinct_localities": 954,
   "unresolved_top_localities": [
     {
       "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
