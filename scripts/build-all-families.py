@@ -194,6 +194,33 @@ for rel in paths:
             file_count+=1
             report["candidate"]+=family_candidate
     report["files"][rel]=file_count
+# Reconcile legacy candidate entries with independently confirmed rows that
+# already identify the exact same modern province/district/village AND family.
+# This changes a confidence flag, not a historical name or a coordinate.
+# Different family names, different localities, and conflicting historical
+# kaza/karye remain separate candidates.
+verified_family_places={}
+for row in records:
+    if row["EŞLEŞME DURUMU"].startswith("ADAY"):continue
+    il,ilce,koy=(row["İL"],row["İLÇE"],row["KÖY"])
+    if not all([il,ilce,koy]) or corrupt_place(ilce) or corrupt_place(koy):continue
+    key=tuple(name_key(v) for v in (il,ilce,koy,row["SÜLALE ADI (STANDART)"]))
+    verified_family_places.setdefault(key,[]).append(row)
+promoted=0
+for row in records:
+    if not row["EŞLEŞME DURUMU"].startswith("ADAY"):continue
+    il,ilce,koy=(row["İL"],row["İLÇE"],row["KÖY"])
+    if not all([il,ilce,koy]) or corrupt_place(ilce) or corrupt_place(koy):continue
+    key=tuple(name_key(v) for v in (il,ilce,koy,row["SÜLALE ADI (STANDART)"]))
+    for confirmed in verified_family_places.get(key,[]):
+        a=(kaza_key(row["TARİHÎ KAZA"]),name_key(row["TARİHÎ KARYE"]))
+        b=(kaza_key(confirmed["TARİHÎ KAZA"]),name_key(confirmed["TARİHÎ KARYE"]))
+        if any(x and y and x!=y for x,y in zip(a,b)):continue
+        row["EŞLEŞME DURUMU"]="AYNI SÜLALE VE GÜNCEL KÖY BAĞIMSIZ KAYITLA EŞLEŞTİ"
+        report["candidate"]-=1
+        promoted+=1
+        break
+report["promoted_by_verified_family_place"]=promoted
 report["export_rows"]=len(records)
 report["family_stats"]=family_totals(records)
 records.sort(key=lambda r:tuple(str(r.get(k) or "") for k in ["İL","İLÇE","KÖY","SÜLALE ADI (STANDART)","DEFTER NO"]))
