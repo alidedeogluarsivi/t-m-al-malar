@@ -89,8 +89,6 @@ def name_key(value):
 _KAZA_SPELLINGS = {
     "iskilib": "iskilip",
     "mecidozu": "mecitozu",
-    "mecidozu": "mecitozu",
-    "mecidozu": "mecitozu",
     "kengiri": "cankiri",
 }
 def kaza_key(value):
@@ -109,7 +107,7 @@ def historic(o):
     # or nested NFS/TMT register metadata. Use nested values only where all
     # explicit registers agree on one value, to avoid mixing distinct villages.
     kaza=get(o,["tarihi_kaza","TARİHÎ KAZA","BELGEDE KAZA","kaza"])
-    karye=get(o,["tarihi_karye","tarihi_ad","TARİHÎ KARYE","BELGEDE KARYE","eski_ad","eski_koy_adi"])
+    karye=get(o,["tarihi_karye","tarihi_ad","TARİHÎ KARYE","BELGEDE KARYE","TARİHÎ KÖY","TARİHİ KÖY","TARİHÎ KÖY/KARYE","TARİHÎ KÖY ADI","eski_ad","eski_koy_adi"])
     defs=o.get("defterler")
     if isinstance(defs,list):
         pairs=[d for d in defs if isinstance(d,dict)]
@@ -444,6 +442,22 @@ for row in records:
     unresolved_sources[row["KAYNAK DOSYA"]]+=1
 report["unresolved_reasons"]=dict(unresolved_reasons.most_common())
 report["unresolved_top_sources"]=dict(unresolved_sources.most_common(25))
+# Audit the unresolved *records*, with original historical evidence and
+# provenance visible, so future passes can research each missing locality.
+# Preserve this information in the report, not as invented modern map pins.
+unresolved_localities={}
+for row in records:
+    if not row["EŞLEŞME DURUMU"].startswith("ADAY"):continue
+    k=(row["KAYNAK DOSYA"],row["TARİHÎ KAZA"],row["TARİHÎ KARYE"],
+       row["İL"],row["İLÇE"],row["KÖY"])
+    unresolved_localities[k]=unresolved_localities.get(k,0)+1
+report["unresolved_distinct_localities"]=len(unresolved_localities)
+report["unresolved_top_localities"]=[
+    {"source":k[0],"historic_kaza":k[1],"historic_karye":k[2],
+     "recorded_il":k[3],"recorded_ilce":k[4],"recorded_koy":k[5],
+     "family_place_links":n}
+    for k,n in sorted(unresolved_localities.items(),key=lambda x:(-x[1],x[0]))[:50]
+]
 report["export_rows"]=len(records)
 report["family_stats"]=family_totals(records)
 records.sort(key=lambda r:tuple(str(r.get(k) or "") for k in ["İL","İLÇE","KÖY","SÜLALE ADI (STANDART)","DEFTER NO"]))
