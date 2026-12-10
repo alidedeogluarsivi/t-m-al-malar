@@ -126,11 +126,20 @@ def historic(o):
 # is missing in one source. Never join rows by year or village name alone.
 import re
 def register_keys(o):
-    raw=first_defter(o)
-    if not raw:return set()
+    # Read ALL explicit BOA register references, not just one convenient
+    # header. Legacy inventories use NFS.d.. and varied dot/space spelling.
+    # Bare numbers are deliberately ignored without a fund code.
+    sources=[first_defter(o)]
+    defs=o.get("defterler")
+    if isinstance(defs,list):
+        sources.extend(get(d,["defter","fon_defter","defter_no","defter_numarasi"]) for d in defs if isinstance(d,dict))
+    sources.append(get(o,["DEFTER NO","DEFTER NUMARASI","fon_defter","fon_defter_no","nfs_defter","tmt_defter"]))
     keys=set()
-    for kind,number in re.findall(r"(NFS\.d\.|ML\.VRD\.TMT\.d\.|D\.CRD\.d\.)\s*(\d+)",raw,flags=re.I):
-        keys.add((name_key(kind),number))
+    for raw in sources:
+        for kind,number in re.findall(r"(NFS\s*\.?\s*d|ML\s*\.?\s*VRD\s*\.?\s*TMT\s*\.?\s*d|D\s*\.?\s*CRD\s*\.?\s*d)\s*\.*\s*(\d+)",raw,flags=re.I):
+            fund=name_key(kind)
+            if fund in {"nfsd","mlvrdtmtd","dcrdd"}:
+                keys.add((fund,number))
     return keys
 paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
 crosswalk={}
@@ -299,6 +308,27 @@ for row in records:
         promoted_place+=1
         break
 report["promoted_by_verified_historical_place"]=promoted_place
+# The unresolved count covers candidate *family-place links*, not distinct
+# villages. Publish a reproducible reason breakdown to guide future research.
+unresolved_reasons=Counter()
+unresolved_sources=Counter()
+for row in records:
+    if not row["EŞLEŞME DURUMU"].startswith("ADAY"):continue
+    il,ilce,koy=(row["İL"],row["İLÇE"],row["KÖY"])
+    if not il or not ilce or not koy:
+        reason="GÜNCEL İL/İLÇE/KÖY ALANI EKSİK"
+    elif corrupt_place(ilce) or corrupt_place(koy):
+        reason="BOZUK VEYA EKSİK YER ADI"
+    elif not row["TARİHÎ KAZA"] and not row["TARİHÎ KARYE"]:
+        reason="TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK"
+    elif not row["DEFTER NO"]:
+        reason="BOA DEFTER NUMARASI EKSİK"
+    else:
+        reason="KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM"
+    unresolved_reasons[reason]+=1
+    unresolved_sources[row["KAYNAK DOSYA"]]+=1
+report["unresolved_reasons"]=dict(unresolved_reasons.most_common())
+report["unresolved_top_sources"]=dict(unresolved_sources.most_common(25))
 report["export_rows"]=len(records)
 report["family_stats"]=family_totals(records)
 records.sort(key=lambda r:tuple(str(r.get(k) or "") for k in ["İL","İLÇE","KÖY","SÜLALE ADI (STANDART)","DEFTER NO"]))
