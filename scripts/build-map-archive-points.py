@@ -51,6 +51,13 @@ def uncertain(row):
         or bool(UNCERTAIN.search(normalize(" ".join(str(row.get(field) or "") for field in (
             "EŞLEŞME DURUMU", "yerlesim_eslesme_durumu", "eslesme_durumu",
         ))).upper()))
+        or (
+            row.get("eslesme_kesin") is not True
+            and bool(re.search(
+                r"KONTROL.?BEKLIYOR|ESLESME.?BEKLIYOR|ARASTIRMA.?BEKLIYOR",
+                normalize(" ".join(str(row.get(field) or "") for field in ("durum", "durumlar"))).upper(),
+            ))
+        )
     )
 
 
