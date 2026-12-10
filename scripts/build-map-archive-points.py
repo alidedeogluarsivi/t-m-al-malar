@@ -14,7 +14,8 @@ TMT = re.compile(r"\bTMT\s*\.?\s*(?:d\s*\.?)?\s*0*(\d+)\b", re.I)
 CERIDE = re.compile(r"\bD\s*\.\s*CRD\s*\.\s*d\s*\.\s*0*(\d+)\b", re.I)
 EMPTY_PLACE = {"", "belirsiz", "bilinmiyor", "belirtilmedi", "belirtilmemis", "nan", "none", "null",
                "yok", "kayityok", "koy", "mahalle", "karye", "yerlesim", "koyleri", "kazasi",
-               "icindekiler", "talebe", "isimler", "hastalik", "muhtar", "imam", "toplu", "soyadtespiti", "kopya"}
+               "icindekiler", "talebe", "isimler", "hastalik", "muhtar", "imam", "toplu", "soyadtespiti", "kopya",
+               "tespitedilememis", "belirlenemedi", "arastirmabekliyor", "eslesmebekliyor"}
 UNCERTAIN = re.compile(r"ADAY|BELIRSIZ|DOGRULANMADI|TEYIT BEKLIYOR|ARASTIRMA BEKLIYOR")
 
 
@@ -111,6 +112,8 @@ def main():
         if not district_id or not name or uncertain(row):
             return
         name_key = place_key(name)
+        if name_key in EMPTY_PLACE:
+            return
         if plate == "37" and key(district) == "abana" and name_key == "abanamerkez":
             name_key = "abanailcemerkezi"
         if plate == "06" and key(district) == "cubuk" and name_key == "esenbogamerkez":
