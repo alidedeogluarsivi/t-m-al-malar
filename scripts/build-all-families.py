@@ -122,8 +122,19 @@ def historic(o):
             karyeler.discard("")
             if len({name_key(x) for x in karyeler})==1 and karyeler:karye=sorted(karyeler)[0]
     return (kaza,karye)
+# Strict BOA register identity for linking a historical village when its kaza
+# is missing in one source. Never join rows by year or village name alone.
+import re
+def register_keys(o):
+    raw=first_defter(o)
+    if not raw:return set()
+    keys=set()
+    for kind,number in re.findall(r"(NFS\\.d\\.|ML\\.VRD\\.TMT\\.d\\.|D\\.CRD\\.d\\.)\\s*(\\d+)",raw,flags=re.I):
+        keys.add((name_key(kind),number))
+    return keys
 paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
 crosswalk={}
+register_crosswalk={}
 for rel in paths:
     p=ROOT/rel
     if not p.is_file():continue
@@ -136,6 +147,8 @@ for rel in paths:
             kaza,karye=historic(o)
             if not (il and ilce and koy and kaza and karye):continue
             crosswalk.setdefault((kaza_key(kaza),name_key(karye)),set()).add((il,ilce,koy))
+            for register in register_keys(o):
+                register_crosswalk.setdefault((register,name_key(karye)),set()).add((il,ilce,koy,kaza_key(kaza)))
 seen={}
 records=[]
 report={"files":{},"source_rows":0,"family_mentions":0,"export_rows":0,"candidate":0,"source_missing":[],"recovered_current_matches":0,"historic_provenance_rows":0}
@@ -164,6 +177,21 @@ for rel in paths:
             matches=crosswalk.get((kaza_key(tarih_kaza),name_key(tarih_karye)),set())
             if len(matches)==1:
                 mi,md,mv=next(iter(matches))
+                if (not il or name_key(il)==name_key(mi)) and (not ilce or name_key(ilce)==name_key(md)) and (not koy or name_key(koy)==name_key(tarih_karye) or name_key(koy)==name_key(mv)):
+                    if (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
+                        il,ilce,koy=mi,md,mv
+                        recovered=True
+        if not recovered and tarih_karye:
+            # Reuse a modern address only when exactly one is evidenced by
+            # the same BOA register AND the same historical village name.
+            register_matches=set()
+            for register in register_keys(o):
+                register_matches.update(register_crosswalk.get((register,name_key(tarih_karye)),set()))
+            if tarih_kaza:
+                register_matches={m for m in register_matches if m[3]==kaza_key(tarih_kaza)}
+            modern_matches={(m[0],m[1],m[2]) for m in register_matches}
+            if len(modern_matches)==1:
+                mi,md,mv=next(iter(modern_matches))
                 if (not il or name_key(il)==name_key(mi)) and (not ilce or name_key(ilce)==name_key(md)) and (not koy or name_key(koy)==name_key(tarih_karye) or name_key(koy)==name_key(mv)):
                     if (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
                         il,ilce,koy=mi,md,mv
