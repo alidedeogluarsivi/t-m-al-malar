@@ -105,8 +105,12 @@ def location(o):
             get(o,["İLÇE","ilce","bugunku_ilce","guncel_ilce","guncel_ilce_adi"]),
             get(o,["KÖY","KÖY/KARYE/MAHALLE","koy","bugunku_koy","guncel_koy","guncel_yerlesim"]))
 def historic(o):
-    return (get(o,["tarihi_kaza","TARİHÎ KAZA","kaza"]),
-            get(o,["tarihi_karye","tarihi_ad","TARİHÎ KARYE","eski_ad","eski_koy_adi"]))
+    # Older surname-dictionary imports use BELGEDE KAZA / BELGEDE KARYE.
+    # Preserve these actual NFS/TMT identifiers so the same historic village
+    # can be matched against verified modern crosswalks. Never infer a kaza
+    # from an unrelated district name.
+    return (get(o,["tarihi_kaza","TARİHÎ KAZA","BELGEDE KAZA","kaza"]),
+            get(o,["tarihi_karye","tarihi_ad","TARİHÎ KARYE","BELGEDE KARYE","eski_ad","eski_koy_adi"]))
 paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
 crosswalk={}
 for rel in paths:
