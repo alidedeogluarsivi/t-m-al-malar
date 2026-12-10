@@ -5,9 +5,9 @@
     "03": {
       "il": "AFYONKARAHİSAR",
       "ilce": 8,
-      "koy": 87,
-      "confirmed_family_places": 1420,
-      "candidate_family_places": 538
+      "koy": 64,
+      "confirmed_family_places": 1445,
+      "candidate_family_places": 103
     },
     "68": {
       "il": "AKSARAY",
@@ -110,9 +110,9 @@
     "16": {
       "il": "BURSA",
       "ilce": 7,
-      "koy": 110,
-      "confirmed_family_places": 1672,
-      "candidate_family_places": 43
+      "koy": 109,
+      "confirmed_family_places": 1673,
+      "candidate_family_places": 31
     },
     "11": {
       "il": "BİLECİK",
@@ -298,10 +298,10 @@
     },
     "55": {
       "il": "SAMSUN",
-      "ilce": 14,
-      "koy": 478,
-      "confirmed_family_places": 6500,
-      "candidate_family_places": 336
+      "ilce": 15,
+      "koy": 479,
+      "confirmed_family_places": 6541,
+      "candidate_family_places": 307
     },
     "54": {
       "il": "SAKARYA",
