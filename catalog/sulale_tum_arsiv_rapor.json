@@ -94,7 +94,7 @@
     "catalog/bayat_sahin_1838_eskialibey_kopuklu_sulaleleri_20261128.ndjson": 64,
     "catalog/bayat_sahin_1845_tmt_25_yerlesim_sulaleleri_20261128.ndjson": 239,
     "catalog/bayat_sahin_39_yerlesim_nfs_kaynak_envanteri_20261128.ndjson": 330,
-    "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 2775,
+    "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 2764,
     "catalog/besni_1835_dcrd40695_cemaat_gorevli_20261206.ndjson": 0,
     "catalog/besni_1835_dcrd40695_ernis_fihrist_20261206.ndjson": 0,
     "catalog/besni_1835_dcrd40695_muhtarlar_20261206.ndjson": 0,
@@ -425,8 +425,8 @@
   },
   "source_rows": 38477,
   "family_mentions": 87034,
-  "export_rows": 74228,
-  "candidate": 10608,
+  "export_rows": 74217,
+  "candidate": 10272,
   "source_missing": [],
   "recovered_current_matches": 7749,
   "historic_provenance_rows": 68093,
@@ -435,14 +435,14 @@
   "promoted_by_verified_family_place": 595,
   "promoted_by_verified_historical_place": 6,
   "unresolved_reasons": {
-    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5441,
+    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5105,
     "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3828,
     "BOZUK VEYA EKSİK YER ADI": 807,
     "BOA DEFTER NUMARASI EKSİK": 397,
     "TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK": 135
   },
   "unresolved_top_sources": {
-    "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 1166,
+    "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 830,
     "catalog/kayit_taramasi_surmene_tarihi.ndjson": 810,
     "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson": 556,
     "catalog/kayit_taramasi_akdag_tarihi.ndjson": 498,
@@ -468,7 +468,7 @@
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121,
     "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson": 121
   },
-  "unresolved_distinct_localities": 970,
+  "unresolved_distinct_localities": 956,
   "unresolved_top_localities": [
     {
       "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
@@ -678,15 +678,6 @@
       "family_place_links": 61
     },
     {
-      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
-      "historic_kaza": "BERGAMA",
-      "historic_karye": "Solak Halil Mahallesi",
-      "recorded_il": "İZMİR",
-      "recorded_ilce": "TARİHÎ BERGAMA",
-      "recorded_koy": "Solak Halil Mahallesi",
-      "family_place_links": 60
-    },
-    {
       "source": "catalog/sabanozu_1895_1845_9yerlesim_hane_sulale_20261118.ndjson",
       "historic_kaza": "ŞABANÖZÜ",
       "historic_karye": "ŞABANÖZÜ",
@@ -786,15 +777,6 @@
       "family_place_links": 48
     },
     {
-      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
-      "historic_kaza": "BERGAMA",
-      "historic_karye": "Hacı İlyas Mahallesi",
-      "recorded_il": "İZMİR",
-      "recorded_ilce": "TARİHÎ BERGAMA",
-      "recorded_koy": "Hacı İlyas Mahallesi",
-      "family_place_links": 47
-    },
-    {
       "source": "catalog/yilanlica_1831_1841_13_divan_416_sulale_sozlugu_20261208.ndjson",
       "historic_kaza": "YILANLICA",
       "historic_karye": "HAVÂSS-I GÜNEY",
@@ -842,15 +824,6 @@
     {
       "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
       "historic_kaza": "BERGAMA",
-      "historic_karye": "Hacı Bayezid Mahallesi",
-      "recorded_il": "İZMİR",
-      "recorded_ilce": "TARİHÎ BERGAMA",
-      "recorded_koy": "Hacı Bayezid Mahallesi",
-      "family_place_links": 44
-    },
-    {
-      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
-      "historic_kaza": "BERGAMA",
       "historic_karye": "Kurşunlu Mahallesi",
       "recorded_il": "İZMİR",
       "recorded_ilce": "TARİHÎ BERGAMA",
@@ -894,15 +867,6 @@
       "family_place_links": 41
     },
     {
-      "source": "catalog/bes_pdf_karye_fihristi_20261201.ndjson",
-      "historic_kaza": "BERGAMA",
-      "historic_karye": "Zaviye Mahallesi",
-      "recorded_il": "İZMİR",
-      "recorded_ilce": "TARİHÎ BERGAMA",
-      "recorded_koy": "Zaviye Mahallesi",
-      "family_place_links": 40
-    },
-    {
       "source": "catalog/caykara_1834_1846_anyflip_kismi_sulale_koy_20261205.ndjson",
       "historic_kaza": "OF",
       "historic_karye": "ŞERAH / KÖSELİ ORTAK",
@@ -919,14 +883,50 @@
       "recorded_ilce": "TARİHÎ BERGAMA",
       "recorded_koy": "Hacı Nebi Mahallesi",
       "family_place_links": 39
+    },
+    {
+      "source": "catalog/gerede_1840_nfs707_708_fihristi.ndjson",
+      "historic_kaza": "GEREDE",
+      "historic_karye": "OVACIK DİVANI",
+      "recorded_il": "",
+      "recorded_ilce": "",
+      "recorded_koy": "OVACIK DİVANI",
+      "family_place_links": 39
+    },
+    {
+      "source": "catalog/kayit_taramasi_akdag_tarihi.ndjson",
+      "historic_kaza": "Akdağ",
+      "historic_karye": "Ağcakışla",
+      "recorded_il": "Bozok",
+      "recorded_ilce": "Akdağ",
+      "recorded_koy": "Ağcakışla",
+      "family_place_links": 39
+    },
+    {
+      "source": "archive_3.ndjson",
+      "historic_kaza": "",
+      "historic_karye": "",
+      "recorded_il": "",
+      "recorded_ilce": "Belirtilmemiş",
+      "recorded_koy": "SORUKLU",
+      "family_place_links": 38
+    },
+    {
+      "source": "catalog/kayit_taramasi_akdag_tarihi.ndjson",
+      "historic_kaza": "Akdağ",
+      "historic_karye": "Hasbey",
+      "recorded_il": "Bozok",
+      "recorded_ilce": "Akdağ",
+      "recorded_koy": "Hasbey",
+      "family_place_links": 38
     }
   ],
   "family_stats": {
     "version": 1,
-    "records": 69708,
+    "records": 69697,
     "unique_names": 16192,
-    "source_rows": 74228,
-    "places": 3909,
+    "source_rows": 74217,
+    "places": 3902,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
