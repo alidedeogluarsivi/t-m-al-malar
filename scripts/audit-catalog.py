@@ -38,7 +38,7 @@ for rel in paths:
                 )
             if "KÜNYE NUMARASI" in register_text.upper() or "TEYİT" in register_text.upper():
                 report["register_quality"]["placeholder_number"]+=1
-            elif reg and __import__("re").search(r"(?:NFS|TMT|ML\\.VRD\\.TMT|EV)\\.?(?:d\\.)?\\s*\\d+",register_text,__import__("re").IGNORECASE):
+            elif reg and __import__("re").search(r"(?:NFS|TMT|ML\.VRD\.TMT|EV)\.?(?:d\.)?\s*\d+",register_text,__import__("re").IGNORECASE):
                 report["register_quality"]["explicit_boa_number"]+=1
             elif reg:
                 report["register_quality"]["register_without_number"]+=1
