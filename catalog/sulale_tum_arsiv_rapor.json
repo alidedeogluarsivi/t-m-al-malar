@@ -426,11 +426,12 @@
   "source_rows": 38477,
   "family_mentions": 87034,
   "export_rows": 74878,
-  "candidate": 14427,
+  "candidate": 14350,
   "source_missing": [],
   "recovered_current_matches": 1092,
   "historic_provenance_rows": 38528,
   "promoted_by_verified_family_place": 2687,
+  "promoted_by_verified_historical_place": 77,
   "family_stats": {
     "version": 1,
     "records": 70679,
