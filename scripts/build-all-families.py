@@ -128,13 +128,18 @@ for rel in paths:
         il,ilce,koy=location(o)
         tarih_kaza,tarih_karye=historic(o)
         recovered=False
-        if not (il and ilce and koy) and tarih_kaza and tarih_karye:
+        if tarih_kaza and tarih_karye:
+            # A single independently recorded modern equivalent of the SAME
+            # historical kaza + karye can also settle candidate-only rows.
+            # Never replace a contradictory modern address, or infer from a
+            # village name without its historical administrative context.
             matches=crosswalk.get((name_key(tarih_kaza),name_key(tarih_karye)),set())
             if len(matches)==1:
                 mi,md,mv=next(iter(matches))
                 if (not il or name_key(il)==name_key(mi)) and (not ilce or name_key(ilce)==name_key(md)) and (not koy or name_key(koy)==name_key(tarih_karye) or name_key(koy)==name_key(mv)):
-                    il,ilce,koy=mi,md,mv
-                    recovered=True
+                    if (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
+                        il,ilce,koy=mi,md,mv
+                        recovered=True
         # A known historic kaza identifies the archival provenance, not a modern district.
         # Keep historical village visible in the dictionary without inventing today's location.
         if not koy and tarih_karye:koy=tarih_karye
