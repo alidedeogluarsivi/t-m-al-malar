@@ -121,6 +121,13 @@ def historic(o):
             karyeler={get(d,["tarihi_karye","tarihi_ad","kayit_adi","TARİHÎ KARYE"]) for d in pairs}
             karyeler.discard("")
             if len({name_key(x) for x in karyeler})==1 and karyeler:karye=sorted(karyeler)[0]
+    if not karye and (
+        o.get("tarihi_yerlesim_kaydi") is True
+        or name_key(get(o,["İLÇE","ilce"])).startswith("tarihi")
+    ):
+        # The source has explicitly labelled its settlement location as
+        # historical. Only in this case may KÖY be treated as old karye.
+        karye=get(o,["KÖY","koy","KÖY/KARYE/MAHALLE"])
     return (kaza,karye)
 # Strict BOA register identity for linking a historical village when its kaza
 # is missing in one source. Never join rows by year or village name alone.
