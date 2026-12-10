@@ -129,7 +129,7 @@ def register_keys(o):
     raw=first_defter(o)
     if not raw:return set()
     keys=set()
-    for kind,number in re.findall(r"(NFS\\.d\\.|ML\\.VRD\\.TMT\\.d\\.|D\\.CRD\\.d\\.)\\s*(\\d+)",raw,flags=re.I):
+    for kind,number in re.findall(r"(NFS\.d\.|ML\.VRD\.TMT\.d\.|D\.CRD\.d\.)\s*(\d+)",raw,flags=re.I):
         keys.add((name_key(kind),number))
     return keys
 paths=json.loads(MANIFEST.read_text(encoding="utf-8")).get("paths",[])
