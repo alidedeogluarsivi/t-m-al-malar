@@ -250,9 +250,9 @@
     "43": {
       "il": "KÜTAHYA",
       "ilce": 12,
-      "koy": 70,
-      "confirmed_family_places": 991,
-      "candidate_family_places": 147
+      "koy": 67,
+      "confirmed_family_places": 1003,
+      "candidate_family_places": 134
     },
     "44": {
       "il": "MALATYA",
@@ -391,8 +391,8 @@
       "il": "İZMİR",
       "ilce": 13,
       "koy": 140,
-      "confirmed_family_places": 1341,
-      "candidate_family_places": 1966
+      "confirmed_family_places": 1375,
+      "candidate_family_places": 1932
     },
     "63": {
       "il": "ŞANLIURFA",
