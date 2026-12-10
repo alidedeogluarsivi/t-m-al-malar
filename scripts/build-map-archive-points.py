@@ -62,7 +62,7 @@ def documents(row):
     for item in row.get("sulale_kayitlari") or ():
         if isinstance(item, dict) and not item.get("aday"):
             yield item.get("defter"), item.get("tarihi_kaza") or row.get("tarihi_kaza"), item.get("tur")
-    yield (row.get("defter") or row.get("DEFTER NO") or row.get("DEFTER NUMARASI"),
+    yield (row.get("defter") or row.get("fon_defter") or row.get("DEFTER NO") or row.get("DEFTER NUMARASI"),
            row.get("tarihi_kaza") or row.get("TARİHÎ KAZA"), row.get("tur") or row.get("BELGE TÜRÜ"))
 
 
@@ -183,7 +183,7 @@ def main():
                 for field in ("sulale", "sulale_adi", "SÜLALE ADI (STANDART)", "STANDART SÜLALE ADI"):
                     if row.get(field):
                         families.append(row[field])
-                families.extend(f.get("ad") for f in row.get("sulale_kayitlari") or ()
+                families.extend(f.get("ad") or f.get("sulale") for f in row.get("sulale_kayitlari") or ()
                                 if isinstance(f, dict) and not f.get("aday"))
                 add(provinces.get(key(province)), district, name, row, families)
 
