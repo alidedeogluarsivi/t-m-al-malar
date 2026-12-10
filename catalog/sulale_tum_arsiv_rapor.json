@@ -426,16 +426,16 @@
   "source_rows": 38477,
   "family_mentions": 87046,
   "export_rows": 74229,
-  "candidate": 10282,
+  "candidate": 10169,
   "source_missing": [],
-  "recovered_current_matches": 7686,
+  "recovered_current_matches": 7674,
   "historic_provenance_rows": 68106,
   "official_exact_recovered": 196,
   "official_historic_kaza_recovered": 80,
   "promoted_by_verified_family_place": 595,
   "promoted_by_verified_historical_place": 6,
   "unresolved_reasons": {
-    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5122,
+    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5009,
     "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3828,
     "BOZUK VEYA EKSİK YER ADI": 800,
     "BOA DEFTER NUMARASI EKSİK": 397,
@@ -444,10 +444,10 @@
   "unresolved_top_sources": {
     "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 830,
     "catalog/kayit_taramasi_surmene_tarihi.ndjson": 810,
-    "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson": 566,
     "catalog/kayit_taramasi_akdag_tarihi.ndjson": 498,
     "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson": 471,
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 467,
+    "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson": 453,
     "archive_1.ndjson": 438,
     "archive_4.ndjson": 398,
     "archive_2.ndjson": 321,
@@ -468,7 +468,7 @@
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121,
     "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson": 121
   },
-  "unresolved_distinct_localities": 954,
+  "unresolved_distinct_localities": 952,
   "unresolved_top_localities": [
     {
       "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
@@ -585,15 +585,6 @@
       "recorded_il": "Sakarya",
       "recorded_ilce": "Karapürçek",
       "recorded_koy": "D Y L",
-      "family_place_links": 68
-    },
-    {
-      "source": "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson",
-      "historic_kaza": "AMASRA",
-      "historic_karye": "Sormagir",
-      "recorded_il": "BARTIN",
-      "recorded_ilce": "AMASRA",
-      "recorded_koy": "Sormagir",
       "family_place_links": 68
     },
     {
@@ -804,15 +795,6 @@
       "family_place_links": 46
     },
     {
-      "source": "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson",
-      "historic_kaza": "AMASRA",
-      "historic_karye": "Zindan Yanı",
-      "recorded_il": "BARTIN",
-      "recorded_ilce": "AMASRA",
-      "recorded_koy": "Zindan Yanı",
-      "family_place_links": 45
-    },
-    {
       "source": "catalog/kayit_taramasi_surmene_tarihi.ndjson",
       "historic_kaza": "Sürmene",
       "historic_karye": "Aşa",
@@ -918,6 +900,24 @@
       "recorded_il": "Bozok",
       "recorded_ilce": "Akdağ",
       "recorded_koy": "Hasbey",
+      "family_place_links": 38
+    },
+    {
+      "source": "catalog/kayit_taramasi_akdag_tarihi.ndjson",
+      "historic_kaza": "Akdağ",
+      "historic_karye": "Ürneç",
+      "recorded_il": "Bozok",
+      "recorded_ilce": "Akdağ",
+      "recorded_koy": "Ürneç",
+      "family_place_links": 38
+    },
+    {
+      "source": "catalog/yilanlica_1831_1841_13_divan_416_sulale_sozlugu_20261208.ndjson",
+      "historic_kaza": "YILANLICA",
+      "historic_karye": "GÜNEY",
+      "recorded_il": "ZONGULDAK",
+      "recorded_ilce": "TARİHÎ YILANLICA",
+      "recorded_koy": "GÜNEY DİVANI",
       "family_place_links": 38
     }
   ],
