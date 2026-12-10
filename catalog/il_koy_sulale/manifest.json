@@ -82,9 +82,9 @@
     "74": {
       "il": "BARTIN",
       "ilce": 6,
-      "koy": 90,
-      "confirmed_family_places": 291,
-      "candidate_family_places": 690
+      "koy": 89,
+      "confirmed_family_places": 362,
+      "candidate_family_places": 619
     },
     "69": {
       "il": "BAYBURT",
@@ -165,9 +165,9 @@
     },
     "28": {
       "il": "GİRESUN",
-      "ilce": 6,
-      "koy": 35,
-      "confirmed_family_places": 661,
+      "ilce": 7,
+      "koy": 43,
+      "confirmed_family_places": 942,
       "candidate_family_places": 20
     },
     "29": {
@@ -334,9 +334,9 @@
     "61": {
       "il": "TRABZON",
       "ilce": 9,
-      "koy": 95,
+      "koy": 87,
       "confirmed_family_places": 1311,
-      "candidate_family_places": 1456
+      "candidate_family_places": 1175
     },
     "64": {
       "il": "UŞAK",
