@@ -81,10 +81,10 @@
     },
     "74": {
       "il": "BARTIN",
-      "ilce": 4,
+      "ilce": 6,
       "koy": 90,
-      "confirmed_family_places": 243,
-      "candidate_family_places": 738
+      "confirmed_family_places": 291,
+      "candidate_family_places": 690
     },
     "69": {
       "il": "BAYBURT",
@@ -215,8 +215,8 @@
     "38": {
       "il": "KAYSERİ",
       "ilce": 8,
-      "koy": 13,
-      "confirmed_family_places": 239,
+      "koy": 18,
+      "confirmed_family_places": 421,
       "candidate_family_places": 34
     },
     "71": {
@@ -228,10 +228,10 @@
     },
     "40": {
       "il": "KIRŞEHİR",
-      "ilce": 7,
-      "koy": 43,
-      "confirmed_family_places": 1194,
-      "candidate_family_places": 71
+      "ilce": 8,
+      "koy": 41,
+      "confirmed_family_places": 1201,
+      "candidate_family_places": 62
     },
     "41": {
       "il": "KOCAELİ",
@@ -348,16 +348,16 @@
     "66": {
       "il": "YOZGAT",
       "ilce": 15,
-      "koy": 345,
-      "confirmed_family_places": 5387,
+      "koy": 348,
+      "confirmed_family_places": 5506,
       "candidate_family_places": 0
     },
     "67": {
       "il": "ZONGULDAK",
       "ilce": 6,
       "koy": 22,
-      "confirmed_family_places": 68,
-      "candidate_family_places": 416
+      "confirmed_family_places": 271,
+      "candidate_family_places": 213
     },
     "18": {
       "il": "ÇANKIRI",
@@ -402,13 +402,8 @@
       "candidate_family_places": 0
     }
   },
-  "unmapped_province_count": 945,
+  "unmapped_province_count": 642,
   "unmapped_province_examples": [
-    [
-      "Bozok",
-      "Akdağ",
-      "Alameddin"
-    ],
     [
       "Bozok",
       "Akdağ",
@@ -443,11 +438,6 @@
       "Bozok",
       "Akdağ",
       "Celal"
-    ],
-    [
-      "Bozok",
-      "Akdağ",
-      "Elçili"
     ],
     [
       "Bozok",
@@ -487,11 +477,6 @@
     [
       "Bozok",
       "Akdağ",
-      "Kebiç"
-    ],
-    [
-      "Bozok",
-      "Akdağ",
       "Koçcugaz"
     ],
     [
@@ -517,11 +502,6 @@
     [
       "Bozok",
       "Akdağ",
-      "Kızılcain"
-    ],
-    [
-      "Bozok",
-      "Akdağ",
       "Malaz"
     ],
     [
@@ -537,22 +517,42 @@
     [
       "Bozok",
       "Akdağ",
-      "Ozan"
-    ],
-    [
-      "Bozok",
-      "Akdağ",
-      "Peyik"
-    ],
-    [
-      "Bozok",
-      "Akdağ",
-      "Rumdigin"
-    ],
-    [
-      "Bozok",
-      "Akdağ",
       "Sobuç Kavağı"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Sunullahoğlu"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Tekkeköyü"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Turisa/Turasa"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Yahya Saray"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Yazılıtaş"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Çalağıl-ı Kebir"
+    ],
+    [
+      "Bozok",
+      "Akdağ",
+      "Çalağıl-ı Sagir"
     ]
   ]
 }
