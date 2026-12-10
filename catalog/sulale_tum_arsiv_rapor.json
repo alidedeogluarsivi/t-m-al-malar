@@ -78,8 +78,8 @@
     "catalog/bafra_1834_nfs972_19mayis_engiz_ciftligi_inceleme_20261120.ndjson": 11,
     "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson": 1453,
     "catalog/bafra_1834_nfs972_guncel_tekil_koyler_20261120.ndjson": 0,
-    "catalog/bafra_1834_nfs972_tarihi_sulale_dizini_a_t_20261120.ndjson": 211,
-    "catalog/bafra_1834_nfs972_tarihi_sulale_dizini_t_z_20261120.ndjson": 17,
+    "catalog/bafra_1834_nfs972_tarihi_sulale_dizini_a_t_20261120.ndjson": 227,
+    "catalog/bafra_1834_nfs972_tarihi_sulale_dizini_t_z_20261120.ndjson": 18,
     "catalog/bafra_1835_29_tarihi_ad_eslesme_denetimi_20261202.ndjson": 0,
     "catalog/bafra_1835_burunca_calkoy_elalan_hane_denetimi_20261202.ndjson": 0,
     "catalog/bafra_1835_ikinci_45_yerlesim_ad_denetimi_20261202.ndjson": 0,
@@ -425,10 +425,10 @@
   },
   "source_rows": 38477,
   "family_mentions": 87034,
-  "export_rows": 73892,
-  "candidate": 11140,
+  "export_rows": 73909,
+  "candidate": 11096,
   "source_missing": [],
-  "recovered_current_matches": 8190,
+  "recovered_current_matches": 8234,
   "historic_provenance_rows": 68093,
   "official_historic_kaza_recovered": 143,
   "official_exact_recovered": 169,
@@ -436,7 +436,7 @@
   "promoted_by_verified_historical_place": 6,
   "unresolved_reasons": {
     "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 5869,
-    "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3904,
+    "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3860,
     "BOZUK VEYA EKSİK YER ADI": 835,
     "BOA DEFTER NUMARASI EKSİK": 397,
     "TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK": 135
@@ -444,8 +444,8 @@
   "unresolved_top_sources": {
     "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 1622,
     "catalog/kayit_taramasi_surmene_tarihi.ndjson": 810,
-    "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson": 579,
     "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson": 556,
+    "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson": 518,
     "catalog/kayit_taramasi_akdag_tarihi.ndjson": 498,
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 467,
     "archive_1.ndjson": 438,
@@ -458,8 +458,8 @@
     "catalog/karahalli_1834_kutuphane_sulaleleri.ndjson": 257,
     "archive_3.ndjson": 249,
     "catalog/alacam_1834_1837_40_tarihi_yerlesim_tekil_sulale_20261202.ndjson": 231,
+    "catalog/bafra_1834_nfs972_tarihi_sulale_dizini_a_t_20261120.ndjson": 227,
     "catalog/caykara_1834_1846_anyflip_kismi_sulale_koy_20261205.ndjson": 212,
-    "catalog/bafra_1834_nfs972_tarihi_sulale_dizini_a_t_20261120.ndjson": 211,
     "catalog/yilanlica_1831_1841_13_divan_416_sulale_sozlugu_20261208.ndjson": 206,
     "catalog/kayit_taramasi_kesap_tarihi.ndjson": 198,
     "archive_verified.ndjson": 195,
@@ -468,7 +468,7 @@
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121,
     "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson": 121
   },
-  "unresolved_distinct_localities": 988,
+  "unresolved_distinct_localities": 987,
   "unresolved_top_localities": [
     {
       "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
@@ -923,10 +923,10 @@
   ],
   "family_stats": {
     "version": 1,
-    "records": 69375,
+    "records": 69392,
     "unique_names": 16192,
-    "source_rows": 73892,
-    "places": 3902,
+    "source_rows": 73909,
+    "places": 3903,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
