@@ -8,6 +8,7 @@ manifest=json.loads((ROOT/"catalog/sulale_source_manifest.json").read_text(encod
 paths=manifest.get("paths",[])
 report={"source_count":len(paths),"missing":[],"invalid_json":[],"records":0,"with_families":0,"with_registers":0,"missing_location":[],"family_without_register":[],"register_without_family":[],"duplicate_ids":[]}
 report["register_quality"]={"placeholder_number":0,"explicit_boa_number":0,"register_without_number":0,"audit_ledger_rows":0}
+report["location_triage"]={"audit_ledger":0,"district_level_family_index":0,"historical_place_index":0,"other_missing_location":0}
 seen=set()
 for rel in paths:
     p=ROOT/rel
@@ -52,6 +53,16 @@ for rel in paths:
             )
             if not has_place and (fam or reg):
                 report["missing_location"].append({"path":rel,"line":number})
+                if rel.endswith("_eksik_yerlesim_kayit_bazli_denetim.ndjson"):
+                    group="audit_ledger"
+                elif (not (obj.get("koy") or obj.get("KÖY"))
+                      and ("kaza_geneli" in rel.lower() or "kaza geneli" in str(obj.get("aciklama") or "").lower())):
+                    group="district_level_family_index"
+                elif obj.get("tarihi_karye") or obj.get("tarihi_koy") or obj.get("BELGEDE KARYE"):
+                    group="historical_place_index"
+                else:
+                    group="other_missing_location"
+                report["location_triage"][group]+=1
             if fam and not reg:report["family_without_register"].append({"path":rel,"line":number})
             if reg and not fam:report["register_without_family"].append({"path":rel,"line":number})
             uid=obj.get("id")
