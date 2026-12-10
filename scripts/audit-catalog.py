@@ -24,7 +24,13 @@ for rel in paths:
             reg=obj.get("defterler") or obj.get("DEFTER NO") or obj.get("defter")
             if fam:report["with_families"]+=1
             if reg:report["with_registers"]+=1
-            if not all(obj.get(k) for k in ("il","ilce","koy")) and (fam or reg):
+            # Support both lower-case and upper-case catalog schemas.
+            # Do not infer a present-day settlement from a historical kaza.
+            has_place = all(
+                next((obj.get(key) for key in keys if obj.get(key)), None)
+                for keys in (("il","İL"),("ilce","İLÇE"),("koy","KÖY"))
+            )
+            if not has_place and (fam or reg):
                 report["missing_location"].append({"path":rel,"line":number})
             if fam and not reg:report["family_without_register"].append({"path":rel,"line":number})
             if reg and not fam:report["register_without_family"].append({"path":rel,"line":number})
