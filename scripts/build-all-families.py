@@ -178,6 +178,19 @@ for rel in paths:
         il,ilce,koy=location(o)
         tarih_kaza,tarih_karye=historic(o)
         recovered=False
+        # Some source catalogues explicitly store an OLD province or district.
+        # Replace these only with a uniquely verified historic kaza+karye match.
+        historic_address = bool(
+            o.get("tarihi_yerlesim_kaydi") is True
+            or name_key(ilce).startswith("tarihi")
+            or (il and name_key(il) in {"bozok","hudavendigar","kengiri"})
+        )
+        def compatible_modern(mi,md,mv):
+            if historic_address:
+                return bool(tarih_kaza and tarih_karye)
+            return ((not il or name_key(il)==name_key(mi))
+                    and (not ilce or name_key(ilce)==name_key(md))
+                    and (not koy or name_key(koy) in {name_key(tarih_karye),name_key(mv)}))
         if tarih_kaza and tarih_karye:
             # A single independently recorded modern equivalent of the SAME
             # historical kaza + karye can also settle candidate-only rows.
@@ -186,8 +199,8 @@ for rel in paths:
             matches=crosswalk.get((kaza_key(tarih_kaza),name_key(tarih_karye)),set())
             if len(matches)==1:
                 mi,md,mv=next(iter(matches))
-                if (not il or name_key(il)==name_key(mi)) and (not ilce or name_key(ilce)==name_key(md)) and (not koy or name_key(koy)==name_key(tarih_karye) or name_key(koy)==name_key(mv)):
-                    if (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
+                if compatible_modern(mi,md,mv):
+                    if historic_address or (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
                         il,ilce,koy=mi,md,mv
                         recovered=True
         if not recovered and tarih_karye:
@@ -201,8 +214,8 @@ for rel in paths:
             modern_matches={(m[0],m[1],m[2]) for m in register_matches}
             if len(modern_matches)==1:
                 mi,md,mv=next(iter(modern_matches))
-                if (not il or name_key(il)==name_key(mi)) and (not ilce or name_key(ilce)==name_key(md)) and (not koy or name_key(koy)==name_key(tarih_karye) or name_key(koy)==name_key(mv)):
-                    if (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
+                if compatible_modern(mi,md,mv):
+                    if historic_address or (not (il and ilce and koy)) or is_candidate(o,il,ilce,koy):
                         il,ilce,koy=mi,md,mv
                         recovered=True
         # A known historic kaza identifies the archival provenance, not a modern district.
