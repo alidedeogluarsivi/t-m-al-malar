@@ -96,7 +96,7 @@
     "14": {
       "il": "BOLU",
       "ilce": 16,
-      "koy": 116,
+      "koy": 117,
       "confirmed_family_places": 1805,
       "candidate_family_places": 3
     },
@@ -299,9 +299,9 @@
     "55": {
       "il": "SAMSUN",
       "ilce": 15,
-      "koy": 479,
-      "confirmed_family_places": 6622,
-      "candidate_family_places": 208
+      "koy": 480,
+      "confirmed_family_places": 6679,
+      "candidate_family_places": 205
     },
     "54": {
       "il": "SAKARYA",
