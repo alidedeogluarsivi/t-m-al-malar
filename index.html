@@ -212,7 +212,9 @@ a[href*="ogullari-harita-dizini.html"]{display:none!important}
 </style>
 <script src="./archive-family-audit.js?v=1"></script>
 <link rel="stylesheet" href="./settlement-administration.css?v=20261127">
-</head>
+<style id="mobile-map-performance-20261211">
+@media(max-width:700px){.leaflet-control-container .leaflet-top.leaflet-right{max-width:75%}.leaflet-control-container .leaflet-control{max-width:100%;box-sizing:border-box}.mobileLegendCollapsed{max-height:34px!important;overflow:hidden!important;cursor:pointer}.mobileLegendCollapsed>*:not(:first-child){display:none!important}.mobileLegendToggle{display:block;width:100%;border:0;background:#fff;color:#17384a;font-weight:700;padding:6px;cursor:pointer}.mapZoomHint{font-size:10px!important;max-width:85%}.mapcard{min-width:0;overflow:hidden}}
+</style></head>
 <body>
 
 
@@ -1248,6 +1250,12 @@ function addNationwideVillageDots(){
   nationwideVillagePointCache.forEach(function(item,id){
     if(item&&item.ll&&bounds.contains(item.ll))desired.add(id);
   });
+  // Mobile overview uses a bounded display sample; full source cache remains intact.
+  if(window.matchMedia('(max-width:700px)').matches && desired.size>450){
+    const cells=new Map(), step=zoom<=6?24:zoom<=8?16:10;
+    desired.forEach(function(id){const item=nationwideVillagePointCache.get(id);const p=baseMap.latLngToContainerPoint(item.ll);const k=Math.floor(p.x/step)+'|'+Math.floor(p.y/step);if(!cells.has(k))cells.set(k,id)});
+    desired.clear();Array.from(cells.values()).slice(0,450).forEach(id=>desired.add(id));
+  }
   nationwideRenderedIds.forEach(function(id){
     if(!desired.has(id)){
       const layer=nationwideVillageLayer._archiveDots&&nationwideVillageLayer._archiveDots.get(id);
@@ -3641,6 +3649,11 @@ bindHistoricalControls();
 })();
 </script>
 
-</body></html>
+<script>
+(function(){if(!matchMedia('(max-width:700px)').matches)return;
+function compact(){document.querySelectorAll('.leaflet-control').forEach(function(el){if(el.dataset.mobileLegend||!el.textContent.includes('NFS / KIRMIZI'))return;el.dataset.mobileLegend='1';const b=document.createElement('button');b.type='button';b.className='mobileLegendToggle';b.textContent='Harita açıklamaları +';el.prepend(b);el.classList.add('mobileLegendCollapsed');b.addEventListener('click',function(e){e.stopPropagation();const c=el.classList.toggle('mobileLegendCollapsed');b.textContent=c?'Harita açıklamaları +':'Harita açıklamaları −'});});}
+let pending=false;const observer=new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;compact()})});const root=document.getElementById('baseMap');if(root)observer.observe(root,{childList:true,subtree:true});compact();
+})();
+</script></body></html>
 
 
