@@ -2772,11 +2772,11 @@ async function loadArchiveCore(){
   async function archiveWorker(){
     while(nextArchivePath<archivePaths.length){
       const i=nextArchivePath++;
-      try{archiveResults[i]={status:'fulfilled',value:await withTimeout(getText(archivePaths[i]),20000)}}
+      try{archiveResults[i]={status:'fulfilled',value:await withTimeout(getText(archivePaths[i]),20000)};if(window.matchMedia('(max-width:700px)').matches)await new Promise(resolve=>setTimeout(resolve,40))}
       catch(e){archiveResults[i]={status:'rejected',reason:e}}
     }
   }
-  await Promise.all(Array.from({length:Math.min(5,archivePaths.length)},function(){return archiveWorker()}));
+  await Promise.all(Array.from({length:Math.min(window.matchMedia('(max-width:700px)').matches?2:5,archivePaths.length)},function(){return archiveWorker()}));
   const archiveTexts=archiveResults.filter(function(x){return x.status==='fulfilled'}).map(function(x){return x.value});
   const failedArchives=archiveResults.map(function(x,i){return x.status==='rejected'?archivePaths[i]:null}).filter(Boolean);
   if(failedArchives.length)console.warn('Yüklenemeyen arşiv dosyaları:',failedArchives);
@@ -3627,7 +3627,9 @@ bindHistoricalControls();
     observer.disconnect();
     loadArchive().catch(function(e){console.warn('Arşiv özetleri yüklenemedi',e)});
   });
-  if(preview){
+  if(preview&&window.matchMedia('(max-width:700px)').matches){
+    const button=document.createElement('button');button.type='button';button.textContent='ARŞİV KAYITLARINI YÜKLE';button.style.cssText='padding:12px;margin:8px 0;max-width:100%;font-weight:bold';preview.insertAdjacentElement('afterend',button);button.addEventListener('click',function(){button.disabled=true;button.textContent='YÜKLENİYOR…';loadArchive().then(function(){button.remove()}).catch(function(){button.disabled=false;button.textContent='TEKRAR DENE'})});
+  }else if(preview){
     const startPreview=function(){observer.observe(preview)};
     if(document.readyState==='complete')setTimeout(startPreview,1200);
     else window.addEventListener('load',function(){setTimeout(startPreview,1200)},{once:true});
