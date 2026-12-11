@@ -840,11 +840,11 @@ function initBaseMap(){
   let labelRefreshTimer=null;
   baseMap.on('zoomend moveend',function(){
     clearTimeout(labelRefreshTimer);
-    labelRefreshTimer=setTimeout(updateAdaptiveLabels,250)
+    labelRefreshTimer=setTimeout(updateAdaptiveLabels,450)
   });
   // Panning is light: only visible labels change. Full neighborhood scans are click-only.
   baseMap.on('click',function(e){
-    if(!e||!e.latlng||baseMap.getZoom()<9||level==='turkey')return;
+    if(!e||!e.latlng||baseMap.getZoom()<9||level==='turkey'||window.matchMedia('(max-width:700px)').matches)return;
     void showVillageRadius50('SEÇİLEN BÖLGE',[e.latlng.lat,e.latlng.lng])
   });
 }
@@ -908,7 +908,7 @@ function updateAdaptiveLabels(){
     visible.push(spec)
   }
   visible.sort(function(a,b){return Number(!!b.hasArchive)-Number(!!a.hasArchive)});
-  const limit=adaptiveLabelMode==='district'?(z>=13?85:55):adaptiveLabelMode==='country'?100:110;
+  const limit=window.matchMedia('(max-width:700px)').matches?(z>=13?35:22):adaptiveLabelMode==='district'?(z>=13?85:55):adaptiveLabelMode==='country'?100:110;
   // Respect a minimum screen separation so sancak/kaza/il labels do not
   // overlap at low zoom. Label visibility changes, never underlying points.
   const chosen=[],labelBoxes=[];
@@ -1242,10 +1242,10 @@ function addNationwideVillageDots(){
     if(item&&item.ll&&bounds.contains(item.ll))desired.add(id);
   });
   // Mobile overview uses a bounded display sample; full source cache remains intact.
-  if(window.matchMedia('(max-width:700px)').matches && desired.size>450){
+  if(window.matchMedia('(max-width:700px)').matches && desired.size>160){
     const cells=new Map(), step=zoom<=6?24:zoom<=8?16:10;
     desired.forEach(function(id){const item=nationwideVillagePointCache.get(id);const p=baseMap.latLngToContainerPoint(item.ll);const k=Math.floor(p.x/step)+'|'+Math.floor(p.y/step);if(!cells.has(k))cells.set(k,id)});
-    desired.clear();Array.from(cells.values()).slice(0,450).forEach(id=>desired.add(id));
+    desired.clear();Array.from(cells.values()).slice(0,160).forEach(id=>desired.add(id));
   }
   nationwideRenderedIds.forEach(function(id){
     if(!desired.has(id)){
@@ -1263,8 +1263,8 @@ function addNationwideVillageDots(){
   desired.forEach(function(id){
     const existing=nationwideVillageLayer._archiveDots.get(id);
     if(nationwideRenderedIds.has(id)&&existing){
-      existing.setRadius(dotRadius);
-      existing.setStyle({weight:dotWeight,fillOpacity:zoom<=6?.85:1});
+      if(existing.getRadius()!==dotRadius)existing.setRadius(dotRadius);
+      if(existing.options.weight!==dotWeight||existing.options.fillOpacity!==(zoom<=6?.85:1))existing.setStyle({weight:dotWeight,fillOpacity:zoom<=6?.85:1});
       return
     }
     const item=nationwideVillagePointCache.get(id);
