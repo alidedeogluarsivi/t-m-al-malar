@@ -495,16 +495,17 @@ function renderOverview(){
  if(!visible)overviewLayer.addTo(map);
  if(!archivePointList.length)return;
  const large=map.getZoom()>=8;
- const layers=overviewLayer.getLayers();
- if(layers.length!==archivePointList.length){
-  overviewLayer.clearLayers();
-  for(const p of archivePointList)addDot(p,overviewLayer,true);
- }else if(large!==largeArchiveDots||renderedOverviewVersion!==archiveVersion){
-  layers.forEach((layer,index)=>{
-   const style=dotStyle(archivePointList[index],true);
-   layer.setStyle(style);layer.setRadius(style.radius);
-  });
- }
+ const mobile=window.matchMedia('(max-width:700px)').matches;
+ const bounds=map.getBounds().pad(.15);
+ const points=mobile?archivePointList.filter(p=>bounds.contains([p.lat,p.lng])):archivePointList;
+ const limit=mobile?220:points.length;
+ const step=Math.max(1,Math.ceil(points.length/Math.max(1,limit)));
+ const shown=points.filter((p,i)=>i%step===0).slice(0,limit);
+ const signature=archiveVersion+'|'+large+'|'+shown.map(p=>pointKey(p.il,p.ilce,p.name)).join(';');
+ if(overviewLayer._archiveSignature===signature)return;
+ overviewLayer._archiveSignature=signature;
+ overviewLayer.clearLayers();
+ for(const p of shown)addDot(p,overviewLayer,true);
  largeArchiveDots=large;renderedOverviewVersion=archiveVersion;
 }
 let archiveSupplementReloadScheduled=false;
@@ -850,7 +851,7 @@ function renderPlaces(force=false){
    const key=pointKey(p.il,p.ilce,p.name);
    if(grey.has(key)||archivePoints.has(key)||!bounds.contains([p.lat,p.lng]))continue;
    grey.add(key);addDot(p,placeLayer,false);
-   if(grey.size>=600)break;
+   if(grey.size>=(window.matchMedia('(max-width:700px)').matches?120:600))break;
   }
  }
  if(!nearbyCenter)return;
