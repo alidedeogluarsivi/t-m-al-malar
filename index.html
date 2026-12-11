@@ -411,7 +411,7 @@ async function getText(u){
   if(textRequestCache.has(u))return textRequestCache.get(u);
   const p=fetch(u,{cache:'default'}).then(function(r){if(!r.ok)throw new Error(r.status+' '+u);return r.text()}).catch(function(e){textRequestCache.delete(u);throw e});
   textRequestCache.set(u,p);
-  p.then(function(){while(textRequestCache.size>12)textRequestCache.delete(textRequestCache.keys().next().value)},function(){});
+  p.then(function(){while(textRequestCache.size>(window.matchMedia('(max-width:700px)').matches?2:12))textRequestCache.delete(textRequestCache.keys().next().value)},function(){});
   return p
 }
 function flatten(c,out){out=out||[];if(Array.isArray(c)&&typeof c[0]==='number'){out.push(c);return out}if(Array.isArray(c))c.forEach(function(x){flatten(x,out)});return out}
@@ -2757,21 +2757,14 @@ async function loadArchiveCore(){
   const keepLegacy=EmlakCensus.withoutDuplicates(published);
   // Yeni katalogları önce yükle; yüzlerce eşzamanlı istek tarayıcıda zaman aşımına neden oluyordu.
   const archivePaths=Array.from(new Set(ARCH.concat(['catalog/kars_zarusad_verified.ndjson']).map(function(path){return path.split('?')[0]})));
-  const archiveResults=new Array(archivePaths.length);
-  let nextArchivePath=0;
-  async function archiveWorker(){
-    while(nextArchivePath<archivePaths.length){
-      const i=nextArchivePath++;
-      try{archiveResults[i]={status:'fulfilled',value:await withTimeout(getText(archivePaths[i]),20000)};if(window.matchMedia('(max-width:700px)').matches)await new Promise(resolve=>setTimeout(resolve,40))}
-      catch(e){archiveResults[i]={status:'rejected',reason:e}}
-    }
-  }
-  await Promise.all(Array.from({length:Math.min(window.matchMedia('(max-width:700px)').matches?2:5,archivePaths.length)},function(){return archiveWorker()}));
-  const archiveTexts=archiveResults.filter(function(x){return x.status==='fulfilled'}).map(function(x){return x.value});
-  const failedArchives=archiveResults.map(function(x,i){return x.status==='rejected'?archivePaths[i]:null}).filter(Boolean);
-  if(failedArchives.length)console.warn('Yüklenemeyen arşiv dosyaları:',failedArchives);
-  if(!archiveTexts.length)throw new Error('Hiçbir arşiv dosyası yüklenemedi');
-  for(const t of archiveTexts){
+  const failedArchives=[];
+  let loadedArchives=0;
+  // Process one catalogue at a time to avoid retaining all raw files in RAM.
+  for(const path of archivePaths){
+    let t;
+    try{t=await withTimeout(getText(path),20000);loadedArchives++}
+    catch(e){failedArchives.push(path);continue}
+    textRequestCache.delete(path);
     const lines=t.split(/\r?\n/);
     for(let offset=0;offset<lines.length;offset+=30){
      lines.slice(offset,offset+30).forEach(function(line){
@@ -2803,6 +2796,8 @@ async function loadArchiveCore(){
     await new Promise(function(resolve){setTimeout(resolve,0)})
     }
   }
+  if(failedArchives.length)console.warn('Yüklenemeyen arşiv dosyaları:',failedArchives);
+  if(!loadedArchives)throw new Error('Hiçbir arşiv dosyası yüklenemedi');
   // Kaynaksız sülale-köy eşleştirmeleri geçici olarak yayından çıkarıldı.
   // Doğrulanmış katalog yalnızca defter ve hane kanıtı bulunan satırları sunabilir.
   try{
@@ -3643,7 +3638,7 @@ bindHistoricalControls();
 </script>
 
 <script>
-(function(){function compact(){document.querySelectorAll('.leaflet-control').forEach(function(el){if(el.dataset.simpleLegend||!el.textContent.includes('NFS / KIRMIZI'))return;el.dataset.simpleLegend='1';el.classList.remove('mobileLegendCollapsed');el.innerHTML='<span style="color:#b71930">●</span> NFS &nbsp; <span style="color:#16804d">●</span> SÜLALE &nbsp; <span style="color:#1769bd">●</span> ARAMA';el.style.cssText+=';font-size:12px;padding:6px 8px;max-width:100%;white-space:nowrap;';});}let pending=false;const root=document.getElementById('baseMap');if(root)new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;compact()})}).observe(root,{childList:true,subtree:true});compact();})();
+(function(){function compact(){document.querySelectorAll('.leaflet-control').forEach(function(el){if(el.dataset.simpleLegend||!el.textContent.includes('NFS / KIRMIZI'))return;el.dataset.simpleLegend='1';el.classList.remove('mobileLegendCollapsed');el.innerHTML='<span style="color:#b71930">●</span> NFS &nbsp; <span style="color:#16804d">●</span> SÜLALE &nbsp; <span style="color:#1769bd">●</span> ARAMA';el.style.cssText+=';font-size:12px;padding:6px 8px;max-width:100%;white-space:nowrap;';});}let pending=false;const root=document.getElementById('baseMap');if(root)new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;compact()})}).observe(root,{childList:true,subtree:false});compact();})();
 </script></body></html>
 
 
