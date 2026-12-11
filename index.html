@@ -813,7 +813,7 @@ function focusUnifiedHomeMap(record){
   const frame=document.getElementById('unifiedHomeMap');
   const url=new URL('./map.html',location.href);
   url.searchParams.set('embed','1');
-  url.searchParams.set('v','20261204-tokat-cevre-illeri-12');
+  url.searchParams.set('v','20261211-mobile-map4');
   if(record){
     for(const [key,value] of Object.entries({il:record.il,ilce:record.ilce,koy:record.koy})){
       if(value)url.searchParams.set(key,value);
