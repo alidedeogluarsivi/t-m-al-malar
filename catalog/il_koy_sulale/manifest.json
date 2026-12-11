@@ -1,5 +1,5 @@
 {
-  "source_count": 423,
+  "source_count": 424,
   "province_count": 57,
   "provinces": {
     "03": {
@@ -166,8 +166,8 @@
     "28": {
       "il": "GİRESUN",
       "ilce": 7,
-      "koy": 51,
-      "confirmed_family_places": 1002,
+      "koy": 52,
+      "confirmed_family_places": 1012,
       "candidate_family_places": 179
     },
     "29": {
