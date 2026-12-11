@@ -1218,6 +1218,7 @@ function refreshNationwideLabels(){
  })
 }
 function scheduleNationwideLabels(){
+ if(window.matchMedia('(max-width:700px)').matches&&baseMap&&baseMap.getZoom()<10)return;
  if(nationwideLabelTimer)clearTimeout(nationwideLabelTimer);
  nationwideLabelTimer=setTimeout(refreshNationwideLabels,300)
 }
@@ -1351,7 +1352,7 @@ function renderBaseTurkey(preserveView){
   adminLayer=L.layerGroup([outlines]).addTo(baseMap);
   nationwideVillageLayer=L.layerGroup().addTo(baseMap);
   if(nationwideVillagePointCache.size)addNationwideVillageDots();
-  if(!nationwideDotsLoaded)void startNationwideVillageDots();
+  if(!nationwideDotsLoaded&&!window.matchMedia('(max-width:700px)').matches)void startNationwideVillageDots();
   addRumeliArchiveLayer(adminLayer);
   setAdaptiveLabels(feats.map(function(f){
     const n=canonicalProvince((f.properties||{}).name||''),ll=featureLabelLatLng(f);
@@ -3650,10 +3651,7 @@ bindHistoricalControls();
 </script>
 
 <script>
-(function(){if(!matchMedia('(max-width:700px)').matches)return;
-function compact(){document.querySelectorAll('.leaflet-control').forEach(function(el){if(el.dataset.mobileLegend||!el.textContent.includes('NFS / KIRMIZI'))return;el.dataset.mobileLegend='1';const b=document.createElement('button');b.type='button';b.className='mobileLegendToggle';b.textContent='Harita açıklamaları +';el.prepend(b);el.classList.add('mobileLegendCollapsed');b.addEventListener('click',function(e){e.stopPropagation();const c=el.classList.toggle('mobileLegendCollapsed');b.textContent=c?'Harita açıklamaları +':'Harita açıklamaları −'});});}
-let pending=false;const observer=new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;compact()})});const root=document.getElementById('baseMap');if(root)observer.observe(root,{childList:true,subtree:true});compact();
-})();
+(function(){function compact(){document.querySelectorAll('.leaflet-control').forEach(function(el){if(el.dataset.simpleLegend||!el.textContent.includes('NFS / KIRMIZI'))return;el.dataset.simpleLegend='1';el.classList.remove('mobileLegendCollapsed');el.innerHTML='<span style="color:#b71930">●</span> NFS &nbsp; <span style="color:#16804d">●</span> SÜLALE &nbsp; <span style="color:#1769bd">●</span> ARAMA';el.style.cssText+=';font-size:12px;padding:6px 8px;max-width:100%;white-space:nowrap;';});}let pending=false;const root=document.getElementById('baseMap');if(root)new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;compact()})}).observe(root,{childList:true,subtree:true});compact();})();
 </script></body></html>
 
 
