@@ -88,6 +88,8 @@
     "catalog/bafra_972_mahalle_tercume_20261112.ndjson": 21,
     "catalog/bafra_komsupinar_kole_koyu_eslesmesi_20261122.ndjson": 0,
     "catalog/bafra_nfs990_1834_on_tarihi_kayit_20261202.ndjson": 0,
+    "catalog/bafra_terzili_1834_nfs972_sulaleleri.ndjson": 12,
+    "catalog/bafra_terzili_1911_askerlik_yoklamasi_sulaleleri.ndjson": 21,
     "catalog/bala_1842_nfs1768_33_excel_kaynak_farki_20261202.ndjson": 0,
     "catalog/balikesir_kepsut_1844_1845_tmt8400_8403_16yer_20261125.ndjson": 37,
     "catalog/bartin_excel_fihrist_sulale_20261203.ndjson": 49,
@@ -425,20 +427,20 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 38573,
-  "family_mentions": 90714,
-  "export_rows": 77663,
-  "candidate": 11992,
+  "source_rows": 38606,
+  "family_mentions": 90747,
+  "export_rows": 77696,
+  "candidate": 11995,
   "source_missing": [],
-  "recovered_current_matches": 7771,
-  "historic_provenance_rows": 71774,
+  "recovered_current_matches": 7765,
+  "historic_provenance_rows": 71807,
   "official_exact_recovered": 196,
   "official_historic_kaza_recovered": 107,
   "promoted_by_verified_family_place": 618,
   "promoted_by_verified_historical_place": 16,
   "unresolved_reasons": {
     "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 6832,
-    "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3828,
+    "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3831,
     "BOZUK VEYA EKSİK YER ADI": 800,
     "BOA DEFTER NUMARASI EKSİK": 397,
     "TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK": 135
@@ -448,7 +450,7 @@
     "catalog/bes_pdf_karye_fihristi_20261201.ndjson": 830,
     "catalog/kayit_taramasi_surmene_tarihi.ndjson": 780,
     "catalog/kayit_taramasi_akdag_tarihi.ndjson": 498,
-    "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson": 471,
+    "catalog/bafra_1834_nfs972_94_tarihi_karye_birlesik_sulale_20261202.ndjson": 474,
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 467,
     "catalog/20261201_amasra_1840_1841_nfs734_76_tarihi_yerlesim.ndjson": 453,
     "archive_1.ndjson": 438,
@@ -470,7 +472,7 @@
     "catalog/usak_1831_1846_kutuphane_guncel_ilce_koy_20261120.ndjson": 128,
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121
   },
-  "unresolved_distinct_localities": 990,
+  "unresolved_distinct_localities": 991,
   "unresolved_top_localities": [
     {
       "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
@@ -925,10 +927,10 @@
   ],
   "family_stats": {
     "version": 1,
-    "records": 71417,
-    "unique_names": 16220,
-    "source_rows": 77663,
-    "places": 3937,
+    "records": 71450,
+    "unique_names": 16224,
+    "source_rows": 77696,
+    "places": 3940,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }

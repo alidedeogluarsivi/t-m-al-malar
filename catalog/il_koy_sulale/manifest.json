@@ -1,5 +1,5 @@
 {
-  "source_count": 424,
+  "source_count": 426,
   "province_count": 57,
   "provinces": {
     "03": {
@@ -299,8 +299,8 @@
     "55": {
       "il": "SAMSUN",
       "ilce": 16,
-      "koy": 491,
-      "confirmed_family_places": 6839,
+      "koy": 492,
+      "confirmed_family_places": 6865,
       "candidate_family_places": 205
     },
     "54": {
