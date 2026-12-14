@@ -261,7 +261,7 @@
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 500,
     "catalog/karabuk_eflani_gazete_zonguldak_1928_197_1.ndjson": 0,
     "catalog/karabuk_eflani_mulayim_asagi_mulayim_nfs_758_760_20261122.ndjson": 3,
-    "catalog/karabuk_nfs_full.ndjson": 128,
+    "catalog/karabuk_nfs_full.ndjson": 131,
     "catalog/karahalli_1834_kutuphane_sulaleleri.ndjson": 257,
     "catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson": 180,
     "catalog/kars_kagizman_gecvan_1835_1836_nfs2782_15_yerlesim_20261125.ndjson": 1,
@@ -430,8 +430,8 @@
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
   "source_rows": 38612,
-  "family_mentions": 90747,
-  "export_rows": 77696,
+  "family_mentions": 90750,
+  "export_rows": 77699,
   "candidate": 11995,
   "source_missing": [],
   "recovered_current_matches": 7765,
@@ -929,10 +929,10 @@
   ],
   "family_stats": {
     "version": 1,
-    "records": 71450,
+    "records": 71453,
     "unique_names": 16224,
-    "source_rows": 77696,
-    "places": 3940,
+    "source_rows": 77699,
+    "places": 3941,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
