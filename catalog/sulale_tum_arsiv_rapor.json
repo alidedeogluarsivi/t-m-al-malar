@@ -205,6 +205,7 @@
     "catalog/cerkes_dikenli_1841_nfs1850_sulaleler_20261119.ndjson": 0,
     "catalog/cildir_posof_mirhev_1835_nfs_fihrist_20261202.ndjson": 0,
     "catalog/corum_1924_1917_full.ndjson": 1804,
+    "catalog/corum_bayat_hacibayram_nfs1914_tmt17289_20261215.ndjson": 0,
     "catalog/corum_iskilip_sehrikurucay_1830_1845_20261121.ndjson": 10,
     "catalog/corum_osmancik_kuzhayat_nfs2257_1846_20261113.ndjson": 21,
     "catalog/cubuk_kirsehir_1774_3537_koy_sulale_20261127.ndjson": 1760,
@@ -427,7 +428,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 38606,
+  "source_rows": 38607,
   "family_mentions": 90747,
   "export_rows": 77696,
   "candidate": 11995,
