@@ -210,6 +210,7 @@
     "catalog/corum_iskilip_sehrikurucay_1830_1845_20261121.ndjson": 10,
     "catalog/corum_ortakoy_asdagul_1831_2137_kaynakli_transkripsiyon_20261215.ndjson": 0,
     "catalog/corum_ortakoy_asdagul_1832_1846_nfs2248_2251_tam_tercume_20261215.ndjson": 35,
+    "catalog/corum_ortakoy_asdagul_1843_2250_kaynakli_transkripsiyon_20261215.ndjson": 0,
     "catalog/corum_osmancik_kuzhayat_nfs2257_1846_20261113.ndjson": 21,
     "catalog/cubuk_kirsehir_1774_3537_koy_sulale_20261127.ndjson": 1760,
     "catalog/cubuk_kirsehir_1774_3537_tarihi_fihrist_20261127.ndjson": 68,
@@ -261,6 +262,7 @@
     "catalog/istanbul_fatih_ayvansaray_balat_nfs34_129_20261204.ndjson": 0,
     "catalog/izmir_odemis_1831_nfs3039_guncel.ndjson": 421,
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 500,
+    "catalog/karabela_karabila_kaynakli_kartlar_20261215.ndjson": 24,
     "catalog/karabuk_eflani_gazete_zonguldak_1928_197_1.ndjson": 0,
     "catalog/karabuk_eflani_mulayim_asagi_mulayim_nfs_758_760_20261122.ndjson": 3,
     "catalog/karabuk_nfs_full.ndjson": 131,
@@ -431,22 +433,22 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 38614,
-  "family_mentions": 90785,
-  "export_rows": 77734,
-  "candidate": 11995,
+  "source_rows": 38641,
+  "family_mentions": 90811,
+  "export_rows": 77758,
+  "candidate": 12009,
   "source_missing": [],
   "recovered_current_matches": 7765,
-  "historic_provenance_rows": 71842,
+  "historic_provenance_rows": 71864,
   "official_exact_recovered": 196,
   "official_historic_kaza_recovered": 107,
-  "promoted_by_verified_family_place": 618,
+  "promoted_by_verified_family_place": 619,
   "promoted_by_verified_historical_place": 16,
   "unresolved_reasons": {
     "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 6832,
     "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3831,
-    "BOZUK VEYA EKSİK YER ADI": 800,
-    "BOA DEFTER NUMARASI EKSİK": 397,
+    "BOZUK VEYA EKSİK YER ADI": 801,
+    "BOA DEFTER NUMARASI EKSİK": 410,
     "TARİHÎ KAZA VE KARYE BİLGİSİ EKSİK": 135
   },
   "unresolved_top_sources": {
@@ -476,7 +478,7 @@
     "catalog/usak_1831_1846_kutuphane_guncel_ilce_koy_20261120.ndjson": 128,
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121
   },
-  "unresolved_distinct_localities": 991,
+  "unresolved_distinct_localities": 1004,
   "unresolved_top_localities": [
     {
       "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
@@ -931,10 +933,10 @@
   ],
   "family_stats": {
     "version": 1,
-    "records": 71488,
-    "unique_names": 16230,
-    "source_rows": 77734,
-    "places": 3941,
+    "records": 71512,
+    "unique_names": 16235,
+    "source_rows": 77758,
+    "places": 3959,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
