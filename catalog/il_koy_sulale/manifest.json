@@ -1,5 +1,5 @@
 {
-  "source_count": 428,
+  "source_count": 429,
   "province_count": 57,
   "provinces": {
     "03": {
@@ -370,7 +370,7 @@
       "il": "ÇORUM",
       "ilce": 13,
       "koy": 134,
-      "confirmed_family_places": 3280,
+      "confirmed_family_places": 3319,
       "candidate_family_places": 49
     },
     "17": {
