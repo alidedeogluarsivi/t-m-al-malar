@@ -224,6 +224,12 @@ $('sanjak').onchange=()=>draw(true);
     $('coverage').textContent=count(metadata.catalogSizes[0])+' yeni NFS satırı ve önceki fon listesindeki '+count(metadata.catalogSizes[1])+
       ' NFS satırı tarandı. 1831–1850 tarihli '+count(metadata.periodRegisters)+' katalog kaydı, '+count(metadata.observations)+
       ' fihrist satırı ve '+count(metadata.mapped)+' konumlu eşleşme var. Çelişkili '+count(metadata.ambiguousPoints)+' nokta-yıl sınır hesabının dışında tutuldu.';
+    void ArchivePeriodMap.loadKaza().then(({stats})=>{
+      if(!stats)return;
+      $('coverage').textContent+=' '+count(stats.kaza)+' kaza alanında '+count(stats.ortak_kenar)+
+        ' ortak kenar çizildi. '+count(stats.birlesen_aralik)+' ara alan kaynak desteğiyle birleştirildi. '+
+        count(stats.belirsiz_aralik)+' ara alanın bağlılığı açık.';
+    }).catch(error=>console.warn('Kaza sınırı kapsamı yüklenemedi:',error));
     active.records=await periodRecords;
     options('sanjak',[...areas.filter(area => area[0] === 1).map(area => area[2]), ...active.records.map(row => row[3])]);
     draw();

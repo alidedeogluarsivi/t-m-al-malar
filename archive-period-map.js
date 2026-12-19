@@ -2,6 +2,12 @@
   'use strict';
   const sanjakStyle = {color:'#285778', stroke:false};
   const files = new Map();
+  const kazaAliases = {boyabad:'boyabat', milasmesudiye:'milas', vezirkopru:'kopru'};
+  function kazaKey(value) {
+    const key = String(value ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i')
+      .normalize('NFKD').replace(/[^a-z0-9]/g, '');
+    return kazaAliases[key] || key;
+  }
 
   function load(name) {
     if (files.has(name)) return files.get(name);
@@ -70,7 +76,19 @@
   let kazaData;
   function loadKaza() {
     if (!kazaData) {
-      kazaData = Promise.all([
+      kazaData = load('kaza-ortak-sinirlar-1831-1850').catch(error => {
+        console.warn('Ortak kaza sınırları yüklenemedi, önceki katman gösteriliyor.', error);
+        return loadPreviousKaza();
+      }).catch(error => {
+        kazaData = null;
+        throw error;
+      });
+    }
+    return kazaData;
+  }
+
+  function loadPreviousKaza() {
+    return Promise.all([
         load('kaza-koy-havzalari-birlesik'),
         fetch('./historical/nfs/aglasun-1831-1847-sinir-taslak.json?v=20261206').then(r=>r.ok?r.json():[]).catch(e=>{console.warn('Ağlasun tarihî sınırı yüklenemedi',e);return[]}),
         fetch('./historical/nfs/corum-fihrist-sinirlari.json?v=20261206')
@@ -87,12 +105,7 @@
         for (const area of corrections) areas.set(area.kaza, area);
         for (const area of aglasunBoundaries) areas.set(area.kaza, area);
         return {...data, areas: [...areas.values()]};
-      }).catch(error => {
-        kazaData = null;
-        throw error;
       });
-    }
-    return kazaData;
   }
 
   function drawKaza(layer,{pane,kazaNames}={}){
@@ -181,17 +194,40 @@
 
     return loadKaza().then(data=>{
       if(kazaState.get(layer)!==state)return 0;
-      const selected=kazaNames?new Set(kazaNames.map(v=>String(v||'').trim().toLocaleUpperCase('tr-TR'))):null;
-      const areas=(data.areas||[]).filter(a=>
-        (!selected||selected.has(String(a.kaza||'').toLocaleUpperCase('tr-TR'))));
+      const selected=kazaNames?new Set(kazaNames.map(kazaKey)):null;
+      const areas=(data.areas||[]).filter(area=>!selected||selected.has(area.key||kazaKey(area.kaza)));
+      if (data.edges) {
+        const visible = new Set(areas.map(area=>area.key).filter(Boolean));
+        for (const edge of data.edges) {
+          const shown = edge.kazas.filter(key=>visible.has(key)).length;
+          if (!shown) continue;
+          const shared = edge.kazas.length===2;
+          L.geoJSON(edge.geometry, {
+            pane, interactive:false, style:{color:'#181818',weight:shared?2.3:1.55,
+              dashArray:shared?null:'5 4',opacity:.9,smoothFactor:0}
+          }).addTo(state.outlines);
+        }
+        const names = new Map(areas.map(area=>[area.key,area.kaza]));
+        for (const gap of data.uncertain || []) {
+          const neighbors = gap.kazas.map(key=>names.get(key)).filter(Boolean);
+          if (!neighbors.length) continue;
+          const note = document.createElement('span');
+          note.textContent = neighbors.join(' / ')+' · Kaza bağlılığı belirsiz';
+          L.geoJSON(gap.geometry, {
+            pane, interactive:true, style:{color:'#67615a',weight:1,dashArray:'2 4',
+              fillColor:'#938c81',fillOpacity:.2,smoothFactor:0}
+          }).bindTooltip(note).addTo(state.outlines);
+        }
+      }
       const centers=[];
       for(const a of areas){
         if(!['Polygon','MultiPolygon'].includes(a.geometry?.type)||!Array.isArray(a.geometry.coordinates))continue;
-        const outline=L.geoJSON({type:'Feature',geometry:a.geometry,properties:{}},{
-          pane,interactive:false,style:{color:'#000',weight:a.kind&&a.kind!=='KAZA'?1.4:3.5,
-            dashArray:a.method?.includes('taslak')?'6 5':(a.kind&&a.kind!=='KAZA'?'3 5':null),opacity:1,fill:false,smoothFactor:0}
-        });
-        outline.addTo(state.outlines);
+        if (!data.edges || !a.key) {
+          L.geoJSON(a.geometry, {
+            pane,interactive:false,style:{color:'#181818',weight:1.4,
+              dashArray:'4 4',opacity:.85,fill:false,smoothFactor:0}
+          }).addTo(state.outlines);
+        }
         const center=interiorLabelPoint(a.geometry.type,a.geometry.coordinates);
         if(center)centers.push({center,area:a});
       }
@@ -199,7 +235,7 @@
       state.map=map;
       if(!map)return areas.length;
       const fihristPoints = data.points.filter(p =>
-        !selected || selected.has(p.kaza.toLocaleUpperCase('tr-TR')));
+        !selected || selected.has(kazaKey(p.kaza)));
       const refresh=()=>{
         if(kazaState.get(layer)!==state)return;
         state.labels.clearLayers();
@@ -239,7 +275,11 @@
           if(!bounds.contains([center.lat,center.lng])||count>=80)continue;
           const el=document.createElement('span');
           el.textContent=area.display_name||area.kaza;
-          if(String(area.method||'').toLowerCase().includes('taslak')){el.title='Kaynak haritadan sayısallaştırılmış yaklaşık sınır; kesin idarî sınır değildir.';}
+          if(area.evidence){
+            el.title='Fihriste dayalı yaklaşık kaza alanı · '+area.evidence.inside+'/'+area.evidence.points+' eşleşen köy noktası alan içinde';
+          }else if(String(area.method||'').toLowerCase().includes('taslak')){
+            el.title='Yaklaşık tarihî kapsam';
+          }
           const small=document.createElement('small');
           small.textContent=(area.kind||'KAZA')+(area.nfs?.length?' · NFS.d. '+area.nfs.join(', '):'');
           el.append(small);
