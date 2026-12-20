@@ -323,6 +323,7 @@
     "catalog/nevsehir_acigol_tepekoy_depe_1831_1845_nfs_sulale_20261124.ndjson": 21,
     "catalog/nfs_tmt_yedi_bolge_1831_1846_guncel_eslesmeler_20261220.ndjson": 0,
     "catalog/nfs_tmt_yedi_bolge_1831_1846_tarihi_yerlesimler_20261220.ndjson": 0,
+    "catalog/nfs_tmt_yedi_bolge_son29_20261220.ndjson": 0,
     "catalog/nfs_yeni_belgeler_kart_20261128.ndjson": 705,
     "catalog/nfs_yeni_belgeler_tarihi_20261128.ndjson": 121,
     "catalog/nigde_ulukisla_1838_1839_nfs3626_21_yerlesim_20261125.ndjson": 3,
@@ -440,7 +441,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 39368,
+  "source_rows": 39392,
   "family_mentions": 91055,
   "export_rows": 77948,
   "candidate": 12009,
