@@ -1,0 +1,2143 @@
+{
+  "date": "2026-12-20",
+  "kural": "Yerleşim kartı ve fihrist kaynakçasında yalnız NFS/TMT arşiv künyesi gösterilir. İkincil yayınlar denetim kaynağı olarak saklanır; asıl defter görülmediyse fihrist olarak işaretlenir. Tahminî nüfus ve kısmi hane sayıları toplam gibi gösterilmez.",
+  "sources": {
+    "hoyran": "https://dergipark.org.tr/tr/download/article-file/1186062",
+    "veray": "https://dergipark.org.tr/tr/download/article-file/1192010",
+    "beysehir": "https://www.tarihinpesinde.com/dergimiz/sayi20/M20_12.pdf",
+    "cepni": "https://dergipark.org.tr/tr/download/article-file/4177639",
+    "elmali": "https://dergipark.org.tr/tr/download/article-file/1550432",
+    "lapseki": "https://dergipark.org.tr/tr/download/article-file/464910",
+    "kemah": "https://dergipark.org.tr/en/download/article-file/318635",
+    "bozok": "https://dergipark.org.tr/tr/download/article-file/939985"
+  },
+  "notes": [
+    "Veray Tablo 1 dipnotunda 1831/1832 defter numaraları ters verilmiştir; metin ve mevcut Ortaköy tercümesiyle uyumlu NFS 2134 (1831), 2248 (1832) aday olarak kullanıldı.",
+    "Hoyran TMT kaynağında 1844 ve 1845 ifadeleri bulunduğundan tarih 1844–1845 aralığı verildi.",
+    "Lapseki TMT: 1587 hane, tahmini nüfus alınmadı.",
+    "Beyşehir iki tablo: 1831 2045 hane/5291 erkek, 1844 2458 hane/6480 erkek.",
+    "Elmalı NFS3193 Eymir özgün nüfus PDF'si ile aynı defter; kaynak tarihlemesi 1830 ile yayındaki 1831 arasında farklıdır.",
+    "Hoyran NFS 3273 satır toplamı 1318 erkek, yayındaki icmal toplamı 1339 (21 fark); satırlar olduğu gibi korunmuş, asıl icmal teyit bekliyor."
+  ],
+  "pending": [
+    {
+      "source": "veray",
+      "name": "Aştağul",
+      "defter": 2248,
+      "year": 1832,
+      "hane": 53,
+      "erkek": 121,
+      "reason": "Mevcut ayrıntılı tercüme öncelikli; ikincil fihrist karşılaştırma değeri"
+    },
+    {
+      "source": "veray",
+      "name": "Aştağul",
+      "defter": 2250,
+      "year": "1843–1844",
+      "hane": 50,
+      "erkek": 121,
+      "reason": "Mevcut ayrıntılı tercüme öncelikli; ikincil fihrist karşılaştırma değeri"
+    },
+    {
+      "source": "veray",
+      "name": "Aştağul",
+      "defter": 2251,
+      "year": 1846,
+      "hane": 47,
+      "erkek": 123,
+      "reason": "Mevcut ayrıntılı tercüme öncelikli; ikincil fihrist karşılaştırma değeri"
+    },
+    {
+      "source": "veray",
+      "name": "Orta",
+      "defter": 2134,
+      "year": 1831,
+      "hane": 119,
+      "erkek": 242,
+      "reason": "Mevcut ayrıntılı tercüme öncelikli; ikincil fihrist karşılaştırma değeri"
+    },
+    {
+      "source": "veray",
+      "name": "Orta",
+      "defter": 2251,
+      "year": 1846,
+      "hane": 83,
+      "erkek": 232,
+      "reason": "Mevcut ayrıntılı tercüme öncelikli; ikincil fihrist karşılaştırma değeri"
+    },
+    {
+      "source": "veray",
+      "name": "Ağulu Tekkesi",
+      "defter": "14879 / 18879",
+      "reason": "TMT numarası yayında çelişkili."
+    },
+    {
+      "source": "cepni",
+      "name": "Başköy",
+      "hane": 19,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Battal",
+      "hane": 11,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Çalılı",
+      "hane": 34,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Esenli",
+      "hane": 36,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Gevrek",
+      "hane": 33,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Gökçekışla",
+      "hane": 13,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Gövdecili",
+      "hane": 16,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "İbrahimhacılı",
+      "hane": 11,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Karaveli",
+      "hane": 18,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Ocaklı",
+      "hane": 16,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Özlüce",
+      "hane": 11,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Pınarkaya",
+      "hane": 2,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Tayfur",
+      "hane": 13,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Akçakoyunlu",
+      "hane": 16,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Baltasarılar",
+      "hane": 21,
+      "reason": "TMT defter numarası teyit bekliyor; yayımlanmadı"
+    },
+    {
+      "source": "cepni",
+      "name": "Eskiköy",
+      "defter": "NFS 2517 s.146",
+      "reason": "Tarih ve sayı ayrı teyit edilecek."
+    },
+    {
+      "source": "cepni",
+      "name": "Hüyükkışla",
+      "defter": "TMT 13987",
+      "reason": "Karşılaştırma atfı; karye eşleştirmesi teyit bekliyor."
+    }
+  ],
+  "records": [
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-akcasar",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-celebdes",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-eyubler",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-genceli",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-gokceliciftligi",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-kaziri",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-kirkbas",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-kundanli",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-kurusari",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-misirli",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-tokmacik",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-yagcilar",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA NFS.d.3255",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-kasikara",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273",
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-asagikasikara",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3255"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-yukarikasikara",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3255"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-cemaatiabdalvehaymenisingocebe",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3273"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-hoyran-akcaviran",
+      "source": "hoyran",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.1053"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-veray",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14884"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-seyhler",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14877"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-cender",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14888"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-delihasan",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14874"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-cay",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14880"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-kizoglu",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14881"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-kizoglutekkesi",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-kelekkervansaray",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14889"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-eliktekkesi",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14886"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-kozluca",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14883"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-karakaya",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14882"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-serefder",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14887"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-terzi",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14875"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-agulutekkesi",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-kervansarayisagir",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14885"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-karasar",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14890"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-penbeli",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251",
+        "BOA ML.VRD.TMT.d.14876"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-astagul",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2249",
+        "BOA ML.VRD.TMT.d.14891"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-incesu",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA NFS.d.2251"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-orta",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250",
+        "BOA ML.VRD.TMT.d.14878"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-sofular",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-karacaviran",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-efkari",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-dogan",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248",
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-basermeni",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2134",
+        "BOA NFS.d.2248"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-veray-kutunamidigercedid",
+      "source": "veray",
+      "table": "1; TMT defter listesi",
+      "defterler": [
+        "BOA NFS.d.2249",
+        "BOA NFS.d.2250"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-camiiiatikmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-camiiicedidmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-karyagdimahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-eyreklermahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kabmescidmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-toklularmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-imamlarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kusakcilarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-musaefendimahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-nuhlarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-tahtamescidmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-iplikpazarimahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-nazirlarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-handanlarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-alamescidmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kulahcimahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-savruklarnamidigerishakdedemahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-pinarbasimakarapinarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-abdallarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-tatlilarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-nacaklarmakazancilarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kucuklermahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-selamlarmahallesi",
+      "source": "elmali",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kara",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-salur",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-cugun",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-muren",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-ayvasil",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kuz",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-pirhasanlar",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-gecmen",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-semayuk",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-bayindir",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-duden",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-eymir",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-ciftlikicedid",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-subasinamidigerbayralar",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-yalnizdam",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-imircik",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-mupi",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kortan",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-gilevgi",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-karamik",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-serkiz",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-soyle",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kisla",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-tekke",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-eskihisar",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-ovacik",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-bucak",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-ilyagi",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-beyler",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-davullar",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-gugu",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-yuva",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-kizilca",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-mursel",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-coban",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-elmali-dere",
+      "source": "elmali",
+      "table": "2",
+      "defterler": [
+        "BOA NFS.d.3193"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-lapsekibicanmahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-lapsekicumamahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-lapsekicesmemahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-lapsekikiptimahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-lapsekirummahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-lapsekiyenicemahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-bergosgazihudavendigarmahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-bergosumurbeymahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-bergosahibeyazidmahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-bergoskiptimahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-bergosdebbaglarmahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-cardakgaziyakupbeymahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-cardakhaciimammahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-cardaktekkemahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-cardakrummahallesi",
+      "source": "lapseki",
+      "table": "1",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-adatepe",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kumarlar",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-okcular",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-akcali",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kangirli",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-okuzdere",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-akpinar",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kizilkecili",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-subasi",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-balcilar",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kocabaslar",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-sahinli",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-cedid",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kocalar",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-serbetli",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-cam",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kuru",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-yapildak",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-degirmenderesi",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kircalar",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-yaylalar",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-haliloglu",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-musa",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-yenice",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-karaomerli",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-oba",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-alpagut",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-haciomerler",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-gureci",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-akcaalan",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-gok",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-sandal",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-camkuru",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-ilyas",
+      "source": "lapseki",
+      "table": "2",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-buberler",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kurukabaagac",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-camyayla",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-osmanlar",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-demirli",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-sazak",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-eskikisla",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-taslitepe",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-kizildam",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-lapseki-ucpinar",
+      "source": "lapseki",
+      "table": "3",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.5129"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-aydiloglumescitmahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-corutlumescitmahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-gulabimahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-namazgahmahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-ortacamimahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-ortamescitmahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-osmanefendimahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-sultanselimcamimahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-tasbunadmahallesi",
+      "source": "kemah",
+      "table": "1",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-nefsivaros",
+      "source": "kemah",
+      "table": "3",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-digerpekeric",
+      "source": "kemah",
+      "table": "3",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-hezerik",
+      "source": "kemah",
+      "table": "3",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-pekericvanki",
+      "source": "kemah",
+      "table": "3",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-kemah-tortan",
+      "source": "kemah",
+      "table": "3",
+      "defterler": [
+        "BOA NFS.d.2619"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-beysehir",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-davgana",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-uskerles",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-manastiruzumlu",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-egirler",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-gurgurum",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-emen",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-gocu",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-bayindir",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-gonen",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-avdancik",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-karadiken",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-eylikler",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-isa",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-huglu",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-pektemur",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-conya",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-cukuragil",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-karaali",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-sari",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-kistifan",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-samlar",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-akburun",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-mesutlar",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-candar",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-baslamis",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-sevindik",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-bademli",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-kirikli",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-kurdular",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-bayat",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-ciftlik",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-civril",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-afsar",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-beysehir-dogancik",
+      "source": "beysehir",
+      "table": "1831 ve 1844 yerleşim tabloları",
+      "defterler": [
+        "BOA NFS.d.3310",
+        "BOA NFS.d.3315"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-alci",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.12875"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-sarilar",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.14137"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-yazilitas",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.14383"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-bahcecik",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.13822"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-boyalik",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.13826"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-cihanpasa",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.16405"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-derbent",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.13172"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-eskikoy",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.16718"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-haciilyas",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.16718",
+        "BOA NFS.d.2525"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-kabut",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.13815"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-pasabey",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.13817"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-kizilcakisla",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.16718",
+        "BOA NFS.d.2525"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-kavakalani",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA ML.VRD.TMT.d.14335"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-baydigin",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA NFS.d.2525"
+      ]
+    },
+    {
+      "id": "nfstmt-envanter-20261220-cepni-candir",
+      "source": "cepni",
+      "table": "Defter atıfları",
+      "defterler": [
+        "BOA NFS.d.2510",
+        "BOA NFS.d.2525"
+      ]
+    }
+  ]
+}
