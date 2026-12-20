@@ -591,7 +591,8 @@ async function loadNationalArchive(refresh=false){
   './catalog/ordu_mesudiye_beyseki_karabela_20261204.ndjson',
   './catalog/ordu_ulubey_1831_dogrulanmis_18_harita_karti_20261208.ndjson',
   './catalog/bartin_excel_fihrist_sulale_20261203.ndjson',
-  './catalog/karabuk_nfs_full.ndjson',
+  './catalog/karabuk_nfs_full.ndjson?v=20261220-nfs775-duzeltme',
+  './catalog/karabuk_ova_1840_nfs775_fihrist_20261220.ndjson?v=20261220-ova775',
   './catalog/kaza_yerlesim_eslesmeleri_20261127.ndjson',
   './catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson',
   './catalog/zonguldak_carsamba_eslesmeleri_20261204.ndjson?v=20261204-zonguldak-61',
@@ -622,6 +623,8 @@ async function loadNationalArchive(refresh=false){
       aglasunUnlocated.set(row.id||row.koy,row);
       continue;
     }
+    // Ova 775: teyitsiz tarihî karyeler yalnızca kaza fihristinde yayımlanır.
+    if(path.includes('karabuk_ova_1840_nfs775_') && row.eslesme_kesin===false)continue;
     // Aday kayitlar kartta gorunur, ama kesinlestirilmis NFS noktasi sayilmaz.
     insertArchive(row);
     // Kaynakta acikca konum tanimliysa, tarihî parsel yerine güncel yerleşim merkezi noktasi ekle.
