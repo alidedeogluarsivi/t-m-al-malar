@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFS / TMT Son Yerleşim Fihristi — Alidedeoğlu Arşivi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1230px;margin:auto;padding:24px clamp(14px,3vw,36px) 48px}nav{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 24px}a{color:#143d6a;text-decoration:underline;text-underline-offset:3px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 8px}p{margin:8px 0 18px}.muted{color:#505050;font-size:14px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:22px 0 12px}.controls label{display:grid;gap:4px;font-weight:700;min-width:160px}.controls label:first-child{flex:1}
+input,select{font:inherit;border:1px solid #777;border-radius:6px;background:white;color:#111;padding:10px;min-height:42px;max-width:100%}
+.summary{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.summary span{border:1px solid #aaa;padding:8px 12px;border-radius:6px;font-weight:700}.tablewrap{overflow:auto;border:1px solid #bbb;border-radius:7px}
+table{width:100%;border-collapse:collapse;min-width:840px}th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #ddd}th{font-size:13px;background:#f1f1f1;position:sticky;top:0}tr:last-child td{border-bottom:0}.town{min-width:150px;font-weight:700}.address{min-width:200px}.source{min-width:260px}.status{font-size:12px;font-weight:700;display:inline-block;padding:3px 7px;border:1px solid #777;border-radius:4px}
+.source div{margin:0 0 7px}.note{display:block;margin-top:6px;color:#505050;font-size:13px;line-height:1.45}.empty{padding:18px}
+@media(max-width:640px){main{padding-top:18px}.tablewrap{border:0;overflow:visible}table{min-width:0}thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border:1px solid #bbb;border-radius:7px;margin:0 0 12px;padding:12px}td{padding:6px 0;min-width:0!important;border:0}td[data-label]:before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:#555;letter-spacing:.02em}.town{font-size:18px}.summary span{font-size:13px}}
+@media print{nav,.controls{display:none}main{max-width:none;padding:0}table{min-width:0;font-size:10pt}thead{display:table-header-group}tr{break-inside:avoid}th,td{padding:6px}.tablewrap{overflow:visible}}
+</style></head><body><main>
+<nav><a href="./index.html">Alidedeoğlu Arşivi</a><a href="./kaza-nfs-fihristleri.html">Genel Kaza Fihristi</a></nav>
+<h1>NFS / TMT SON YERLEŞİM FİHRİSTİ</h1><p>20.12.2026 • 1831–1846</p>
+<p class="muted">Bu liste son kontrolden geçirilen 29 tarihî kaydı içerir. Fihrist bilgisi tam tercüme değildir; aday yerleşimler kesin atama olarak değerlendirilmez. Eksik hane ve erkek bilgisi “—” ile gösterilir.</p>
+<div class="summary" id="summary" aria-live="polite"></div>
+<div class="controls"><label>Yerleşim / kaza / defter ara<input id="query" type="search" placeholder="Örn. Lapseki, Sazak, 5129"></label><label>Durum<select id="filter"><option value="all">Tümü</option><option value="strong">Güçlü eşleşme</option><option value="special">Tarihî konum / kayıt türü</option><option value="pending">Teyit bekleyen</option></select></label></div>
+<p class="muted" id="count" aria-live="polite">Kayıtlar yükleniyor…</p>
+<div class="tablewrap"><table><thead><tr><th>TARİHÎ KAZA</th><th>DEFTERDEKİ YERLEŞİM</th><th>GÜNÜMÜZDEKİ KARŞILIĞI VE DURUMU</th><th>NFS / TMT KAYITLARI</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const norm=x=>String(x??'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const type=r=>r.eslesme_kesin===true?'strong':r.eslesme_durumu==='TARİHÎ KONUM / KAYIT TÜRÜ TESPİTLİ'?'special':'pending';
+const typeName={strong:'GÜÇLÜ EŞLEŞME',special:'TARİHÎ KONUM / KAYIT TÜRÜ',pending:'TEYİT BEKLİYOR'};
+const value=v=>v===null||v===undefined||v===''?'—':String(v);
+const place=r=>type(r)==='strong'?[r.il,r.ilce,r.koy,...new Set((r.defterler||[]).map(d=>d.koy_alti).filter(Boolean))].filter(Boolean).join(' / '):[r.bugunku_il,r.bugunku_ilce,r.bugunku_koy].filter(Boolean).join(' / ')||'GÜNÜMÜZDEKİ KARŞILIĞI TEYİTSİZ';
+let all=[];
+function el(name,text,cls){const n=document.createElement(name);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function cell(tr,label,cls){const td=el('td',undefined,cls);td.dataset.label=label;tr.append(td);return td}
+function render(){
+ const q=norm($('query').value),mode=$('filter').value;
+ const selected=all.filter(r=>(mode==='all'||type(r)===mode)&&(!q||norm([r.tarihi_kaza,r.tarihi_karye,place(r),...(r.defterler||[]).map(d=>d.defter)].join(' ')).includes(q)));
+ $('count').textContent=selected.length+' / '+all.length+' kayıt';
+ const body=$('rows');body.replaceChildren();
+ for(const r of selected){
+  const tr=el('tr');cell(tr,'TARİHÎ KAZA').textContent=r.tarihi_kaza||'—';
+  cell(tr,'DEFTERDEKİ YERLEŞİM','town').textContent=r.tarihi_karye||r.koy;
+  const address=cell(tr,'GÜNÜMÜZDEKİ KARŞILIĞI','address');address.append(el('strong',place(r)),el('br'),el('span',typeName[type(r)],'status'));
+  for(const note of (r.durumlar||[]).filter(x=>!x.startsWith('FİHRİST;')))address.append(el('small',note,'note'));
+  const sources=cell(tr,'NFS / TMT KAYITLARI','source');
+  for(const d of (r.defterler||[])){
+   const block=el('div');block.append(el('strong',value(d.defter)+' · '+value(d.yil)));
+   const line=['HANE: '+value(d.hane),'ERKEK: '+value(d.erkek),d.sayfa?'SAYFA: '+d.sayfa:''].filter(Boolean).join(' · ');
+   block.append(el('div',line,'muted'));
+   if(d.kayit_adi&&d.kayit_adi!==r.tarihi_karye)block.append(el('small','DEFTERDEKİ AD: '+d.kayit_adi,'note'));
+   if(d.eslesme_durumu==='ADAY – KAYIT ADI TEYİTSİZ')block.append(el('small','BU DEFTERDEKİ AD BAĞLANTISI TEYİT BEKLER.','note'));
+   sources.append(block)
+  }
+  body.append(tr);
+ }
+ if(!selected.length){const tr=el('tr'),td=el('td','Aranan kayıt bulunamadı.','empty');td.colSpan=4;tr.append(td);body.append(tr)}
+}
+$('query').addEventListener('input',render);$('filter').addEventListener('change',render);
+(async()=>{try{
+ const r=await fetch('./catalog/nfs_tmt_yedi_bolge_son29_20261220.ndjson');
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ all=(await r.text()).trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
+ if(all.length!==29||new Set(all.map(r=>r.id)).size!==29)throw new Error('Kayıt sayısı uyuşmuyor');
+ all.sort((a,b)=>a.tarihi_kaza.localeCompare(b.tarihi_kaza,'tr')||a.tarihi_karye.localeCompare(b.tarihi_karye,'tr'));
+ $('summary').replaceChildren(...['strong','special','pending'].map(k=>el('span',all.filter(r=>type(r)===k).length+' '+typeName[k])));
+ render()
+}catch(e){$('count').textContent='Fihrist verisi yüklenemedi. Sayfayı yeniden açın.';console.error(e)}})()
+</script>
+</body></html>
