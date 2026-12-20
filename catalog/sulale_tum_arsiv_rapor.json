@@ -269,6 +269,7 @@
     "catalog/karabuk_eflani_gazete_zonguldak_1928_197_1.ndjson": 0,
     "catalog/karabuk_eflani_mulayim_asagi_mulayim_nfs_758_760_20261122.ndjson": 3,
     "catalog/karabuk_nfs_full.ndjson": 131,
+    "catalog/karabuk_ova_1840_nfs775_fihrist_20261220.ndjson": 0,
     "catalog/karahalli_1834_kutuphane_sulaleleri.ndjson": 257,
     "catalog/kargi_1840_nfs1865_236_hane_sulale_20261202.ndjson": 180,
     "catalog/kars_kagizman_gecvan_1835_1836_nfs2782_15_yerlesim_20261125.ndjson": 1,
@@ -439,7 +440,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 39293,
+  "source_rows": 39368,
   "family_mentions": 91055,
   "export_rows": 77948,
   "candidate": 12009,
