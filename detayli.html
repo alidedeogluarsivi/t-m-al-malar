@@ -76,7 +76,8 @@ h1{margin:0;font:500 clamp(34px,5vw,62px)/1 Georgia,'Times New Roman',serif;lett
 
 <script src="./family-totals.js?v=20261121-shared-totals"></script>
 <script defer src="./catalog-totals.js?v=1"></script>
-<script src="./settlement-administration.js?v=20261127-saray-finike"></script>
+<script src="./village-archive-citations.js?v=1"></script>
+<script src="./settlement-administration.js?v=20261224-arsiv-kunye"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261224-son-ay"></script>
 <script>
 const PROV='./provinces-local.json';
@@ -331,9 +332,9 @@ function recFor(v){let r=archiveIndex.get(key(selectedProvince?.name,selectedDis
 function showVillage(vn,r){
  document.getElementById('vtitle').textContent=vn;document.getElementById('vloc').textContent=r?.tarihi_yerlesim_kaydi?[r.tarihi_kaza,r.defterler?.[0]?.sancak].filter(Boolean).join(' / '):(r?.ilce||selectedDistrict?.name||'')+' / '+(r?.il||selectedProvince?.name||'');
  let h='';if(!r){h='<div class="empty"><b>HENÜZ EŞLEŞEN ARŞİV KAYDI YOK.</b><br>Bu köy haritada mevcut; arşiv kaydı kesinleştiğinde buraya eklenecek.</div>'}else{
- const defs=r.defterler||[],fam=r.sulaleler||[],scans=r.taramalar||[],gos=r.gorevli_notlari||[];
- if((r.goc_kayitlari||[]).length)h+='<div class="section"><h3>GÖÇ / HİZMETKÂRLIK KAYITLARI</h3>'+r.goc_kayitlari.map(g=>'<div class="record"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><p>YAŞ '+esc(g.yas)+' · MİLADÎ DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+'</p><p>'+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+'</p><b>'+esc(g.defter)+'</b></div>').join('')+'</div>';
- h+='<div class="section"><h3>DEFTER VE NÜFUS BİLGİLERİ</h3>';if(!defs.length)h+='<div class="empty">Defter bilgisi henüz bağlanmadı.</div>';for(const d of defs.slice(0,80)){h+='<div class="record">'+(d.tur?'<b>'+esc(d.tur)+'</b><br>':'')+(d.defter?'Defter: <b>'+esc(d.defter)+'</b> ':'')+(d.defter_adi?' · '+esc(d.defter_adi):'')+(d.yil?'· Yıl: '+esc(d.yil):'')+(d.varak?'<br>'+(d.varak_turu==='KÖYÜN FİHRİSTTEKİ BAŞLANGIÇ VARAĞI'?'Köy başlangıç varağı':'Varak')+': <b>'+esc(d.varak)+'</b>':'')+(d.sayfa?' · Sayfa: '+esc(d.sayfa):'')+(d.kayit_adi?'<br>Tarihî yer: '+esc(d.kayit_adi):'')+(d.tarihi_kaza?'<br>Kaza: '+esc(d.tarihi_kaza):'')+(d.divan?' · Divan: '+esc(d.divan):'')+(d.koy_alti?' · Köy altı: '+esc(d.koy_alti):'')+(d.tarihi_nahiye?' · Nahiye: '+esc(d.tarihi_nahiye):'')+(d.hane?'<br>Hane: <b>'+esc(d.hane)+'</b>':'')+(d.erkek?' · '+(d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek')+': <b>'+esc(d.erkek)+'</b>':'')+(d.eslesme_durumu?'<br>'+esc(d.eslesme_durumu):'')+(d.aciklama?'<br>'+esc(d.aciklama):'')+'</div>'}h+='</div>';
+ const defs=(r.defterler||[]).filter(d=>ArchiveRegisterCitations.references(d?.defter).length),fam=r.sulaleler||[],gos=(r.gorevli_notlari||[]).map(ArchiveRegisterCitations.note).filter(Boolean);
+ if((r.goc_kayitlari||[]).length)h+='<div class="section"><h3>GÖÇ / HİZMETKÂRLIK KAYITLARI</h3>'+r.goc_kayitlari.map(g=>'<div class="record"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><p>YAŞ '+esc(g.yas)+' · MİLADÎ DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+'</p><p>'+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+'</p><b>'+esc(ArchiveRegisterCitations.format(g))+'</b></div>').join('')+'</div>';
+ h+='<div class="section"><h3>DEFTER VE NÜFUS BİLGİLERİ</h3>';if(!defs.length)h+='<div class="empty">Defter bilgisi henüz bağlanmadı.</div>';for(const d of defs.slice(0,80)){h+='<div class="record">'+(d.tur?'<b>'+esc(d.tur)+'</b><br>':'')+'<b>'+esc(ArchiveRegisterCitations.format(d))+'</b> '+(d.yil?'· Yıl: '+esc(d.yil):'')+(d.kayit_adi?'<br>Tarihî yer: '+esc(d.kayit_adi):'')+(d.tarihi_kaza?'<br>Kaza: '+esc(d.tarihi_kaza):'')+(d.divan?' · Divan: '+esc(d.divan):'')+(d.koy_alti?' · Köy altı: '+esc(d.koy_alti):'')+(d.tarihi_nahiye?' · Nahiye: '+esc(d.tarihi_nahiye):'')+(d.erkek?' · '+(d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek')+': <b>'+esc(d.erkek)+'</b>':'')+(d.eslesme_durumu?'<br>'+esc(d.eslesme_durumu):'')+(ArchiveRegisterCitations.note(d.aciklama)?'<br>'+esc(ArchiveRegisterCitations.note(d.aciklama)):'')+'</div>'}h+='</div>';
 
  const sarikecili=r.sarikecili_1843_haneler||[];
  if(sarikecili.length){
@@ -350,36 +351,13 @@ function showVillage(vn,r){
    '<div class="record">SAYFA '+esc(unregistered.sayfa)+' · '+esc(unregistered.kayit)+' KAYIT'+
    '<p>Bu değer köyün erkek nüfusu veya ilave hane toplamı değildir.</p></div></div>';
  }
- const bayatFihrist=r.fihrist_kayitlari||[];
- if(bayatFihrist.length){
-   h+='<div class="section"><h3>1830–1831 NÜFUS FİHRİSTİ (İKİNCİL KAYNAK)</h3>';
-   for(const item of bayatFihrist){
-     h+='<div class="record"><b>'+esc(item.defter||'NFS FİHRİSTİ')+'</b>'
-       +(item.varak?' · VARAK '+esc(item.varak):'')
-       +(item.erkek!=null?' · ERKEK '+esc(item.erkek):'')
-       +'<p>'+esc(item.kayit_durumu||'Özgün nüfus varağı ile teyit bekliyor')+'</p>'
-       +'<small>'+esc(item.kaynak_turu||'Önceki İskilip haritası fihristi')+'</small></div>';
-   }
-   h+='<div class="record">Bu fihrist, farklı tarihli nüfus çevriyazısındaki sülalelerin aynı defterden geldiğini tek başına kanıtlamaz.</div></div>';
- }
- const bayatTemettuat=r.temettuat_1845;
- if(bayatTemettuat){
-   h+='<div class="section"><h3>1845 TEMETTUAT – AKADEMİK ÇEVRİYAZI</h3>'
-     +'<div class="record">HANE/SATIR: <b>'+esc(bayatTemettuat.hane_satiri_sayisi||'BİLİNMİYOR')+'</b>'
-     +' · KİTAP SAYFASI: <b>'+esc(bayatTemettuat.sayfa||'BELİRTİLMEMİŞ')+'</b>'
-     +'<p>Bu özet, hane reisleri ve aile lakaplarına dayalıdır. Köye ait kesin TMT defter numarası ve varak ayrıca doğrulanmalıdır.</p></div></div>';
- }
- const localSources=r.yerel_kaynaklar||[];
- if(localSources.length){
-   h+='<div class="section"><h3>YEREL KAYNAKLAR / TARİHÎ OLAYLAR</h3>'+localSources.map(source=>{
-     const title=esc([source.tarih,source.tur].filter(Boolean).join(' · '));
-     const citation=/^https:\/\//i.test(source.url||'')?'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.kaynak||source.url)+'</a>':esc(source.kaynak);
-     return '<div class="record"><b>'+title+'</b><p>'+esc(source.ozet)+'</p>'+citation+'</div>';
-   }).join('')+'</div>';
- }
+ const supplemental=[...(r.fihrist_kayitlari||[]),...(r.yerel_kaynaklar||[])];
+ const references=[...new Set(supplemental.map(ArchiveRegisterCitations.format).filter(Boolean))];
+ if(references.length)h+='<div class="section"><h3>DEVLET ARŞİVLERİ · NFS / TMT</h3>'+
+   references.map(ref=>'<div class="record">'+esc(ref)+'</div>').join('')+'</div>';
  h+='<div class="section"><h3>İMAM / MUHTAR / GÖREVLİ</h3>'+(gos.length?gos.map(g=>'<div class="record">'+esc(g)+'</div>').join(''):'<div class="empty">Görevli bilgisi henüz tespit edilmedi.</div>')+'</div>';
  if((r.sulale_kayitlari||[]).length){
-  h+='<div class="section"><h3>TERCÜME EDİLMİŞ SÜLALE KAYITLARI</h3>'+r.sulale_kayitlari.map(f=>'<div class="record"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',f.defter,f.defter_adi,f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.hane&&'HANE '+f.hane,f.aday&&'YER EŞLEŞMESİ ADAY'].filter(Boolean).join(' · '))+'</div></div>').join('')+'</div>';
+  h+='<div class="section"><h3>TERCÜME EDİLMİŞ SÜLALE KAYITLARI</h3>'+r.sulale_kayitlari.map(f=>'<div class="record"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',ArchiveRegisterCitations.format(f),f.karye,f.aday&&'YER EŞLEŞMESİ ADAY'].filter(Boolean).join(' · '))+'</div></div>').join('')+'</div>';
  }
  h+='<div class="section"><h3>SÜLALE ADLARI</h3>'+(fam.length?fam.map(f=>'<span class="family">'+esc(f)+'</span>').join(''):'<div class="empty">Sülale bilgisi henüz bağlanmadı.</div>')+'</div>';
  const tepeHaneRows=(r.haneler||[]);
@@ -387,10 +365,9 @@ function showVillage(vn,r){
    const yearGroups=new Map();
    for(const row of tepeHaneRows){const year=String(row.yil||'YILI BELİRTİLMEMİŞ');if(!yearGroups.has(year))yearGroups.set(year,[]);yearGroups.get(year).push(row)}
    h+='<div class="section"><h3>HANE VE SÜLALE KAYITLARI</h3>';
-   for(const [year,rows] of yearGroups){h+='<div class="record"><b>'+esc(year)+' NÜFUS DEFTERİ</b><div class="kv">'+rows.map(row=>'<div><b>HANE '+esc(row.hane_no||'-')+'</b><span>'+esc(row.sulale||'')+' · '+esc(row.hane_reisi||'')+' · '+esc(row.defter||'')+'</span></div>').join('')+'</div></div>'}
+   for(const [year,rows] of yearGroups){h+='<div class="record"><b>'+esc(year)+' NÜFUS DEFTERİ</b><div class="kv">'+rows.map(row=>'<div><b>HANE '+esc(row.hane_no||'-')+'</b><span>'+esc(row.sulale||'')+' · '+esc(row.hane_reisi||'')+' · '+esc(ArchiveRegisterCitations.references(row.defter).join(' / '))+'</span></div>').join('')+'</div></div>'}
    h+='</div>';
  }
- h+='<div class="section"><h3>ARŞİV TARAMASI / ÇALIŞMA DOSYALARI</h3>'+(scans.length?scans.slice(0,100).map(s=>'<div class="record"><b>'+esc(s.ad||'ARŞİV KAYDI')+'</b>'+(s.yil?' · '+esc(s.yil):'')+(s.tur?' · '+esc(s.tur):'')+'</div>').join(''):'<div class="empty">Ayrı tarama kaydı bulunmuyor.</div>')+'</div>';
  }
  const content=document.getElementById('vbody');
  const placeProvince=norm(r?.il||selectedProvince?.name||'');

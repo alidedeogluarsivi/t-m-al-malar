@@ -51,13 +51,13 @@
   function citations(value, type = '') {
     const text = String(value ?? '').trim();
     if (!text) return [];
-    const explicit = [...text.matchAll(registerPattern)];
+    const explicit = window.ArchiveRegisterCitations?.references(text) || [];
     const simple = text.replace(registerPattern, match => ' ' + match.match(/\d+$/)[0]);
-    if ((explicit.length || /nfs|nufus/.test(normalize(type))) && /^[\d\s,;/+]+$/.test(simple)) {
+    if (!explicit.length && /^(nfs|nufus)$/.test(normalize(type)) && /^\d+$/.test(simple)) {
       const numbers = simple.match(/\d+/g) || [];
       return [...new Set(numbers.map(n => 'BOA NFS.d.' + Number(n)))];
     }
-    return [text];
+    return explicit;
   }
 
   function compatibleDistrict(district, candidates) {
@@ -146,20 +146,12 @@
       section.append(history);
       const transfer = document.createElement('p');
       transfer.textContent = '1953 · Müstecep köyü Alaçam kazasından Bafra kazasının merkez nahiyesine bağlandı. ';
-      const source = document.createElement('a');
-      source.href = 'https://dhgm.meb.gov.tr/tebligler-dergisi/1953/1953_Sayi_737_786_1953_22565.pdf#page=93';
-      source.textContent = '25941 sayılı karar';
-      transfer.append(source);
       section.append(transfer);
     }
     if (!place.historical && key(place.il) === 'cankiri' &&
         ['atkaracalar', 'kursunlu'].includes(key(place.ilce)) && key(place.name) === 'susuz') {
       const transfer = document.createElement('p');
       transfer.textContent = 'NFS.d.1879, s. 51 · Susuz, tarihî Kurşunlu kazasında kayıtlıdır. 1987’de Kurşunlu’dan yeni kurulan Atkaracalar ilçesine bağlandı. ';
-      const source = document.createElement('a');
-      source.href = 'https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc070/kanuntbmmc070/kanuntbmmc07003392.pdf#page=18';
-      source.textContent = '3392 sayılı Kanun';
-      transfer.append(source);
       section.append(transfer);
     }
     const direct = fromRecords(records, place.historical).flatMap(([province,sanjak,district,refs]) =>

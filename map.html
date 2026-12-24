@@ -139,7 +139,8 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
 <script src="./archive-period-map.js?v=20261219-ortak-hudut"></script>
 <script src="./cankiri-merkez-nfs1833.js?v=20261204-mahalleler"></script>
-<script src="./settlement-administration.js?v=20261205-kabali"></script>
+<script src="./village-archive-citations.js?v=1"></script>
+<script src="./settlement-administration.js?v=20261224-arsiv-kunye"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261224-son-ay"></script>
 <script>
 (function(){
@@ -900,12 +901,7 @@ function selectPlace(p){
  void ensureArchive();
  mobileClose();
 }
-function officialMapCitations(value){
- const refs=[];
- const re=/(?:BOA\s*)?(NFS\s*\.\s*d\s*\.|D\s*\.\s*CRD\s*\.\s*d\s*\.|ML\s*\.\s*VRD\s*\.\s*TMT\s*\.\s*d\s*\.)\s*(\d+)/gi;
- let m;while((m=re.exec(String(value||'')))){const ref='BOA '+(/^NFS/i.test(m[1])?'NFS.d.':/^D/i.test(m[1])?'D.CRD.d.':'ML.VRD.TMT.d.')+m[2];if(!refs.includes(ref))refs.push(ref)}
- return refs;
-}
+function officialMapCitations(value){return ArchiveRegisterCitations.references(value)}
 function registerTitle(value,type){
  return officialMapCitations(value).join(' / ');
 }
@@ -925,7 +921,7 @@ function registerCards(rows){
    const fields=[
     ['Tarihî kaza',d.tarihi_kaza||row.tarihi_kaza],['Nahiye',d.tarihi_nahiye],['Sancak',d.sancak],['Günümüz köy altı',d.koy_alti||row.mahalle],
     ['Divan',d.divan],['Defterdeki ad',d.kayit_adi||d.tarihi_ad||row.tarihi_karye],
-    ['Yıl',d.yil],[d.varak_turu==='VARAK / FİHRİST NO'?'Varak / fihrist no':'Varak',d.varak],['Sayfa',d.sayfa],
+    ['Yıl',d.yil],[d.varak_turu==='VARAK / FİHRİST NO'?'Varak / fihrist no':'Varak',ArchiveRegisterCitations.location(d.varak)],['Sayfa',ArchiveRegisterCitations.location(d.sayfa)],
     ['Sayı kapsamı',d.sayim_turu],['Hane',d.hane],[d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek',d.erkek],
     ['1–16 yaş',d.yas_1_16],['17–40 yaş',d.yas_17_40],
     ['Müsinn / alil',d.musinn_alil],['Asker',d.asker],
@@ -933,7 +929,7 @@ function registerCards(rows){
     ['Nizamiye',d.nizamiye],['Redif-i cedid',d.redif_i_cedid],
     ['Ticaret için dışarıda',d.ticaret_icin_disarida]
    ].filter(([,value])=>value!=null&&String(value).trim());
-   const notes=[d.eslesme_durumu,d.aciklama].filter(Boolean);
+   const notes=[d.eslesme_durumu,d.aciklama].map(ArchiveRegisterCitations.note).filter(Boolean);
    const signature=norm(JSON.stringify([title,fields,notes]));
    if(!cards.has(signature))cards.set(signature,{title,fields,notes,nfs:/\b(?:NFS|D\.CRD)\.d\./i.test(title)});
   }
@@ -995,9 +991,6 @@ function showDetails(p){
  const list=records.get(pointKey(p.il,p.ilce,p.name))||[],b=$('detailBody');
  let html='<div class="tiny">GÜNÜMÜZ · '+esc(p.il==='RUMELİ'&&p.ilce==='RODOS'?'YUNANİSTAN':p.il)+' / '+esc(p.ilce)+'</div>';
  const item=metadata(p),docs=documentLabels(p),cards=registerCards(list);
- if(['Güldere','Güldere Mahallesi','Girlan'].some(name=>pointKey(p.il,p.ilce,p.name)===pointKey('Samsun','Vezirköprü',name))){
-  html+='<div class="source"><b>GİRLAN ARŞİV POSTERİ</b><a href="./covers/girlan-facebook-posteri.jpg" target="_blank" rel="noopener noreferrer"><img src="./covers/girlan-facebook-posteri.jpg" loading="lazy" decoding="async" width="1000" height="1250" style="display:block;width:100%;height:auto;max-width:480px" alt="Girlan arşiv posteri"></a></div>';
- }
  // Bardas 1843 kaynak kartı: doğrulanmış çağdaş köy eşleşmesi; NFS kodu veya sülale uydurulmaz.
  if(bardas1843Source&&pointKey(p.il,p.ilce,p.name)===pointKey('Konya','Güneysınır','Bardas')){
   html+='<div class="source"><b>1843 NÜFUS DEFTERİ · BARDAS (ALANÖZÜ)</b>'+
@@ -1014,17 +1007,6 @@ function showDetails(p){
   if(document.body.classList.contains('embedded'))params.set('embed','1');
   html+='<div class="source" id="alacat-topuzsaray-archive"><b>OSMANLI NÜFUS DEFTERİ</b><div><strong>BOA NFS.d.1900</strong> · 1845 · TOHT KAZASI</div><p>Topuzsaray’dan ayrılma. Nüfus defteri içeriği için Topuzsaray’a bakınız.</p><div><a href="?'+esc(params.toString())+'">TOPUZSARAY NÜFUS DEFTERİ VE SÜLALELERİNE BAKINIZ</a></div></div>';
  }
- // The workbook can contain a village count without a confirmed BOA register number.
- // Display these as workbook-only records, never pretend a missing register code exists.
- const uncoded=list.filter(row=>String(row.id||'').startsWith('tokat-excel-')).flatMap(row=>
-  (row.defterler||[]).filter(d=>!d.defter).map(d=>({ad:d.kayit_adi,kaza:d.tarihi_kaza,yil:d.yil,sayfa:d.sayfa,hane:d.hane,erkek:d.erkek})));
- if(uncoded.length){
-  html+='<div class="source"><b>EXCEL FİHRİSTİ · NFS DEFTER NO DOĞRULANACAK</b>'+
-    uncoded.map(d=>'<div style="margin-top:7px"><b>'+esc(d.ad)+'</b> · '+esc(d.kaza)+
-     (d.yil?' · '+esc(d.yil):'')+(d.sayfa?' · s. '+esc(d.sayfa):'')+
-     (Number.isFinite(d.hane)?' · '+esc(d.hane)+' hane':'')+
-     (Number.isFinite(d.erkek)?' · '+esc(d.erkek)+' erkek':'')+'</div>').join('')+'</div>';
- }
  // Güncel köy kartlarında tarihî Ağlasun kayıtlarına dönüş bağlantısı.
  // 1831 hane/erkek/sülale sayıları modern köye aktarılmaz; yalnız kaynak ilişkisi gösterilir.
  const modernHistoricLinks=[];
@@ -1040,7 +1022,7 @@ function showDetails(p){
    '<p>Bu yerleşime 1831 tarihli sülale veya nüfus toplamı taşınmamıştır.</p></div>';
  }
  const movements=[...new Map(list.flatMap(r=>r.goc_kayitlari||[]).map(g=>[JSON.stringify([g.defter,g.kisi,g.baba_adi,g.hedef_yer]),g])).values()];
- if(movements.length)html+='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYITLARI</b>'+movements.map(g=>'<div style="margin-top:8px"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><div>'+esc(g.yas)+' YAŞ · DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+' · '+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+' · '+esc(g.defter)+'</div></div>').join('')+'</div>';
+ if(movements.length)html+='<div class="source"><b>GÖÇ / HİZMETKÂRLIK KAYITLARI</b>'+movements.map(g=>'<div style="margin-top:8px"><b>'+esc(g.ad)+' · '+esc(g.kisi)+' BİN '+esc(g.baba_adi)+'</b><div>'+esc(g.yas)+' YAŞ · DOĞUM '+esc(g.miladi_dogum)+' (HESAPLANAN) · H.'+esc(g.hicri_hareket)+' / M.'+esc(g.miladi_hareket)+' · '+esc(g.hareket_nedeni)+' · '+esc(g.kaynak_yer)+' → '+esc(g.hedef_yer)+' · '+esc(ArchiveRegisterCitations.format(g))+'</div></div>').join('')+'</div>';
  const nfsReadWarnings=[...new Map(list.flatMap(r=>r.nfs_okuma_uyarilari||[]).map(x=>[String(x.kayit||'')+'|'+String(x.uyari||''),x])).values()];
  if(nfsReadWarnings.length){
   html+='<div class="source"><b>BOA NFS.d.3237 · DEFTER OKUMA UYARILARI</b>'+
@@ -1061,7 +1043,7 @@ function showDetails(p){
  const migrationLeads=list.map(r=>r.nfs_1834_kiravkaz_nakil_arastirmasi).filter(Boolean);
  if(migrationLeads.length){
   html+='<div class="source"><b>OSMANLI NÜFUS DEFTERİ · NAKİL ARAŞTIRMASI</b>'+
-   migrationLeads.map(x=>'<p>'+esc(x.kaynak)+' · '+esc(x.tarihi_hedef)+' · '+esc(x.metin_ikinci_el_okuma)+
+   migrationLeads.map(x=>'<p>'+esc(officialMapCitations(x.kaynak).join(' / '))+' · '+esc(x.tarihi_hedef)+' · '+esc(ArchiveRegisterCitations.note(x.metin_ikinci_el_okuma))+
     ' · ASIL OSMANLICA GÖRÜNTÜDEN KONTROL GEREKLİ</p>').join('')+'</div>';
  }
  const unregisteredSarikecili=list.map(r=>r.sarikecili_1847_tahrirde_kaydi_olmayan).filter(Boolean);
@@ -1111,7 +1093,7 @@ function showDetails(p){
  const matches=familyResults.find(place=>pointKey(place.il,place.ilce,place.name)===pointKey(p.il,p.ilce,p.name));
  if(matches)html+='<div class="source"><b>SÜLALE EŞLEŞMESİ</b><div>'+matches.matches.map(esc).join(' · ')+'</div></div>';
  const summarizedCodes=new Set(cards.filter(card=>card.nfs).flatMap(card=>card.title.match(/(?:NFS|D\.CRD)\.d\.\d+/g)||[]));
- const remainingCodes=[...new Set((item?.refs||[]).map(([code])=>mapRegisterCode(code)))].filter(code=>!summarizedCodes.has(code));
+ const remainingCodes=[...new Set((item?.refs||[]).flatMap(([code])=>officialMapCitations(mapRegisterCode(code))))].filter(code=>!summarizedCodes.has(code.replace(/^BOA /,'')));
  if(remainingCodes.length)html+='<h2 class="archive-section">Nüfus defterleri</h2><div>'+remainingCodes.map(esc).join(' · ')+'</div>';
  for(const [label,items] of [['Nüfus defteri içeriği',cards.filter(c=>c.nfs)],['Diğer arşiv kayıtları',cards.filter(c=>!c.nfs)]]){
   if(!items.length)continue;
@@ -1133,19 +1115,11 @@ function showDetails(p){
   : allFamilies;
  if(visibleFamilies.length)html+='<div class="source" id="topuzsaray-family-names"><b>KAYITLI SÜLALE ADLARI ('+visibleFamilies.length+')</b><div>'+visibleFamilies.map(esc).join(' · ')+'</div></div>';
  if(list.length){
-  for(const source of list.flatMap(r=>r.yerel_kaynaklar||[])){
-   if(!officialMapCitations([source.kaynak,source.ozet].join(' ')).length)continue;
-   const citation=officialMapCitations([source.kaynak,source.ozet].join(' ')).map(x=>'<div>'+esc(x)+'</div>').join('');
-   html+='<div class="source"><b>'+esc([source.tarih,source.tur].filter(Boolean).join(' · '))+'</b><div>'+esc(source.ozet)+'</div>'+citation+'</div>';
-  }
-  const tapuGroups=list.flatMap(r=>r.tasarruf_sahibi_liste_gruplari||[]);
-  if(tapuGroups.length){
-    const rows=tapuGroups.flatMap(g=>(g.kayitlar||[]).map(k=>({group:g.grup,sira:k.sira,ifade:k.ifade})));
-    html+='<div class="source"><b>TAPU ARAZİ YOKLAMA / TASARRUF SAHİPLERİ — '+rows.length+' KAYIT İFADESİ</b>'
-      +'<p>TK.GM.d.2391 · 1853–1854 · TERCAN / KARAKULAK. BU LİSTE HANE VEYA KESİN KİŞİ SAYISI DEĞİLDİR; ÖZGÜN VARAK TEYİDİ BEKLENİYOR.</p>'
-      +rows.map(k=>'<div style="margin-top:7px"><b>GRUP '+esc(k.group)+' / SIRA '+esc(k.sira)+'</b> · '+esc(k.ifade)+'</div>').join('')+'</div>';
-  }
-  const gorevliler=[...new Set(list.flatMap(r=>r.gorevli_notlari||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)))];
+  const citationsFromLocal=[...new Set(list.flatMap(r=>r.yerel_kaynaklar||[])
+    .map(ArchiveRegisterCitations.format).filter(Boolean))];
+  if(citationsFromLocal.length)html+='<div class="source"><b>DEVLET ARŞİVLERİ · NFS / TMT</b>'+
+    citationsFromLocal.map(ref=>'<div>'+esc(ref)+'</div>').join('')+'</div>';
+  const gorevliler=[...new Set(list.flatMap(r=>r.gorevli_notlari||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)).map(ArchiveRegisterCitations.note).filter(Boolean))];
   if(gorevliler.length)html+='<div class="source"><b>İMAM / MUHTAR / HATİP / GÖREVLİ</b>'+gorevliler.map(g=>'<div style="margin-top:7px">'+esc(g)+'</div>').join('')+'</div>';
   const landEntries=list.flatMap(r=>(r.tasarruf_sahibi_liste_gruplari||[]).flatMap(g=>(g.kayitlar||[]).map(k=>({grup:g.grup,sira:k.sira,ifade:k.ifade}))));
   if(landEntries.length){
@@ -1164,7 +1138,7 @@ function showDetails(p){
   }
   const citations=list.flatMap(r=>r.sulale_kayitlari||[]);
   if(citations.length){
-   html+='<div class="source"><b>SÜLALE / LAKAP KAYITLARI</b>'+citations.map(f=>'<div style="margin-top:8px"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',officialMapCitations([f.defter,f.kaynak].join(' ')).join(' / '),f.karye,f.sayfa&&'SAYFA '+f.sayfa,f.varak&&'VARAK '+f.varak,f.hane&&'HANE '+f.hane,f.aday&&'SOY BAĞI / KAYIT TEYİDİ BEKLİYOR'].filter(Boolean).join(' · '))+'</div></div>').join('')+'</div>'
+   html+='<div class="source"><b>SÜLALE / LAKAP KAYITLARI</b>'+citations.map(f=>'<div style="margin-top:8px"><b>'+esc(f.ad)+'</b><div>'+esc([f.tarihi_kaza&&f.tarihi_kaza+' KAZASI',ArchiveRegisterCitations.format(f),f.karye,f.aday&&'SOY BAĞI / KAYIT TEYİDİ BEKLİYOR'].filter(Boolean).join(' · '))+'</div></div>').join('')+'</div>'
   }
   const citedNames=new Set(citations.map(f=>norm(f.ad)));
   const f=[...new Set(list.flatMap(r=>r.sulaleler||[]).filter(x=>typeof x==='string'&&x&&!citedNames.has(norm(x))))];
@@ -1323,11 +1297,10 @@ function showHasankale1835Row(r){
  selectedPlace=null;
  $('detailTitle').textContent=r.tarihi_yerlesim+' · HASANKALE 1835';
  $('detailBody').innerHTML='<div class="tiny">ERZURUM / TARİHÎ HASANKALE KAZASI · KONUM TEYİTSİZ</div>'+
- '<div class="source"><b>OSMANLI ARŞİVİ</b><div>BOA ML.CRD.2059</div></div>'+
  '<div class="source"><b>KAYIT TÜRÜ</b><div>'+esc(r.tur)+' · '+esc(r.nufus_grubu||'MÜSLİM')+'</div></div>'+
  '<div class="source"><b>ERKEK NÜFUS</b><div>'+esc(r.erkek)+'</div></div>'+
- (r.gunumuz_koy?'<div class="source"><b>MAKALEDE GÜNCEL AD KARŞILIĞI</b><div>'+esc(r.gunumuz_koy)+' (İLÇE KONUMU TEYİTSİZ)</div></div>':'')+
- '<div class="tiny">İKİNCİL KAYNAK: ÜMİT KILIÇ, 2010. KİTAP/SAYFA YERİ ARŞİV VARAĞI DEĞİLDİR. SÜLALE KAYDI YOK.</div>';
+ (r.gunumuz_koy?'<div class="source"><b>GÜNCEL AD KARŞILIĞI</b><div>'+esc(r.gunumuz_koy)+' (İLÇE KONUMU TEYİTSİZ)</div></div>':'')+
+ '<div class="tiny">SÜLALE KAYDI YOK.</div>';
  setDetailOpen(true);
 }
 let palu1841Fihrist=[];
@@ -1344,7 +1317,6 @@ function showPalu1841Fihrist(entry){
  '<div class="source"><b>OSMANLI ARŞİVİ</b><div>BOA '+esc(entry.defter)+'</div></div>'+
  '<div class="source"><b>TARİHÎ NAHİYE</b><div>'+esc(entry.tarihi_nahiye)+'</div></div>'+
  '<div class="source"><b>YERLEŞİM TÜRÜ</b><div>'+esc(entry.kayit_turu)+'</div></div>'+
- '<div class="source"><b>KİTAPTAKİ SAYFA</b><div>'+esc(entry.kitap_sayfasi)+' (NFS VARAĞI DEĞİL)</div></div>'+
  '<div class="tiny">SÜLALE, HANE VE ERKEK SAYILARI BU FİHRİSTTEN DOĞRULANMADI. HARİTA NOKTASI ATANMADI.</div>';
  setDetailOpen(true);
 }
@@ -1927,7 +1899,7 @@ function renderFinder(){
    if(!terms.every(term=>corpus.includes(term)))continue;
    choices.push({name:row.name,info:'1936 · '+row.unit+' · 1840 KAZA SINIRI DEĞİLDİR',
     open:()=>{selectedPlace=null;$('detailTitle').textContent=row.name;
-      $('detailBody').innerHTML='<div class="tiny">1936 İDARÎ BAĞLILIK — 1840 NFS KAYDI DEĞİL</div><div class="source"><b>1936 idarî birimi</b><div>'+esc(row.unit)+'</div></div><div class="source"><b>Kaynak</b><div>BCA 30.11.1.0 / 107.31.4 · 12 EYLÜL 1936</div></div>';setDetailOpen(true);}});
+      $('detailBody').innerHTML='<div class="tiny">1936 İDARÎ BAĞLILIK — 1840 NFS KAYDI DEĞİL</div><div class="source"><b>1936 idarî birimi</b><div>'+esc(row.unit)+'</div></div>';setDetailOpen(true);}});
    count++;
   }
  }
