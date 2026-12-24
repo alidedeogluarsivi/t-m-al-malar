@@ -1,5 +1,5 @@
 {
-  "source_count": 440,
+  "source_count": 441,
   "province_count": 58,
   "provinces": {
     "03": {
@@ -19,8 +19,8 @@
     "05": {
       "il": "AMASYA",
       "ilce": 5,
-      "koy": 34,
-      "confirmed_family_places": 518,
+      "koy": 35,
+      "confirmed_family_places": 546,
       "candidate_family_places": 2
     },
     "06": {
@@ -208,8 +208,8 @@
     "37": {
       "il": "KASTAMONU",
       "ilce": 24,
-      "koy": 140,
-      "confirmed_family_places": 1261,
+      "koy": 141,
+      "confirmed_family_places": 1262,
       "candidate_family_places": 59
     },
     "38": {
@@ -299,8 +299,8 @@
     "55": {
       "il": "SAMSUN",
       "ilce": 16,
-      "koy": 494,
-      "confirmed_family_places": 6880,
+      "koy": 495,
+      "confirmed_family_places": 6881,
       "candidate_family_places": 206
     },
     "54": {
@@ -327,9 +327,9 @@
     "60": {
       "il": "TOKAT",
       "ilce": 13,
-      "koy": 46,
-      "confirmed_family_places": 342,
-      "candidate_family_places": 68
+      "koy": 53,
+      "confirmed_family_places": 441,
+      "candidate_family_places": 151
     },
     "61": {
       "il": "TRABZON",
@@ -355,8 +355,8 @@
     "66": {
       "il": "YOZGAT",
       "ilce": 16,
-      "koy": 352,
-      "confirmed_family_places": 5526,
+      "koy": 353,
+      "confirmed_family_places": 5542,
       "candidate_family_places": 2
     },
     "67": {
@@ -369,15 +369,15 @@
     "18": {
       "il": "ÇANKIRI",
       "ilce": 14,
-      "koy": 178,
-      "confirmed_family_places": 3489,
+      "koy": 179,
+      "confirmed_family_places": 3491,
       "candidate_family_places": 103
     },
     "19": {
       "il": "ÇORUM",
-      "ilce": 13,
-      "koy": 136,
-      "confirmed_family_places": 3496,
+      "ilce": 14,
+      "koy": 141,
+      "confirmed_family_places": 3657,
       "candidate_family_places": 49
     },
     "17": {
