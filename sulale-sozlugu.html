@@ -101,6 +101,7 @@ function standardFamilyLabel(v){
 function originalOttomanRefs(value){return ArchiveRegisterCitations.references(value)}
 function officialArchiveCitation(d){return ArchiveRegisterCitations.format(d)}
 const deltaArchivePaths=[
+  "catalog/koy_aile_okumalari_20261227.ndjson",
   "catalog/son_ay_koy_aile_okumalari_20261224.ndjson",
   "catalog/karabela_karabila_kaynakli_kartlar_20261215.ndjson",
   "catalog/palu_1841_nfs2687_lakap_ornekleri_sozluk_20261208.ndjson",
@@ -469,7 +470,7 @@ byId("print").addEventListener("click",()=>window.print());
 byId("reset").addEventListener("click",()=>{++searchRequest;il.value="";ilce.value="";koy.value="";koyAlti.value="";query.value="";onlyVerified.checked=false;searched=false;byId("results").replaceChildren();byId("summary").textContent="SÜLALE ADINI YAZIP ARA DÜĞMESİNE BASIN.";byId("more").hidden=true;refreshFilters("il")});
 let manifestRequest;
 function familySourceManifest(){
- if(!manifestRequest)manifestRequest=fetch("catalog/sulale_source_manifest.json?v=20261224-son-ay",{signal:AbortSignal.timeout(12000)}).then(response=>{
+ if(!manifestRequest)manifestRequest=fetch("catalog/sulale_source_manifest.json?v=20261227-koy-aile",{signal:AbortSignal.timeout(12000)}).then(response=>{
   if(!response.ok)throw Error("HTTP "+response.status);
   return response.json();
  });
