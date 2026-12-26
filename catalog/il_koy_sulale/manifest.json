@@ -1,5 +1,5 @@
 {
-  "source_count": 441,
+  "source_count": 442,
   "province_count": 58,
   "provinces": {
     "03": {
@@ -41,7 +41,7 @@
       "il": "ARDAHAN",
       "ilce": 5,
       "koy": 22,
-      "confirmed_family_places": 135,
+      "confirmed_family_places": 142,
       "candidate_family_places": 8
     },
     "08": {
@@ -370,7 +370,7 @@
       "il": "ÇANKIRI",
       "ilce": 14,
       "koy": 182,
-      "confirmed_family_places": 3562,
+      "confirmed_family_places": 3568,
       "candidate_family_places": 103
     },
     "19": {
