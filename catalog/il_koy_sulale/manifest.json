@@ -1,5 +1,5 @@
 {
-  "source_count": 442,
+  "source_count": 443,
   "province_count": 58,
   "provinces": {
     "03": {
@@ -389,10 +389,10 @@
     },
     "34": {
       "il": "İSTANBUL",
-      "ilce": 6,
-      "koy": 13,
-      "confirmed_family_places": 148,
-      "candidate_family_places": 0
+      "ilce": 7,
+      "koy": 17,
+      "confirmed_family_places": 242,
+      "candidate_family_places": 28
     },
     "35": {
       "il": "İZMİR",

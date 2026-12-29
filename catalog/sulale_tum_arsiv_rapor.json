@@ -263,6 +263,7 @@
     "catalog/inegol_nfs1444_maden_deydinler_bedre_82_lakap_20261129.ndjson": 0,
     "catalog/inegol_nfs1444_sibali_yigitlala_24_lakap_20261129.ndjson": 0,
     "catalog/istanbul_fatih_ayvansaray_balat_nfs34_129_20261204.ndjson": 0,
+    "catalog/istanbul_okunmus_yerlesimler_20261230.ndjson": 192,
     "catalog/izmir_odemis_1831_nfs3039_guncel.ndjson": 421,
     "catalog/izmir_odemis_1831_nfs3039_tarihi.ndjson": 500,
     "catalog/karabela_karabila_kaynakli_kartlar_20261215.ndjson": 24,
@@ -443,19 +444,19 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 39437,
-  "family_mentions": 91855,
-  "export_rows": 78743,
-  "candidate": 12095,
+  "source_rows": 39513,
+  "family_mentions": 92047,
+  "export_rows": 78935,
+  "candidate": 12123,
   "source_missing": [],
-  "recovered_current_matches": 7861,
-  "historic_provenance_rows": 72904,
+  "recovered_current_matches": 7876,
+  "historic_provenance_rows": 73096,
   "official_exact_recovered": 196,
   "official_historic_kaza_recovered": 205,
   "promoted_by_verified_family_place": 619,
   "promoted_by_verified_historical_place": 16,
   "unresolved_reasons": {
-    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 6915,
+    "KAYNAKTA ADAY/ÇELİŞKİLİ YERLEŞİM": 6943,
     "GÜNCEL İL/İLÇE/KÖY ALANI EKSİK": 3834,
     "BOZUK VEYA EKSİK YER ADI": 801,
     "BOA DEFTER NUMARASI EKSİK": 410,
@@ -488,7 +489,7 @@
     "catalog/usak_1831_1846_kutuphane_guncel_ilce_koy_20261120.ndjson": 128,
     "catalog/ginolu_zaviye_1840_nfs890_alti_tarihi_koy_sulale_20261202.ndjson": 121
   },
-  "unresolved_distinct_localities": 1008,
+  "unresolved_distinct_localities": 1010,
   "unresolved_top_localities": [
     {
       "source": "catalog/ordu_ulubey_1831_kaza_geneli_298_sulale_sozluk_adaylari_20261208.ndjson",
@@ -943,10 +944,10 @@
   ],
   "family_stats": {
     "version": 1,
-    "records": 72475,
-    "unique_names": 16427,
-    "source_rows": 78743,
-    "places": 3984,
+    "records": 72667,
+    "unique_names": 16457,
+    "source_rows": 78935,
+    "places": 3988,
     "record_definition": "AYNI YER, SÜLALE ADI, BOA KÜNYESİ, YIL VE HANE TEKRARLARI BİRLEŞTİRİLMİŞ SORGULAMA KAYDI.",
     "name_definition": "AD YAZIMINDAKİ BÜYÜK/KÜÇÜK HARF, TÜRKÇE HARF, BOŞLUK VE OĞLU/OĞULLARI FARKLARI AYIKLANIR; AYNI AD FARKLI KÖYLERDE BİR KEZ SAYILIR. BU SAYI BAĞIMSIZ SOY SAYISI DEĞİLDİR."
   }
