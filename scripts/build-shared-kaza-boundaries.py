@@ -5,16 +5,19 @@ Distances and tolerances below are in metres in the projected CRS.
 """
 import base64
 from collections import Counter, defaultdict
+from heapq import heappop, heappush
 import gzip
 import json
 from pathlib import Path
 import re
 import unicodedata
 
+import numpy as np
+
 from pyproj import Transformer
-from shapely import make_valid, set_precision, transform as transform_coords, union_all, voronoi_polygons
-from shapely.geometry import MultiPoint, Point, Polygon, mapping, shape
-from shapely.ops import transform
+from shapely import contains_xy, distance as geom_distance, points as point_array, make_valid, set_precision, transform as transform_coords, union_all, voronoi_polygons
+from shapely.geometry import LineString, MultiPoint, Point, Polygon, mapping, shape
+from shapely.ops import nearest_points, polygonize, transform
 from shapely.strtree import STRtree
 
 DATA = Path("historical/nfs")
@@ -31,6 +34,9 @@ ALIASES = {
     "karahisaritimurlu": "karahisaridemirli",
     "corumemlaknahiyesi": "corum",
     "galatakazasibogazistikameti": "galata",
+    "yoros": "yorosbeykoz",
+    "beykozyoros": "yorosbeykoz",
+    "beykoz": "yorosbeykoz",
 }
 DISTRICT_CORRECTIONS = ("corum-fihrist-sinirlari", "aglasun-1831-1847-sinir-taslak")
 
@@ -175,10 +181,10 @@ def supplemental_claims():
             plate = "41" if kaza_key(row.get("il", "")) == "kocaeli" else "34"
             requested.add((plate, kaza_key(row["ilce"])))
     coords = local_place_coordinates(requested)
-    for plate, district, name, owner, ref, year, page in table:
+    for plate, district, name, owner, ref, year, page, *reviewed in table:
         point = coords.get(((plate, kaza_key(district)), place_key(name)))
         if point:
-            yield point, name, owner, ref, year, page
+            yield point, name, owner, ref, year, page, 4 if reviewed and reviewed[0] else 3
     for row in istanbul:
         if not row.get("eslesme_kesin") or row.get("tarihi_kayit_turu") == "tarihî kayıt":
             continue
@@ -190,7 +196,7 @@ def supplemental_claims():
             owner = item.get("tarihi_kaza") or row.get("tarihi_kaza")
             year = re.search(r"\b18(?:3\d|4\d|50)\b", str(item.get("yil", "")))
             if owner and year:
-                yield point, row["koy"], owner, item["defter"], int(year[0]), item.get("varak")
+                yield point, row["koy"], owner, item["defter"], int(year[0]), item.get("varak"), 3
 
 
 def load_evidence(points, outlines):
@@ -234,26 +240,27 @@ def load_evidence(points, outlines):
         if key in outlines and outlines[key].distance(Point(TO_METRES(lon, lat))) <= 25_000:
             add((lon, lat), place, owner, f"BOA NFS.d.{number}", year, None, 1)
 
-    for point, name, owner, ref, year, page in supplemental_claims():
-        add(point, name, owner, ref, year, page, 3)
+    for point, name, owner, ref, year, page, priority in supplemental_claims():
+        add(point, name, owner, ref, year, page, priority)
 
     entries = []
     for _, rows in sorted(claims.items()):
         # If a general catalogue label differs, prefer the located register reading.
         highest = max(row[-1] for row in rows)
-        relevant = [row for row in rows if row[-1] == highest or row[-1] >= 2]
+        relevant = [row for row in rows if row[-1] == highest or (highest < 4 and row[-1] >= 2)]
         codes = sorted({row[0] for row in relevant})
         row = max(rows, key=lambda row: (row[-1], bool(row[2]), str(row[2])))
         code, xy, place, *_ = row
-        refs = sorted({(r[0], r[3], r[4], str(r[5] if r[5] is not None else "")) for r in rows})
+        refs = sorted({(r[0], r[3], r[4], str(r[5] if r[5] is not None else "")) for r in rows},
+                      key=lambda ref: (ref[0], ref[1], ref[2] or 0, ref[3]))
         point = set_precision(Point(TO_METRES(*xy)), GRID)
         status = "hesapta"
         if len(codes) != 1:
             status = "baglilik_celiskili"
-        elif code in outlines and outlines[code].distance(point) > MAX_DISTANCE_FROM_KAZA:
+        elif highest < 3 and code in outlines and outlines[code].distance(point) > MAX_DISTANCE_FROM_KAZA:
             status = "uzak_konum"
         entries.append({"ad": place, "konum": xy, "kaza_kodu": code if len(codes) == 1 else None,
-                        "kayitlar": refs, "durum": status, "point": point})
+                        "kayitlar": refs, "durum": status, "point": point, "yerlesim_teyidi": highest == 4})
     return entries, display_names, dict(surveyed)
 
 
@@ -267,7 +274,7 @@ def make_coverage(raw, evidence, land):
                    for key, points in evidence.items() if key not in raw]
     connected_points = [point.buffer(NEW_KAZA_RADIUS, quad_segs=6)
                         for points in evidence.values() for point in points
-                        if not outer_shell.covers(point) and outer_shell.distance(point) <= NEW_KAZA_RADIUS]
+                        if not outer_shell.covers(point)]
     return polygons(merge([outer_shell, *new_surveys, *connected_points]).intersection(land, grid_size=GRID))
 
 
@@ -302,22 +309,374 @@ def blocked_enclaves(areas, coverage):
                     break
 
 
-def remove_enclaves(coverage, seeds):
-    # Drop only the geographic influence of an enclave. Its coded settlement is still published.
-    excluded = set()
-    while True:
-        areas = partition(coverage, seeds)
-        enclosed = list(blocked_enclaves(areas, coverage))
-        remove = [xy for owner, _, part in enclosed for xy, key in seeds.items()
-                  if key == owner and part.covers(Point(xy))]
-        if not remove:
-            for owner, outer, part in enclosed:
-                areas[owner] = polygons(areas[owner].difference(part, grid_size=GRID))
-                areas[outer] = polygons(merge([areas[outer], part]))
-            return {code: geom for code, geom in areas.items() if not geom.is_empty}, excluded
-        for xy in remove:
-            excluded.add(xy)
-            del seeds[xy]
+def component_support(geometry, sites):
+    counts = []
+    for part in parts(geometry, "Polygon"):
+        inside = part.buffer(GRID * 2)
+        counts.append((part, sum(inside.covers(point) for point in sites)))
+    return sorted(counts, key=lambda row: (row[1], row[0].area), reverse=True)
+
+
+def merge_unanchored(areas, anchors):
+    """Give an unanchored fragment to its longest shared neighbour."""
+    touched = {}
+    for code in sorted(areas):
+        own = areas[code]
+        for part, count in component_support(own, anchors[code])[1:]:
+            if count:
+                continue
+            other = [(part.boundary.intersection(g.boundary, grid_size=GRID).length, key)
+                     for key, g in areas.items() if key != code and g.intersects(part)]
+            if not other or max(other)[0] < GRID * 3:
+                continue
+            _, rival = max(other)
+            areas[rival] = polygons(merge([areas[rival], part]))
+            areas[code] = polygons(areas[code].difference(part, grid_size=GRID))
+            touched[code] = merge([touched.get(code, Polygon()), part])
+            touched[rival] = merge([touched.get(rival, Polygon()), part])
+    return touched
+
+
+def joined_patch(code, line, width, areas, land, anchor_tree, anchor_keys, anchors,
+                 *, allow_split=False, touching=None):
+    band = line.buffer(width, quad_segs=3)
+    patch = polygons(set_precision(band, GRID).intersection(land, grid_size=GRID))
+    if patch.is_empty or any(anchor_keys[i] != code for i in anchor_tree.query(patch, predicate="intersects")):
+        return None
+    owned = areas[code]
+    united = polygons(merge([owned, patch]))
+    if touching is None and len(list(parts(united, "Polygon"))) >= len(list(parts(owned, "Polygon"))):
+        return None
+    if touching is not None and (len(list(parts(united, "Polygon"))) > len(list(parts(owned, "Polygon")))
+                                 or patch.intersection(touching, grid_size=GRID).area < width ** 2):
+        return None
+
+    changed = {code: united}
+    split = []
+    for key, geom in areas.items():
+        if key == code or not patch.intersects(geom):
+            continue
+        remaining = polygons(geom.difference(patch, grid_size=GRID))
+        if remaining.is_empty:
+            return None
+        before = sum(count > 0 for _, count in component_support(geom, anchors[key]))
+        after = sum(count > 0 for _, count in component_support(remaining, anchors[key]))
+        if after > before:
+            if not allow_split:
+                return None
+            split.append(key)
+        changed[key] = remaining
+    return changed, patch, split
+
+
+def paths_between(a, b):
+    start, end = nearest_points(a, b)
+    distance = start.distance(end)
+    direct = LineString([start, end])
+    if distance < GRID:
+        x, y = start.coords[0]
+        direct = LineString([(x - GRID, y), (x + GRID, y)])
+    yield direct
+    if distance <= 180:
+        return
+    dx, dy = end.x - start.x, end.y - start.y
+    middle_x, middle_y = (start.x + end.x) / 2, (start.y + end.y) / 2
+    for scale in (.18, -.18, .4, -.4, .75, -.75, 1.15, -1.15, 1.6, -1.6, 2.6, -2.6):
+        via = Point(middle_x - dy * scale, middle_y + dx * scale)
+        s = nearest_points(a, via)[0]
+        e = nearest_points(b, via)[0]
+        yield LineString([s, via, e])
+    for fraction in (.08, .18, .28, .38, .48, .58, .68, .78, .88, .98):
+        for origin, goal, reverse in ((a, b, False), (b, a, True)):
+            s = origin.exterior.interpolate(fraction, normalized=True)
+            e = nearest_points(goal, s)[0]
+            if s.distance(e) < distance + 16000:
+                yield LineString([e, s] if reverse else [s, e])
+
+
+def add_adjustment(changes, patch, adjusted):
+    for key in changes:
+        adjusted[key] = merge([adjusted.get(key, Polygon()), patch])
+
+
+def boundary_routes(a, b, areas, land, anchor_tree, anchor_keys, owner):
+    """Find a connection along adjacent borders when a direct chord would split a rival."""
+    near_a, near_b = nearest_points(a, b)
+    distance = near_a.distance(near_b)
+    window = a.union(b).envelope.buffer(min(20000, max(7000, distance * .65)))
+    network = merge(geometry.boundary.intersection(window) for geometry in areas.values()
+                    if geometry.intersects(window))
+    graph = defaultdict(dict)
+    safe_land = land.buffer(GRID * 2)
+    for line in parts(network, "LineString"):
+        for u, v in zip(line.coords, list(line.coords)[1:]):
+            if u == v:
+                continue
+            segment = LineString([u, v])
+            if not safe_land.covers(segment):
+                continue
+            near = anchor_tree.query(segment.buffer(150), predicate="intersects")
+            if any(anchor_keys[i] != owner for i in near):
+                continue
+            graph[u][v] = segment.length
+            graph[v][u] = segment.length
+    starts = [node for node in graph if a.distance(Point(node)) <= GRID]
+    goals = {node for node in graph if b.distance(Point(node)) <= GRID}
+    penalties = Counter()
+    for _ in range(10):
+        previous = {}
+        distances = {node: 0 for node in starts}
+        queue = [(0, node) for node in sorted(starts)]
+        while queue:
+            total, u = heappop(queue)
+            if total != distances[u]:
+                continue
+            if u in goals:
+                path = [u]
+                while u in previous:
+                    u = previous[u]
+                    path.append(u)
+                if len(path) > 1:
+                    yield LineString(path)
+                    for x, y in zip(path, path[1:]):
+                        penalties[tuple(sorted((x, y)))] += 1
+                break
+            for v, weight in graph[u].items():
+                next_total = total + weight * (1 + penalties[tuple(sorted((u, v)))])
+                if next_total < distances.get(v, float("inf")):
+                    previous[v] = u
+                    distances[v] = next_total
+                    heappush(queue, (next_total, v))
+        else:
+            return
+
+
+def normalize_partition(areas, expected, seeds):
+    """Node the entire border network so each face is owned exactly once."""
+    old_keys = sorted(areas)
+    old_areas = [areas[key] for key in old_keys]
+    tree = STRtree(old_areas)
+    owner_points = defaultdict(list)
+    for xy, owner in seeds.items():
+        owner_points[owner].append(Point(xy))
+    anchors = {code: MultiPoint(points) for code, points in owner_points.items()}
+    borders = merge([expected.boundary, *(shape.boundary for shape in old_areas)])
+    by_kaza = defaultdict(list)
+    for face in polygonize(list(parts(borders, "LineString"))):
+        inside = face.representative_point()
+        if not expected.covers(inside):
+            continue
+        intersects = tree.query(inside, predicate="intersects")
+        if len(intersects) == 1:
+            chosen = old_keys[intersects[0]]
+        elif len(intersects) > 1:
+            chosen = min((old_keys[i] for i in intersects),
+                         key=lambda key: anchors[key].distance(inside) if key in anchors else float("inf"))
+        else:
+            query = tree.query(face)
+            adjacent = [(face.boundary.intersection(old_areas[i].boundary, grid_size=GRID).length, old_keys[i])
+                        for i in query]
+            chosen = max(adjacent)[1] if adjacent else old_keys[tree.nearest(inside)]
+        by_kaza[chosen].append(face)
+    return {code: polygons(merge(faces)) for code, faces in by_kaza.items()}
+
+
+def grid_routes(a, b, areas, land, anchor_tree, anchor_keys, owner):
+    """Search along adjoining edges when cutting directly would separate a rival kaza."""
+    pa, pb = nearest_points(a, b)
+    for margin in (8000, 15000):
+        minx, miny, maxx, maxy = LineString([pa, pb]).bounds
+        box = Polygon.from_bounds(minx - margin, miny - margin, maxx + margin, maxy + margin)
+        x0, y0, x1, y1 = box.bounds
+        step = max(300, int(max(x1 - x0, y1 - y0) / 190))
+        xs = np.arange(x0 + step / 2, x1, step)
+        ys = np.arange(y0 + step / 2, y1, step)
+        gx, gy = np.meshgrid(xs, ys)
+        water = ~contains_xy(land.intersection(box), gx, gy)
+        around = box.buffer(600)
+        blocked = [anchor_tree.geometries[i].buffer(600)
+                   for i in anchor_tree.query(around, predicate="intersects") if anchor_keys[i] != owner]
+        if blocked:
+            water |= contains_xy(merge(blocked), gx, gy)
+        borders = merge(geom.boundary.intersection(around) for geom in areas.values() if geom.intersects(box))
+        clear = geom_distance(borders, point_array(gx, gy))
+        weights = 1 + np.minimum(clear / 550, 6)
+        weights[contains_xy(areas[owner].intersection(box), gx, gy)] = .35
+        start_mask = contains_xy(a.buffer(step / 2), gx, gy) & ~water
+        end_mask = contains_xy(b.buffer(step / 2), gx, gy) & ~water
+        start_nodes = [tuple(pos) for pos in np.argwhere(start_mask)]
+        nrows, ncols = water.shape
+        for _ in range(6):
+            best = np.full(water.shape, np.inf)
+            best[start_mask] = 0
+            origins = {}
+            queue = [(0, node) for node in sorted(start_nodes)]
+            while queue:
+                cost, u = heappop(queue)
+                if cost != best[u]:
+                    continue
+                if end_mask[u]:
+                    path = [u]
+                    while u in origins:
+                        u = origins[u]
+                        path.append(u)
+                    if len(path) < 2:
+                        break
+                    coords = [(xs[col], ys[row]) for row, col in path]
+                    line = LineString([nearest_points(b, Point(coords[0]))[0], *coords,
+                                       nearest_points(a, Point(coords[-1]))[0]])
+                    yield line.simplify(step * .23)
+                    for row, col in path:
+                        weights[max(row - 1, 0):row + 2, max(col - 1, 0):col + 2] *= 1.8
+                    break
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+                    r, c = u[0] + dr, u[1] + dc
+                    if r < 0 or c < 0 or r >= nrows or c >= ncols or water[r, c]:
+                        continue
+                    if dr and dc and (water[u[0], c] or water[r, u[1]]):
+                        continue
+                    total = cost + (weights[u] + weights[r, c]) * (1.414 if dr and dc else 1)
+                    if total < best[r, c]:
+                        best[r, c] = total
+                        origins[(r, c)] = u
+                        heappush(queue, (total, (r, c)))
+            else:
+                break
+
+
+def unanchored_islands(areas, anchors):
+    """Drop only unsupported detached pieces with no historical neighbour."""
+    removed = []
+    for code in sorted(areas):
+        for part, count in component_support(areas[code], anchors[code])[1:]:
+            if count or any(loc.intersects(part) for key, loc in areas.items() if key != code):
+                continue
+            areas[code] = polygons(areas[code].difference(part, grid_size=GRID))
+            removed.append(part)
+    return removed
+
+
+def all_routes(a, b, areas, land, anchor_tree, anchor_keys, owner):
+    yield from paths_between(a, b)
+    yield from boundary_routes(a, b, areas, land, anchor_tree, anchor_keys, owner)
+    yield from grid_routes(a, b, areas, land, anchor_tree, anchor_keys, owner)
+
+
+def rebalance_pair(code, a, b, areas, land, anchor_tree, anchor_keys, anchors):
+    """Join a kaza and reconnect any one affected neighbour in the same operation."""
+    for line in all_routes(a, b, areas, land, anchor_tree, anchor_keys, code):
+        first = joined_patch(code, line, 150, areas, land, anchor_tree, anchor_keys, anchors, allow_split=True)
+        if not first:
+            continue
+        changes, patch, split = first
+        if not split:
+            return changes, patch
+        if len(split) != 1:
+            continue
+        rival, = split
+        working = {**areas, **changes}
+        rivals = [g for g, inside in component_support(working[rival], anchors[rival]) if inside]
+        if len(rivals) != 2:
+            continue
+        for tail in all_routes(*rivals, working, land, anchor_tree, anchor_keys, rival):
+            second = joined_patch(rival, tail, 110, working, land, anchor_tree, anchor_keys, anchors)
+            if second:
+                next_changes, next_patch, _ = second
+                return {**changes, **next_changes}, merge([patch, next_patch])
+
+
+def open_nested_area(areas, coverage, land, anchor_tree, anchor_keys, anchors, adjusted):
+    """Use the nearest adjoining outer edge for a source-backed, formerly enclosed kaza."""
+    for code, outer, piece in list(blocked_enclaves(areas, coverage)):
+        rival = areas[outer]
+        target = polygons(land.difference(rival, grid_size=GRID).difference(piece, grid_size=GRID))
+        if target.is_empty:
+            continue
+        a, b = nearest_points(piece, target)
+        local = polygons(target.intersection(b.buffer(6500), grid_size=GRID))
+        for line in paths_between(piece, local):
+            for width in (400, 200, 115):
+                pick = joined_patch(code, line, width, areas, land, anchor_tree, anchor_keys, anchors,
+                                    touching=local)
+                if pick:
+                    changes, patch, _ = pick
+                    areas.update(changes)
+                    add_adjustment(changes, patch, adjusted)
+                    break
+            if pick:
+                break
+
+
+def connect_partition(areas, coverage, land, seeds):
+    anchors = defaultdict(list)
+    anchor_keys, points = [], []
+    for xy, key in seeds.items():
+        point = Point(xy)
+        anchors[key].append(point)
+        anchor_keys.append(key)
+        points.append(point)
+    anchor_tree = STRtree(points)
+    lparts = list(parts(land, "Polygon"))
+    ltree = STRtree(lparts)
+
+    def land_part(polygon):
+        return next(iter(ltree.query(polygon.representative_point(), predicate="within")), -1)
+
+    adjusted = merge_unanchored(areas, anchors)
+    before, repaired = [], []
+    for key, area in sorted(areas.items()):
+        if len(list(parts(area, "Polygon"))) > 1:
+            before.append(key)
+
+    progress = True
+    while progress:
+        progress = False
+        for code in before:
+            local = component_support(areas[code], anchors[code])
+            pairs = sorted((a.distance(b), i, j) for i, (a, _) in enumerate(local)
+                           for j, (b, count) in enumerate(local)
+                           if j > i and count and land_part(a) == land_part(b))
+            for distance, i, j in pairs:
+                a, b = local[i][0], local[j][0]
+                for line in all_routes(a, b, areas, lparts[land_part(a)], anchor_tree, anchor_keys, code):
+                    for width in (420, 230, 115, 60):
+                        pick = joined_patch(code, line, width, areas, land, anchor_tree, anchor_keys, anchors)
+                        if pick:
+                            changes, patch, _ = pick
+                            areas.update(changes)
+                            add_adjustment(changes, patch, adjusted)
+                            repaired.append((code, round(distance / 1000, 2)))
+                            progress = True
+                            break
+                    if pick:
+                        break
+                if pick:
+                    break
+        if progress:
+            for code, patch in merge_unanchored(areas, anchors).items():
+                adjusted[code] = merge([adjusted.get(code, Polygon()), patch])
+
+    for code in before:
+        local = [g for g, inside in component_support(areas[code], anchors[code]) if inside]
+        if len(local) == 2 and land_part(local[0]) == land_part(local[1]):
+            pick = rebalance_pair(code, *local, areas, lparts[land_part(local[0])], anchor_tree, anchor_keys, anchors)
+            if pick:
+                changes, patch = pick
+                areas.update(changes)
+                add_adjustment(changes, patch, adjusted)
+                print("Rebalanced:", code, flush=True)
+    open_nested_area(areas, polygons(merge([coverage, *adjusted.values()])), land,
+                     anchor_tree, anchor_keys, anchors, adjusted)
+    for code, patch in merge_unanchored(areas, anchors).items():
+        adjusted[code] = merge([adjusted.get(code, Polygon()), patch])
+    detached = unanchored_islands(areas, anchors)
+    unresolved = {}
+    for key, geometry in areas.items():
+        count = Counter(land_part(part) for part in parts(geometry, "Polygon"))
+        if max(count.values(), default=0) > 1:
+            unresolved[key] = int(max(count.values()))
+    print("Connected pairs:", repaired, "Remaining pieces:", unresolved, flush=True)
+    return areas, adjusted, unresolved, detached
 
 
 def main():
@@ -359,14 +718,24 @@ def main():
                 seeds[xy] = key
                 fallback.add(xy)
 
-    areas, excluded = remove_enclaves(coverage, seeds)
+    areas = partition(coverage, seeds)
+    areas, adjusted, unresolved, detached = connect_partition(areas, coverage, land, seeds)
+    coverage = polygons(merge([coverage, *adjusted.values()]).difference(merge(detached), grid_size=GRID))
+    areas = normalize_partition(areas, coverage, seeds)
+    locked = {key: [Point(xy) for xy, owner in seeds.items() if owner == key and xy not in fallback]
+              for key in set(seeds.values())}
+    for key, sites in locked.items():
+        assert all(areas[key].buffer(GRID * 2).covers(site) for site in sites), key
     actual = merge(areas.values())
     overlap = max(0, overlaps(areas.values()))
     difference = actual.symmetric_difference(coverage, grid_size=GRID).area
+    print("Topology:", overlap, difference, flush=True)
     assert overlap <= GRID ** 2, overlap
     assert difference <= GRID ** 2 * 2, difference
-    assert all(a.is_valid for a in areas.values())
+    assert all(a.is_valid and a.geom_type == "Polygon" for a in areas.values())
+    assert not unresolved, unresolved
     assert not list(blocked_enclaves(areas, coverage))
+
 
     accepted_count = Counter(seeds.values())
     for entry in entries:
@@ -375,15 +744,16 @@ def main():
         if entry["durum"] != "hesapta":
             continue
         key = entry["kaza_kodu"]
-        if xy in excluded:
-            entry["durum"] = "cevre_siniri_belirsiz"
-        elif seeds.get(xy) != key:
+        if seeds.get(xy) != key:
             entry["durum"] = "sinir_destegi_yetersiz"
     edges, common = make_lines(areas)
-    fallback_keys = {seeds[xy] for xy in fallback if xy in seeds}
+    fallback_keys = {seeds[xy] for xy in fallback if xy in seeds and seeds[xy] in areas}
     for edge in edges:
-        edge["dayanak"] = "yerlesim_orta_hatti" if (len(edge["kazas"]) == 2 and
-            fallback_keys.isdisjoint(edge["kazas"])) else "yaklasik_kapsam"
+        routed = any(key in adjusted for key in edge["kazas"])
+        edge["dayanak"] = ("yerlesim_orta_hatti" if (len(edge["kazas"]) == 2 and
+            fallback_keys.isdisjoint(edge["kazas"]) and not routed) else "yaklasik_kapsam")
+        if routed and len(edge["kazas"]) == 2 and fallback_keys.isdisjoint(edge["kazas"]):
+            edge["dayanak"] = "butunluk_duzeltmesi"
 
     refs = defaultdict(set)
     for entry in entries:
@@ -403,10 +773,11 @@ def main():
     stats.update({
         "kaza": len(areas), "ortak_kenar": common, "yerlesim_kodu": len(entries),
         "orta_hat_destek_noktasi": len(seeds) - len(fallback_keys),
-        "eski_kapsam_destegi": len(fallback_keys), "cevre_siniri_belirsiz_nokta": len(excluded),
+        "eski_kapsam_destegi": len(fallback_keys), "cevre_siniri_belirsiz_nokta": 0,
         "sinir_hesabina_alinmayan_kaza_kodlari": sorted(set(metadata) - set(areas)),
         "bolunmus_kapsam_km2": round(coverage.area / 1e6, 2),
         "ortusme_m2": round(overlap, 4), "ic_bosluk_m2": round(difference, 4),
+        "baglantisi_duzeltilen_kaza": sorted(adjusted), "ayrik_alanlar": unresolved,
     })
     names = {key: votes.most_common(1)[0][0] for key, votes in sorted(display_names.items())}
     names.update({key: area["kaza"] for key, area in sorted(metadata.items())})
