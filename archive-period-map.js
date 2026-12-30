@@ -9,16 +9,17 @@
     return kazaAliases[key] || key;
   }
 
-  function load(name) {
-    if (files.has(name)) return files.get(name);
-    const pending = fetch('./historical/nfs/' + name + '.txt')
+  function load(name, version = '') {
+    const cacheKey = name + version;
+    if (files.has(cacheKey)) return files.get(cacheKey);
+    const pending = fetch('./historical/nfs/' + name + '.txt' + version)
       .then(async res => {
         if (!res.ok) throw Error('HTTP ' + res.status);
         const encoded = (await res.text()).trim();
         const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
         return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-      }).catch(error => {files.delete(name);throw error;});
-    files.set(name, pending);
+      }).catch(error => {files.delete(cacheKey);throw error;});
+    files.set(cacheKey, pending);
     return pending;
   }
 
@@ -73,42 +74,11 @@
   }
 
   const kazaState = new WeakMap();
-  let kazaData;
   function loadKaza() {
-    if (!kazaData) {
-      kazaData = load('kaza-ortak-sinirlar-1831-1850').catch(error => {
-        console.warn('Ortak kaza sınırları yüklenemedi, önceki katman gösteriliyor.', error);
-        return loadPreviousKaza();
-      }).catch(error => {
-        kazaData = null;
-        throw error;
-      });
-    }
-    return kazaData;
+    return load('kaza-ortak-sinirlar-1831-1850', '?v=20261230-yerlesim-orta-hatti');
   }
 
-  function loadPreviousKaza() {
-    return Promise.all([
-        load('kaza-koy-havzalari-birlesik'),
-        fetch('./historical/nfs/aglasun-1831-1847-sinir-taslak.json?v=20261206').then(r=>r.ok?r.json():[]).catch(e=>{console.warn('Ağlasun tarihî sınırı yüklenemedi',e);return[]}),
-        fetch('./historical/nfs/corum-fihrist-sinirlari.json?v=20261206')
-          .then(response => {
-            if (!response.ok) throw Error('Çorum kaza sınırları: HTTP ' + response.status);
-            return response.json();
-          })
-          .catch(error => {
-            console.warn(error);
-            return [];
-          })
-      ]).then(([data, aglasunBoundaries, corrections]) => {
-        const areas = new Map(data.areas.map(area => [area.kaza, area]));
-        for (const area of corrections) areas.set(area.kaza, area);
-        for (const area of aglasunBoundaries) areas.set(area.kaza, area);
-        return {...data, areas: [...areas.values()]};
-      });
-  }
-
-  function drawKaza(layer,{pane,kazaNames}={}){
+  function drawKaza(layer,{pane,kazaNames,comparisonLayers=false}={}){
     const previous=kazaState.get(layer);
     if(previous){
       if(previous.map&&previous.refresh)previous.map.off('zoomend moveend',previous.refresh);
@@ -127,7 +97,7 @@
     kazaState.set(layer,state);
     // Yılanlıca 1831–1841: 13 tarihî divana bağlı 24 GÜNCEL köy alanı.
     // Sınırları 1831 kazası gibi birleştirme; karşılaştırma katmanı.
-    void fetch('./historical/nfs/yilanlica_1831_1841_divan_guncel_koy_alanlari.geojson?v=20261208',{cache:'no-cache'})
+    if (comparisonLayers) void fetch('./historical/nfs/yilanlica_1831_1841_divan_guncel_koy_alanlari.geojson?v=20261208',{cache:'no-cache'})
       .then(r=>{if(!r.ok)throw Error('Yılanlıca köy kapsamı HTTP '+r.status);return r.json()})
       .then(fc=>{
         if(kazaState.get(layer)!==state)return;
@@ -149,7 +119,7 @@
     // BOA 1840 NFS fihristindeki KAZA ÜYELİĞİ doğrulanan köylerin yalnız
     // güncel yerleşim geometrileri: gerçek 1840 KAZA SINIRI OLARAK ÇİZİLMEZ.
     // Tek ana haritada, belirgin kısmi kapsama katmanı.
-    void fetch('./historical/nfs/duzce_kocaeli_1840_nfs_belgeli_koy_alanlari.geojson?v=20261208',{cache:'no-cache'})
+    if (comparisonLayers) void fetch('./historical/nfs/duzce_kocaeli_1840_nfs_belgeli_koy_alanlari.geojson?v=20261208',{cache:'no-cache'})
       .then(r=>{if(!r.ok)throw Error('1840 NFS köy alanları HTTP '+r.status);return r.json()})
       .then(fc=>{
         if(kazaState.get(layer)!==state)return;
@@ -195,28 +165,19 @@
     return loadKaza().then(data=>{
       if(kazaState.get(layer)!==state)return 0;
       const selected=kazaNames?new Set(kazaNames.map(kazaKey)):null;
-      const areas=(data.areas||[]).filter(area=>!selected||selected.has(area.key||kazaKey(area.kaza)));
+      const areas=(data.areas||[]).filter(area=>
+        (area.kind||'KAZA')==='KAZA' && (!selected||selected.has(area.key||kazaKey(area.kaza))));
       if (data.edges) {
         const visible = new Set(areas.map(area=>area.key).filter(Boolean));
         for (const edge of data.edges) {
           const shown = edge.kazas.filter(key=>visible.has(key)).length;
           if (!shown) continue;
           const shared = edge.kazas.length===2;
+          const uncertain = edge.dayanak === 'yaklasik_kapsam';
           L.geoJSON(edge.geometry, {
-            pane, interactive:false, style:{color:'#181818',weight:shared?2.3:1.55,
-              dashArray:shared?null:'5 4',opacity:.9,smoothFactor:0}
+            pane, interactive:false, style:{color:uncertain?'#55514b':'#211e1b',weight:shared?2.15:1.4,
+              dashArray:shared&&!uncertain?null:'5 4',opacity:shared?.88:.71,smoothFactor:0}
           }).addTo(state.outlines);
-        }
-        const names = new Map(areas.map(area=>[area.key,area.kaza]));
-        for (const gap of data.uncertain || []) {
-          const neighbors = gap.kazas.map(key=>names.get(key)).filter(Boolean);
-          if (!neighbors.length) continue;
-          const note = document.createElement('span');
-          note.textContent = neighbors.join(' / ')+' · Kaza bağlılığı belirsiz';
-          L.geoJSON(gap.geometry, {
-            pane, interactive:true, style:{color:'#67615a',weight:1,dashArray:'2 4',
-              fillColor:'#938c81',fillOpacity:.2,smoothFactor:0}
-          }).bindTooltip(note).addTo(state.outlines);
         }
       }
       const centers=[];
@@ -234,7 +195,7 @@
       const map=layer._map;
       state.map=map;
       if(!map)return areas.length;
-      const fihristPoints = data.points.filter(p =>
+      const fihristPoints = (data.points||[]).filter(p =>
         !selected || selected.has(kazaKey(p.kaza)));
       const refresh=()=>{
         if(kazaState.get(layer)!==state)return;
@@ -276,7 +237,9 @@
           const el=document.createElement('span');
           el.textContent=area.display_name||area.kaza;
           if(area.evidence){
-            el.title='Fihriste dayalı yaklaşık kaza alanı · '+area.evidence.inside+'/'+area.evidence.points+' eşleşen köy noktası alan içinde';
+            el.title=area.evidence.needs_review
+              ? 'Eski fihrist kapsamı · Sınır için köy konumları teyit bekliyor'
+              : 'Yaklaşık tarihî kaza alanı · '+area.evidence.points+' kaza kodlu yerleşim noktası';
           }else if(String(area.method||'').toLowerCase().includes('taslak')){
             el.title='Yaklaşık tarihî kapsam';
           }
@@ -296,5 +259,21 @@
     });
   }
 
-  window.ArchivePeriodMap = {load, draw, loadKaza, drawKaza};
+  function settlementMembership(name, lat, lng) {
+    const key = kazaKey(name);
+    if (!key || !Number.isFinite(lat) || !Number.isFinite(lng)) return Promise.resolve(null);
+    return loadKaza().then(data => {
+      const locations = (data.memberships||[]).filter(row =>
+        Math.abs(row.konum[0]-lng) < .007 && Math.abs(row.konum[1]-lat) < .007 &&
+        kazaKey(String(row.ad||'').replace(/\s+(Köyü|Mahallesi)$/iu,'')) === key);
+      if (locations.length !== 1) return null;
+      const entry = locations[0];
+      const names = new Map(data.areas.map(area=>[area.key,area.kaza]));
+      const codes = entry.status==='baglilik_celiskili'
+        ? [...new Set(entry.kayitlar.map(([code])=>code))] : [entry.kaza_kodu].filter(Boolean);
+      return {status:entry.durum, names:codes.map(code=>data.kaza_names?.[code]||names.get(code)||code), code:entry.kaza_kodu};
+    });
+  }
+
+  window.ArchivePeriodMap = {load, draw, loadKaza, drawKaza, settlementMembership};
 })();
