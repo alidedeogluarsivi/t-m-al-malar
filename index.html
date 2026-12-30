@@ -120,6 +120,8 @@ button,.searchBtn,.mapSearchBtn,.histTools button,.mapactions button{min-height:
 .archiveRecentSection{display:grid;gap:6px;margin:0 0 10px}
 .archiveRecentRow{display:grid;grid-template-columns:11rem minmax(0,1fr);align-items:start;gap:5px 12px;padding:9px 13px;background:#132f43;color:#fff;border-radius:10px;font-size:.875rem;line-height:1.45}
 .archiveRecentRow p{margin:0;overflow-wrap:anywhere}
+.archiveRecentRow a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.archiveRecentRow a:hover,.archiveRecentRow a:focus-visible{color:#fbe5a5}
 @media(max-width:600px){.archiveRecentRow{grid-template-columns:minmax(0,1fr)}}
 
 .archiveStatsTop{margin:0 0 10px;padding:9px;background:#132f43;color:#fff;border-radius:14px;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
@@ -804,11 +806,13 @@ async function activateMapUI(){
   // The lower workbench is a settlement list; its old map engine stays inactive.
   await ensureMapBaseData();
 }
-function focusUnifiedHomeMap(record){
+function focusUnifiedHomeMap(record,recentSearch){
   const frame=document.getElementById('unifiedHomeMap');
   const url=new URL('./map.html',location.href);
+  if(recentSearch)url.search=recentSearch.toString();
   url.searchParams.set('embed','1');
-  url.searchParams.set('v','20261211-mobile-map4');
+  url.searchParams.set('v',recentSearch?'20261230-recent-map1':'20261211-mobile-map4');
+  if(recentSearch)frame.src=url.href;
   if(record){
     for(const [key,value] of Object.entries({il:record.il,ilce:record.ilce,koy:record.koy})){
       if(value)url.searchParams.set(key,value);
@@ -3579,7 +3583,7 @@ bindHistoricalControls();
 </script>
 
 <script src="./historical-1890.js?v=20261127"></script>
-<script defer src="./site-stats.js?v=20261127-shared9"></script>
+<script defer src="./site-stats.js?v=20261230-recent-map1"></script>
 <script defer src="./catalog-overlay-20261129.js?v=20261201-hafik-audit2"></script>
 <script>
 /* Önceki sürümlerden kalabilecek özel üst şeritleri de gizle */
