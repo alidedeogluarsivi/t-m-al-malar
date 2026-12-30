@@ -34,7 +34,22 @@ function draw(type,names){
   unique.push(name);seen.add(normalize(name));
   if(unique.length>=TYPES[type].n)break;
  }
- el.textContent=unique.join(", ")||"—";
+ el.replaceChildren();
+ if(!unique.length){el.textContent="—";return;}
+ unique.forEach((name,index)=>{
+  if(index)el.append(", ");
+  const link=document.createElement("a");
+  const query=new URLSearchParams({recent_type:type,recent_name:name});
+  link.href="./map.html?"+query.toString();
+  link.textContent=name;
+  link.addEventListener("click",event=>{
+   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||
+      typeof window.focusUnifiedHomeMap!=="function"||!$("unifiedHomeMap"))return;
+   event.preventDefault();
+   window.focusUnifiedHomeMap(null,query);
+  });
+  el.append(link);
+ });
 }
 async function request(action,key){
  const url=COUNT+action+"/"+key;
