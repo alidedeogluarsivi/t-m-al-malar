@@ -43,13 +43,14 @@ function sourceDetails(it){
  const f=make("div","record sourceInventoryRow");
  const head=make("b",null,(candidate?"KONTROL / ADAY — ":"KAYNAK EŞLEŞMESİ — ")+(r.tarihi_karye||r.koy||"YERLEŞİM"));
  f.appendChild(head);
- const archive=String(r.fon_defter||r.defter||"");
- const detail=[archive,r.yil&&"MİLADÎ "+r.yil,r.hane!=null&&"HANE "+r.hane,r.erkek!=null&&"ERKEK "+r.erkek,r.varak&&"VARAK "+r.varak,r.page&&"PDF SAYFASI "+r.page].filter(Boolean).join(" · ");
+ const archive=ArchiveRegisterCitations.format({defter:r.fon_defter||r.defter,varak:r.varak});
+ const detail=[archive,r.yil&&"MİLADÎ "+r.yil,r.hane!=null&&"HANE "+r.hane,r.erkek!=null&&"ERKEK "+r.erkek].filter(Boolean).join(" · ");
  if(detail)f.appendChild(make("div",null,detail));
  if(r.sulale||r.orijinal_lakap)f.appendChild(make("div",null,"AİLE LAKABI: "+[r.sulale,r.orijinal_lakap].filter(Boolean).join(" / ")));
  if(it.method==="historical")f.appendChild(make("small",null,"YALNIZ TARİHÎ AD BAĞLANTISI. GÜNCEL KÖY EŞLEŞMESİ KESİNLEŞMEDİ."));
  if(r.ilce_eslesme_celiski)f.appendChild(make("small",null,"İLÇE ÇELİŞKİSİ: "+r.ilce_eslesme_celiski));
- if(r.hane_erkek_notu)f.appendChild(make("small",null,r.hane_erkek_notu));
+ const note=ArchiveRegisterCitations.note(r.hane_erkek_notu);
+ if(note)f.appendChild(make("small",null,note));
  else if(candidate)f.appendChild(make("small",null,"KAYNAK KAYDI / HANE VEYA SOY BAĞI KONTROL BEKLİYOR."));
  return f;
 }
@@ -71,7 +72,8 @@ function appendToCard(){
  loadAll().then(function(rows){
    if(token!==serial||!root.contains(panel))return;
    const rec=(window.__arsivSelectedVillageRecord)||null;
-   const found=matching(rows,il,ilce,title,rec);
+   const found=matching(rows,il,ilce,title,rec).filter(({r})=>
+    ArchiveRegisterCitations.references(r.fon_defter||r.defter).length);
    const confirmed=found.filter(it=>it.method==="modern"&&it.r.eslesme_kesin===true).length;
    status.textContent=found.length?found.length+" KAYNAK SATIRI · "+confirmed+" KESİN İŞARETLİ, "+(found.length-confirmed)+" KONTROL / ADAY.":"BU YERLEŞİMLE DOĞRUDAN EŞLEŞEN KAYNAK SATIRI YOK; KONTROL BEKLEYEN TARİHÎ KAYITLAR AYRI KORUNUR.";
    found.sort((a,b)=>Number(b.r.eslesme_kesin===true)-Number(a.r.eslesme_kesin===true));

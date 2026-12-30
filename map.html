@@ -139,7 +139,7 @@ body.embedded .map-legend{max-width:calc(100% - 26px);flex-wrap:wrap}
 <script defer src="./site-stats.js?v=20261127-shared9"></script>
 <script src="./archive-period-map.js?v=20261230-nfs-kaza-baglantisi"></script>
 <script src="./cankiri-merkez-nfs1833.js?v=20261204-mahalleler"></script>
-<script src="./village-archive-citations.js?v=1"></script>
+<script src="./village-archive-citations.js?v=20261230-arsiv-kaynaklari1"></script>
 <script src="./settlement-administration.js?v=20261224-arsiv-kunye"></script>
 <script src="./emlak-harita-kayitlari.js?v=20261224-son-ay"></script>
 <script>
@@ -924,7 +924,7 @@ function registerCards(rows){
     ['Tarihî kaza',d.tarihi_kaza||row.tarihi_kaza],['Nahiye',d.tarihi_nahiye],['Sancak',d.sancak],['Günümüz köy altı',d.koy_alti||row.mahalle],
     ['Divan',d.divan],['Defterdeki ad',d.kayit_adi||d.tarihi_ad||row.tarihi_karye],
     ['Yıl',d.yil],[d.varak_turu==='VARAK / FİHRİST NO'?'Varak / fihrist no':'Varak',ArchiveRegisterCitations.location(d.varak)],['Sayfa',ArchiveRegisterCitations.location(d.sayfa)],
-    ['Sayı kapsamı',d.sayim_turu],['Hane',d.hane],[d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek',d.erkek],
+    ['Sayı kapsamı',ArchiveRegisterCitations.note(d.sayim_turu)],['Hane',d.hane],[d.erkek_kayit_sira_sayisi?'Erkek sıra kaydı':'Erkek',d.erkek],
     ['1–16 yaş',d.yas_1_16],['17–40 yaş',d.yas_17_40],
     ['Müsinn / alil',d.musinn_alil],['Asker',d.asker],
     ['Tüvana',d.tuvana],['Sıbyan',d.sibyan],['Müsinn',d.musinn],
@@ -1028,18 +1028,18 @@ function showDetails(p){
  const nfsReadWarnings=[...new Map(list.flatMap(r=>r.nfs_okuma_uyarilari||[]).map(x=>[String(x.kayit||'')+'|'+String(x.uyari||''),x])).values()];
  if(nfsReadWarnings.length){
   html+='<div class="source"><b>BOA NFS.d.3237 · DEFTER OKUMA UYARILARI</b>'+
-   nfsReadWarnings.map(x=>'<p><b>'+esc(x.kayit||'KAYIT')+'</b> · '+esc(x.uyari||'')+'</p>').join('')+'</div>';
+   nfsReadWarnings.map(x=>'<p><b>'+esc(x.kayit||'KAYIT')+'</b> · '+esc(ArchiveRegisterCitations.note(x.uyari))+'</p>').join('')+'</div>';
  }
  const missingRegisterPages=list.map(r=>r.nfs_defter_eksikligi).filter(Boolean);
  if(missingRegisterPages.length){
   html+='<div class="source"><b>BOA NFS.d.3237 · EKSİK VARAK UYARISI</b>'+
-   missingRegisterPages.map(x=>'<p>'+esc(x.tarihi_yerlesim||'')+' · '+esc(x.duzenleme_notu||'')+'</p>').join('')+'</div>';
+   missingRegisterPages.map(x=>'<p>'+esc(x.tarihi_yerlesim||'')+' · '+esc(ArchiveRegisterCitations.note(x.duzenleme_notu))+'</p>').join('')+'</div>';
  }
  // Yer adı için coğrafi ipucu gösterilir, 1831 köy merkezi gibi işaretlenmez.
  const siteClues=list.map(r=>r.toponim_konum_arastirmasi).filter(Boolean);
  if(siteClues.length){
   html+='<div class="source"><b>TARİHÎ KARYENİN KONUM ARAŞTIRMASI · KESİN NOKTA DEĞİL</b>'+
-   siteClues.map(x=>'<p><b>'+esc(x.ad)+'</b> · '+esc(x.konum_turu)+' · '+esc(x.uyari)+'</p>').join('')+
+   siteClues.map(x=>'<p><b>'+esc(x.ad)+'</b> · '+esc(ArchiveRegisterCitations.note(x.konum_turu))+' · '+esc(ArchiveRegisterCitations.note(x.uyari))+'</p>').join('')+
    '<p>Coğrafi toponim veya pınar kaydı, 1831 nüfus defterindeki yerleşimin kesin merkezi sayılamaz.</p></div>';
  }
  const migrationLeads=list.map(r=>r.nfs_1834_kiravkaz_nakil_arastirmasi).filter(Boolean);
@@ -1119,9 +1119,9 @@ function showDetails(p){
  if(list.length){
   const citationsFromLocal=[...new Set(list.flatMap(r=>r.yerel_kaynaklar||[])
     .map(ArchiveRegisterCitations.format).filter(Boolean))];
-  if(citationsFromLocal.length)html+='<div class="source"><b>DEVLET ARŞİVLERİ · NFS / TMT</b>'+
+  if(citationsFromLocal.length)html+='<div class="source"><b>DEVLET ARŞİVLERİ · NFS / TMT / TT</b>'+
     citationsFromLocal.map(ref=>'<div>'+esc(ref)+'</div>').join('')+'</div>';
-  const gorevliler=[...new Set(list.flatMap(r=>r.gorevli_notlari||[]).map(x=>typeof x==='string'?x:JSON.stringify(x)).map(ArchiveRegisterCitations.note).filter(Boolean))];
+  const gorevliler=[...new Set(list.flatMap(r=>r.gorevli_notlari||[]).map(ArchiveRegisterCitations.staffNote).filter(Boolean))];
   if(gorevliler.length)html+='<div class="source"><b>İMAM / MUHTAR / HATİP / GÖREVLİ</b>'+gorevliler.map(g=>'<div style="margin-top:7px">'+esc(g)+'</div>').join('')+'</div>';
   const landEntries=list.flatMap(r=>(r.tasarruf_sahibi_liste_gruplari||[]).flatMap(g=>(g.kayitlar||[]).map(k=>({grup:g.grup,sira:k.sira,ifade:k.ifade}))));
   if(landEntries.length){
@@ -1265,14 +1265,14 @@ function showPdfHistoricalDivan(d){
  $('detailTitle').textContent=d.tarihi_divan+' · YILANLICA';
  let html='<div class="tiny">BOLU SANCAĞI · YILANLICA KAZASI · TARİHÎ DİVAN</div>';
  html+='<div class="source"><b>BOA NÜFUS DEFTERLERİ</b>'+
- (d.yillar||[]).map(y=>'<div>'+esc(y.yil+' · '+(y.defter?'BOA '+y.defter:'BOA NFS.d.685 / 686 (seri)')+' · '+y.hane+' HANE · '+y.erkek+' ERKEK')+'</div>').join('')+'</div>';
+ (d.yillar||[]).map(y=>'<div>'+esc(y.yil+' · '+(y.defter?registerTitle(y.defter):'BOA NFS.d.685 / BOA NFS.d.686 (seri)')+' · '+y.hane+' HANE · '+y.erkek+' ERKEK')+'</div>').join('')+'</div>';
  html+='<div class="source"><b>GÜNÜMÜZDE İLİŞKİLİ KÖYLER</b><div>'+esc((d.yerlesim_karsiliklari||[]).map(m=>m.ilce+' / '+m.koy).join(' · '))+'</div><small>HANE / ERKEK TOPLAMLARI BU KÖYLERE PAYLAŞTIRILMADI</small></div>';
  html+='<div class="source"><b>SÜLALE ADLARI · TARİHÎ DİVAN DÜZEYİNDE</b><div>'+esc((d.sulale_adlari||[]).join(' · ')||'Bu divanın sülale tablosu ayrıca kontrol edilecek')+'</div></div>';
  $('detailBody').innerHTML=html;setDetailOpen(true);
 }
 function showPdfOdemisHistorical(r){
  selectedPlace=null;$('detailTitle').textContent=r.tarihi_yerlesim+' · ÖDEMİŞ';
- let ref=r.defter?'BOA '+r.defter:'BOA NFS.d.3042 / 3043 / 3044 / 3045 (seri, satırın defteri ayrıştırılmadı)';
+ const ref=r.defter?registerTitle(r.defter):'BOA NFS.d.3042 / BOA NFS.d.3043 / BOA NFS.d.3044 / BOA NFS.d.3045 (seri, satırın defteri ayrıştırılmadı)';
  $('detailBody').innerHTML='<div class="tiny">TARİHÎ ÖDEMİŞ · '+esc(r.tarihi_birim)+'</div>'+
  '<div class="source"><b>BOA KAYNAK</b><div>'+esc(ref)+'</div></div>'+
  '<div class="source"><b>SAYIM</b><div>'+esc(r.yil+' · '+r.hane+' HANE · '+r.erkek+' ERKEK')+'</div></div>'+
@@ -1327,7 +1327,7 @@ function showPalu1841Fihrist(entry){
  selectedPlace=null;
  $('detailTitle').textContent=entry.tarihi_yerlesim+' · PALU';
  $('detailBody').innerHTML='<div class="tiny">1841 PALU KAZASI · TARİHÎ FİHRİST · KONUM TEYİTSİZ</div>'+
- '<div class="source"><b>OSMANLI ARŞİVİ</b><div>BOA '+esc(entry.defter)+'</div></div>'+
+ (registerTitle(entry.defter)?'<div class="source"><b>OSMANLI ARŞİVİ</b><div>'+esc(registerTitle(entry.defter))+'</div></div>':'')+
  '<div class="source"><b>TARİHÎ NAHİYE</b><div>'+esc(entry.tarihi_nahiye)+'</div></div>'+
  '<div class="source"><b>YERLEŞİM TÜRÜ</b><div>'+esc(entry.kayit_turu)+'</div></div>'+
  '<div class="tiny">SÜLALE, HANE VE ERKEK SAYILARI BU FİHRİSTTEN DOĞRULANMADI. HARİTA NOKTASI ATANMADI.</div>';
@@ -1343,7 +1343,7 @@ async function loadRegionalHistoricalKazaMembers(){
 function showRegionalHistoricalKazaMember(row){
  selectedPlace=null;
  $('detailTitle').textContent=row.tarihi_kaza+' KAZASI';
- const fields=[['Kaynak ili / çalışma bölgesi',row.region],['BOA defteri',row.defter],
+ const fields=[['Kaynak ili / çalışma bölgesi',row.region],['BOA defteri',registerTitle(row.defter)||null],
  ['Yıl',row.miladi_yil],['Fihrist satırı',row.kaynak_satiri],
  ['Tarihî yer adı sayısı',row.tekil_ad],['Divan başlığı',row.divan_sayisi]];
  $('detailBody').innerHTML='<div class="tiny">TARİHÎ KAZA ÜYELİĞİ · SINIR GEOMETRİSİ DOĞRULANMADI · KONUM UYDURULMADI</div>'+
@@ -1378,7 +1378,7 @@ function showKocaeliHistoricalFihrist(entry){
  const fields=[
   ['Tarihî kaza',entry.tarihi_kaza],
   ['Tarihî divan',entry.tarihi_divan],
-  ['BOA defteri',entry.defter?'BOA '+entry.defter:null],
+  ['BOA defteri',registerTitle(entry.defter)||null],
   ['Miladî yıl',entry.yil],
   ['Varak / sayfa',entry.varak??entry.sayfa],
   ['Hane',entry.hane],
@@ -1963,7 +1963,8 @@ function renderFinder(){
    if(!match)continue;
    choices.push({name:row.tarihi_divan+' DİVANI',info:'TARİHÎ TAŞKÖPRÜ · '+row.defter+' · KONUM TEYİTSİZ',
     open:()=>{selectedPlace=null;$('detailTitle').textContent=row.tarihi_divan+' DİVANI';
-      $('detailBody').innerHTML='<div class="tiny">TAŞKÖPRÜ TARİHÎ DİVANI · KAZA SINIRI DOĞRULANMADI</div><div class="source"><b>BOA Defteri</b><div>'+esc(row.defter)+'</div></div>';setDetailOpen(true);}});
+      $('detailBody').innerHTML='<div class="tiny">TAŞKÖPRÜ TARİHÎ DİVANI · KAZA SINIRI DOĞRULANMADI</div>'+
+        (registerTitle(row.defter)?'<div class="source"><b>BOA Defteri</b><div>'+esc(registerTitle(row.defter))+'</div></div>':'');setDetailOpen(true);}});
   }
  }
  // 1936 Taşköprü idarî devri: sadece tarihî bağlılık, 1840 NFS kaydı değil.
