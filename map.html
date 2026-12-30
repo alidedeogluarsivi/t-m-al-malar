@@ -1716,14 +1716,14 @@ function closeFinder(){
  finderOpen=false;
  $('archiveResults').hidden=true;
 }
-function showSearchPoints(choices){
+function showSearchPoints(choices,select=selectPlace){
  const unique=new Map();
  for(const {place} of choices){
   if(!place||!Number.isFinite(place.lat)||!Number.isFinite(place.lng))continue;
   unique.set(pointKey(place.il,place.ilce,place.name),place);
  }
  const found=[...unique.values()];
- ArchiveFamilySearch.show(familySearchLayer,found,selectPlace);
+ ArchiveFamilySearch.show(familySearchLayer,found,select);
  $('familyLegend').style.display=found.length?'inline-flex':'none';
  return found;
 }
@@ -1737,6 +1737,69 @@ function showAgHistoricalRecord(row){
  const head=$('detailBody').querySelector('.tiny');
  if(head)head.textContent='TARİHÎ AĞLASUN KAZASI · KONUM TEYİTSİZ · BOA NFS.d.3237 / 3244 / 3273';
  setDetailOpen(true);
+}
+function openFamilySearchResult(result,openPlace=selectPlace){
+ if(!result.historical){
+  openPlace(metadata(result)||result);
+ }else if(result.archiveRecord){
+  showAgHistoricalRecord(result.archiveRecord);
+ }else{
+  const params=new URLSearchParams({ara:result.matches[0]||'',karye:result.name,
+   bolge:result.il==='Afyonkarahisar'?'KARAHİSAR-I SÂHİB':result.ilce});
+  window.location.assign('./kaza-nfs-fihristleri.html?'+params);
+ }
+}
+function openArchivePlaceOnMap(place){
+ closeFinder();
+ if(Number.isFinite(place.lat)&&Number.isFinite(place.lng)){
+  map.setView([place.lat,place.lng],Math.max(11,map.getZoom()));
+  showSearchPoints([{place}]);
+  selectPlace(place);
+ }else{
+  selectPlace(place);
+  status('YERLEŞİM KARTI AÇILDI · HARİTA KONUMU TEYİT BEKLİYOR');
+ }
+}
+const recentFamilyKey=name=>norm(name).replace(/[^a-z0-9]/g,'').replace(/(?:ogullari|ogullary|oglu)$/,'');
+async function openRecentSearch(type,name){
+ const family=type==='family';
+ const familyMatches=value=>recentFamilyKey(value)===recentFamilyKey(name);
+ const matchesPlace=place=>family?confirmedFamilyNames(place).some(familyMatches):
+  placeNameKey(place.name)===placeNameKey(name);
+ const results=new Map(),historical=new Map();
+ for(const [key,place] of new Map([...publishedPlaces,...archivePoints])){
+  if(matchesPlace(place))results.set(key,place);
+ }
+ if(family){
+  for(const result of await ArchiveFamilySearch.find(name)){
+   if(!result.matches.some(familyMatches))continue;
+   const key=pointKey(result.il,result.ilce,result.name);
+   if(result.historical)historical.set(key,result);
+   else if(!results.has(key))results.set(key,archivePoints.get(key)||result);
+  }
+ }
+ for(const [key,rows] of records){
+  if(results.has(key))continue;
+  const row=rows.find(row=>!row.tarihi_yerlesim_kaydi&&row.eslesme_kesin!==false);
+  if(!row)continue;
+  const place={il:row.il,ilce:row.ilce,name:row.koy};
+  if(matchesPlace(place))results.set(key,place);
+ }
+ const choices=[...results.values()].map(place=>({name:place.name,info:place.il+' / '+place.ilce,
+  place,open:()=>openArchivePlaceOnMap(place)}));
+ for(const [key,place] of historical){
+  if(results.has(key))continue;
+  choices.push({name:place.name,info:place.il+' / '+place.ilce+' · TARİHÎ KAYIT',
+   open:()=>openFamilySearchResult(place)});
+ }
+ $('archiveQuery').value=family?'Sülale: '+name:name;
+ if(choices.length===1){choices[0].open();return;}
+ choices.sort((a,b)=>a.info.localeCompare(b.info,'tr')||a.name.localeCompare(b.name,'tr'));
+ finderOpen=true;
+ renderFinderChoices(choices);
+ const located=showSearchPoints(choices,openArchivePlaceOnMap);
+ ArchiveFamilySearch.fit(map,located);
+ status(choices.length?'YERLEŞİM SEÇİN · '+choices.length+' EŞLEŞME':'EŞLEŞEN YERLEŞİM BULUNAMADI');
 }
 function renderFinder(){
  const input=$('archiveQuery'),root=$('archiveResults'),query=norm(input.value).trim().replace(/\s+/g,' ');
@@ -1783,7 +1846,7 @@ function renderFinder(){
    if(existing.has(key))continue;
    existing.add(key);
    choices.push({name:result.name,info:result.il+' / '+result.ilce+(result.historical?' · TARİHÎ KAYIT · KONUM TEYİTSİZ':'')+' · '+result.matches.join(', '),
-    family:true,place:result,open:()=>result.historical?(result.archiveRecord?showAgHistoricalRecord(result.archiveRecord):window.location.assign('./kaza-nfs-fihristleri.html?'+new URLSearchParams({ara:result.matches[0]||'',karye:result.name,bolge:result.il==='Afyonkarahisar'?'KARAHİSAR-I SÂHİB':result.ilce}).toString())):selectPlace(archivePoints.get(key)||result)});
+    family:true,place:result,open:()=>openFamilySearchResult(result)});
   }
  }
  // Çankırı merkezdeki 11 tarihî mahalleyi ve sülalelerini aynı ana aramada göster.
@@ -1936,6 +1999,12 @@ function renderFinder(){
  showSearchPoints(choices);
  const matches=choices.sort((a,b)=>Number(!!b.family)-Number(!!a.family)||
   Number(norm(b.name)===query)-Number(norm(a.name)===query)||a.name.localeCompare(b.name,'tr')).slice(0,query==='rodos'||register==='3802'?60:35);
+ renderFinderChoices(matches);
+ return matches;
+}
+function renderFinderChoices(matches){
+ const root=$('archiveResults');
+ root.replaceChildren();
  root.hidden=false;
  if(!matches.length){
   const empty=document.createElement('p');empty.textContent='Eşleşen yerleşim bulunamadı.';root.append(empty);
@@ -1946,7 +2015,6 @@ function renderFinder(){
   button.onclick=()=>{closeFinder();result.open()};
   root.append(button);
  }
- return matches;
 }
 async function updateFamilySearch(fit){
  const token=++familyQueryId;
@@ -2064,16 +2132,19 @@ $('back').onclick=()=>{if(level==='district'&&chosenProvince)openProvince(chosen
   void loadPalu1841Fihrist().catch(error=>console.warn('Palu 1841 NFS fihristi:',error));
   void loadHasankale1835Index().catch(error=>console.warn('Hasankale 1835 icmal fihristi:',error));
   void loadBardas1843Source().catch(error=>console.warn('Bardas 1843 NFS kaynağı:',error));
-  void loadNationalArchive().then(()=>{
+  void loadNationalArchive().then(async ()=>{
    const params=new URLSearchParams(location.search);
+   const recentType=params.get('recent_type'),recentName=(params.get('recent_name')||'').trim();
+   if((recentType==='village'||recentType==='family')&&recentName.length>=2&&recentName.length<=90){
+    try{await openRecentSearch(recentType,recentName)}
+    catch(error){console.warn('Son arama bağlantısı:',error);status('SON ARAMA AÇILAMADI · ARAMA KUTUSUNU KULLANABİLİRSİNİZ')}
+    return;
+   }
    const il=params.get('il'),ilce=params.get('ilce'),koy=params.get('koy');
    if(!il||!ilce||!koy)return;
    const key=pointKey(il,ilce,koy),p=archivePoints.get(key)||publishedPlaces.get(key);
-   if(p&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){
-    showSearchPoints([{place:p}]);
-    map.setView([p.lat,p.lng],Math.max(11,map.getZoom()));
-    selectPlace(p);
-   }else if(p){selectPlace(p);status('YERLEŞİM KARTI AÇILDI · HARİTA KONUMU TEYİT BEKLİYOR')}else status('SÖZLÜK KAYDI BULUNDU; BU YERLEŞİMİN DOĞRULANMIŞ HARİTA KOORDİNATI HENÜZ YOK.');
+   if(p)openArchivePlaceOnMap(p);
+   else status('SÖZLÜK KAYDI BULUNDU; BU YERLEŞİMİN DOĞRULANMIŞ HARİTA KOORDİNATI HENÜZ YOK.');
   }).catch(error=>{console.warn('Nokta dizini:',error);status('ARŞİV NOKTALARI YÜKLENEMEDİ · YERLEŞİM MENÜSÜNÜ KULLANABİLİRSİNİZ')});
  }catch(e){status('HARİTA VERİSİ AÇILAMADI: '+String(e.message||e))}
 })();
