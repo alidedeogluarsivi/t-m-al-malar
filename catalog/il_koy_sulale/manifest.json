@@ -1,5 +1,5 @@
 {
-  "source_count": 443,
+  "source_count": 444,
   "province_count": 58,
   "provinces": {
     "03": {
@@ -278,8 +278,8 @@
     "51": {
       "il": "NİĞDE",
       "ilce": 8,
-      "koy": 12,
-      "confirmed_family_places": 86,
+      "koy": 13,
+      "confirmed_family_places": 87,
       "candidate_family_places": 1
     },
     "52": {
