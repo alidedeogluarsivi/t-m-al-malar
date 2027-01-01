@@ -2,7 +2,7 @@
   'use strict';
   const sanjakStyle = {color:'#285778', stroke:false};
   const files = new Map();
-  const kazaAliases = {boyabad:'boyabat', milasmesudiye:'milas', vezirkopru:'kopru',
+  const kazaAliases = {arapsun:'arabsun',boyabad:'boyabat', milasmesudiye:'milas', vezirkopru:'kopru',
     beykoz:'yorosbeykoz', beykozyoros:'yorosbeykoz', yoros:'yorosbeykoz'};
   function kazaKey(value) {
     const key = String(value ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i')
@@ -76,7 +76,7 @@
 
   const kazaState = new WeakMap();
   function loadKaza() {
-    return load('kaza-ortak-sinirlar-1831-1850', '?v=20261230-nfs-kaza-baglantisi');
+    return load('kaza-ortak-sinirlar-1831-1850', '?v=20270101-arabsun1758');
   }
 
   function drawKaza(layer,{pane,kazaNames,comparisonLayers=false}={}){

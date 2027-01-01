@@ -10,6 +10,7 @@ import gzip
 import json
 from pathlib import Path
 import re
+import sys
 import unicodedata
 
 import numpy as np
@@ -28,6 +29,7 @@ MAX_DISTANCE_FROM_KAZA = 60_000
 TO_METRES = Transformer.from_crs(4326, 3035, always_xy=True).transform
 TO_WGS84 = Transformer.from_crs(3035, 4326, always_xy=True).transform
 ALIASES = {
+    "arapsun": "arabsun",
     "boyabad": "boyabat",
     "milasmesudiye": "milas",
     "vezirkopru": "kopru",
@@ -82,6 +84,35 @@ def overlaps(geometries):
     return sum(g.area for g in geometries) - merge(geometries).area
 
 
+def arabsun_card_points():
+    """Use located, accepted NFS cards as the boundary anchors and map labels."""
+    paths = (
+        "catalog/arabsun_1836_nfs1758_fihristi.ndjson",
+        "catalog/nigde_edikli_1836_nfs1758.ndjson",
+    )
+    places = {}
+    for path in paths:
+        for line in Path(path).read_text().splitlines():
+            row = json.loads(line)
+            if not row.get("eslesme_kesin") or not row.get("konum"):
+                continue
+            coordinates = tuple(row["konum"])
+            point = places.setdefault(coordinates, {
+                "kaza": row["tarihi_kaza"], "name": row["koy"],
+                "coordinates": coordinates, "nfs": [],
+            })
+            for register in row["defterler"]:
+                if register["defter"] != "BOA NFS.d.1758":
+                    continue
+                page = int(re.split(r"[-–—]", str(register["sayfa"]), maxsplit=1)[0])
+                point["nfs"].append({
+                    "no": 1758, "year": int(register["yil"]), "kaza": row["tarihi_kaza"],
+                    "historic": register["kayit_adi"], "page": page,
+                    "hane": register["hane"], "erkek": register["erkek"], "verified": True,
+                })
+    return list(places.values())
+
+
 def load_outlines():
     published = unpack("kaza-koy-havzalari-birlesik")
     base = {}
@@ -100,7 +131,7 @@ def load_outlines():
                 reviewed.add(key)
             else:
                 overlays.append(area)
-    return published["points"], base, reviewed, overlays
+    return [*published["points"], *arabsun_card_points()], base, reviewed, overlays
 
 
 def load_public_points():
@@ -233,7 +264,7 @@ def load_evidence(points, outlines):
         for record in item.get("nfs", []):
             if 1831 <= (record.get("year") or 0) <= 1850:
                 add(item["coordinates"], item["name"], record.get("kaza") or item["kaza"],
-                    f"BOA NFS.d.{record['no']}", record["year"], record.get("varak") or record.get("page"), 2)
+                    f"BOA NFS.d.{record['no']}", record["year"], record.get("varak") or record.get("page"), 4 if record.get("verified") else 2)
 
     for lat, lon, place, owner, number, year in load_public_points():
         key = kaza_key(owner)
@@ -790,5 +821,85 @@ def main():
     print(file, file.stat().st_size, "bayt")
 
 
+def update_arabsun():
+    """Add Arabsun to the published partition without rebuilding distant kazas."""
+    key = "arabsun"
+    published = unpack("kaza-ortak-sinirlar-1831-1850")
+    points = arabsun_card_points()
+    anchors = {set_precision(Point(TO_METRES(*point["coordinates"])), GRID).coords[0]: key
+               for point in points}
+    footprint = MultiPoint(list(anchors)).convex_hull
+    areas = {area["key"]: area for area in published["areas"] if area.get("key")}
+    outlines = {code: project(area["geometry"]) for code, area in areas.items()}
+    nearby = {code for code, geometry in outlines.items() if geometry.distance(footprint) <= GAP_RADIUS}
+    distant = {code: geometry for code, geometry in outlines.items() if code not in nearby}
+
+    districts = json.loads(Path("geo/districts.geojson").read_text())["features"]
+    district_shapes = (project(feature["geometry"]) for feature in districts)
+    local_land = polygons(merge(geometry for geometry in district_shapes
+                                if geometry.distance(footprint) <= 100_000))
+    available_land = polygons(local_land.difference(merge(distant.values()), grid_size=GRID))
+    local_before = merge(outlines[code] for code in nearby)
+    coverage = polygons(merge([local_before, footprint.buffer(NEW_KAZA_RADIUS, quad_segs=6)])
+                        .intersection(available_land, grid_size=GRID))
+    seeds = {set_precision(Point(TO_METRES(lon, lat)), GRID).coords[0]: code
+             for code, lon, lat, _ in published["seeds"] if code in nearby and code != key}
+    seeds.update(anchors)
+
+    local, adjusted, unresolved, detached = connect_partition(
+        partition(coverage, seeds), coverage, available_land, seeds)
+    coverage = polygons(merge([coverage, *adjusted.values()]).difference(merge(detached), grid_size=GRID))
+    local = normalize_partition(local, coverage, seeds)
+    assert not unresolved, unresolved
+    assert set(local) == nearby | {key}
+    assert all(shape.is_valid and shape.geom_type == "Polygon" for shape in local.values())
+    assert not local[key].interiors
+    assert all(local[code].buffer(GRID * 2).covers(Point(xy)) for xy, code in seeds.items())
+    assert not list(blocked_enclaves(local, coverage))
+    assert overlaps(local.values()) <= GRID ** 2
+    assert merge(local.values()).symmetric_difference(coverage, grid_size=GRID).area <= GRID ** 2 * 2
+    assert merge(local.values()).intersection(merge(distant.values()), grid_size=GRID).area <= GRID ** 2
+
+    changed = nearby | {key}
+    areas[key] = {"key": key, "kaza": "Arabsun", "kind": "KAZA", "nfs": [1758],
+                  "evidence": {"points": len(anchors), "inside": len(anchors), "needs_review": False}}
+    for code, geometry in local.items():
+        areas[code]["geometry"] = export(geometry)
+    published["areas"] = [areas[code] for code in sorted(areas)] + [
+        area for area in published["areas"] if not area.get("key")]
+
+    edges, _ = make_lines({**distant, **local})
+    existing = {tuple(edge["kazas"]): edge.get("dayanak") for edge in published["edges"]}
+    for edge in edges:
+        if len(edge["kazas"]) == 1:
+            edge["dayanak"] = "yaklasik_kapsam"
+        else:
+            edge["dayanak"] = ("butunluk_duzeltmesi" if adjusted.keys() & set(edge["kazas"])
+                               else existing.get(tuple(edge["kazas"])) or "yerlesim_orta_hatti")
+    published["edges"] = edges
+
+    published["points"] = [point for point in published["points"] if kaza_key(point["kaza"]) != key] + points
+    published["memberships"] = [entry for entry in published["memberships"] if entry.get("kaza_kodu") != key]
+    published["memberships"].extend({
+        "ad": point["name"], "konum": point["coordinates"], "kaza_kodu": key, "durum": "hesapta",
+        "yerlesim_teyidi": True, "kayitlar": [[key, "BOA NFS.d.1758", r["year"], str(r["page"])]
+                                              for r in point["nfs"]],
+    } for point in points)
+    published["seeds"] = [row for row in published["seeds"] if row[0] != key] + [
+        [key, *TO_WGS84(*xy), False] for xy in anchors]
+    published["kaza_names"][key] = "Arabsun"
+    published["stats"].update({
+        "kaza": len(areas), "ortak_kenar": sum(len(edge["kazas"]) == 2 for edge in edges),
+        "yerlesim_kodu": len(published["memberships"]),
+        "orta_hat_destek_noktasi": sum(not row[3] for row in published["seeds"]),
+        "bolunmus_kapsam_km2": round((coverage.area + sum(area.area for area in distant.values())) / 1e6, 2),
+        "baglantisi_duzeltilen_kaza": sorted(
+            (set(published["stats"]["baglantisi_duzeltilen_kaza"]) - changed) | set(adjusted)),
+    })
+    payload = json.dumps(published, ensure_ascii=False, separators=(",", ":")).encode()
+    (DATA / "kaza-ortak-sinirlar-1831-1850.txt").write_bytes(base64.b64encode(gzip.compress(payload, mtime=0)) + b"\n")
+    print(f"Arabsun: {len(anchors)} yerleşim, {len(nearby - {key})} komşu kaza, {local[key].area / 1e6:.1f} km²")
+
+
 if __name__ == "__main__":
-    main()
+    (update_arabsun if sys.argv[1:] == ["--arabsun"] else main)()

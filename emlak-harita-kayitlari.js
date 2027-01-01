@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const additions = [
+   './catalog/arabsun_1836_nfs1758_fihristi.ndjson',
    './catalog/nigde_edikli_1836_nfs1758.ndjson',
     './catalog/son_ay_koy_aile_okumalari_20261224.ndjson',
     './catalog/nfs_tmt_yedi_bolge_son29_20261220.ndjson',
