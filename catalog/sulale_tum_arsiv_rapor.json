@@ -63,6 +63,7 @@
     "catalog/ankara_hasanoglan_tarihi_nfs_20261126.ndjson": 0,
     "catalog/ankara_haymanateyn_1844_1845_tmt_42_kunye_20261207.ndjson": 0,
     "catalog/ankara_nfs_eslesmeleri.ndjson": 0,
+    "catalog/arabsun_1836_nfs1758_fihristi.ndjson": 0,
     "catalog/arac_havzasi_1840_nfs_1844_1845_tmt_fihristi_20261121.ndjson": 0,
     "catalog/archive_library_verified_20261111.ndjson": 557,
     "catalog/ardanuc_1835_nfs2761_48_excel_ham_fihrist_20261202.ndjson": 0,
@@ -445,7 +446,7 @@
     "catalog/zonguldak_devrek_eslesmeleri_20261204.ndjson": 0,
     "catalog/zonguldak_yilanlica_tarihi_konum_bekleyen_20261204.ndjson": 0
   },
-  "source_rows": 39514,
+  "source_rows": 39540,
   "family_mentions": 92048,
   "export_rows": 78936,
   "candidate": 12123,
